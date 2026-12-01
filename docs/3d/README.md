@@ -7,19 +7,15 @@ Claude 계정이 없어도 쓸 수 있어요. 외부 서버 없이 **파일 하�
 
 | 방법 | 어떻게 | 언제 |
 |---|---|---|
-| 🌐 **웹 주소** (GitHub Pages) | `https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html` | 휴대폰 · 컴퓨터 모두 · 항상 최신 · ⚠️ 아래 설정 후 |
+| 🌐 **웹 주소** (GitHub Pages) | `https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html` | 휴대폰 · 컴퓨터 모두 · 항상 최신 · ✅ 설정 완료 |
 | 💻 **파일 내려받기** | [`cleanroom_3d_editor.html`](cleanroom_3d_editor.html) → Raw로 내려받기 → 크롬에서 더블클릭 | 컴퓨터 · 설정 없이 바로 |
 | 📁 드라이브 | `04_도면_확정본`의 같은 파일 내려받기 | 컴퓨터 |
 
 > GitHub 파일 화면에서는 HTML이 그림으로 열리지 않아요. 내려받거나 웹 주소로 열어요.
 
-## 🔧 웹 주소 켜기 (처음 한 번 · 박지원)
+## ✅ 웹 주소 설정 (완료)
 
-저장소 **Settings → Pages → Build and deployment**
-- Source: **Deploy from a branch**
-- Branch: **main** / 폴더: **/docs** → Save
-
-1~2분 뒤 위 웹 주소가 열려요. 저장소가 **공개**라서 주소를 아는 사람은 누구나 볼 수 있어요.
+GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장소가 **공개**라서 주소를 아는 사람은 누구나 볼 수 있어요.
 
 ## 🧩 화면 규칙
 
