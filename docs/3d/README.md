@@ -1,34 +1,51 @@
 # 🧊 3D 설계 도구
 
 클린룸 3D 배치를 돌려 보고 **컴퓨터에서 편집**하는 도구예요. (설계 v3.3)
+Claude 계정이 없어도 쓸 수 있어요. 외부 서버 없이 **파일 하나**로 동작해요.
 
-## ▶️ 여는 방법
+## ▶️ 여는 방법 (3가지)
 
-1. [`cleanroom_3d_editor.html`](cleanroom_3d_editor.html)을 **Raw로 내려받기**
-2. 크롬에서 파일을 더블클릭
+| 방법 | 어떻게 | 언제 |
+|---|---|---|
+| 🌐 **웹 주소** (GitHub Pages) | `https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html` | 휴대폰 · 컴퓨터 모두 · 항상 최신 · ⚠️ 아래 설정 후 |
+| 💻 **파일 내려받기** | [`cleanroom_3d_editor.html`](cleanroom_3d_editor.html) → Raw로 내려받기 → 크롬에서 더블클릭 | 컴퓨터 · 설정 없이 바로 |
+| 📁 드라이브 | `04_도면_확정본`의 같은 파일 내려받기 | 컴퓨터 |
 
-> GitHub 화면에서는 HTML이 그림으로 열리지 않아요. 꼭 내려받아서 열어요.
-> 외부 서버 없이 파일 하나로 동작해요.
+> GitHub 파일 화면에서는 HTML이 그림으로 열리지 않아요. 내려받거나 웹 주소로 열어요.
 
-## ✏️ 편집 · 저장
+## 🔧 웹 주소 켜기 (처음 한 번 · 박지원)
 
-| 기능 | 방법 |
+저장소 **Settings → Pages → Build and deployment**
+- Source: **Deploy from a branch**
+- Branch: **main** / 폴더: **/docs** → Save
+
+1~2분 뒤 위 웹 주소가 열려요. 저장소가 **공개**라서 주소를 아는 사람은 누구나 볼 수 있어요.
+
+## 🧩 화면 규칙
+
+| 기기 | 동작 |
 |---|---|
-| 이동 · 크기 · 회전 | `W` `E` `R` 키 · 오른쪽 패널 숫자 입력 |
-| 복제 · 삭제 · 되돌리기 | `Ctrl+D` · `Delete` · `Ctrl+Z` |
-| 저장 | 브라우저에 자동 저장 · **JSON 내려받기**로 백업 |
+| 📱 휴대폰 | **보기 전용** · 저장소의 최신 설계(`design_latest.json`)가 자동으로 떠요 |
+| 💻 컴퓨터 | 편집 가능 · 브라우저에 자동 저장 · 「저장소 최신본 불러오기」 버튼 (웹 주소로 열었을 때) |
 
-편집한 설계는 JSON으로 내려받아 [`hardware/design/`](../../hardware/design)에 버전 이름으로 올려요.
-(예: `design_v3.4.json`) → 도구의 **JSON 불러오기**로 다시 열 수 있어요.
+## ✏️ 편집한 설계를 팀과 나누기
+
+1. 도구에서 **JSON 내려받기**
+2. 새 버전 이름으로 [`hardware/design/`](../../hardware/design)에 올리기 (예: `design_v3.4.json`)
+3. 같은 내용을 **`docs/3d/design_latest.json`**에도 덮어쓰기 → 팀원 휴대폰과 「저장소 최신본 불러오기」에 반영
+4. 노션 설계 문서의 **버전 기록**에 한 줄 추가
+
+> 도구 안의 「팀 저장본」 버튼은 Claude에서 열었을 때만 보여요. 저장소 방식에서는 쓰지 않아요.
 
 ## 📁 관련 파일
 
 | 파일 | 내용 |
 |---|---|
-| [`hardware/design/design_v3.3.json`](../../hardware/design/design_v3.3.json) | v3.3 설계 데이터 (부품 위치 · 크기 · 색) · 글자라서 변경 내역을 볼 수 있어요 |
-| [`hardware/design/gen_design_v3.3.js`](../../hardware/design/gen_design_v3.3.js) | 위 데이터를 만든 스크립트 (치수 변수 · 부품 설명이 읽기 쉽게 들어 있어요) |
+| [`design_latest.json`](design_latest.json) | 지금 기준 최신 설계 (휴대폰이 읽는 파일) |
+| [`hardware/design/design_v3.3.json`](../../hardware/design/design_v3.3.json) | v3.3 보관본 · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
+| [`hardware/design/gen_design_v3.3.js`](../../hardware/design/gen_design_v3.3.js) | 설계 데이터 생성 스크립트 |
 | [`docs/images/overview_v3.3.png`](../images/overview_v3.3.png) | 정면도 · 측면도 미리보기 |
 
 ## 🗒 버전 규칙
 
-바꿀 때마다 버전을 올려요 (v3.3 → v3.4 · 규격 확정은 v4). 노션 설계 문서의 **버전 기록** 표와 같이 맞춰요.
+바꿀 때마다 버전을 올려요 (v3.3 → v3.4 · 규격 확정은 v4).

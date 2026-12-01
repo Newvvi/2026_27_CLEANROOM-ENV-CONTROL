@@ -92,10 +92,10 @@ body.view-only #right,body.view-only .edit-only{display:none}
   <h3>선택한 것</h3>
   <div id="props"></div>
   <h3>저장</h3>
-  <p class="muted">작업은 이 컴퓨터에 자동 저장돼요.</p>
+  <p class="muted">작업은 이 컴퓨터에 자동 저장돼요. 팀과 나눌 때는 JSON으로 내려받아 저장소에 올려요.</p>
   <div class="row team"><button id="teamSave">팀 저장본으로 올리기</button><button id="teamLoad">팀 저장본 불러오기</button></div>
   <p class="muted team" id="teamInfo"></p>
-  <div class="row"><button id="export" hidden>JSON 내려받기</button><button id="import">JSON 불러오기</button><button id="reset">처음 배치로</button></div>
+  <div class="row"><button id="repoLoad" hidden>저장소 최신본 불러오기</button><button id="export" hidden>JSON 내려받기</button><button id="import">JSON 불러오기</button><button id="reset">처음 배치로</button></div>
   <input id="importFile" type="file" accept=".json,application/json" hidden>
   <h3><button id="help">단축키 보기</button></h3>
   <div id="keys" hidden><b>클릭</b> 부품 고르기 · <b>Alt+클릭</b> 조각 고르기<br><b>W E R</b> 이동 · 크기 · 회전<br><b>Ctrl+Z</b> 되돌리기 · <b>Ctrl+Y</b> 다시<br><b>Ctrl+D</b> 복제 · <b>Delete</b> 삭제<br><b>치수</b> 가로×깊이×높이 cm · 원통은 지름×길이<br><b>F</b> 선택 보기 · <b>Esc</b> 선택 해제<br><b>드래그</b> 회전 · <b>휠</b> 확대 · <b>오른쪽 드래그</b> 이동</div>
@@ -3291,6 +3291,23 @@ body.view-only #right,body.view-only .edit-only{display:none}
   applySnap();
   setView('iso');
   setStatus(local && !VIEW_ONLY ? '이 컴퓨터에 저장된 작업을 열었어요 · ' + fmtTime(local.savedAt) : '처음 배치 (v3.3 · 11/27)');
+
+  /* 저장소(GitHub Pages)에서 열었을 때: 같은 폴더의 design_latest.json을 최신본으로 사용 */
+  var canFetch = /^https?:$/.test(location.protocol);
+  function fetchLatest(cb) {
+    fetch('design_latest.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (validDoc(d)) cb(d); })
+      .catch(function () { /* 파일이 없으면 내장 처음 배치를 그대로 사용 */ });
+  }
+  if (canFetch) {
+    var rb = $('repoLoad');
+    if (rb) {
+      rb.hidden = false;
+      rb.addEventListener('click', function () { fetchLatest(function (d) { loadDoc(d, '저장소 최신본을 불러왔어요.'); }); });
+    }
+    if (VIEW_ONLY || !local) fetchLatest(function (d) { loadDoc(d, '저장소 최신본 (design_latest.json)'); });
+  }
 
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then(function (ns) { downloads = ns; var b = $('export'); if (b) b.hidden = !ns; });

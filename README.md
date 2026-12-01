@@ -13,7 +13,7 @@
 
 ![정면도 · 측면도 v3.3](docs/images/overview_v3.3.png)
 
-🧊 **3D로 돌려 보고 편집하기** → [`docs/3d/`](docs/3d) (파일을 내려받아 크롬에서 열기) · 설계 데이터 → [`hardware/design/`](hardware/design)
+🧊 **3D로 돌려 보고 편집하기** → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html) (Pages 설정 후) · [`docs/3d/`](docs/3d) (파일 내려받기) · 설계 데이터 → [`hardware/design/`](hardware/design) · Claude 계정 없이 사용 가능
 
 | 구역 | 크기 (cm) | 역할 |
 |---|---|---|
