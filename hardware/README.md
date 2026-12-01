@@ -9,6 +9,7 @@
 
 | 위치 | 내용 |
 |---|---|
+| 🧊 [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 → 도구는 [`docs/3d/`](../docs/3d) |
 | 📁 Google Drive | 도면 원본 · 이전 버전 |
 | 🖼 [`docs/images/`](../docs/images) | README용 최신 그림 미리보기 |
 

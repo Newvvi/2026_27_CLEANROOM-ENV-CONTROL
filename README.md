@@ -13,6 +13,8 @@
 
 ![정면도 · 측면도 v3.3](docs/images/overview_v3.3.png)
 
+🧊 **3D로 돌려 보고 편집하기** → [`docs/3d/`](docs/3d) (파일을 내려받아 크롬에서 열기) · 설계 데이터 → [`hardware/design/`](hardware/design)
+
 | 구역 | 크기 (cm) | 역할 |
 |---|---|---|
 | 🏭 A 상류 챔버 | 40 × 26 × 35 | 외기 · 재순환 공기를 거르고 제습 · 재가열 · 가습 |
@@ -62,9 +64,9 @@ flowchart LR
 |---|---|
 | [`firmware/`](firmware) | 🎛 아두이노 코드 · 센서별 시험 스케치 |
 | [`pi/`](pi) | 🖥 라즈베리파이 코드 (수집 · 관제 · 출입) |
-| [`hardware/`](hardware) | 📐 핀맵 · 전원 구성 |
+| [`hardware/`](hardware) | 📐 핀맵 · 전원 · 설계 데이터(JSON) |
 | [`data/`](data) | 📊 측정 데이터 샘플 |
-| [`docs/`](docs) | 📚 개발 환경 · 사용 방법 · 그림 |
+| [`docs/`](docs) | 📚 개발 환경 · 사용 방법 · 그림 · 🧊 3D 설계 도구 |
 | [`scripts/`](scripts) | 🛠 저장소 설정 스크립트 |
 
 ## 🗺 로드맵
