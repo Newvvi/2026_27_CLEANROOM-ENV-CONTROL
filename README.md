@@ -5,13 +5,13 @@
 
 | 📍 단계 | 📐 설계 | 🛠 하드웨어 | 💻 소프트웨어 |
 |---|---|---|---|
-| 1차 센서 측정 중 · 전기 작업 12월 말 | v3.3 (2026-11-27) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
+| 1차 센서 측정 중 · 전기 작업 12월 말 | v3.4 (2026-12-02) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
 
 ---
 
-## 🏗 구조 (설계 v3.3)
+## 🏗 구조 (설계 v3.4)
 
-![정면도 · 측면도 v3.3](docs/images/overview_v3.3.png)
+![정면도 · 측면도 v3.4](docs/images/overview_v3.4.png)
 
 🧊 **3D로 돌려 보고 편집하기** → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html) (컴퓨터 · 휴대폰) · [`docs/3d/`](docs/3d) (파일 내려받기) · 설계 데이터 → [`hardware/design/`](hardware/design) · Claude 계정 없이 사용 가능
 
@@ -22,6 +22,8 @@
 | ✨ B 청정 구역 | 26 × 26 × 30 | 양압(+10Pa 목표) 유지 · 미니어처 반도체 라인 |
 | 💨 D 에어샤워실 | 14 × 26 × 30 | RFID 출입 · 분사 · 격자 바닥 |
 | 🔄 C 하부 리턴 | 26 × 26 × 6 | 리턴 플랩 ×3 · 재순환 · 타공판 배기 |
+| ❄️ 제습 통로 (A 안) | 6.4 × 10 × 8.6 | 냉각 방열판(핀 세로)을 감싼 투명 통로 · 바람 일부만 천천히 통과 → 응결수는 아래 서랍으로 |
+| 🌫 가습실 (A 안) | 13.5 × 22 × 12 | 기화식 · 5V 팬 80mm · 위쪽 경첩 문이 열려 바람을 아래(청정 구역 쪽)로 꺾음 |
 
 <sub>치수는 12/02 전체 규격 회의에서 확정 · 정면은 아크릴(전시), 나머지는 포맥스 · 3단 모듈로 분리</sub>
 
@@ -38,6 +40,7 @@ flowchart LR
   SEN --> AR[🎛 Arduino Mega<br/>측정 · 구동]
   AR <-->|USB Serial| PI[🖥 Raspberry Pi 4<br/>기록 · 판단 · 웹 관제]
   AR -->|PWM| FAN[🌀 P12 Pro ×3]
+  AR -->|MOSFET 3| HFAN[🌫 가습실 5V 팬 ×1]
   AR -->|MOSFET| TEC[❄️ 제습 키트 · 🔥 재가열 키트]
   AR --> SRV[⚙️ 서보 ×7<br/>문 · 플랩 · 댐퍼]
   RFID[🪪 RFID] --> PI
@@ -48,7 +51,7 @@ flowchart LR
 ```
 
 - 🔌 배선 · 핀 → [`hardware/`](hardware)
-- ⚡ 배선도 미리보기 → [docs/images/wiring_v3.2.png](docs/images/wiring_v3.2.png)
+- ⚡ 배선도 미리보기 → [docs/images/wiring_v3.4.png](docs/images/wiring_v3.4.png)
 
 ## 👥 역할
 

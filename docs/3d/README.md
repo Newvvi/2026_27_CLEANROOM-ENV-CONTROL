@@ -1,6 +1,6 @@
 # 🧊 3D 설계 도구
 
-클린룸 3D 배치를 돌려 보고 **컴퓨터에서 편집**하는 도구예요. (설계 v3.3)
+클린룸 3D 배치를 돌려 보고 **컴퓨터에서 편집**하는 도구예요. (설계 v3.4)
 Claude 계정이 없어도 쓸 수 있어요. 외부 서버 없이 **파일 하나**로 동작해요.
 
 ## ▶️ 여는 방법 (3가지)
@@ -38,10 +38,10 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 | 파일 | 내용 |
 |---|---|
 | [`design_latest.json`](design_latest.json) | 지금 기준 최신 설계 (휴대폰이 읽는 파일) |
-| [`hardware/design/design_v3.3.json`](../../hardware/design/design_v3.3.json) | v3.3 보관본 · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
-| [`hardware/design/gen_design_v3.3.js`](../../hardware/design/gen_design_v3.3.js) | 설계 데이터 생성 스크립트 |
-| [`docs/images/overview_v3.3.png`](../images/overview_v3.3.png) | 정면도 · 측면도 미리보기 |
+| [`hardware/design/design_v3.4.json`](../../hardware/design/design_v3.4.json) | v3.4 보관본 (v3.3 파일도 같은 폴더에 있어요) · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
+| [`hardware/design/gen_design_v3.4.js`](../../hardware/design/gen_design_v3.4.js) | 설계 데이터 생성 스크립트 |
+| [`docs/images/overview_v3.4.png`](../images/overview_v3.4.png) | 정면도 · 측면도 미리보기 |
 
 ## 🗒 버전 규칙
 
-바꿀 때마다 버전을 올려요 (v3.3 → v3.4 · 규격 확정은 v4).
+바꿀 때마다 버전을 올려요 (v3.4 → v3.5 · 규격 확정은 v4).

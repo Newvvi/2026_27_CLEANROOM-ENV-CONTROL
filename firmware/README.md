@@ -20,7 +20,8 @@ Arduino Mega 2560 코드 · 핀은 [`hardware/pinmap.md`](../hardware/pinmap.md)
 | `ntc/` | NTC 10k (결빙 · 과열) | 🌡 허남현 |
 | `peltier/` | 제습 · 재가열 키트 (MOSFET) | 🌡 허남현 |
 | `bh1750/` | BH1750 (선택) | 🌡 허남현 |
-| `servo/` | 서보 ×7 (문 · 플랩 · 댐퍼) | 🧩 박지원 |
+| `servo/` | 서보 ×7 (문 · 플랩 · 댐퍼 · 가습실 문 각도 시험) | 🧩 박지원 |
+| `humidifier-fan/` | 가습실 5V 팬 80mm (MOSFET 3 · D6) | 🌡 허남현 |
 | `hc-sr04/` | 초음파 (에어샤워) | 🧩 박지원 |
 | `rgb-led/` | RGB LED (상태 · 미니어처 노란 조명) | 🧩 박지원 |
 
