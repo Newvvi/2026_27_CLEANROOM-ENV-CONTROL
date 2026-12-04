@@ -29,7 +29,7 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 1. 도구에서 **JSON 내려받기**
 2. 새 버전 이름으로 [`hardware/design/`](../../hardware/design)에 올리기 (예: `design_v3.4.json`)
 3. 같은 내용을 **`docs/3d/design_latest.json`**에도 덮어쓰기 → 팀원 휴대폰과 「저장소 최신본 불러오기」에 반영
-4. 노션 설계 문서의 **버전 기록**에 한 줄 추가
+4. 큰 변경이면 [`docs/decisions/`](../decisions)에 한 줄 추가
 
 > 도구 안의 「팀 저장본」 버튼은 Claude에서 열었을 때만 보여요. 저장소 방식에서는 쓰지 않아요.
 

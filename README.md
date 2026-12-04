@@ -5,7 +5,7 @@
 
 | 📍 단계 | 📐 설계 | 🛠 하드웨어 | 💻 소프트웨어 |
 |---|---|---|---|
-| 1차 센서 측정 중 · 전기 작업 12/22 · 12/29 | v3.4 (2026-12-02) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
+| ⏸ 시험 기간 일시 정지 · 시험 뒤 재개 | 구조 v3.4 · 배선 v3.5 (2026-12-03) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
 
 ---
 
@@ -46,12 +46,16 @@ flowchart LR
   RFID[🪪 RFID] --> PI
   CAM[📷 OV5647] --> PI
   PI --> WEB[🌐 관제 화면]
-  PSU[🔌 LRS-200-12<br/>퓨즈 박스] -. 12V .-> FAN
+  PSU[🔌 어댑터<br/>12V 10A ×2 · 12V 5A · 5V ×3] -. 12V .-> FAN
   PSU -. 12V .-> TEC
+  PSU -. 5V .-> SRV
+  PSU -. 5V .-> HFAN
 ```
 
-- 🔌 배선 · 핀 → [`hardware/`](hardware)
-- ⚡ 배선도 미리보기 → [docs/images/wiring_v3.4.png](docs/images/wiring_v3.4.png)
+- 🔌 전원 · 배선 → [`hardware/power.md`](hardware/power.md) · 핀 → [`hardware/pinmap.md`](hardware/pinmap.md)
+- 📦 부품 목록 (보유 · 구매 · 학교 요청) → [`hardware/bom.md`](hardware/bom.md)
+- ⚡ 배선도 v3.5 → [① 전원](docs/images/wiring_v3.5_1_power.png) · [② 펠티어 키트](docs/images/wiring_v3.5_2_peltier.png) · [③ 보드 · GND](docs/images/wiring_v3.5_3_boards.png) · [④ 신호](docs/images/wiring_v3.5_4_signals.png)
+- 🧭 결정 로그 → [`docs/decisions/`](docs/decisions)
 
 ## 👥 역할
 
@@ -67,17 +71,17 @@ flowchart LR
 |---|---|
 | [`firmware/`](firmware) | 🎛 아두이노 코드 · 센서별 시험 스케치 |
 | [`pi/`](pi) | 🖥 라즈베리파이 코드 (수집 · 관제 · 출입) |
-| [`hardware/`](hardware) | 📐 핀맵 · 전원 · 설계 데이터(JSON) |
+| [`hardware/`](hardware) | 📐 핀맵 · 전원 · 부품 목록 · 설계 데이터(JSON) |
 | [`data/`](data) | 📊 측정 데이터 샘플 |
-| [`docs/`](docs) | 📚 개발 환경 · 사용 방법 · 그림 · 🧊 3D 설계 도구 |
+| [`docs/`](docs) | 📚 개발 환경 · 결정 로그 · 그림 · 🧊 3D 설계 도구 |
 | [`scripts/`](scripts) | 🛠 저장소 설정 스크립트 |
 
 ## 🗺 로드맵
 
 | 단계 | 내용 | 상태 |
 |---|---|---|
-| 📊 1차 측정 | 센서 값 받기 · 보정 · 차압 / 온습도 시험 · 1/15까지 1차 목표 (차압: 청정 구역 구성 · 측정 · 유지 / 온습도: 기화식 가습기 제작) | 진행 중 |
-| ⚡ 0차 전기 | 전원 · 퓨즈 · MOSFET · 배선 | 12/22 · 12/29 이틀에 나눠 진행 |
+| 📊 1차 측정 | 센서 값 받기 · 보정 · 차압 / 온습도 시험 · 1/15까지 1차 목표 (차압: 청정 구역 구성 · 측정 · 유지 / 온습도: 기화식 가습기 제작) | ⏸ 시험 기간 정지 |
+| ⚡ 0차 전기 | 어댑터 · 퓨즈 · MOSFET · 배선 (배선도 v3.5) | ⏸ 시험 뒤 학교 부품 확인 → 남은 부품 구매 → 날짜 정함 |
 | 🎛 2차 | 차압 · 온습도 제어 · 통합 · 2월까지 우드락 구성 완료 | 예정 |
 | 📦 3차 | 본체 제작 · 전체 통합 · 시연 · 3월 이후 캡스톤 디자인 수업에서 진행 | 예정 |
 
@@ -86,7 +90,8 @@ flowchart LR
 
 ## 🔗 링크
 
-- 📒 Notion (팀 전용) — 회의록 · 결정 로그 · 작업 보드 · 부품 대장 · 설계 문서
+- 🐙 GitHub (여기) — 설계 · 배선 · 부품 · 결정의 **원본**
+- 📒 Notion (팀 전용) — 일정 · 할 일 · 회의록
 - 📁 [Google Drive](https://drive.google.com/drive/folders/1VJQIIZx4PPXjgUougvZJCLtndTSsHTmV) — 도면 원본 · 사진 · 영상 · 원본 데이터
 
 ## 🚀 처음이라면
