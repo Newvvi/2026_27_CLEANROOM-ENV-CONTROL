@@ -1,0 +1,9 @@
+# 줄바꿈을 저장소에서는 LF로 통일 (윈도우 · 맥 · 파이가 섞여도 변경 비교가 깨끗하게)
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+
+# 그림 · 압축 파일은 바이너리
+*.png binary
+*.jpg binary
+*.pdf binary

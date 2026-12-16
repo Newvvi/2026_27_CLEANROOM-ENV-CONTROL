@@ -59,25 +59,29 @@ flowchart LR
 
 ## 👥 역할
 
-| 파트 | 담당 | 범위 |
-|---|---|---|
-| 🌬 공기·청정 | 임건우 | 차압, 팬, 필터, 먼지 센서 |
-| 🌡 온습도 | 허남현 | 제습 · 재가열 키트, 기화식 가습, 온습도 센서 |
-| 🧩 통합·관제 · 전체 관리 | 박지원 | 라즈베리파이, 데이터, 관제 화면, 출입, 전기 · 구조 |
+| 파트 | 담당 | 범위 | 🏠 집 · 진행 기록 | 🌿 브랜치 |
+|---|---|---|---|---|
+| 🌬 공기·청정 | 임건우 | 차압, 팬, 필터, 먼지 센서 | [`parts/air-clean`](parts/air-clean) | `part/air-clean` |
+| 🌡 온습도 | 허남현 | 제습 · 재가열 키트, 기화식 가습, 온습도 센서 | [`parts/temp-humid`](parts/temp-humid) | `part/temp-humid` |
+| 🧩 통합·관제 · 전체 관리 | 박지원 | 라즈베리파이, 데이터, 관제 화면, 출입, 전기 · 구조 | [`parts/integration`](parts/integration) | `part/integration` |
 
 > 📋 영역별 책임 범위(R&R) · 일정 → 📒 노션 (팀 전용)
-> 🐙 GitHub: 저장소 전체는 박지원 · 파트 폴더는 각 담당이 관리 ([CODEOWNERS](.github/CODEOWNERS) · [결정 32](docs/decisions/README.md))
+> 🐙 GitHub: 저장소 전체는 박지원 · 파트 폴더는 각 담당이 관리 ([CODEOWNERS](.github/CODEOWNERS) · [결정 32](docs/decisions/README.md)) · `main`은 PR로만 합쳐요
 
 ## 📂 저장소 구조
 
-| 폴더 | 내용 |
-|---|---|
-| [`firmware/`](firmware) | 🎛 아두이노 코드 · 센서별 시험 스케치 |
-| [`pi/`](pi) | 🖥 라즈베리파이 코드 (수집 · 관제 · 출입) |
-| [`hardware/`](hardware) | 📐 핀맵 · 전원 · 부품 목록 · 설계 데이터(JSON) |
-| [`data/`](data) | 📊 측정 데이터 샘플 |
-| [`docs/`](docs) | 📚 개발 환경 · 결정 로그 · 그림 · 🧊 3D 설계 도구 |
-| [`scripts/`](scripts) | 🛠 저장소 설정 스크립트 |
+```
+├── AGENTS.md        🤖 AI 공통 규칙 (모든 AI가 먼저 읽음)
+├── parts/           👥 파트별 집 · 범위 · 현재 상태 · 진행 기록 (LOG.md)
+├── firmware/        🎛 아두이노 메가 · <파트>/ 시험 스케치 · main/ 통합 본 코드
+├── pi/              🖥 라즈베리파이 · 수집 · 관제 화면 · 출입 · 카메라
+├── hardware/        📐 공통 · 핀맵 · 전원 · 부품 목록 · 설계 데이터
+├── data/            📊 <파트>/ 측정 샘플 (원본은 드라이브)
+├── docs/            📚 결정 로그 · 그림 · 🧊 3D 설계 도구 · 시작 안내
+└── scripts/         🛠 저장소 설정 스크립트
+```
+
+> 파트 이름 `air-clean` · `temp-humid` · `integration`은 브랜치 · 폴더 · 커밋 · 라벨에서 모두 같아요
 
 ## 🗺 로드맵
 
@@ -97,10 +101,14 @@ flowchart LR
 - 📒 Notion (팀 전용) — 일정 · 역할(R&R) · 할 일 · 회의록
 - 📁 [Google Drive](https://drive.google.com/drive/folders/1VJQIIZx4PPXjgUougvZJCLtndTSsHTmV) — 도면 원본 · 사진 · 영상 · 원본 데이터
 - 💬 카카오톡 — 대화 · 정한 것은 [결정 로그](docs/decisions)에 남겨요
+- 📜 [CHANGELOG](CHANGELOG.md) — 단계별 변경 요약 · 릴리스 계획
 
 ## 🚀 처음이라면
 
-👉 [docs/getting-started.md](docs/getting-started.md)
+| 누구 | 읽을 것 |
+|---|---|
+| 👤 사람 | [docs/getting-started.md](docs/getting-started.md) → [CONTRIBUTING.md](CONTRIBUTING.md) → 내 파트 [`parts/`](parts) |
+| 🤖 AI | [AGENTS.md](AGENTS.md) (Claude · Codex · Cursor · Copilot · Gemini 공통) |
 
 ## 👥 Team
 

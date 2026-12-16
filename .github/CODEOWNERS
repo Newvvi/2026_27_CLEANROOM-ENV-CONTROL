@@ -1,18 +1,18 @@
-# 👥 폴더별 담당 (11/26 결정 9 · 파트 기준 · 12/16 결정 32: 전체는 박지원 · 파트 폴더는 각 담당)
-# 담당자가 리뷰어로 자동 지정돼요 · 초대를 수락해야 동작해요
+# 👥 폴더별 담당 · 결정 9 (11/26) · 32 (12/16)
+# 담당자가 PR 리뷰어로 자동 지정돼요 · main 보호 규칙이 이 목록의 승인을 요구해요
+# 파트 이름 = 브랜치 · 폴더 · 커밋 · 라벨 (AGENTS.md 2장)
 
-# 🧩 기본 · 통합·관제 · 전체 관리 (박지원)
-*                         @Newvvi
+# 🧩 기본 · 공통 · 통합·관제 · 전체 관리 (박지원)
+*                                   @Newvvi
 
-# 🌬 공기·청정 (임건우)
-/firmware/test/pm-g7/     @ygw2357 @Newvvi
-/firmware/test/ppd42ns/   @ygw2357 @Newvvi
-/firmware/test/sdp810/    @ygw2357 @Newvvi
-/firmware/test/mq-135/    @ygw2357 @Newvvi
-/firmware/test/fan-pwm/   @ygw2357 @Newvvi
+# 🌬 air-clean · 공기·청정 (임건우)
+/parts/air-clean/                   @ygw2357 @Newvvi
+/firmware/air-clean/                @ygw2357 @Newvvi
+/firmware/main/src/air-clean/       @ygw2357 @Newvvi
+/data/air-clean/                    @ygw2357 @Newvvi
 
-# 🌡 온습도 (허남현) · GitHub 아이디 확인 후 추가
-# /firmware/test/dht11/    @허남현아이디
-# /firmware/test/ntc/      @허남현아이디
-# /firmware/test/peltier/  @허남현아이디
-# /firmware/test/bh1750/   @허남현아이디
+# 🌡 temp-humid · 온습도 (허남현)
+/parts/temp-humid/                  @namhyon0-star @Newvvi
+/firmware/temp-humid/               @namhyon0-star @Newvvi
+/firmware/main/src/temp-humid/      @namhyon0-star @Newvvi
+/data/temp-humid/                   @namhyon0-star @Newvvi
