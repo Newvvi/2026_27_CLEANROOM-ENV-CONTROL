@@ -1,6 +1,6 @@
 # 🖥 pi
 
-> 🎯 Raspberry Pi 4 코드 — 수집 · 저장 · 관제 · 출입 · 👤 박지원 · 🌿 `part/integration`
+> 🎯 Raspberry Pi 4 코드 — 수집 · 저장 · 관제 · 출입 · 비전 · 👤 박지원 · 🌿 `part/integration`
 
 ## 📂 내용
 
@@ -9,7 +9,8 @@
 | [`collector/`](collector) | 📥 메가 → USB 시리얼 데이터 수신 · 저장 |
 | [`dashboard/`](dashboard) | 🌐 웹 관제 화면 |
 | [`access/`](access) | 🪪 RFID RC522 출입 (SPI) |
-| [`camera/`](camera) | 📷 OV5647 관제 카메라 (CSI) |
+| [`camera/`](camera) | 📷 OV5647 관제 카메라 (CSI · 영상만) |
+| [`vision/`](vision) | 👁 외부 HQ 카메라 사람 감지 · 바닥 위치 (비전 Pi · 🧭 계획) |
 
 ## ✍️ 규칙
 

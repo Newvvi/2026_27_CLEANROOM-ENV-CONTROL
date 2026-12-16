@@ -18,6 +18,7 @@
 - 🐙 저장소 구조: 파트별 집 `parts/` · 파트 브랜치 3개 · `AGENTS.md`(AI 공통 규칙) · `CONTRIBUTING.md`
 - 📂 폴더 이동: `firmware/test/<부품>` → `firmware/<파트>/<부품>` · `pi/test/*` → `pi/access` · `pi/camera` · `data/<파트>/`
 - 🧭 결정 30~32: 학교 지원 확인 뒤 국내 조달 · 12/21 시작 · 노션 역할 관리 · 12월 정기 회의는 화요일
+- 👁 비전 재실 관제 계획 (`parts/integration/vision.md` · 🧭) · 설계 v3.5 (22번 카메라 역할 · 25번 카메라 리본 경로) · 결정 33 · 34 💡
 
 ### 2026-12-04
 
