@@ -1,0 +1,87 @@
+# 💨 에어샤워실 설계
+
+> 🎯 청정 구역에 들어가기 전 먼지를 털어 내고, 출입을 기록하는 모듈 · 👤 박지원 · 🌿 `part/integration` · 상태 🧭 계획 (2026-12-16)
+
+## 1. 위치 — D 구역 (14 × 26 × 30cm)
+
+```mermaid
+flowchart LR
+  OUT["🚶 외부"] -->|"🪪 RFID"| D1["🚪 바깥문<br/>잠금 서보 D29"]
+  D1 --> SH["💨 에어샤워실<br/>분사 · 격자 바닥 · 초음파"]
+  SH --> D2["🚪 안쪽 자동문<br/>서보 D28"]
+  D2 --> B["✨ B 청정 구역<br/>양압 +10~15Pa"]
+
+  classDef mine fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef air fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  class D1,SH,D2 mine
+  class B air
+```
+
+## 2. 구성
+
+| 부품 | 역할 | 연결 | 상태 |
+|---|---|---|---|
+| RFID RC522 + 카드 · 키태그 | 출입 인증 · 기록 | Pi SPI · 3.3V | ✅ 보유 · 🔨 시험 예정 |
+| 서보 · 바깥문 잠금 | 외부 → 에어샤워실 | Mega D29 | ✅ |
+| 서보 · 안쪽 자동문 | 에어샤워실 → 청정 구역 | Mega D28 | ✅ |
+| HC-SR04 초음파 | 안에 사람(모형)이 있는지 | Mega D34 · D35 | ✅ 보유 |
+| P12 Pro #3 분사 팬 | 위에서 아래로 바람 | Mega D12 · 회전수 D2 | 💡 담당 정리 필요 (결정 13 · 26) |
+| 격자 바닥 | 떨어진 먼지가 아래로 | 구조 | 🧭 우드락 단계에서 |
+| 📷 OV5647 | 출입 장면 관제 | Pi CSI | ✅ 동작 확인 (12/04) |
+
+> 문 상태는 서보 각도로 판단하고, 안 되면 도어 센서를 산다 (결정 23 · 26)
+
+## 3. 들어갈 때 순서 💡 초안
+
+```mermaid
+stateDiagram-v2
+  state "대기 · 두 문 닫힘" as IDLE
+  state "카드 확인" as AUTH
+  state "바깥문 열림" as OPEN1
+  state "진입 감지" as IN
+  state "바깥문 닫힘 · 잠금" as LOCK
+  state "분사" as BLOW
+  state "안쪽 문 열림" as OPEN2
+  state "통과 · 안쪽 문 닫힘" as PASS
+
+  [*] --> IDLE
+  IDLE --> AUTH: RFID 태그
+  AUTH --> IDLE: 등록 안 된 카드
+  AUTH --> OPEN1: 등록된 카드
+  OPEN1 --> IN: 초음파 감지
+  OPEN1 --> IDLE: 시간 초과
+  IN --> LOCK
+  LOCK --> BLOW
+  BLOW --> OPEN2: 분사 끝
+  OPEN2 --> PASS
+  PASS --> IDLE
+```
+
+| 규칙 | 이유 |
+|---|---|
+| ⛔ 두 문은 절대 동시에 열리지 않음 | 청정 구역 차압이 무너짐 · 메가가 최종 판단 |
+| 나갈 때는 분사하지 않음 | 결정 26 💡 |
+| 분사 시간 · 바람 세기는 클린룸 공정 규칙을 조사한 뒤 결정 | 결정 26 💡 |
+| 모든 단계는 관제 이벤트로 기록 | 출입 – 오염 추적 ([`control-system.md`](control-system.md) 확장 C) |
+
+## 4. 시험 순서
+
+| 순서 | 시험 | 확인할 숫자 | 관문 |
+|---|---|---|---|
+| 1 | RFID: 파이 SPI 켜기 → 카드 UID 읽기 | 읽기 거리 (cm) · 성공률 | 지금 |
+| 2 | 서보: 문 열림 · 닫힘 각도 | 각도 (°) · 걸리는 시간 (s) | 지금 |
+| 3 | 초음파: 에어샤워실 안 감지 거리 | 거리 (cm) · 잘못 감지 횟수 | 지금 |
+| 4 | 순서 전체를 메가에서 · 관제 화면에 표시 | 한 번 통과 시간 (s) | G3 |
+| 5 | 청정 구역에 붙여서 문 열림 때 차압 변화 (임건우와 함께) | 떨어진 차압 (Pa) · 회복 시간 (s) | G3 |
+
+## 5. 함께 정할 것
+
+| 무엇 | 누구와 | 언제 |
+|---|---|---|
+| 분사 팬 담당: (A) integration이 팬까지 · (B) 공기 파트가 팬 제어, integration은 분사 신호만 | 🌬 임건우 | 다음 정기 회의 |
+| 분사 시간 · 바람 세기 | 🌬 임건우 | 공정 규칙 조사 뒤 |
+| 에어샤워실 ↔ 청정 구역 사이 기밀 · 문 크기 | 🌬 임건우 | 우드락 실측 때 |
+
+## 🔗 관련
+
+- 파트 메인 → [`README.md`](README.md) · 핀 → [`hardware/pinmap.md`](../../hardware/pinmap.md) · 3D 배치 → [3D 설계 도구](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)
