@@ -16,6 +16,9 @@ build/
 *.mp4
 *.mov
 
+# 🗜 반영용 압축 파일 (저장소에 올리지 않음)
+*.zip
+
 # 💻 OS · 에디터
 .DS_Store
 Thumbs.db
