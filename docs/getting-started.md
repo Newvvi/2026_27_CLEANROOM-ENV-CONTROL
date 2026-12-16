@@ -51,7 +51,7 @@ flowchart LR
 - 🔑 비밀번호 · 와이파이 정보 (`.env`)
 - 📦 큰 영상 · 원본 데이터 · zip → 📁 드라이브로
 
-## 🏷 라벨 · 마일스톤 다시 맞추기 (관리자만)
+## 🏷 라벨 · 마일스톤 · 보호 규칙 맞추기 (관리자만)
 
 [GitHub CLI](https://cli.github.com/) 설치 → `gh auth login` → 저장소 폴더에서
 

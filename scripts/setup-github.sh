@@ -4,7 +4,8 @@
 # 기준: AGENTS.md 2장 (파트 이름) · CONTRIBUTING.md (라벨 표)
 set -e
 
-repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+repo=${GH_REPO:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}
+export GH_REPO="$repo"
 label() { gh label create "$1" --color "$2" --description "$3" --force >/dev/null && echo "🏷 $1"; }
 rename() { gh label edit "$1" --name "$2" >/dev/null 2>&1 && echo "↪ $1 → $2" || true; }
 drop() { gh label delete "$1" --yes >/dev/null 2>&1 && echo "🗑 $1" || true; }
@@ -56,5 +57,38 @@ ms "0차 전기" "전원 · 전기 부품 · 배선 (배선도 v3.5) · 전기 �
 ms "1차 측정" "센서별 단독 측정 · 1/15 1차 목표 (청정 구역 구성 · 차압 / 기화식 가습기) · 완료 시 v0.2" "2027-01-15T23:59:59Z"
 ms "2차"      "차압 · 온습도 제어 · 통합 · 우드락으로 전체 구성 · 완료 시 v0.3" "2027-02-28T23:59:59Z"
 ms "3차"      "본체 제작 · 전체 통합 · 시연 · 캡스톤 디자인 · 완료 시 v1.0" ""
+
+# ⚙️ 저장소 설정 · 보호 규칙 (저장소 관리자 계정 · 박지원)
+gh api -X PATCH "repos/$repo" \
+  -f description="클린룸 환경 자동 유지 및 통합 관제 시스템 · Cleanroom environment auto-maintenance & integrated monitoring (Arduino Mega + Raspberry Pi 4)" \
+  -f homepage="https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html" \
+  -F has_wiki=false -F has_projects=false \
+  -F allow_merge_commit=true -F allow_squash_merge=false -F allow_rebase_merge=false \
+  -F delete_branch_on_merge=false >/dev/null && echo "⚙️ 설명 · 홈페이지 · Wiki/Projects 끔 · merge commit만 · 자동 삭제 끔"
+gh api -X PUT "repos/$repo/topics" \
+  -f "names[]=cleanroom" -f "names[]=iot" -f "names[]=arduino" -f "names[]=raspberry-pi" \
+  -f "names[]=environment-monitoring" -f "names[]=differential-pressure" -f "names[]=student-project" >/dev/null && echo "🏷 주제 태그"
+
+# 보호 규칙: 이름으로 찾아 고치고, 없으면 만듦 (관리자는 우회 가능)
+ruleset() {
+  local name="$1" body="$2" id
+  id=$(gh api "repos/$repo/rulesets" -q ".[] | select(.name==\"$name\") | .id")
+  if [ -n "$id" ]; then
+    echo "$body" | gh api -X PUT "repos/$repo/rulesets/$id" --input - >/dev/null
+  else
+    echo "$body" | gh api -X POST "repos/$repo/rulesets" --input - >/dev/null
+  fi
+  echo "🔒 $name"
+}
+ruleset "main 보호" '{"name":"main 보호","target":"branch","enforcement":"active",
+ "conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},
+ "bypass_actors":[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}],
+ "rules":[{"type":"deletion"},{"type":"non_fast_forward"},
+  {"type":"pull_request","parameters":{"required_approving_review_count":1,"dismiss_stale_reviews_on_push":false,
+   "require_code_owner_review":true,"require_last_push_approval":false,"required_review_thread_resolution":false}}]}'
+ruleset "파트 브랜치 보호" '{"name":"파트 브랜치 보호","target":"branch","enforcement":"active",
+ "conditions":{"ref_name":{"include":["refs/heads/part/*"],"exclude":[]}},
+ "bypass_actors":[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}],
+ "rules":[{"type":"deletion"},{"type":"non_fast_forward"}]}'
 
 echo "✅ 완료"
