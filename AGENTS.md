@@ -26,7 +26,7 @@
 | 파트의 진행 기록 | `parts/<파트>/LOG.md` |
 | 부품 하나를 시험하는 스케치 | `firmware/<파트>/<부품>/<부품>.ino` |
 | 메가 통합 본 코드 | `firmware/main/main.ino` · 파트 모듈은 `firmware/main/src/<파트>/` |
-| 라즈베리파이 코드 | `pi/` (`collector` · `dashboard` · `access` · `camera`) |
+| 라즈베리파이 코드 | `pi/` (`collector` · `dashboard` · `access` · `camera` · `vision`) |
 | 핀 번호 | `hardware/pinmap.md` |
 | 전원 · 배선 · 켜고 끄는 순서 | `hardware/power.md` · `docs/images/wiring_v*.png` |
 | 부품 (보유 · 구매 · 학교 요청) | `hardware/bom.md` |
