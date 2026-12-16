@@ -1,38 +1,145 @@
 # 🧩 integration · 통합·관제 · 전체 관리
 
-> 🎯 두 파트를 하나의 시스템으로 묶고 관제 · 출입 · 전기 · 구조를 맡아요 · 👤 박지원 (`Newvvi`) · 🌿 `part/integration`
+> 🎯 두 파트를 하나의 시스템으로 묶고, **💨 에어샤워실**과 **🖥 관제 프로그램**을 직접 만들어요 · 👤 박지원 (`Newvvi`) · 🌿 `part/integration`
 
-## 🧭 범위
+| 상태 표시 | 뜻 |
+|---|---|
+| ✅ 확정 | 팀 결정 · 결정 로그에 있음 |
+| 🧭 계획 | integration 파트 계획 · 진행하며 다듬음 |
+| 💡 제안 | 다른 파트와 함께 정해야 함 · 회의에서 ✅ |
+| 🔨 진행 · ⏳ 대기 | 작업 중 · 앞 단계를 기다림 |
 
-| 무엇 | 부품 · 파일 | 핀 (제안) |
-|---|---|---|
-| 🖥 수집 · 저장 · 웹 관제 | Raspberry Pi 4 ↔ Mega (USB 시리얼) | — |
-| 🪪 출입 | RFID RC522 · 안쪽 자동문 · 바깥문 잠금 서보 · HC-SR04 | Pi SPI · D28 · D29 · D34 · D35 |
-| 📷 관제 카메라 | OV5647 (대여) | Pi CSI |
-| 💡 상태 표시 | RGB LED | 미정 |
-| 🎛 메가 통합 본 코드 | `firmware/main/` | — |
-| ⚡ 전원 · 배선 | 어댑터 · 퓨즈 · MOSFET · 공통 GND | [`power.md`](../../hardware/power.md) |
-| 📐 구조 · 도면 | 3D 설계 · 실측 반영 | [`hardware/design/`](../../hardware/design) |
-| 🐙 저장소 · 노션 관리 | 결정 로그 · 부품 목록 · 핀맵 | `hardware/` · `docs/` |
+## 🗺 한눈에
+
+```mermaid
+flowchart LR
+  ME["🧩 integration<br/>박지원"]
+
+  subgraph OWN["🏗 직접 만드는 것"]
+    O1["💨 에어샤워실"]
+    O2["🖥 관제 프로그램"]
+    O3["🎛 메가 통합 본 코드<br/>+ 메가 ↔ 파이 통신"]
+    O4["⚡ 전기 · 전원"]
+  end
+
+  subgraph PAIR["🤝 2인 1조"]
+    P1["🌡 가습기<br/>with 허남현"]
+    P2["🌬 청정 구역 차압<br/>with 임건우"]
+  end
+
+  subgraph BASE["📐 바탕"]
+    B1["전체 수치 · 규격 · 설계 버전"]
+    B2["GitHub · 노션 · 회의"]
+  end
+
+  ME --> OWN
+  ME --> PAIR
+  ME --> BASE
+```
+
+## 🪪 역할 카드
+
+**직함**: 시스템 통합 · 관제 리드 (System Integration & Control Lead) — 현업의 설비 모니터링 시스템(FMS) 담당 + 시스템 엔지니어
+
+| 구분 | 무엇 | 결과물 | 상태 |
+|---|---|---|---|
+| 🏗 소유 | 💨 에어샤워실 | 출입 · 문 연동 · 분사 순서가 동작하는 모듈 → [`air-shower.md`](air-shower.md) | 🧭 |
+| 🏗 소유 | 🖥 관제 프로그램 | 수집 · 기록 · 실시간 화면 · 자동/수동 제어 · 경보 → [`control-system.md`](control-system.md) | 🧭 |
+| 🏗 소유 | 🎛 메가 통합 본 코드 + 통신 | `firmware/main` · 메시지 형식 → [`interface.md`](interface.md) | 💡 |
+| 🏗 소유 | ⚡ 전기 · 전원 | 배선 · 전원 계통 · 켜고 끄는 순서 → [`hardware/power.md`](../../hardware/power.md) | ✅ 결정 27 |
+| 🤝 파트너 | 가습기 · 청정 구역 차압 | 그 팀과 함께 회의하며 연결 부분을 맞춤 | ✅ |
+| 📐 설계 | 전체 수치 · 규격 | 각 팀과 협의해 확정 · 설계 v3.x → v4 | ✅ 결정 25 |
+| 🐙 운영 | GitHub · 노션 | 결정 로그 · 작업 보드 · 저장소 규칙 | ✅ 결정 32 |
+
+> **경계 한 줄** — 다른 파트의 "얼마로 어떻게 유지할지"는 그 파트가 정해요. integration은 "어떻게 연결되고, 어떻게 보이고, 위험할 때 어떻게 멈추는지"를 책임져요.
+
+## 🏗 시스템 속 위치
+
+```mermaid
+flowchart TB
+  WEB["🌐 브라우저<br/>노트북 · 휴대폰"]
+
+  subgraph PI["🖥 라즈베리파이 4"]
+    API["웹 서버 · API"]
+    DB[("기록 DB")]
+    BR["시리얼 다리"]
+    ACC["출입 · 카메라"]
+  end
+
+  MEGA["🎛 아두이노 메가<br/>자동 제어 · 안전 규칙"]
+
+  subgraph HW["현장"]
+    AIR["🌬 차압 · 팬 · 먼지"]
+    TH["🌡 제습 · 재가열 · 가습"]
+    SH["💨 에어샤워 문 · 초음파"]
+  end
+
+  WEB <-->|"HTTP · WebSocket"| API
+  API --- DB
+  API <--> BR
+  API --- ACC
+  BR <-->|"USB 시리얼 · JSON"| MEGA
+  MEGA <--> AIR
+  MEGA <--> TH
+  MEGA <--> SH
+
+  classDef mine fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef air fill:#E6F1FB,stroke:#185FA5,color:#0C447C
+  classDef th fill:#FAECE7,stroke:#993C1D,color:#712B13
+  class WEB,API,DB,BR,ACC,MEGA,SH mine
+  class AIR air
+  class TH th
+```
+
+<sub>🟪 integration · 🟦 air-clean · 🟧 temp-humid — 메가 본 코드의 틀은 integration, 그 안의 제어 모듈은 각 파트</sub>
+
+## 🚦 진행 — 날짜 대신 관문으로
+
+```mermaid
+flowchart LR
+  G0["G0<br/>학교 부품 확인<br/>12/21"] --> G1["G1<br/>전기 부품 도착"]
+  G1 --> G2["G2<br/>두 파트 1차 결과<br/>1/15"]
+  G2 --> G3["G3<br/>우드락 구성<br/>2월"]
+  G3 --> G4["G4<br/>본체 · 시연<br/>3월~"]
+```
+
+| 관문 | 그 전에 끝낼 것 | 열리면 할 것 | 상태 |
+|---|---|---|---|
+| **G0** 학교 부품 확인 | 확인 목록 (`bom.md` 🏫) | BOM 갱신 → 남은 부품 국내 주문 | ⏳ 12/21 |
+| **G1** 전기 부품 도착 | 전기 작업 순서표 · 검수표 | 3명이 함께 전기 설계 · 작업 (주도) | ⏳ |
+| **G2** 두 파트 1차 결과 | 관제 뼈대(S1) · 메시지 형식 초안 · 내 시험 스케치 · RFID 시험 | 두 파트 값을 파이로 모으기 | 🧭 |
+| **G3** 우드락 구성 | 메가 본 코드 틀 · 출입 순서 확정 | 에어샤워실 제작 · 전체 연결 · 수동 제어 | 🧭 |
+| **G4** 본체 · 시연 | 시연 순서 · 사전 점검 스크립트 | 3D 관제 · 시연 모드 | 🧭 |
+
+> 관문을 기다리는 동안의 우선순위: 🔴 다른 파트를 막는 일 (부품 · 전기 · 핀 · 치수) → 🟡 부품 없이 할 수 있는 준비 (관제 뼈대 · RFID · 시험 스케치) → 🟢 결과가 온 뒤의 통합
+
+## 🤝 2인 1조 — 선 긋기
+
+| 그 파트가 정함 | integration이 함께 책임짐 |
+|---|---|
+| 목표 수치 · 제어 방식 · 부품 선택 | 핀 · 전원 · 배선 · 장착 위치 · 메가 ↔ 파이 데이터 · 통합 본 코드에 넣기 |
 
 ## 📍 현재 상태
 
 | 날짜 | 상태 |
 |---|---|
-| 2026-12-16 | 🚀 12/21 3명이 학교 부품 확인 (박지원 주도) → 국내 구매 → 전기 부품이 오면 박지원 주도로 3명이 전기 설계 · 작업 |
+| 2026-12-16 | 🧭 역할 · 관제 프로그램 · 에어샤워 · 메시지 형식 설계 문서화 · 📷 카메라 동작 확인(12/04) · ⏳ 12/21 학교 부품 확인 (주도) → 국내 구매 → 전기 부품이 오면 3명 전기 작업 (주도) |
 
 ## 📂 내 파일
 
 | 위치 | 내용 |
 |---|---|
+| [`control-system.md`](control-system.md) | 🖥 관제 프로그램 설계 (구조 · 양방향 제어 · 모드 · 화면 · 만드는 순서) |
+| [`air-shower.md`](air-shower.md) | 💨 에어샤워실 설계 (구성 · 출입 순서 · 시험 · 정할 것) |
+| [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 초안) |
+| [`LOG.md`](LOG.md) | 📒 진행 기록 |
 | [`firmware/integration/`](../../firmware/integration) | 시험 스케치: `servo` · `hc-sr04` · `rgb-led` |
 | [`firmware/main/`](../../firmware/main) | 메가 통합 본 코드 (`main.ino` · `src/integration/`) |
 | [`pi/`](../../pi) | 라즈베리파이: `collector` · `dashboard` · `access` · `camera` |
 | [`data/integration/`](../../data/integration) | 측정 샘플 CSV |
 | [`hardware/`](../../hardware) | 공통 문서 관리 (부품 · 핀 · 전원 · 설계) |
-| [`LOG.md`](LOG.md) | 진행 기록 |
 
 ## 🔗 관련
 
-- 결정 → [8 · 9 · 14 · 25 · 27 · 30~32](../../docs/decisions/README.md)
-- 3D 설계 도구 → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)
+- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~32](../../docs/decisions/README.md)
+- 핀 → [`hardware/pinmap.md`](../../hardware/pinmap.md) · 3D 설계 도구 → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)
