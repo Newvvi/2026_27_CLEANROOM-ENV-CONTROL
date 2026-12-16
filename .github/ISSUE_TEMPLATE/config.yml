@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🗓 일정 · 할 일 · 역할
+    url: https://github.com/Newvvi/2026_27_CLEANROOM-ENV-CONTROL/blob/main/AGENTS.md
+    about: 일정 · 할 일은 팀 노션에서 관리해요 (규칙은 AGENTS.md)
