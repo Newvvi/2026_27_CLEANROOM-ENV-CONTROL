@@ -6,10 +6,10 @@
 
 | 파일 | 내용 | 기준 |
 |---|---|---|
-| [`pinmap.md`](pinmap.md) | 아두이노 · 라즈베리파이 핀 | 배선도 v3.5 · 설계 v3.4 |
+| [`pinmap.md`](pinmap.md) | 아두이노 · 라즈베리파이 핀 | 배선도 v3.5 · 설계 v3.5 |
 | [`power.md`](power.md) | 어댑터 · 12V · 5V · 퓨즈 · GND · 켜고 끄는 순서 | 배선도 v3.5 |
 | [`bom.md`](bom.md) | 부품 목록 · 보유 · 구매 · 학교 요청 | 배선도 v3.5 |
-| [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 · 배선도 생성 스크립트(`gen_wiring_v3.5.py`) | 설계 v3.4 |
+| [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 · 배선도 생성 스크립트(`gen_wiring_v3.5.py`) | 설계 v3.5 |
 
 ## ✍️ 규칙
 
