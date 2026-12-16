@@ -31,6 +31,7 @@ flowchart TB
   end
 
   MEGA["🎛 아두이노 메가"]
+  VPI["👁 비전 Pi<br/>vision · 외부 HQ 카메라 🧭"]
 
   LAP <--> WEB
   PHONE <--> WEB
@@ -38,6 +39,7 @@ flowchart TB
   COL <--> BUS
   ACC --> BUS
   CAM --> WEB
+  VPI -.->|"MQTT"| BUS
   COL --> DB
   WEB --> DB
   COL <-->|"USB 시리얼"| MEGA
@@ -49,8 +51,9 @@ flowchart TB
 | `web` | [`pi/dashboard/`](../../pi/dashboard) | 사이트 화면 · API · WebSocket으로 실시간 값 밀어주기 · 권한 |
 | `access` | [`pi/access/`](../../pi/access) | RFID 카드 읽기 → 출입 이벤트 |
 | `camera` | [`pi/camera/`](../../pi/camera) | OV5647 실시간 영상 |
+| `vision` | [`pi/vision/`](../../pi/vision) | 🧭 비전 Pi에서 외부 HQ 카메라로 사람 감지 · 바닥 위치 → MQTT `vision/*` → [`vision.md`](vision.md) |
 
-> 서비스를 나누면 하나가 멈춰도 나머지는 계속 돌아요. 처음에는 `collector` + `web` 둘로 시작하고, MQTT는 출입 · 카메라를 붙일 때 넣어요.
+> 서비스를 나누면 하나가 멈춰도 나머지는 계속 돌아요. 처음에는 `collector` + `web` 둘로 시작하고, MQTT는 출입 · 카메라 · 비전을 붙일 때 넣어요.
 
 ## 3. 기술 구성 🧭
 
@@ -63,6 +66,7 @@ flowchart TB
 | 화면 | HTML · CSS · JS + uPlot 또는 Chart.js | 가볍게 시작 → 커지면 Svelte · Vue |
 | 3D 관제 | **three.js** | 기존 [3D 설계 도구](../../docs/3d)가 three.js → 모델 재사용 |
 | 카메라 | picamera2 · MJPEG | 브라우저 `<img>` 하나로 실시간 영상 |
+| 사람 감지 🧭 | ONNX Runtime · RC카 B 모델(320×240) · OpenCV(ArUco · 호모그래피) | RC카 프로젝트에서 Pi 4 p50 58.6 ms/장 실측 · 코드 재사용 → [`vision.md`](vision.md) |
 | 운영 | systemd 자동 시작 · 사전 점검 스크립트 | 전원만 켜면 시작 · 시연 전 3분 점검 |
 | 접속 | 파이 와이파이 핫스팟 · `http://cleanroom.local` | 전시장 인터넷 없이 · 외부 라이브러리도 파이에 저장 |
 
@@ -147,6 +151,7 @@ stateDiagram-v2
 | 🎛 제어 | 모드 전환 · 목표값 · 수동 출력 · 비상 정지 | 운영 |
 | 🧊 3D 관제 | 3D 모델 위에 실시간 값을 색으로 | 관람 |
 | 💨 출입 · 에어샤워 | 출입 기록 · 카메라 · 문 상태 · 분사 진행 | 관람 |
+| 👁 비전 🧭 | 내부 · 외부 영상 · 평면도 위 사람 · 구역 인원 · 출입 대조 경보 | 관람 (휴대폰은 평면도 · 숫자만) |
 | 🔔 이벤트 | 경보 · 명령 · 출입을 한 시간선에 | 관람 |
 | 🎬 시연 | 시나리오 버튼 (예: 문 열림 → 차압 회복 보기) | 운영 |
 | ⚙️ 시스템 | 연결 상태 · 센서 보정값 · 버전 | 운영 |
@@ -201,6 +206,7 @@ flowchart LR
 | C. 출입 – 오염 추적 | 출입 뒤 차압 · 먼지 변화를 한 시간선에 | S4 | 🧭 |
 | D. AI 이상 탐지 | 팬 · 차압 · 먼지로 필터 막힘 · 이상 경고 | 데이터가 쌓인 뒤 | 선택 |
 | E. 모바일 알림 | PWA 웹 푸시 | S5 | 선택 |
+| F. 비전 재실 관제 | 외부 카메라 사람 위치 → 평면도 · 출입 인원 대조 · 최대 인원 경보 · 먼지 기록에 상태 표시 (차압 제어에 관여 안 함) → [`vision.md`](vision.md) | S5 · 전시 전 | 🧭 |
 
 ## 🔗 관련
 

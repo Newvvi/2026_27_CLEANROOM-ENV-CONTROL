@@ -20,6 +20,7 @@ flowchart LR
     O2["🖥 관제 프로그램"]
     O3["🎛 메가 통합 본 코드<br/>+ 메가 ↔ 파이 통신"]
     O4["⚡ 전기 · 전원"]
+    O5["👁 비전 재실 관제<br/>🧭 계획"]
   end
 
   subgraph PAIR["🤝 2인 1조"]
@@ -45,6 +46,7 @@ flowchart LR
 |---|---|---|---|
 | 🏗 소유 | 💨 에어샤워실 | 출입 · 문 연동 · 분사 순서가 동작하는 모듈 → [`air-shower.md`](air-shower.md) | 🧭 |
 | 🏗 소유 | 🖥 관제 프로그램 | 수집 · 기록 · 실시간 화면 · 자동/수동 제어 · 경보 → [`control-system.md`](control-system.md) | 🧭 |
+| 🏗 소유 | 👁 비전 재실 관제 | 외부 카메라로 사람 위치 → 평면도 · 기록 · 경보 (차압 제어에 관여 안 함) → [`vision.md`](vision.md) | 🧭 |
 | 🏗 소유 | 🎛 메가 통합 본 코드 + 통신 | `firmware/main` · 메시지 형식 → [`interface.md`](interface.md) | 💡 |
 | 🏗 소유 | ⚡ 전기 · 전원 | 배선 · 전원 계통 · 켜고 끄는 순서 → [`hardware/power.md`](../../hardware/power.md) | ✅ 결정 27 |
 | 🤝 파트너 | 가습기 · 청정 구역 차압 | 그 팀과 함께 회의하며 연결 부분을 맞춤 | ✅ |
@@ -67,6 +69,7 @@ flowchart TB
   end
 
   MEGA["🎛 아두이노 메가<br/>자동 제어 · 안전 규칙"]
+  VIS["👁 비전 Pi<br/>외부 HQ 카메라"]
 
   subgraph HW["현장"]
     AIR["🌬 차압 · 팬 · 먼지"]
@@ -78,6 +81,7 @@ flowchart TB
   API --- DB
   API <--> BR
   API --- ACC
+  VIS -.->|"MQTT 좌표"| API
   BR <-->|"USB 시리얼 · JSON"| MEGA
   MEGA <--> AIR
   MEGA <--> TH
@@ -86,7 +90,7 @@ flowchart TB
   classDef mine fill:#EEEDFE,stroke:#534AB7,color:#3C3489
   classDef air fill:#E6F1FB,stroke:#185FA5,color:#0C447C
   classDef th fill:#FAECE7,stroke:#993C1D,color:#712B13
-  class WEB,API,DB,BR,ACC,MEGA,SH mine
+  class WEB,API,DB,BR,ACC,MEGA,SH,VIS mine
   class AIR air
   class TH th
 ```
@@ -123,7 +127,7 @@ flowchart LR
 
 | 날짜 | 상태 |
 |---|---|
-| 2026-12-16 | 🧭 역할 · 관제 프로그램 · 에어샤워 · 메시지 형식 설계 문서화 · 📷 카메라 동작 확인(12/04) · ⏳ 12/21 학교 부품 확인 (주도) → 국내 구매 → 전기 부품이 오면 3명 전기 작업 (주도) |
+| 2026-12-16 | 🧭 역할 · 관제 프로그램 · 에어샤워 · 메시지 형식 · 👁 비전 재실 관제 설계 문서화 · 📷 카메라 동작 확인(12/04) · 📐 설계 v3.5 (내부 카메라 리본 30cm 부족 → 결정 34 💡) · ⏳ 12/21 학교 부품 확인 (주도) → 국내 구매 → 전기 부품이 오면 3명 전기 작업 (주도) |
 
 ## 📂 내 파일
 
@@ -132,14 +136,15 @@ flowchart LR
 | [`control-system.md`](control-system.md) | 🖥 관제 프로그램 설계 (구조 · 양방향 제어 · 모드 · 화면 · 만드는 순서) |
 | [`air-shower.md`](air-shower.md) | 💨 에어샤워실 설계 (구성 · 출입 순서 · 시험 · 정할 것) |
 | [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 초안) |
+| [`vision.md`](vision.md) | 👁 비전 재실 관제 설계 (카메라 역할 · 보정 · 전시 키트 · 기준 · 관문) |
 | [`LOG.md`](LOG.md) | 📒 진행 기록 |
 | [`firmware/integration/`](../../firmware/integration) | 시험 스케치: `servo` · `hc-sr04` · `rgb-led` |
 | [`firmware/main/`](../../firmware/main) | 메가 통합 본 코드 (`main.ino` · `src/integration/`) |
-| [`pi/`](../../pi) | 라즈베리파이: `collector` · `dashboard` · `access` · `camera` |
+| [`pi/`](../../pi) | 라즈베리파이: `collector` · `dashboard` · `access` · `camera` · `vision` |
 | [`data/integration/`](../../data/integration) | 측정 샘플 CSV |
 | [`hardware/`](../../hardware) | 공통 문서 관리 (부품 · 핀 · 전원 · 설계) |
 
 ## 🔗 관련
 
-- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~32](../../docs/decisions/README.md)
+- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~34](../../docs/decisions/README.md)
 - 핀 → [`hardware/pinmap.md`](../../hardware/pinmap.md) · 3D 설계 도구 → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)
