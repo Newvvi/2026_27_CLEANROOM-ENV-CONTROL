@@ -1,6 +1,8 @@
 # 🖥 관제 프로그램 설계
 
-> 🎯 클린룸 전체를 보고 · 기록하고 · 사이트에서 명령하는 프로그램 · 👤 박지원 · 🌿 `part/integration` · 상태 🧭 계획 (2026-12-16)
+> 🎯 클린룸 전체를 보고 · 기록하고 · 사이트에서 명령하는 프로그램 · 👤 박지원 · 🌿 `part/integration` · 상태 🧭 계획 (2026-12-16) · 🔨 S1 진행 중 (2026-12-17)
+
+> 🏭 현업 관제(FMCS · SCADA · HMI) 방식을 우리 규모로 옮긴 안 → [`control-architecture.md`](control-architecture.md) · 메시지 형식 v0.2 → [`interface.md`](interface.md) · 메가 본 코드 틀 → [`mega-framework.md`](mega-framework.md)
 
 ## 1. 원칙 — 제어는 메가, 판단 · 기록 · 화면은 파이
 
@@ -61,7 +63,7 @@ flowchart TB
 |---|---|---|
 | 서버 | Python · **FastAPI** · uvicorn | WebSocket 기본 지원 · API 설명서 자동 생성 (`/docs`) · Flask와 비슷한 문법 |
 | 메가 연결 | `pyserial` · JSON 한 줄 | 사람이 읽을 수 있어 디버깅이 쉬움 → [`interface.md`](interface.md) |
-| 서비스 사이 | **MQTT** (mosquitto) | 음성 프로젝트에서 사용 경험 · 출입 · 카메라 · AI를 독립 프로그램으로 |
+| 서비스 사이 | **MQTT** (mosquitto) | 음성 프로젝트에서 사용 경험 · 출입 · 카메라 · AI를 독립 프로그램으로 · 💡 개발 · 시험은 같은 토픽 이름을 쓰는 프로그램 안 버스(LocalBus)로 시작 → MQTT로 바꿔도 서비스 코드는 그대로 |
 | 저장 | **SQLite** + CSV 내보내기 | 파일 하나 · 1초 1줄 = 하루 86,400줄 |
 | 화면 | HTML · CSS · JS + uPlot 또는 Chart.js | 가볍게 시작 → 커지면 Svelte · Vue |
 | 3D 관제 | **three.js** | 기존 [3D 설계 도구](../../docs/3d)가 three.js → 모델 재사용 |
@@ -69,6 +71,7 @@ flowchart TB
 | 사람 감지 🧭 | ONNX Runtime · RC카 B 모델(320×240) · OpenCV(ArUco · 호모그래피) | RC카 프로젝트에서 Pi 4 p50 58.6 ms/장 실측 · 코드 재사용 → [`vision.md`](vision.md) |
 | 운영 | systemd 자동 시작 · 사전 점검 스크립트 | 전원만 켜면 시작 · 시연 전 3분 점검 |
 | 접속 | 파이 와이파이 핫스팟 · `http://cleanroom.local` | 전시장 인터넷 없이 · 외부 라이브러리도 파이에 저장 |
+| 시각 💡 | 접속한 노트북 · 휴대폰의 브라우저 시각으로 파이 시계를 맞춤 · 원래 기록 시각은 덮어쓰지 않음 | 파이에 RTC 없음 · 전시장 인터넷 없음 (결정 37) |
 
 ## 4. 양방향 — 값은 위로, 명령은 아래로
 
@@ -101,7 +104,7 @@ sequenceDiagram
   W-->>B: 화면에 반영
 ```
 
-> 시리얼 115200bps에서 한 줄(약 100바이트)은 약 9ms → 버튼부터 화면 반영까지 보통 1초 이내 (추정)
+> 시리얼 115200bps(초당 약 11,500바이트)에서 명령 한 줄(56바이트 이하)은 약 5ms · 값 한 줄(200바이트 이하)은 약 17ms → 버튼부터 화면 반영까지 보통 1초 이내 (추정 · 형식 v0.2 → [`interface.md`](interface.md))
 
 ## 5. 운전 모드
 
@@ -130,6 +133,8 @@ stateDiagram-v2
 | 🟠 수동 | 사람 | 팬 % · 펠티어 · 가습 · 문을 직접 조작 |
 | 🔴 비상 정지 | 메가 | 모든 구동부를 안전 상태로 · 어느 화면에서든 1순위 |
 
+> 💡 현업에서는 비상 정지 뒤 **리셋이 곧 재시작이 아니에요.** `reset` 뒤 바로 자동으로 돌아갈지, 준비 상태에서 운영자가 시작할지는 토 · 일에 정해요 → [`control-architecture.md`](control-architecture.md) 15장
+
 ## 6. 안전 규칙 — 시연해도 안전한 이유 💡
 
 | 규칙 | 누가 판단 | 한계값은 누가 |
@@ -141,6 +146,7 @@ stateDiagram-v2
 | 수동 모드 시간 제한 (예: 10분) → 자동 복귀 | 메가 | 🧩 integration |
 | 파이와 연결이 끊기면 → 자동 복귀 | 메가 | 🧩 integration · [`interface.md`](interface.md) |
 | 관람 / 운영 권한 분리 (운영만 제어) | 파이 | 🧩 integration |
+| 💡 화면 버튼은 메가에 정지를 "요청" · 물리 전원 차단은 멀티탭 개별 스위치 (화면 버튼은 비상 정지 요건을 못 채움) | 메가 · 사람 | 🧩 integration · [`power.md`](../../hardware/power.md) |
 
 ## 7. 화면 구성
 
@@ -155,6 +161,8 @@ stateDiagram-v2
 | 🔔 이벤트 | 경보 · 명령 · 출입을 한 시간선에 | 관람 |
 | 🎬 시연 | 시나리오 버튼 (예: 문 열림 → 차압 회복 보기) | 운영 |
 | ⚙️ 시스템 | 연결 상태 · 센서 보정값 · 버전 | 운영 |
+
+> 💡 화면 9개를 현업 고성능 HMI(ISA-101)처럼 4단계로 묶어요: L1 한눈에 · L2 파트 화면 · L3 설비 상세 · L4 시스템. 회색 바탕에 색은 이상일 때만 쓰고, 모든 화면 위에 경보 띠를 둬요 → [`control-architecture.md`](control-architecture.md) 3장
 
 ## 8. 사이트 vs 앱 → 사이트 (반응형 + PWA)
 
@@ -172,7 +180,7 @@ stateDiagram-v2
 
 | 순간 | 하드웨어 | 소프트웨어 |
 |---|---|---|
-| ⏻ 켤 때 | `power.md` 순서 → 메가 자가 점검 | 서비스 자동 시작 → 메가 연결 확인 → 화면 "온라인" |
+| ⏻ 켤 때 | `power.md` 순서 → 메가 자가 점검 | 서비스 자동 시작 → 메가 연결 확인 → 화면 "온라인" → 노트북 · 휴대폰이 접속하면 시각 맞춤 |
 | 🟢 평상시 | 메가 자동 제어 | 1초마다 기록 · 그래프 · 경보 |
 | 💨 출입 | RFID → 문 · 분사 순서 | 출입 기록 + 카메라 + 차압 변화를 묶어 표시 |
 | 🎬 시연 | 수동 명령을 안전 규칙 안에서 | 제어 화면 · 시연 시나리오 |
@@ -191,7 +199,7 @@ flowchart LR
 
 | 단계 | 내용 | 필요한 하드웨어 | 상태 |
 |---|---|---|---|
-| S1 | 가짜 메가(시뮬레이터) → collector → web → 실시간 화면 · 모드 전환 버튼 | 없음 (노트북에서도 가능) | 🧭 다음 |
+| S1 | 가짜 메가(시뮬레이터) → collector → web → 실시간 화면 · 모드 전환 버튼 | 없음 (노트북에서도 가능) | 🔨 진행 중 (12/17 · 시험 기간) |
 | S2 | [`interface.md`](interface.md) 형식으로 실제 메가 연결 · `servo` · `hc-sr04` · `rgb-led` | 메가 · 파이 | ⏳ |
 | S3 | 두 파트의 1차 값 · 그래프 · 기록 | 두 파트 모듈 | ⏳ G2 |
 | S4 | 수동 제어 · 안전 규칙 · 출입 연동 | 우드락 모형 | ⏳ G3 |
@@ -208,6 +216,9 @@ flowchart LR
 | E. 모바일 알림 | PWA 웹 푸시 | S5 | 선택 |
 | F. 비전 재실 관제 | 외부 카메라 사람 위치 → 평면도 · 출입 인원 대조 · 최대 인원 경보 · 먼지 기록에 상태 표시 (차압 제어에 관여 안 함) → [`vision.md`](vision.md) | S5 · 전시 전 | 🧭 |
 
+> 현업 방식에서 가져올 순서 (경보 관리 · 감사 추적 · KPI · 예지 보전 · 시운전) → [`control-architecture.md`](control-architecture.md) 14장
+
 ## 🔗 관련
 
 - 파트 메인 → [`README.md`](README.md) · 에어샤워 → [`air-shower.md`](air-shower.md) · 메시지 형식 → [`interface.md`](interface.md)
+- 현업 방식 적용안 → [`control-architecture.md`](control-architecture.md) · 메가 본 코드 틀 → [`mega-framework.md`](mega-framework.md) · 시험 계획 → [`test-plan.md`](test-plan.md) · 로드맵 → [`roadmap.md`](roadmap.md)
