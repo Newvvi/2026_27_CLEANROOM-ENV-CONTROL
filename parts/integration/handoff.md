@@ -1,0 +1,67 @@
+# 🔁 이어서 하기 — integration 인계
+
+> 🎯 시험 기간(2026-12-16 ~ 12-18)에 AI가 진행한 integration 작업의 상태와, 나중에 사람 · AI가 이어서 할 순서 · 👤 박지원 · 🌿 `part/integration` · 상태 🔨 진행 중 (2026-12-18)
+
+> 🤖 AI가 이어서 할 때: [`AGENTS.md`](../../AGENTS.md) → 이 파일 → [`LOG.md`](LOG.md) 맨 위 3개를 읽어요. 커밋은 단위마다 `part/integration`에 · PR #4는 열어만 두고 합치지 않아요 (사람이 merge commit으로). 지난 세션의 백그라운드 작업은 이어지지 않아요 → 이 파일과 코드에서 다시 시작해요.
+
+## 1. 문서 — 끝난 것
+
+| 문서 | 내용 | 상태 |
+|---|---|---|
+| [`interface.md`](interface.md) | 메가 ↔ 파이 메시지 형식 v0.2 | 💡 결정 35 · 12/22 회의 |
+| [`mega-framework.md`](mega-framework.md) | 메가 본 코드 틀 (모듈 6함수 · 서보 대기열 · 모드 · 자원 지도) | 💡 결정 38 · §12 크기 숫자는 컴파일 뒤 |
+| [`air-shower.md`](air-shower.md) | 출입 순서 v0.2 · 카드 다시 찍기 + 화면 버튼으로 나가기 · D29 직접 여닫음 | 💡 결정 36 |
+| [`test-plan.md`](test-plan.md) | 시험 T1~T9 · 토 T5 → T3 → T2 · 일 T1 → T9 · T6 → T4 → T7 | 🧭 |
+| [`control-architecture.md`](control-architecture.md) | 현업 관제(FMCS · ISA-101 · ISA-18.2 · ALCOA+ 등) → 우리 적용안 · 토 · 일에 정할 것 (15장) | 💡 |
+| [`roadmap.md`](roadmap.md) | 8개 트랙 × 5개 관문 · 정할 것 달력 · 위험 Top 10 | 🧭 |
+| [`harness.md`](harness.md) · [`camera-ribbon.md`](camera-ribbon.md) · [`cut-sheet.md`](cut-sheet.md) · [`electrical-prep.md`](electrical-prep.md) | 배선 길이 · 카메라 리본 세 안 · 우드락 재단 · G1 전기 작업 순서 (3D 계산값 · 초안) | 🧭 실측 뒤 스크립트 다시 실행 |
+| [`pi/common/protocol_vectors.json`](../../pi/common/protocol_vectors.json) | 시험 벡터 (메가 응답 기준) | ✅ |
+
+## 2. 코드 — 🚧 진행 중 (검토 전)
+
+| 위치 | 내용 | 확인한 것 |
+|---|---|---|
+| `pi/sim` | 가짜 메가 (TCP `127.0.0.1:7000`) | ✅ 시험 벡터 통과 50 · 실패 0 · 건너뜀 1 (수동 10분 · `--slow`) · 38.5초 (12/18 · 노트북 · Python 3.14) |
+| `pi/tools` | `proto_check` (벡터 실행 · CSV 보고서 → `pi/local/reports/`, 저장소에 안 올라감) · `serial_log` | ✅ 위와 같음 |
+| `pi/common` | 메시지 형식 · 버스(LocalBus) · 토픽 · 설정 · 시각 도구 | 구문만 확인 |
+| `pi/collector` | 메가 연결 · 명령 · 기록(SQLite) · 경보 · 내보내기 | 🚧 실행 확인 안 함 |
+| `pi/dashboard` | FastAPI 서버 · PIN 로그인 · 실시간 · 시각 맞춤 · `static/` | 🚧 만들던 중 멈춤 (화면 미완성) |
+| `pi/vision` | ArUco · 바닥 좌표 · 감지기 · 추적 · 인쇄물 · 영상 입력 | 🚧 `source.py` 만들던 중 멈춤 |
+| `firmware/main` · `firmware/main/src/integration` | 본 코드 틀 (comm · mode · safety · servos · sh · status_led · 가짜 공기/온습도) | 🚧 작업 중 보고: 호스트 빌드에서 벡터 50/50 (다시 돌려 보지 않음) · 실제 메가 컴파일 아직 |
+| `firmware/integration/host-sim` | 펌웨어를 PC에서 돌리는 빌드 (TCP `127.0.0.1:7001`) · `build.py` (g++ → clang++ → zig 순서로 찾음) | 🚧 |
+| `firmware/integration/servo` · `hc-sr04` · `rgb-led` | 부품 시험 스케치 | 🚧 컴파일 확인 안 함 |
+
+## 3. 돌려 보기
+
+```bash
+cd pi
+python -m sim                                               # 창 1 · 가짜 메가
+python -m tools.proto_check --port socket://127.0.0.1:7000  # 창 2 · 시험 벡터
+python -m tools.proto_check --list                          # 시험 목록
+python -m tools.proto_check --port COM5                     # 실제 메가 (T5 · 윈도우)
+python -m tools.proto_check --port socket://127.0.0.1:7001  # 펌웨어 호스트 빌드
+```
+
+- 필요: Python 3.11 이상 · `pyserial` · 서버는 FastAPI · uvicorn (requirements 파일은 아직 없음 → 다음 할 일)
+- 배선 · 리본 · 재단 숫자: `python hardware/design/tools/harness.py` 등 → [`hardware/design/tools/`](../../hardware/design/tools)
+
+## 4. 다음 할 일 (순서)
+
+| # | 할 일 | 어디 |
+|---|---|---|
+| 1 | 🔍 코드 검토 (AI라면 code-reviewer) → PR #4를 합치기 전에 | `pi/` · `firmware/` |
+| 2 | 관제 화면 S1 마무리: 서버 + 화면 (회색 바탕 · L1~L4 · 경보 띠) · requirements · 운영 (systemd · udev `/dev/mega` · 핫스팟 · 사전 점검) | `pi/dashboard` · [`control-architecture.md`](control-architecture.md) 3장 |
+| 3 | 비전 V0: `source.py` 마무리 · 인쇄물 다시 만들기 (`pi/vision/sheet.py`) → 구글 드라이브 (아직 안 올림) | `pi/vision` · [`vision.md`](vision.md) |
+| 4 | 펌웨어: 실제 메가로 컴파일 · 메모리 숫자 → §12 · T5 (맨 메가 + 시험 벡터) | `firmware/` · [`test-plan.md`](test-plan.md) |
+| 5 | 노션 작업 상태 갱신 (작업 보드에 9개 만들어 둠) | 노션 |
+
+## 5. 토 · 일에 정할 것
+
+- [`control-architecture.md`](control-architecture.md) 15장: 전원 복귀 뒤 자동 시작? · `reset` 뒤 바로 자동? · 비상 정지 때 서보 문 · 나갈 때 퍼지 · 물리 비상 정지 버튼 · 화면 버튼 이름 · 연결 끊김 3초/5초
+- ⛔ 팬 TACH 10kΩ 풀업은 **5V로** — 12V로 풀업하면 메가 핀이 망가져요 · 5V 출처를 G1 전에 정하기 ([`electrical-prep.md`](electrical-prep.md) · [`harness.md`](harness.md) 10장)
+- 3D와 문서가 다른 곳 (제어부 23 크기 · 관통부 · 플랩 서보 · BH1750 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
+- 12/22 회의 안건 (노션 12/22 회의 페이지 · 통합 · 관제 안건 8개)
+
+## 🔗 관련
+
+- 파트 메인 → [`README.md`](README.md) · 기록 → [`LOG.md`](LOG.md) · 결정 35~39 💡 → [`docs/decisions/`](../../docs/decisions/README.md) · PR → `part/integration` → `main` #4
