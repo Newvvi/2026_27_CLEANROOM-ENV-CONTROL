@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클린룸 관제 — 서버 시험 화면</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 1100px; padding: 12px; }
+  h1 { font-size: 1.2rem; } h2 { font-size: 1rem; margin: 14px 0 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card { border: 1px solid #8884; border-radius: 8px; padding: 8px 10px; flex: 1 1 320px; min-width: 0; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; max-height: 260px; overflow: auto; margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; } td, th { border-bottom: 1px solid #8883; padding: 2px 4px; text-align: left; }
+  .p1 { color: #d33; font-weight: 600; } .p2 { color: #c80; } .p3 { color: #888; }
+  input, select, button { font: inherit; padding: 2px 6px; }
+  .muted { color: #888; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>🧪 클린룸 관제 서버 — 시험 화면</h1>
+<p class="muted">서버 API 확인용 최소 화면이에요 (실제 관제 화면은 따로). API 문서: <a href="/api/docs">/api/docs</a></p>
+
+<div class="row">
+  <div class="card">
+    <h2>👤 권한</h2>
+    <div id="me">…</div>
+    <form id="login"><input id="pin" type="password" placeholder="운영 PIN" autocomplete="off"> <button>로그인</button></form>
+    <button id="logout">로그아웃</button>
+    <h2>🕒 시각</h2>
+    <div id="clock">…</div>
+    <button id="sync">브라우저 시각으로 파이 시각 맞추기</button>
+  </div>
+  <div class="card">
+    <h2>🔌 메가 · 모드</h2>
+    <div id="link">…</div>
+    <h2>⌨️ 명령</h2>
+    <form id="cmd">
+      <select id="op"><option>mode</option><option>sp</option><option>set</option><option>estop</option><option>reset</option><option>enter</option><option>exit</option></select>
+      <input id="k" placeholder="k (예: sh.blow_s)" size="12">
+      <input id="v" placeholder="v (예: manual · 15)" size="8">
+      <input id="reason" placeholder="이유" size="10">
+      <button>보내기</button>
+    </form>
+    <pre id="cmdres"></pre>
+    <button id="exitbtn">🚪 나가기 버튼 (안에 있는 카드)</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h2>🔔 경보 <button id="ackall">모두 확인</button></h2>
+    <table><thead><tr><th>P</th><th>id</th><th>상태</th><th>값</th><th></th></tr></thead><tbody id="alarms"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>📈 값 (tel)</h2>
+    <pre id="tel"></pre>
+    <h2>🪪 출입</h2>
+    <pre id="access"></pre>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📜 실시간 (WebSocket)</h2>
+  <pre id="log"></pre>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let state = {};
+let me = { role: "viewer" };
+
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  return { status: res.status, data };
+}
+
+function line(text) {
+  const el = $("log");
+  el.textContent = (new Date().toLocaleTimeString() + " " + text + "\n" + el.textContent).slice(0, 8000);
+}
+
+function renderMe() {
+  $("me").textContent = me.role === "operator" ? `운영자 (${me.who})` : (me.login_enabled === false ? "보기만 (PIN 설정 없음)" : "보기만");
+}
+
+function renderClock(c) {
+  if (!c) return;
+  $("clock").textContent = `${c.ok ? "✅ 맞음" : "⚠️ 미동기"} · ${c.source} · 파이 ${c.pi_time_iso || ""}${c.dry_run_only ? " · (dry-run)" : ""}`;
+}
+
+function renderAlarms(snap) {
+  const rows = (snap && snap.alarms) || [];
+  const shown = rows.filter((a) => a.state !== "normal" || a.active || a.shelved);
+  $("alarms").innerHTML = "";
+  for (const a of shown) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="p${a.priority}">${a.priority}</td><td title="${a.msg}">${a.id}${a.first_out ? " ①" : ""}</td>` +
+      `<td>${a.state}${a.shelved ? " (보류)" : ""}${a.suppressed ? " (억제)" : ""}</td><td>${a.value ?? ""}</td><td></td>`;
+    const ack = document.createElement("button"); ack.textContent = "확인";
+    ack.onclick = async () => line("ack " + JSON.stringify(await api("POST", "/api/alarms/ack", { alarm: a.id })));
+    const shelve = document.createElement("button"); shelve.textContent = a.shelved ? "보류 풀기" : "30분 보류";
+    shelve.onclick = async () => {
+      const r = a.shelved ? await api("POST", `/api/alarms/${a.id}/unshelve`, {}) :
+        await api("POST", `/api/alarms/${a.id}/shelve`, { minutes: 30, reason: prompt("보류 이유") || "" });
+      line("shelve " + JSON.stringify(r));
+    };
+    tr.lastChild.append(ack, shelve);
+    $("alarms").append(tr);
+  }
+  if (!shown.length) $("alarms").innerHTML = `<tr><td colspan="5" class="muted">울리는 경보 없음</td></tr>`;
+}
+
+function renderTel() {
+  const out = {};
+  for (const [src, p] of Object.entries(state.tel || {})) out[src] = p.v;
+  $("tel").textContent = JSON.stringify(out, null, 1);
+  const l = state.link || {};
+  $("link").textContent = `${l.state || "?"} · fw ${l.fw || "-"} · proto ${l.proto ?? "-"} · 모드 ${(state.hb || {}).mode || "-"} · 재시작 ${l.reboots ?? 0}`;
+  $("access").textContent = JSON.stringify(state.access || {}, null, 1);
+}
+
+async function refresh() {
+  const r = await api("GET", "/api/state");
+  if (r.status !== 200) return;
+  state = r.data; me = r.data.me;
+  renderMe(); renderClock(r.data.clock_status); renderAlarms(r.data.alarms); renderTel();
+}
+
+async function autoSync() {
+  // 12/16 결정: 운영 노트북이 접속하면 브라우저 시각으로 파이 시각을 맞춤 (NTP로 맞춰져 있으면 서버가 거절)
+  const c = state.clock_status;
+  if (me.role === "operator" && c && !c.ok && c.can_sync) {
+    line("시각 자동 맞춤 " + JSON.stringify(await api("POST", "/api/clock/sync", { browser_epoch_ms: Date.now() })));
+    refresh();
+  }
+}
+
+$("login").onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await api("POST", "/api/login", { pin: $("pin").value });
+  $("pin").value = "";
+  line("login " + r.status + " " + JSON.stringify(r.data));
+  await refresh(); autoSync();
+};
+$("logout").onclick = async () => { await api("POST", "/api/logout"); refresh(); };
+$("sync").onclick = async () => { line("clock " + JSON.stringify(await api("POST", "/api/clock/sync", { browser_epoch_ms: Date.now() }))); refresh(); };
+$("ackall").onclick = async () => line("ack * " + JSON.stringify(await api("POST", "/api/alarms/ack", { alarm: "*" })));
+$("exitbtn").onclick = async () => line("exit " + JSON.stringify(await api("POST", "/api/access/exit", { reason: "operator button" })));
+$("cmd").onsubmit = async (e) => {
+  e.preventDefault();
+  const body = { op: $("op").value, reason: $("reason").value };
+  if ($("k").value) body.k = $("k").value;
+  const v = $("v").value;
+  if (v !== "") body.v = isNaN(Number(v)) ? v : Number(v);
+  const r = await api("POST", "/api/commands", body);
+  $("cmdres").textContent = r.status + " " + JSON.stringify(r.data, null, 1);
+};
+
+function connect() {
+  const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.type === "snapshot") { Object.assign(state, msg.data); renderTel(); renderAlarms(state.alarms); return; }
+    if (msg.type === "tel") { state.tel = state.tel || {}; state.tel[msg.data.src] = msg.data; renderTel(); return; }
+    if (msg.type === "hb") { state.hb = msg.data; renderTel(); return; }
+    if (msg.type === "link") { state.link = msg.data; renderTel(); }
+    if (msg.type === "alarm_state") { state.alarms = msg.data; renderAlarms(msg.data); return; }
+    if (msg.type === "access_state") { state.access = msg.data; renderTel(); return; }
+    if (msg.type === "status") return;
+    line(msg.type + " " + JSON.stringify(msg.data));
+  };
+  ws.onclose = () => setTimeout(connect, 2000);
+  setInterval(() => ws.readyState === 1 && ws.send("ping"), 20000);
+}
+
+refresh().then(autoSync);
+setInterval(refresh, 10000);
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# 🖥 pi — 저장소에 올리지 않는 것 (루트 .gitignore와 함께)
+
+# 로컬 데이터 · DB · 내보낸 CSV · 보고서 · 카드 목록 · 로컬 설정
+local/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+cards.json
+
+# 비밀 (.env와 그 복사본) — 견본은 ops/env.example
+.env
+.env.*
+*.env
+!ops/env.example
+
+# 파이 venv · 시험 캐시
+.venv/
+.pytest_cache/
+__pycache__/
