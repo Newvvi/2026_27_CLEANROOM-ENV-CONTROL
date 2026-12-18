@@ -24,8 +24,8 @@
 | `pi/sim` | 가짜 메가 (TCP `127.0.0.1:7000`) | ✅ 시험 벡터 통과 50 · 실패 0 · 건너뜀 1 (수동 10분 · `--slow`) · 38.5초 (12/18 · 노트북 · Python 3.14) |
 | `pi/tools` | `proto_check` (벡터 실행 · CSV 보고서 → `pi/local/reports/`, 저장소에 안 올라감) · `serial_log` | ✅ 위와 같음 |
 | `pi/common` | 메시지 형식 · 버스(LocalBus) · 토픽 · 설정 · 시각 도구 | 구문만 확인 |
-| `pi/collector` | 메가 연결 · 명령 · 기록(SQLite) · 경보 · 내보내기 | 🚧 실행 확인 안 함 |
-| `pi/dashboard` | FastAPI 서버 · PIN 로그인 · 실시간 · 시각 맞춤 · `static/` | 🚧 만들던 중 멈춤 (화면 미완성) |
+| `pi/collector` | 메가 연결 · 명령 · 기록(SQLite) · 경보 · 내보내기 | ✅ 연기 시험 통과 (2026-12-18 · 가짜 메가 `python -m sim` · `--local-bus` · 약 85 s: samples 2449 · events 5 · agg_1m 69행 · traceback 0) |
+| `pi/dashboard` | FastAPI 서버 · PIN 로그인 · 실시간 · 시각 맞춤 · `static/` | 🚧 서버만 기동 확인 (2026-12-18 · `127.0.0.1:18081` · `/api/docs` 200 · `/api/health` 200 · PIN 없음 경고) · 화면 미완성 |
 | `pi/vision` | ArUco · 바닥 좌표 · 감지기 · 추적 · 인쇄물 · 영상 입력 | 🚧 `source.py` 만들던 중 멈춤 |
 | `firmware/main` · `firmware/main/src/integration` | 본 코드 틀 (comm · mode · safety · servos · sh · status_led · 가짜 공기/온습도) | ✅ 호스트 빌드 ↔ 시험 벡터 통과 50 · 실패 0 · 건너뜀 1 (39.0초) · AVR 컴파일 플래시 25,364B (9%) · 전역 RAM 2,002B (24%) (arduino-cli 1.6.0 · avr 1.8.8 · 가짜 공기/온습도 · 12/18) · 실제 메가 실행은 아직 |
 | `firmware/integration/host-sim` | 펌웨어를 PC에서 돌리는 빌드 (TCP `127.0.0.1:7001`) · `build.py` (g++ → clang++ → zig 순서로 찾음) | ✅ zig c++ · ArduinoJson 6.21.6 필요 |
@@ -42,7 +42,7 @@ python -m tools.proto_check --port COM5                     # 실제 메가 (T5 
 python -m tools.proto_check --port socket://127.0.0.1:7001  # 펌웨어 호스트 빌드
 ```
 
-- 필요: Python 3.11 이상 · `pyserial` · 서버는 FastAPI · uvicorn (requirements 파일은 아직 없음 → 다음 할 일)
+- 필요: Python 3.11 이상 · `pyserial` · 서버는 FastAPI · uvicorn (`pi/requirements.txt` · 비전은 `pi/requirements-vision.txt` — 2026-12-18 Windows venv에서 버전 확인, 파이 설치는 확인 필요)
 - 배선 · 리본 · 재단 숫자: `python hardware/design/tools/harness.py` 등 → [`hardware/design/tools/`](../../hardware/design/tools)
 
 ## 4. 다음 할 일 (순서)
