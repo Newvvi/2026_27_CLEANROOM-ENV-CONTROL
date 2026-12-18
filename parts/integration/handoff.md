@@ -9,7 +9,7 @@
 | 문서 | 내용 | 상태 |
 |---|---|---|
 | [`interface.md`](interface.md) | 메가 ↔ 파이 메시지 형식 v0.2 | 💡 결정 35 · 12/22 회의 |
-| [`mega-framework.md`](mega-framework.md) | 메가 본 코드 틀 (모듈 6함수 · 서보 대기열 · 모드 · 자원 지도) | 💡 결정 38 · §12 크기 숫자는 컴파일 뒤 |
+| [`mega-framework.md`](mega-framework.md) | 메가 본 코드 틀 (모듈 6함수 · 서보 대기열 · 모드 · 자원 지도) | 💡 결정 38 · §12 컴파일 숫자 ✅ (12/18) |
 | [`air-shower.md`](air-shower.md) | 출입 순서 v0.2 · 카드 다시 찍기 + 화면 버튼으로 나가기 · D29 직접 여닫음 | 💡 결정 36 |
 | [`test-plan.md`](test-plan.md) | 시험 T1~T9 · 토 T5 → T3 → T2 · 일 T1 → T9 · T6 → T4 → T7 | 🧭 |
 | [`control-architecture.md`](control-architecture.md) | 현업 관제(FMCS · ISA-101 · ISA-18.2 · ALCOA+ 등) → 우리 적용안 · 토 · 일에 정할 것 (15장) | 💡 |
@@ -27,9 +27,9 @@
 | `pi/collector` | 메가 연결 · 명령 · 기록(SQLite) · 경보 · 내보내기 | 🚧 실행 확인 안 함 |
 | `pi/dashboard` | FastAPI 서버 · PIN 로그인 · 실시간 · 시각 맞춤 · `static/` | 🚧 만들던 중 멈춤 (화면 미완성) |
 | `pi/vision` | ArUco · 바닥 좌표 · 감지기 · 추적 · 인쇄물 · 영상 입력 | 🚧 `source.py` 만들던 중 멈춤 |
-| `firmware/main` · `firmware/main/src/integration` | 본 코드 틀 (comm · mode · safety · servos · sh · status_led · 가짜 공기/온습도) | 🚧 작업 중 보고: 호스트 빌드에서 벡터 50/50 (다시 돌려 보지 않음) · 실제 메가 컴파일 아직 |
-| `firmware/integration/host-sim` | 펌웨어를 PC에서 돌리는 빌드 (TCP `127.0.0.1:7001`) · `build.py` (g++ → clang++ → zig 순서로 찾음) | 🚧 |
-| `firmware/integration/servo` · `hc-sr04` · `rgb-led` | 부품 시험 스케치 | 🚧 컴파일 확인 안 함 |
+| `firmware/main` · `firmware/main/src/integration` | 본 코드 틀 (comm · mode · safety · servos · sh · status_led · 가짜 공기/온습도) | ✅ 호스트 빌드 ↔ 시험 벡터 통과 50 · 실패 0 · 건너뜀 1 (39.0초) · AVR 컴파일 플래시 25,364B (9%) · 전역 RAM 2,002B (24%) (arduino-cli 1.6.0 · avr 1.8.8 · 가짜 공기/온습도 · 12/18) · 실제 메가 실행은 아직 |
+| `firmware/integration/host-sim` | 펌웨어를 PC에서 돌리는 빌드 (TCP `127.0.0.1:7001`) · `build.py` (g++ → clang++ → zig 순서로 찾음) | ✅ zig c++ · ArduinoJson 6.21.6 필요 |
+| `firmware/integration/servo` · `hc-sr04` · `rgb-led` | 부품 시험 스케치 | ✅ AVR 컴파일: 플래시 servo 6,990B · hc-sr04 6,808B · rgb-led 5,452B |
 
 ## 3. 돌려 보기
 
@@ -52,7 +52,7 @@ python -m tools.proto_check --port socket://127.0.0.1:7001  # 펌웨어 호스�
 | 1 | 🔍 코드 검토 (AI라면 code-reviewer) → PR #4를 합치기 전에 | `pi/` · `firmware/` |
 | 2 | 관제 화면 S1 마무리: 서버 + 화면 (회색 바탕 · L1~L4 · 경보 띠) · requirements · 운영 (systemd · udev `/dev/mega` · 핫스팟 · 사전 점검) | `pi/dashboard` · [`control-architecture.md`](control-architecture.md) 3장 |
 | 3 | 비전 V0: `source.py` 마무리 · 인쇄물 다시 만들기 (`pi/vision/sheet.py`) → 구글 드라이브 (아직 안 올림) | `pi/vision` · [`vision.md`](vision.md) |
-| 4 | 펌웨어: 실제 메가로 컴파일 · 메모리 숫자 → §12 · T5 (맨 메가 + 시험 벡터) | `firmware/` · [`test-plan.md`](test-plan.md) |
+| 4 | 펌웨어: ✅ 컴파일 · §12 (12/18) → 남은 것: 실제 메가로 T5 (맨 메가 + 시험 벡터) · `lmax` · 실제 `ram` | `firmware/` · [`test-plan.md`](test-plan.md) |
 | 5 | 노션 작업 상태 갱신 (작업 보드에 9개 만들어 둠) | 노션 |
 
 ## 5. 토 · 일에 정할 것
@@ -82,9 +82,9 @@ python -m tools.proto_check --port socket://127.0.0.1:7001  # 펌웨어 호스�
 | 코드 검토 (code-reviewer) | 2 ~ 4 | 3 ~ 7% | 30 ~ 60분 |
 | 관제 화면 S1 마무리 (서버 · 화면 · requirements · 운영) | 4 ~ 7 | 7 ~ 12% | 1 ~ 2시간 |
 | 비전 V0 마무리 | 2 ~ 3 | 3 ~ 5% | 40 ~ 80분 |
-| 펌웨어 실제 컴파일 · §12 숫자 | 0.5 ~ 1.5 | 1 ~ 3% | 20 ~ 40분 |
+| ~~펌웨어 실제 컴파일 · §12 숫자~~ ✅ 12/18 | 실제 0.2 (Sonnet · 같은 가중치) | — | 실제 3분 |
 | 노션 · 드라이브 정리 | 0.3 ~ 1 | 1 ~ 2% | 10 ~ 20분 |
-| **합계** | **9 ~ 16** | **15 ~ 28%** | 반나절 |
+| **합계 (남은 것)** | **8.5 ~ 14.5** | **14 ~ 25%** | 반나절 |
 
 - 아끼는 법: **새 세션에서 시작** (이 세션은 문맥이 커서 호출 한 번에 약 3 ~ 7만 W) · 에이전트는 한 번에 1 ~ 2개 (12/17에 5개를 동시에 돌리다 5시간 한도에 걸림) · 기계적인 일(컴파일 · 정리)은 Sonnet
 
