@@ -1,0 +1,89 @@
+{
+  "note": "기본 설정 — 비밀(PIN · 비밀번호 · 와이파이)은 여기 두지 않고 .env에만 (pi/ops/env.example). 덮어쓰기: pi/local/config.json · CR_CONFIG · --config · --set",
+  "paths": {
+    "data_dir": "local",
+    "db": "local/cleanroom.db",
+    "export_dir": "local/export",
+    "reports_dir": "local/reports",
+    "cards": "local/cards.json"
+  },
+  "bus": {"kind": "mqtt", "host": "127.0.0.1", "port": 1883, "keepalive": 30},
+  "collector": {
+    "port": "/dev/mega",
+    "port_fallback_glob": "/dev/serial/by-id/*",
+    "baud": 115200,
+    "hello_timeout_s": 5.0,
+    "offline_after_s": 3.0,
+    "ping_period_s": 1.0,
+    "ack_timeout_s": 1.0,
+    "max_retries": 2,
+    "min_line_gap_s": 0.1,
+    "queue_max": 32,
+    "reconnect_s": 2.0,
+    "expect_proto": 2,
+    "link_publish_s": 5.0
+  },
+  "historian": {
+    "commit_interval_s": 2.0,
+    "commit_max_rows": 500,
+    "enum_keyframe_s": 60,
+    "raw_days": 7,
+    "agg_days": 365,
+    "log_days": 365,
+    "export_daily": true,
+    "export_hour": 0,
+    "export_minute": 5
+  },
+  "alarms": {"file": "collector/alarms.json", "max_shelve_min": 480, "publish_s": 10.0},
+  "clock": {
+    "assume_ok_non_linux": true,
+    "settime_cmd": ["sudo", "-n", "/usr/local/sbin/cr-settime"],
+    "min_offset_s": 2.0,
+    "allow_apply": true,
+    "recheck_s": 30.0
+  },
+  "access": {
+    "reader": "mfrc522",
+    "spi_bus": 0,
+    "spi_device": 0,
+    "mock_http_host": "127.0.0.1",
+    "mock_http_port": 8091,
+    "mock_stdin": true,
+    "debounce_s": 2.0,
+    "max_seq_s": 300.0,
+    "seed_demo_cards": false
+  },
+  "camera": {
+    "source": "picamera2",
+    "width": 640,
+    "height": 480,
+    "fps": 10,
+    "quality": 75,
+    "host": "0.0.0.0",
+    "port": 8081,
+    "max_clients": 4,
+    "webcam_index": 0
+  },
+  "dashboard": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "session_hours": 8,
+    "cmd_wait_s": 4.5,
+    "login_max_fail": 5,
+    "login_window_s": 60,
+    "camera_url": null,
+    "ws_queue": 500,
+    "recent_events": 200
+  },
+  "sim": {
+    "host": "127.0.0.1",
+    "port": 7000,
+    "boot_ms": 500,
+    "servo_ms": 800,
+    "manual_timeout_s": 600,
+    "link_timeout_s": 3.0,
+    "person": false,
+    "walk_ms": 1500,
+    "seed": null
+  }
+}

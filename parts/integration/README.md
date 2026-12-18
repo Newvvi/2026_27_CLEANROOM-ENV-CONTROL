@@ -127,6 +127,7 @@ flowchart LR
 
 | 날짜 | 상태 |
 |---|---|
+| 2026-12-18 | 🔨 시험 기간 준비: 메시지 형식 v0.2 · 메가 본 코드 틀 · 시험 계획 · 현업 관제 적용안 · 로드맵 · 배선 · 리본 · 재단 · 전기 준비 초안 · 🚧 코드 (관제 S1 · 가짜 메가 벡터 통과 50 · 실패 0 · 비전 V0) → 이어서: [`handoff.md`](handoff.md) |
 | 2026-12-16 | 🧭 역할 · 관제 프로그램 · 에어샤워 · 메시지 형식 · 👁 비전 재실 관제 설계 문서화 · 📷 카메라 동작 확인(12/04) · 📐 설계 v3.5 (내부 카메라 리본 30cm 부족 → 결정 34 💡) · ⏳ 12/21 학교 부품 확인 (주도) → 국내 구매 → 전기 부품이 오면 3명 전기 작업 (주도) |
 
 ## 📂 내 파일
@@ -135,8 +136,14 @@ flowchart LR
 |---|---|
 | [`control-system.md`](control-system.md) | 🖥 관제 프로그램 설계 (구조 · 양방향 제어 · 모드 · 화면 · 만드는 순서) |
 | [`air-shower.md`](air-shower.md) | 💨 에어샤워실 설계 (구성 · 출입 순서 · 시험 · 정할 것) |
-| [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 초안) |
+| [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 v0.2) |
 | [`vision.md`](vision.md) | 👁 비전 재실 관제 설계 (카메라 역할 · 보정 · 전시 키트 · 기준 · 관문) |
+| [`handoff.md`](handoff.md) | 🔁 이어서 하기 (상태 · 순서 · 돌려 보기) |
+| [`control-architecture.md`](control-architecture.md) | 🏭 현업 관제 방식 적용안 (💡) |
+| [`roadmap.md`](roadmap.md) | 🗺 로드맵 (트랙 × 관문 · 정할 것 · 위험) |
+| [`mega-framework.md`](mega-framework.md) | 🎛 메가 본 코드 틀 (💡) |
+| [`test-plan.md`](test-plan.md) | 🧪 시험 계획 T1~T9 |
+| [`harness.md`](harness.md) · [`camera-ribbon.md`](camera-ribbon.md) · [`cut-sheet.md`](cut-sheet.md) · [`electrical-prep.md`](electrical-prep.md) | 🔌 배선 길이 · 📷 리본 · 🪚 재단 · 🔧 전기 준비 (초안) |
 | [`LOG.md`](LOG.md) | 📒 진행 기록 |
 | [`firmware/integration/`](../../firmware/integration) | 시험 스케치: `servo` · `hc-sr04` · `rgb-led` |
 | [`firmware/main/`](../../firmware/main) | 메가 통합 본 코드 (`main.ino` · `src/integration/`) |
@@ -146,5 +153,5 @@ flowchart LR
 
 ## 🔗 관련
 
-- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~34](../../docs/decisions/README.md)
+- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~39](../../docs/decisions/README.md)
 - 핀 → [`hardware/pinmap.md`](../../hardware/pinmap.md) · 3D 설계 도구 → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)
