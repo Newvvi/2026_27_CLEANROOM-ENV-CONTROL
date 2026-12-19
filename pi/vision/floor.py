@@ -7,8 +7,8 @@
 - 마커 그림의 위쪽은 매트 뒤(y = 0 쪽)를 향해요 → 꼭짓점 순서: 뒤-왼 · 뒤-오 · 앞-오 · 앞-왼
 
 실행 예 (pi/ 폴더에서)
-  python -m vision.floor detect frame.jpg --config vision/config.json --save calib/floor.json --overlay out.jpg
-  python -m vision.floor map --config vision/config.json --floor calib/floor.json --px 1012,1400
+  python -m vision.floor detect frame.jpg --config vision/config.json --save vision/local/floor.json --overlay out.jpg
+  python -m vision.floor map --config vision/config.json --floor vision/local/floor.json --px 1012,1400
   python -m vision.floor pick frame.jpg --config vision/config.json     (클릭 → 좌표 · 창이 필요)
 """
 from __future__ import annotations

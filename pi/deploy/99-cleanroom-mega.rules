@@ -1,0 +1,8 @@
+# 메가 2560을 늘 /dev/mega로 — 설치: sudo cp 99-cleanroom-mega.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# 확인: ls -l /dev/mega · 안 보이면 `udevadm info -a -n /dev/ttyACM0 | grep -E "idVendor|idProduct"`로 번호를 보고 아래를 고쳐요 (파이에서 확인 필요)
+
+# 정품 Arduino Mega 2560 (R3 = 0042 · 옛 판 = 0010)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0042", SYMLINK+="mega", GROUP="dialout", MODE="0660"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2341", ATTRS{idProduct}=="0010", SYMLINK+="mega", GROUP="dialout", MODE="0660"
+# 호환 보드 (CH340) — 쓰면 주석을 풀어요. 같은 칩의 다른 USB 장치가 있으면 그것도 /dev/mega가 되니 하나만 꽂아요
+# SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", SYMLINK+="mega", GROUP="dialout", MODE="0660"

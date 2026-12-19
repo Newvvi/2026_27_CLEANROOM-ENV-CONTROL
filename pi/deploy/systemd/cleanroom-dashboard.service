@@ -1,0 +1,17 @@
+# 관제 화면 서버 (pi/dashboard) · http://<파이 주소>:8080
+[Unit]
+Description=Cleanroom dashboard (FastAPI web HMI)
+After=network-online.target mosquitto.service cleanroom-collector.service
+Wants=network-online.target mosquitto.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi
+ExecStart=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi/.venv/bin/python -m dashboard
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

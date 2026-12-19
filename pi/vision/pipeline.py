@@ -8,10 +8,17 @@
 
 바닥 보정 (vision.md 4장)
   auto  — 켤 때 매트 마커로 풀고 redetect_s마다 다시 (사람이 마커를 가리면 이전 값 유지) · 실패하면 floor_file
+          · floor_file이 없거나 깨져도 멈추지 않고 "바닥 없음"(vision_lost no_floor)으로 계속
   fixed — floor_file만 (고정 스탠드 · 마커 없음) · --save-floor로 auto에서 얻은 값을 저장해 두면 돼요
+          · redetect_s마다 마커를 세기만 해서 vision/status markers에 보냄 · 마커로 푼 바닥이 저장값과
+            10 cm 넘게 다르면 경고 (스탠드가 움직였나요?)
 걸러내기: 상자 아래가 화면 아래 끝에 닿음(발이 잘림 edge) · 수평선 위(horizon) · 매트 + margin 밖(outside)
           · 그 자리 사람 키(1.0 ~ 2.1 m)로 예상한 화면 높이와 너무 다름(size · 렌즈 보정이 있을 때만)
 지연 = 촬영 시각(picamera2는 센서 시각) → 이 프레임 처리 끝 · FPS = 처리한 프레임 ÷ 걸린 시간
+보내는 간격 (persons_hz · status_hz): 실시간 소스는 단조 시계 · 영상 파일 · 사진 폴더는 영상 속 시각(frame.t) 기준
+  → 녹화 영상을 최대 속도로 돌려도 영상 1초마다 persons 5번 · status 1번 (dry-run 기록이 비지 않음)
+--log-csv 기록 (evaluate.py) · kind = frame(프레임마다 1줄 · n_det · n_used · latency_ms · floor_ok · markers)
+  · meas(걸러낸 뒤 감지 · 추적 전) · track(추적 결과)
 
 ⚠ picamera2 · MQTT 브로커 · 실제 매트로는 하드웨어 없이 작성 · 토요일 이후 확인 필요
 ⚠ --save-debug 영상에는 사람이 나와요 → 저장소에 올리지 않음 (vision.md 10장 · 개인정보)
@@ -48,12 +55,21 @@ def _err(msg: str) -> None:
     print(msg, file=sys.stderr, flush=True)
 
 
-def load_intrinsics(cfg: VisionConfig, override: str | None = None) -> Intrinsics | None:
-    """camera.intrinsics (설정 폴더 기준) 또는 --intrinsics · 비우면 렌즈 보정 없이."""
+def load_intrinsics(cfg: VisionConfig, override: str | None = None, log: Log = _err) -> Intrinsics | None:
+    """camera.intrinsics (설정 폴더 기준) 또는 --intrinsics · 비우면 렌즈 보정 없이.
+
+    설정에 적은 파일이 아직 없으면 (calibrate 전) 경고만 하고 렌즈 보정 없이 (floor.py CLI와 같음) ·
+    --intrinsics로 직접 준 파일이 없으면 오류.
+    """
     if override is not None:
         return Intrinsics.load(override) if override else None
     p = cfg.resolve(cfg.camera.intrinsics) if cfg.camera.intrinsics else None
-    return Intrinsics.load(p) if p else None
+    if p is None:
+        return None
+    if not p.is_file():
+        log(f"⚠ 렌즈 보정 파일이 없어요: {p} → 렌즈 보정 없이 (위치 오차가 커질 수 있음 · python -m vision.calibrate)")
+        return None
+    return Intrinsics.load(p)
 
 
 # ---------------------------------------------------------------- 바닥 보정 관리
@@ -84,10 +100,14 @@ class FloorState:
         self.markers_seen = 0
         self.last_check = -math.inf
         self.last_error = ""
+        self._logged: dict[str, str] = {}
         self.fallback_tried = False
+        self.last_shift_m: float | None = None      # 마커로 푼 바닥과 쓰는 바닥의 차이 (m · 확인했을 때만)
+        self.drift_warned = False
         self.floor_file = cfg.resolve(cfg.mat.floor_file) if cfg.mat.floor_file else None
         if mode == "fixed" and not self.load_file():
-            raise FileNotFoundError(f"fixed 모드인데 mat.floor_file이 없어요: {self.floor_file}")
+            why = self.last_error or f"파일이 없어요: {self.floor_file}"
+            raise FloorError(f"fixed 모드인데 mat.floor_file을 쓸 수 없어요 · {why}")
 
     @property
     def ok(self) -> bool:
@@ -100,41 +120,84 @@ class FloorState:
         if msg:
             self.log(f"[floor] {msg}")
 
+    def _fail(self, msg: str, kind: str = "markers") -> None:
+        """같은 이유는 한 번만 찍어요 (마커 · 파일 이유를 따로 기억)."""
+        if msg != self._logged.get(kind):
+            self.log(f"[floor] {msg}")
+        self._logged[kind] = msg
+        self.last_error = msg
+
     def load_file(self) -> bool:
+        """저장된 바닥 보정 → 성공하면 True · 없거나 깨졌으면 이유를 남기고 False (멈추지 않음)."""
         self.fallback_tried = True
-        if self.floor_file is None or not self.floor_file.is_file():
+        if self.floor_file is None:
             return False
-        cal = FloorCalibration.load(self.floor_file)
-        self._use(cal, FloorMapper(cal, self.intr), f"저장된 바닥 보정 사용: {self.floor_file.name} (만든 때 {cal.created})")
+        if not self.floor_file.is_file():
+            self._fail(f"저장된 바닥 보정 파일이 없어요: {self.floor_file}", "file")
+            return False
+        try:
+            cal = FloorCalibration.load(self.floor_file)
+            self._use(cal, FloorMapper(cal, self.intr),
+                      f"저장된 바닥 보정 사용: {self.floor_file.name} (만든 때 {cal.created})")
+        except (FloorError, ValueError, OSError, KeyError, TypeError, IndexError, np.linalg.LinAlgError) as e:
+            self._fail(f"저장된 바닥 보정을 쓸 수 없어요 ({self.floor_file.name}): {type(e).__name__}: {e} → 바닥 없음", "file")
+            return False
         return True
 
     def check(self, image: np.ndarray, t: float) -> None:
-        """마커 찾기 → (auto면) 바닥 보정 갱신. 마커가 줄면(가림) 이전 값 유지 · 크게(10 cm↑) 바뀌면 새 값."""
+        """마커 찾기 → (auto면) 바닥 보정 갱신. 마커가 줄면(가림) 이전 값 유지 · 크게(10 cm↑) 바뀌면 새 값.
+
+        fixed면 마커 수만 세고, 마커로 풀 수 있으면 저장값과 비교만 해요 (바꾸지 않음).
+        어떤 오류도 밖으로 내보내지 않아요 (로그만 · 이전 값 유지).
+        """
         self.last_check = t
-        found = detect_markers(image, self.aruco)
+        try:
+            found = detect_markers(image, self.aruco)
+        except cv2.error as e:
+            self._fail(f"마커 찾기 오류: {e}")
+            return
         self.detected = {i: c for i, c in found.items() if i in self.layout.ids}
         self.markers_seen = len(self.detected)
-        if self.mode != "auto":
-            return
         size = (image.shape[1], image.shape[0])
+        if self.mode != "auto":
+            self._compare_fixed(found, size)
+            return
         try:
             cal = solve_floor(found, self.layout, self.intr, size, self.cfg.mat.min_markers)
-        except FloorError as e:
-            if str(e) != self.last_error:
-                self.log(f"[floor] {e}")
-            self.last_error = str(e)
+            new = FloorMapper(cal, self.intr)
+        except (FloorError, ValueError, cv2.error, np.linalg.LinAlgError) as e:
+            self._fail(str(e))
             return
         self.last_error = ""
-        new = FloorMapper(cal, self.intr)
+        self._logged.pop("markers", None)
         msg = (f"마커 {len(cal.marker_ids)}개로 바닥 보정 · 맞춤 오차 {cal.rms_m * 100:.1f} cm"
                + (f" · 하나 빼고 {cal.loo_rms_m * 100:.1f} cm" if cal.loo_rms_m is not None else ""))
         if self.mapper is None or self.cal is None:
             self._use(cal, new, msg)
             return
         shift = floor_shift_m(self.mapper, new, self.layout.size_m)
+        self.last_shift_m = shift
         if self.cal.source == "file" or len(cal.marker_ids) >= len(self.cal.marker_ids) or shift > 0.10:
             note = f" · 이전과 {shift * 100:.0f} cm 차이 (카메라가 움직였나요?)" if shift > 0.03 else ""
             self._use(cal, new, msg + note if (note or self.cal.source == "file") else None)
+
+    def _compare_fixed(self, found: dict[int, np.ndarray], size: tuple[int, int]) -> None:
+        """fixed: 마커로 풀 수 있으면 저장값과 비교 → 10 cm 넘게 다르면 경고 (값은 바꾸지 않음)."""
+        if self.mapper is None or self.markers_seen < self.cfg.mat.min_markers:
+            return
+        try:
+            cal = solve_floor(found, self.layout, self.intr, size, self.cfg.mat.min_markers)
+            shift = floor_shift_m(self.mapper, FloorMapper(cal, self.intr), self.layout.size_m)
+        except (FloorError, ValueError, cv2.error, np.linalg.LinAlgError):
+            return  # 비교는 덤 · 못 해도 조용히
+        self.last_shift_m = shift
+        if shift > 0.10 and not self.drift_warned:
+            self.drift_warned = True
+            self.log(f"[floor] ⚠ 마커로 푼 바닥이 저장값과 {shift * 100:.0f} cm 달라요 (스탠드가 움직였나요?) · "
+                     "fixed 모드라 저장값을 계속 써요 → auto로 바꾸거나 --save-floor로 다시 저장")
+        elif shift <= 0.05 and self.drift_warned:
+            self.drift_warned = False
+            self.log(f"[floor] 마커로 푼 바닥이 다시 저장값과 맞아요 ({shift * 100:.0f} cm)")
 
 
 # ---------------------------------------------------------------- 감지 → 바닥 측정
@@ -221,8 +284,12 @@ class Stats:
 
 
 class CsvLog:
-    """평가용 기록 (evaluate.py --log) · kind = meas(걸러낸 뒤 감지 · 추적 전) | track(추적 결과)."""
-    HEADER = ["t_s", "ts", "frame", "kind", "id", "x_m", "y_m", "zone", "conf"]
+    """평가용 기록 (evaluate.py --log) · kind = frame(프레임마다) | meas(걸러낸 뒤 감지 · 추적 전) | track(추적 결과).
+
+    frame 줄만 뒤 5칸(n_det · n_used · latency_ms · floor_ok · markers)을 채우고, meas · track 줄은 비워요.
+    """
+    HEADER = ["t_s", "ts", "frame", "kind", "id", "x_m", "y_m", "zone", "conf",
+              "n_det", "n_used", "latency_ms", "floor_ok", "markers"]
 
     def __init__(self, path: str | Path) -> None:
         p = Path(path)
@@ -230,6 +297,11 @@ class CsvLog:
         self.f: TextIO = open(p, "w", newline="", encoding="utf-8")
         self.w = csv.writer(self.f)
         self.w.writerow(self.HEADER)
+
+    def write_frame(self, frame: Frame, n_det: int, n_used: int, latency_ms: float, floor_ok: bool,
+                    markers: int) -> None:
+        self.w.writerow([f"{frame.t:.3f}", f"{frame.wall:.3f}", frame.index, "frame", "", "", "", "", "",
+                         n_det, n_used, f"{latency_ms:.1f}", int(floor_ok), markers])
 
     def write(self, frame: Frame, meas: Sequence[Measurement], persons: Sequence[PersonState],
               zone_of: Callable[[float, float], str]) -> None:
@@ -278,7 +350,7 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
         opts: RunOptions | None = None, log: Log = _err) -> dict[str, Any]:
     """메인 반복 · 끝나면 통계 dict (exit_code 포함)."""
     o = opts or RunOptions()
-    intr = load_intrinsics(cfg, o.intrinsics)
+    intr = load_intrinsics(cfg, o.intrinsics, log)
     floor = FloorState(cfg, intr, o.floor_mode or cfg.mat.floor_mode, log)
     zones = zones_from_config(cfg.zones)
     tracker = Tracker(cfg.tracker, zones, cfg.mat.k)
@@ -311,7 +383,11 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
             size = (frame.image.shape[1], frame.image.shape[0])
             # 1) 바닥 보정
             tm0 = time.perf_counter()
-            if floor.mode == "auto":
+            if floor.mode == "fixed":
+                # 마커 수만 세서 status에 보냄 (+ 저장값과 비교) · redetect_s = 0이면 시작할 때만
+                if frame.t - floor.last_check >= (cfg.mat.redetect_s if cfg.mat.redetect_s > 0 else math.inf):
+                    floor.check(frame.image, frame.t)
+            else:
                 starting = floor.mapper is None and frame.t - t_start < o.startup_s
                 interval = 0.0 if starting else (cfg.mat.redetect_s if cfg.mat.redetect_s > 0 else math.inf)
                 if floor.mapper is None and not starting:
@@ -345,9 +421,10 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
                 pub.event(ev)
                 stats.events[ev.name] = stats.events.get(ev.name, 0) + 1
             now = time.monotonic()
-            pub.persons(frame.wall, persons, now)
+            pub_clock = now if source.live else frame.t   # 파일은 영상 속 시각으로 보내는 간격을 맞춤
+            pub.persons(frame.wall, persons, pub_clock)
             fps = stats.tick(now)
-            pub.status(frame.wall, fps, floor.markers_seen, floor.ok, now)
+            pub.status(frame.wall, fps, floor.markers_seen, floor.ok, pub_clock)
             tm4 = time.perf_counter()
             stats.latency_ms.append((time.monotonic() - frame.t_capture) * 1e3)
             for k, v in (("marker", tm1 - tm0), ("detect", tm2 - tm1), ("floor", tm3 - tm2), ("track", tm4 - tm3)):
@@ -358,6 +435,7 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
                 if r:
                     stats.reasons[r] = stats.reasons.get(r, 0) + 1
             if csvlog:
+                csvlog.write_frame(frame, len(dets), len(meas), stats.latency_ms[-1], floor.ok, floor.markers_seen)
                 csvlog.write(frame, meas, persons, zone_of)
             # 5) 디버그 화면 · 영상
             if o.show or o.save_debug:
@@ -396,8 +474,11 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
         if o.show:
             cv2.destroyAllWindows()
     summary = stats.summary()
-    summary.update({"exit_code": exit_code, "source": source.name, "floor": floor.cal.to_dict() if floor.cal else None,
-                    "messages": dict(pub.count)})
+    summary.update({"exit_code": exit_code, "source": source.name, "live": bool(source.live),
+                    "floor_mode": floor.mode, "floor_source": floor.cal.source if floor.cal else None,
+                    "floor": floor.cal.to_dict() if floor.cal else None,
+                    "floor_shift_m": None if floor.last_shift_m is None else round(floor.last_shift_m, 4),
+                    "markers_last": floor.markers_seen, "messages": dict(pub.count)})
     if o.stats_out:
         p = Path(o.stats_out)
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -428,18 +509,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     cfg = load_config(a.config)
     spec = a.source or cfg.camera.source
     det = load_detector(cfg.detector, cfg.base_dir, a.model)
-    src = open_source(spec, cfg.camera.size, cfg.camera.sensor_size, a.fps or cfg.camera.fps, cfg.camera.rotate_180,
-                      a.pace)
-    pub = make_publisher(cfg.mqtt, a.dry_run, log=_err)
     if a.save_debug:
         _err("⚠ 디버그 영상에는 사람이 나와요 → 저장소 · 공유 폴더에 올리지 마세요")
     opts = RunOptions(floor_mode=a.floor, intrinsics=a.intrinsics, max_frames=a.max_frames, show=a.show,
                       save_debug=a.save_debug, log_csv=a.log_csv, stats_out=a.stats_out, save_floor=a.save_floor,
                       report_s=0.0 if a.quiet else 5.0)
+    # 보내는 곳 → 카메라 순서 · 둘 다 finally에서 닫음 (어디서 실패해도 picamera2가 켜진 채 남지 않게)
+    pub = make_publisher(cfg.mqtt, a.dry_run, log=_err)
     try:
-        summary = run(cfg, src, det, pub, opts)
+        src = open_source(spec, cfg.camera.size, cfg.camera.sensor_size, a.fps or cfg.camera.fps,
+                          cfg.camera.rotate_180, a.pace)
+        try:
+            summary = run(cfg, src, det, pub, opts)
+        finally:
+            src.close()
+    except FloorError as e:  # fixed 모드인데 floor_file을 쓸 수 없음
+        _err(f"[floor] ✗ {e}")
+        return 2
     finally:
-        src.close()
         pub.close()
     lat = summary["latency_ms"]
     _err(f"[vision] 끝 · 프레임 {summary['frames']} · {summary['fps']} fps · 지연 p50 {lat['p50']} / p90 {lat['p90']} ms"

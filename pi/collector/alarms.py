@@ -30,7 +30,12 @@ _OPS: dict[str, Callable[[Any, Any], bool]] = {
 
 
 def _num(x: Any) -> bool:
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    if not isinstance(x, (int, float)) or isinstance(x, bool):
+        return False
+    try:
+        return math.isfinite(x)
+    except OverflowError:  # float로 바꿀 수 없을 만큼 큰 정수
+        return False
 
 
 class AlarmConfigError(ValueError):
@@ -147,6 +152,8 @@ class Alarm:
     suppressed: bool = False
     first_out: bool = False
     event_until: float = -math.inf
+    quiet_at: float = -math.inf  # 마지막으로 억제(when · suppress · 문)된 시각 → stale은 그 뒤부터 다시 셈
+    was_quiet: bool = False
     history: list[str] = field(default_factory=list)
 
 
@@ -263,7 +270,10 @@ class AlarmEngine:
     def _raw(self, a: Alarm, now: float) -> bool | None:
         d = a.d
         if d.type == "stale":
-            return now - self.seen_at.get(str(d.tag), self.started) > d.stale_s
+            since = self.seen_at.get(str(d.tag), self.started)
+            if not a.active:  # 억제가 막 풀렸으면(예: 다시 연결) 그때부터 stale_s를 기다려요
+                since = max(since, a.quiet_at)
+            return now - since > d.stale_s
         if d.type == "event":
             return now < a.event_until
         if d.tag not in self.values:
@@ -297,11 +307,15 @@ class AlarmEngine:
 
     def _eval(self, a: Alarm, now: float) -> list[dict[str, Any]]:
         d = a.d
+        enabled = all(c.test(self.values) for c in d.when)
+        blocked = any(c.test(self.values) for c in d.suppress) or self._door_window(d, now)
+        quiet = not enabled or blocked
+        if quiet or a.was_quiet:
+            a.quiet_at = now  # 억제가 풀리는 순간도 적어 둠
+        a.was_quiet = quiet
         raw = self._raw(a, now)
         if raw is None:
             raw = a.raw
-        enabled = all(c.test(self.values) for c in d.when)
-        blocked = any(c.test(self.values) for c in d.suppress) or self._door_window(d, now)
         a.suppressed = blocked and enabled
         if not enabled or (blocked and not a.active):
             raw = False  # 설계상 억제: 새로 울리지 않음 (이미 울린 경보는 그대로 판단)

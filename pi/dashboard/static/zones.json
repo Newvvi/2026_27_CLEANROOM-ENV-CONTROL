@@ -1,0 +1,57 @@
+{
+  "note": "관제 화면 구역 배치 — 어느 값을 어느 구역 카드에 보일지 (화면 설정 · 비밀 없음). 값 이름 · 단위 · 이름표는 /api/channels(common/channels_placeholder.json)가 원본이에요. air · th 이름은 각 파트가 정하기 전 임시 이름이라, 정해지면 여기 tag도 같이 고쳐요. th.t_low · th.rh_low(온도 · 습도 · 아래)를 C 하부 리턴에, gas_room을 외부에 둔 것은 가정이에요.",
+  "assumed": ["th.t_low", "th.rh_low", "air.gas_room"],
+  "summary_keys": [
+    {"key": "dp", "label": "차압", "unit": "Pa"},
+    {"key": "t", "label": "온도", "unit": "°C"},
+    {"key": "rh", "label": "습도", "unit": "%"},
+    {"key": "pm", "label": "PM2.5", "unit": "µg/m³"}
+  ],
+  "zones": [
+    {"id": "A", "name": "A 상류 챔버", "short": "A 상류",
+     "summary": {},
+     "tags": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "th.ntc_cold_c", "th.ntc_hot_c",
+              "air.gas_in", "air.fan_ch_pct", "air.rpm_ch1", "air.rpm_ch2"],
+     "equip": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "air.fan_ch_pct"],
+     "sp": []},
+    {"id": "B", "name": "B 청정 구역", "short": "B 청정",
+     "summary": {"dp": "air.dp_pa", "t": "th.t_work", "rh": "th.rh_work", "pm": "air.pm25"},
+     "tags": ["air.dp_pa", "air.pm25", "th.t_work", "th.rh_work", "th.t_top", "th.rh_top"],
+     "equip": ["air.rpm_ch1", "air.rpm_ch2"],
+     "sp": []},
+    {"id": "C", "name": "C 하부 리턴", "short": "C 리턴",
+     "summary": {"t": "th.t_low", "rh": "th.rh_low"},
+     "tags": ["th.t_low", "th.rh_low"],
+     "equip": [],
+     "sp": []},
+    {"id": "D", "name": "D 에어샤워실", "short": "D 에어샤워",
+     "summary": {"t": "th.t_sh", "rh": "th.rh_sh"},
+     "tags": ["sh.phase", "sh.left_s", "sh.door_out", "sh.door_in", "sh.occ", "sh.blow", "sh.dist_cm",
+              "air.fan_sh_pct", "air.rpm_sh", "th.t_sh", "th.rh_sh"],
+     "equip": ["sh.door_out", "sh.door_in", "sh.occ", "sh.blow"],
+     "sp": [
+       {"k": "sh.blow_s", "label": "분사 시간", "unit": "s", "min": 3, "max": 60, "default": 10},
+       {"k": "sh.wait_s", "label": "들어오기 기다림", "unit": "s", "min": 5, "max": 120, "default": 20},
+       {"k": "sh.leave_s", "label": "나가기 기다림", "unit": "s", "min": 5, "max": 120, "default": 30},
+       {"k": "sh.occ_cm", "label": "사람 감지 거리", "unit": "cm", "min": 2, "max": 20, "default": 5}
+     ],
+     "set": [
+       {"k": "sh.door_out", "label": "바깥문", "on": "열기", "off": "닫기"},
+       {"k": "sh.door_in", "label": "안쪽 문", "on": "열기", "off": "닫기"},
+       {"k": "sh.blow", "label": "분사", "on": "켜기", "off": "끄기"}
+     ]},
+    {"id": "X", "name": "외부 (모형 밖)", "short": "외부",
+     "summary": {"t": "th.t_out", "rh": "th.rh_out"},
+     "tags": ["th.t_out", "th.rh_out", "air.ppd_pct", "air.gas_door", "air.gas_room"],
+     "equip": ["air.ppd_pct"],
+     "sp": []}
+  ],
+  "ranges": {
+    "Pa": [0, 30], "C": [10, 40], "%": [0, 100], "ug/m3": [0, 35], "rpm": [0, 2000], "cm": [0, 40], "adc": [0, 1023], "s": [0, 60]
+  },
+  "tag_ranges": {
+    "th.ntc_cold_c": [-10, 40], "th.ntc_hot_c": [0, 80], "th.rh_work": [20, 80], "th.rh_top": [20, 80],
+    "th.rh_low": [20, 80], "th.rh_sh": [20, 80], "th.rh_out": [20, 80], "air.ppd_pct": [0, 20]
+  },
+  "trend_default": ["air.dp_pa", "air.pm25", "th.t_work", "th.rh_work"]
+}

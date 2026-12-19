@@ -78,6 +78,10 @@ bool servo_moving(uint8_t id);                                         // 줄에
 Mode mode_get();
 
 float round2(float x);                          // 소수 2자리로 반올림 (NAN은 그대로 → JSON null)
+
+// now가 since에서 dur ms 이상 지났는지 — 부호 있는 비교라서 since가 now보다 조금 뒤여도(같은 loop 안에서 millis()로 찍은 값) "아직"
+//   (uint32_t)(now - since)로 비교하면 since > now일 때 약 4.29e9가 되어 바로 "지남"이 돼요 · dur은 24일 이하
+inline bool ms_passed(uint32_t now, uint32_t since, uint32_t dur) { return (int32_t)(now - since) >= (int32_t)dur; }
 bool key_is(const Cmd& c, const char* key);     // c.k == key
 
 // ── 틀 안쪽 (main.ino · comm · safety가 씀 · 모듈은 쓰지 않아요) ──
@@ -94,4 +98,6 @@ void fw_update_all(uint32_t now);                  // ② 각 모듈 update
 bool fw_apply(const Cmd& c, Reply& r);             // 모듈에 차례로 · 처음 true가 처리
 void fw_safe_all();
 bool fw_can_reset_all();
-uint8_t fw_reset_flags();                          // 켜질 때 MCUSR (USE_WATCHDOG 1 · AVR만 · 아니면 0)
+uint8_t fw_reset_flags();                          // 켜질 때 MCUSR (USE_WATCHDOG 1 · AVR만 · 아니면 0 · 부트로더가 지웠을 수 있음)
+void fw_wdt_test_arm();                            // 워치독 시험: 일부러 멈추기 직전에 표시 (.noinit · 리셋 뒤에도 남음)
+bool fw_wdt_test_returned();                       // 워치독 시험: 지난 리셋이 그 멈춤 때문이었는지 · 확인하면 표시를 지움

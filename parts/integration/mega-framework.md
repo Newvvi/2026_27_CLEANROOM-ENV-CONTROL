@@ -197,14 +197,25 @@ flowchart LR
 | `src/integration/mock_air.*` · `mock_th.*` | `air` · `th` 묶음 자리를 가짜 값으로 채움 · 값 이름은 [`pi/common/channels_placeholder.json`](../../pi/common/channels_placeholder.json)과 같음 (가정) |
 | `config.h`의 `USE_MOCK_AIR` · `USE_MOCK_TH` | 1이면 가짜 · 진짜 모듈이 오면 0으로 바꾸고 모듈 표만 바꿈 |
 
-## 12. 메모리 · 컴파일 (컴파일 뒤 채움)
+## 12. 메모리 · 컴파일
+
+> 조건: 2026-12-18 · arduino-cli 1.6.0 · `arduino:avr` 코어 1.8.8 · FQBN `arduino:avr:mega` · ArduinoJson 6.21.6 · Servo 1.3.0 · `USE_MOCK_AIR=1` · `USE_MOCK_TH=1` (기본값) · 노트북에서 컴파일만 (메가에 올리지 않음)
 
 | 항목 | 값 |
 |---|---|
-| 보드 | Arduino Mega 2560 · SRAM 8KB · 플래시 256KB |
-| 라이브러리 | ArduinoJson 7 · Servo (기본) |
-| 플래시 · 전역 변수 | 펌웨어 작업 뒤 기록 |
-| 실행 중 남은 SRAM | `hb`의 `ram` → 관제 화면 시스템 탭 |
+| 보드 | Arduino Mega 2560 · SRAM 8KB(8192바이트) · 플래시 256KB(253,952바이트 사용 가능) |
+| 라이브러리 | ArduinoJson 6.21.6 · Servo 1.3.0 (`framework.h`가 6.21.x만 받음) |
+
+| 대상 | 플래시 | 전역 변수(SRAM) | 전역 뒤 남은 SRAM |
+|---|---|---|---|
+| `firmware/main` | 25,364바이트 (9%) | 2,002바이트 (24%) | 6,190바이트 |
+| `integration/servo` | 6,990바이트 (2%) | 489바이트 (5%) | 7,703바이트 |
+| `integration/hc-sr04` | 6,808바이트 (2%) | 248바이트 (3%) | 7,944바이트 |
+| `integration/rgb-led` | 5,452바이트 (2%) | 296바이트 (3%) | 7,896바이트 |
+
+- 남은 SRAM = 8192 − 전역 변수. `firmware/main`은 6,190바이트로 [`test-plan.md`](test-plan.md)의 기준(남은 SRAM 1,500바이트 이상, 가정)을 넘어요. 다만 스택 · 힙 사용분은 빠지지 않은 값이라 실제 `hb`의 `ram`은 이보다 작아요.
+- 호스트 시험 벡터: 통과 50 · 실패 0 · 건너뜀 1(`manual_timeout`, `--slow` 전용) · 39.0초 (host-sim, `socket://127.0.0.1:7001`, 같은 조건).
+- 최대 루프 시간(`lmax`)과 실행 중 남은 SRAM(`hb`의 `ram`)은 메가 실물에서만 알 수 있어요 (확인 필요) → 관제 화면 시스템 탭.
 
 ## 13. 시험 순서 (토요일 이후 · 메가 필요)
 

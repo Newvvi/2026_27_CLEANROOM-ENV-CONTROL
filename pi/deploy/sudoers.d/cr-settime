@@ -1,0 +1,4 @@
+# 관제 서비스 사용자(아래 pi)가 시각 도우미 하나만 비밀번호 없이 — 다른 명령은 안 돼요
+# 설치: sudo install -m 0440 -o root -g root sudoers.d/cr-settime /etc/sudoers.d/cr-settime && sudo visudo -c
+# 서비스 사용자 이름이 pi가 아니면 바꿔요 (파이에서 확인 필요)
+pi ALL=(root) NOPASSWD: /usr/local/sbin/cr-settime

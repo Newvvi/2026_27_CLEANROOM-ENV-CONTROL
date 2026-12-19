@@ -238,7 +238,8 @@ static void link_seen(uint32_t now) {
 }
 
 void comm_link_tick(uint32_t now) {
-  if (link_up && (uint32_t)(now - last_rx_ms) >= LINK_TIMEOUT_MS) {
+  // last_rx_ms는 handle_line의 millis()라서 loop 맨 앞의 now보다 조금 뒤일 수 있어요 → 부호 있는 비교 (ms_passed)
+  if (link_up && ms_passed(now, last_rx_ms, LINK_TIMEOUT_MS)) {
     link_up = false;
     evt_send(SRC_COMM, "link_lost");
     mode_link_lost();  // 수동이면 자동으로 (why: link)
@@ -345,6 +346,11 @@ static void handle_line() {
 
   for (uint8_t i = 0; i < DEDUPE_SIZE; i++) {  // 같은 id → 실행하지 않고 같은 ack + dup
     if (seen[i].id == (uint16_t)id) {
+      if (op == OP_ESTOP) {  // 비상 정지는 같은 id여도 실행 (여러 번 해도 결과가 같음 · id가 겹쳐 묻히지 않게)
+        safety_estop(WHY_CMD);
+        ack_send(seen[i].id, true, nullptr, true);
+        return;
+      }
       ack_send(seen[i].id, seen[i].ok, seen[i].why, true);
       return;
     }

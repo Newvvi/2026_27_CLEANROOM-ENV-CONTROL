@@ -65,7 +65,10 @@
 #define US_MAX_CM 100.0f           // (가정) 이보다 멀면 무효 (에어샤워실 높이 30cm)
 #define US_STABLE_CM 1.0f          // (가정) 최근 5개 값의 폭이 이 안이면 "안정" → 빈 상태 기준 거리 갱신
 #define US_BASE_ALPHA 0.02f        // (가정) 기준 거리가 천천히 따라가는 비율 (0.1초마다)
-#define SH_LEFT_MS 1000UL          // 나감 = occ 아님이 1초 계속 (interface.md 6장)
+#define SH_LEFT_MS 1000UL          // 나감 = occ 아님이 1초 계속 (interface.md 6장) · 거리 null(NAN)이면 나감으로 치지 않음
+#define SH_REBASE_MS 60000UL       // (가정) idle · 두 문 닫힘에서 occ가 이만큼 계속 + 안정 → 지금 거리를 빈 상태 기준으로 다시 잡음
+#define SH_PREP_MS 10000UL         // (가정) 문 열기 준비(다른 문 닫힘 → 이 문 열림)의 최대 시간 · 서보 줄 8칸 × 0.8초 + 여유
+                                   //    넘으면 seq_timeout (why door) · 수동에서 열어 둔 문 때문에 순서가 멈추지 않게
 
 // ── 에어샤워 목표값 기본 (interface.md 5장 · 가정) ─────────────
 #define SH_BLOW_S_DEF 10.0f        // 3~60

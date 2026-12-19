@@ -1,0 +1,84 @@
+{
+ "_note": "비전 설정 견본 — config.json으로 복사해서 고쳐요 (config.json은 저장소에 올리지 않음 · pi/vision/.gitignore). 상대 경로는 이 파일이 있는 폴더(pi/vision/) 기준 · local/은 저장소에 안 올라가요. '_'로 시작하는 키는 메모라 무시돼요. 필드 설명 → README.md '⚙️ 설정'",
+ "camera": {
+  "source": "picamera2",
+  "size": [2028, 1520],
+  "sensor_size": [2028, 1520],
+  "fps": 10.0,
+  "intrinsics": "local/intrinsics.json",
+  "_intrinsics": "python -m vision.calibrate ... --out vision/local/intrinsics.json 결과 (없으면 경고 뒤 렌즈 보정 없이)",
+  "rotate_180": false
+ },
+ "mat": {
+  "k": 3.0,
+  "_k": "집 V0 작은 매트 = k 3 (1.2 × 0.78 m · markers.py 인쇄 안내) · 전시는 5 또는 8 (vision.md 5장) · 인쇄한 매트와 같아야 해요",
+  "plan_cm": [40.0, 26.0],
+  "dictionary": "DICT_4X4_50",
+  "marker_ids": [40, 41, 42, 43],
+  "marker_size_m": 0.15,
+  "_marker_size_m": "인쇄 뒤 마커 한 변을 자로 잰 값으로 (호모그래피가 이 크기를 믿어요)",
+  "marker_inset_m": 0.02,
+  "extra_markers": [],
+  "min_markers": 2,
+  "redetect_s": 10.0,
+  "margin_m": 0.3,
+  "floor_mode": "auto",
+  "floor_file": "local/floor.json",
+  "_floor_file": "pipeline --save-floor vision/local/floor.json 으로 만든 고정 스탠드 대비 값 (auto에서 마커를 못 찾으면 이걸 씀 · 없어도 됨)"
+ },
+ "zones": [
+  {"name": "B", "rect_cm": [0.0, 0.0, 26.0, 26.0], "polygon_cm": null, "max_persons": 2},
+  {"name": "D", "rect_cm": [26.0, 0.0, 40.0, 26.0], "polygon_cm": null, "max_persons": null}
+ ],
+ "_zones": "모형 평면 cm · B 청정 구역 x 0~26 · D 에어샤워실 x 26~40 · max_persons 2는 시연용 설정 (vision.md 7장 예)",
+ "doors_cm": {
+  "outer": [[40.0, 8.0], [40.0, 18.0]],
+  "inner": [[26.0, 8.0], [26.0, 18.0]]
+ },
+ "detector": {
+  "model": "local/models/rc_v2_B_320x240_fp32.onnx",
+  "_model": "RC카 저장소 model zoo에서 복사 (저장소에 올리지 않음 · vision.md 12장)",
+  "sha256": "",
+  "_sha256": "모델 파일의 sha256 (확인 필요 · 비우면 검사 안 함)",
+  "threshold": 0.25,
+  "nms_iou": 0.5,
+  "max_det": 100,
+  "threads": 3,
+  "letterbox": true,
+  "pad_value": 114,
+  "pre_size": [448, 336]
+ },
+ "filter": {
+  "bottom_margin_px": 3.0,
+  "use_size_filter": true,
+  "min_height_m": 1.0,
+  "max_height_m": 2.1,
+  "size_tolerance": 0.35
+ },
+ "tracker": {
+  "gate_m": 0.7,
+  "min_hits": 2,
+  "coast_s": 0.5,
+  "lost_timeout_s": 1.5,
+  "meas_std_m": 0.08,
+  "accel_std_mps2": 2.0,
+  "zone_debounce": 2,
+  "zone_margin_cm": 1.0,
+  "event_zones": ["B", "D"]
+ },
+ "mqtt": {
+  "host": "localhost",
+  "_host": "관제 Pi 주소 (비전 Pi와 같은 파이면 localhost)",
+  "port": 1883,
+  "client_id": "vision-pi",
+  "keepalive_s": 30,
+  "username": "",
+  "password_env": "VISION_MQTT_PASSWORD",
+  "_password_env": "비밀번호는 이 이름의 환경 변수에만 (파일에 적지 않음)",
+  "topics": {"persons": "vision/persons", "events": "vision/events", "status": "vision/status"},
+  "qos": {"persons": 0, "events": 1, "status": 0},
+  "persons_hz": 5.0,
+  "status_hz": 1.0,
+  "lwt": true
+ }
+}

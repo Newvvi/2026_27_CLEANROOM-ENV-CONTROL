@@ -123,6 +123,12 @@ class ServoQueue:
     def busy_with(self, servo: str) -> bool:
         return self.pending(servo) is not None or (self.active is not None and self.active[0] == servo)
 
+    def moving(self, servo: str) -> str | None:
+        """지금 움직이는 서보의 목표 (그 서보가 아니면 None)."""
+        if self.active is not None and self.active[0] == servo:
+            return self.active[1]
+        return None
+
     def opening(self, servo: str) -> bool:
         if self.pending(servo) == "open":
             return True
@@ -228,6 +234,7 @@ class MegaModel:
         self.occ = False
         self._occ_clear_since: float | None = None
         self.dist: float | None = self._empty_cm
+        self.interlock_trip = False  # 두 문 감시가 trip을 보냈음 (조건이 풀릴 때까지 다시 보내지 않음)
         self.ring: OrderedDict[int, dict[str, Any]] = OrderedDict()
         self.rx_buf = bytearray()
         self.rx_overflow = False
@@ -439,7 +446,9 @@ class MegaModel:
     def _reset_from_estop(self, now: float) -> None:
         self.mode = "auto"
         self._evt(now, "mode", "to_auto", "reset")
-        for name in ("door_in", "door_out"):  # 두 문을 하나씩 닫힘으로
+        # 두 문을 하나씩 닫힘으로 — 닫혀 있지 않은 문(열림 · 중간에 멈춤)부터 (닫힌 문을 먼저 움직이면 두 문 감시에 걸림)
+        names = sorted(("door_in", "door_out"), key=lambda n: self._door_shut(n))
+        for name in names:
             self._door(now, name, "closed", force=True)
 
     def _to_auto(self, now: float, why: str) -> None:
@@ -497,6 +506,17 @@ class MegaModel:
             self._physics(now)
             self._schedule(now)
 
+    def _door_shut(self, name: str) -> bool:
+        """문이 확실히 닫혀 있음 — 다 움직인 상태가 닫힘이고, 움직이는 중이면 닫힘 → 닫힘(다시 닫기)일 때만.
+
+        tel의 `moving`이 비상 정지 뒤에 남아 있어도(서보 힘이 풀려 멈춤) 서보 줄 기준으로 봐요 (메가 safety.cpp와 같은 생각).
+        """
+        d = self.doors[name]
+        target = self.servo.moving(name)
+        if target is None:
+            return d.settled == "closed"
+        return d.settled == "closed" and target == "closed"
+
     def _servo_step(self, now: float) -> None:
         finished, started = self.servo.step(now)
         for name, target in finished:
@@ -508,8 +528,11 @@ class MegaModel:
                 self._evt(now, "sh", f"{name}_{'open' if target == 'open' else 'closed'}")
         for name, _target in started:
             self.doors[name].state = "moving"
-        if self.doors["door_out"].state != "closed" and self.doors["door_in"].state != "closed":
-            self.inject_trip("interlock", now, latched=False)  # 안전 감시 (두 번째 확인)
+        # 안전 감시 (두 번째 확인) — 비상 정지 중에는 서보가 멈춰 있어 보지 않고, trip은 조건이 생길 때 한 번만
+        conflict = self.mode != "estop" and not self._door_shut("door_out") and not self._door_shut("door_in")
+        if conflict and not self.interlock_trip:
+            self.inject_trip("interlock", now, latched=False)
+        self.interlock_trip = conflict
 
     def _occupancy(self, now: float) -> None:
         if self.person is not None:
@@ -724,7 +747,7 @@ class MegaModel:
                 self._parts_done[src] = 0
             done = self._parts_done.get(src, 0)
             while done < len(parts) and off >= offset + done * PART_GAP_MS:
-                self._emit(parts[done])
+                self._emit({**parts[done], "ms": self.ms(now)})  # ms는 보내는 순간 (나눠 보낸 줄의 ms가 줄지 않게)
                 done += 1
             self._parts_done[src] = done
             if done >= len(parts):
@@ -754,6 +777,7 @@ class FakeMegaServer:
         self.model = MegaModel(self.cfg, channels or ChannelRegistry.load(), self.rng, self._on_emit, self.faults)
         self._sock: socket.socket | None = None
         self._conn: socket.socket | None = None
+        self._conn_lock = threading.Lock()
         self._gen = 0
         self._connected_at = 0.0
         self._fault_flags: set[str] = set()
@@ -810,8 +834,14 @@ class FakeMegaServer:
         self._silent_until = self.now() + seconds * 1000
 
     # ── 내부 ──
-    def _close_conn(self) -> None:
-        conn, self._conn = self._conn, None
+    def _close_conn(self, only: socket.socket | None = None) -> None:
+        """연결 닫기 — `only`를 주면 지금 연결이 그 연결일 때만 (옛 reader가 새 연결을 닫지 않게)."""
+        conn: socket.socket | None
+        with self._conn_lock:
+            if only is not None and self._conn is not only:
+                conn = only  # 옛 연결만 닫음
+            else:
+                conn, self._conn = self._conn, None
         if conn is not None:
             try:
                 conn.close()
@@ -831,8 +861,9 @@ class FakeMegaServer:
             self._close_conn()
             with self._out_cond:
                 self._out.clear()
-            self._gen += 1
-            self._conn = conn
+            with self._conn_lock:
+                self._gen += 1
+                self._conn = conn
             self._connected_at = self.now()
             self._fault_flags = set()
             self.stats["connections"] += 1
@@ -856,8 +887,7 @@ class FakeMegaServer:
             if not data:
                 break
             self.model.feed_bytes(data, self.now(), self._drop_cmd)
-        if gen == self._gen:
-            self._close_conn()
+        self._close_conn(conn)  # 이 reader의 연결만 (그사이 새 연결이 왔으면 새 연결은 그대로)
 
     def _tick_loop(self) -> None:
         while not self._stop.wait(0.01):
@@ -920,4 +950,4 @@ class FakeMegaServer:
                 conn.sendall(line)
                 self.stats["tx_lines"] += 1
             except OSError:
-                self._close_conn()
+                self._close_conn(conn)
