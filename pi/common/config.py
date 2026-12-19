@@ -24,6 +24,7 @@ _SECRET_KEY = re.compile(r"(password|passwd|secret|token|psk|pin_code|operator_p
 
 SECRET_ENV_KEYS = (
     "CR_OPERATOR_PIN",
+    "CR_OPERATOR_PINS",
     "CR_SESSION_SECRET",
     "CR_MQTT_USER",
     "CR_MQTT_PASSWORD",

@@ -18,7 +18,10 @@ BAUD = 115200
 MAX_PI_LINE = 56  # 파이 → 메가 · 줄 끝(\n) 포함
 MAX_PI_CONTENT = MAX_PI_LINE - 1  # \n 뺀 내용 (\r은 메가가 무시)
 MAX_MEGA_LINE = 200  # 메가 → 파이
-MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 64}
+MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 64}  # 2장 · 줄 끝 포함
+# 받을 때 쓰는 한계 — 규칙대로 가장 긴 ack(id 9999 · 모듈 이유 12자 · "dup":true)가 65바이트라 2장의 64를 넘어요
+# → 맞는 ack를 버리지 않게 ack만 72까지 받아요 (interface.md 2장 숫자 고칠지 확인 필요)
+RX_MAX_LEN_BY_T = {**MAX_LEN_BY_T, "ack": 72}
 MAX_K_LEN = 12
 MAX_V_LEN = 6
 MAX_WHY_LEN = 12
@@ -85,7 +88,12 @@ def next_id(current: int) -> int:
 
 
 def is_number(value: Any) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # float로 바꿀 수 없을 만큼 큰 정수 (10**400)
+        return False
 
 
 def fmt_number(value: float | int) -> str:
@@ -142,8 +150,23 @@ def _reject_constant(name: str) -> Any:
     raise ValueError(f"JSON에 {name} 없음")
 
 
+def _parse_float(text: str) -> float | None:
+    value = float(text)
+    return value if math.isfinite(value) else None  # 1e400 → inf → null (센서 오류와 같게)
+
+
+def _parse_int(text: str) -> int | None:
+    value = int(text)
+    try:
+        float(value)
+    except OverflowError:
+        return None  # float로 나타낼 수 없는 정수 → null (뒤에서 계산하다 죽지 않게)
+    return value
+
+
 def _loads(text: str) -> Any:
-    return json.loads(text, parse_constant=_reject_constant)
+    """JSON 읽기 — NaN · Infinity 거절 · 나타낼 수 없는 숫자는 null."""
+    return json.loads(text, parse_constant=_reject_constant, parse_float=_parse_float, parse_int=_parse_int)
 
 
 # ── 메가 → 파이 ──
@@ -156,11 +179,19 @@ def _is_str(x: Any) -> bool:
     return isinstance(x, str) and x != ""
 
 
+_SRC_RE = re.compile(r"^[a-z0-9_]+$")
+
+
+def _is_src(x: Any) -> bool:
+    """묶음 · 이벤트 출처 — 버스 토픽 · 태그 이름에 들어가요 (`+` · `/` 등이 오면 토픽이 깨짐)."""
+    return isinstance(x, str) and len(x) <= 16 and _SRC_RE.match(x) is not None
+
+
 _REQUIRED: dict[str, dict[str, Any]] = {
     "hello": {"fw": _is_str, "proto": lambda x: isinstance(x, int) and not isinstance(x, bool)},
     "hb": {"ms": _is_ms, "mode": lambda x: x in MODES, "loop": is_number, "lmax": is_number, "ram": is_number},
-    "tel": {"ms": _is_ms, "src": _is_str, "v": lambda x: isinstance(x, dict)},
-    "evt": {"ms": _is_ms, "src": _is_str, "name": _is_str},
+    "tel": {"ms": _is_ms, "src": _is_src, "v": lambda x: isinstance(x, dict)},
+    "evt": {"ms": _is_ms, "src": _is_src, "name": _is_str},
     "ack": {"id": valid_id, "ok": lambda x: isinstance(x, bool)},
 }
 
@@ -194,6 +225,9 @@ def decode_mega_line(raw: bytes | str) -> dict[str, Any]:
     if not isinstance(msg, dict):
         raise ProtocolError("parse", "JSON 객체가 아님")
     validate_mega_msg(msg)
+    limit = RX_MAX_LEN_BY_T[msg["t"]]
+    if len(data) + 1 > limit:
+        raise ProtocolError("too_long", f"{msg['t']} {len(data) + 1}바이트 > {limit}")
     return msg
 
 

@@ -30,6 +30,7 @@ from .link import SerialLink, resolve_port
 
 log = logging.getLogger(__name__)
 PING = encode_cmd("ping")
+MS_BACK_REBOOT = 1000  # ms가 이만큼 넘게 줄면 메가 재시작 (조금 줄어드는 것은 줄 순서가 섞인 것 · interface.md 9장)
 
 
 class Collector:
@@ -101,6 +102,9 @@ class Collector:
         self._services: dict[str, str] = {}
         self.reboots = 0
         self.bad_lines = 0
+        self.line_errors = 0
+        self._export_tried: dt.date | None = None
+        self._export_busy = False
         self._link_event: dict[str, Any] | None = None
         self._link_error = ""
         self._alarm_dirty = True
@@ -135,9 +139,7 @@ class Collector:
     # ── 한 바퀴 ──
     def step(self) -> None:
         now = self.mono()
-        delta = self.epoch.check()
-        if delta is not None:
-            self._on_clock_jump(delta)
+        self._poll_clock_jump()
         if self.link is None or not self.link.is_open:
             if self.link_state != "closed":
                 self._on_port_closed()
@@ -145,7 +147,12 @@ class Collector:
                 self._try_open(now)
         if self.link is not None and self.link.is_open:
             for raw in self.link.read_lines():
-                self._handle_line(raw)
+                try:
+                    self._handle_line(raw)
+                except Exception:  # noqa: BLE001 — 이상한 줄 하나로 collector가 죽지 않게
+                    self.line_errors += 1
+                    self.bad_lines += 1
+                    log.exception("줄 처리 오류: %r", raw[:80])
             if not self.link.is_open:
                 self._on_port_closed()
         else:
@@ -260,9 +267,11 @@ class Collector:
             self.cmdq.on_ack(msg)
             return
         ms = int(msg["ms"])
-        if self.last_ms is not None and ms < self.last_ms:
+        if self.last_ms is not None and ms < self.last_ms - MS_BACK_REBOOT:
             self._on_reboot("ms_back", ts)
-        self.last_ms = ms
+            self.last_ms = ms
+        elif self.last_ms is None or ms > self.last_ms:
+            self.last_ms = ms  # 조금 줄어든 ms(줄 순서가 섞임)는 재시작이 아니고 기준도 되돌리지 않아요
         if t == "hb":
             self._on_hb(msg, ts)
         elif t == "tel":
@@ -404,21 +413,38 @@ class Collector:
     def _q(self) -> int:
         return Q_OK if self.clock_ok else Q_UNSYNCED
 
+    def _poll_clock_jump(self) -> None:
+        delta = self.epoch.check()
+        if delta is not None:
+            self._on_clock_jump(delta)
+
     def _on_clock_jump(self, delta: float) -> None:
+        """시각이 바뀐 순간 — 미동기면 지금까지 쓴 q=0 줄(옛 시각)을 바로 옮겨요.
+
+        기록기 줄은 순서대로 처리되므로 이 뒤에 넣는 줄(이미 새 시각)은 옮겨지지 않아요. 시각이 맞았다는 확인이 오면
+        q만 0 → 2로 바꿔요 (다시 옮기지 않음 → 점프 뒤 줄이 미래로 가지 않음).
+        """
         log.warning("파이 시각이 %+.3f초 바뀜", delta)
+        if not self.clock_ok:
+            self.hist.shift_unsynced(delta)  # 아래 clock_jump 이벤트(새 시각)보다 먼저
+            self.pending_delta += delta
         self.hist.event(self.epoch.stamp(), None, "sys", "clock_jump", why=f"{delta:+.3f}s",
                         data={"delta_s": delta, "clock_ok": self.clock_ok}, q=self._q())
-        if not self.clock_ok:
-            self.pending_delta += delta
 
     def _clock_became_ok(self, source: str, who: str | None, browser_offset: float | None, use_offset: bool) -> None:
-        delta = self.pending_delta if self.pending_delta else (float(browser_offset or 0.0) if use_offset else 0.0)
-        self.hist.correct_clock(delta, source=source, who=who, browser_offset_s=browser_offset)
+        if self.pending_delta or not use_offset:
+            # 점프를 이 collector가 보았으면 그 순간 이미 옮겼어요 → q만 바꿈
+            self.hist.correct_clock(0.0, source=source, who=who, browser_offset_s=browser_offset)
+        else:
+            # collector가 켜지기 전에 맞춘 시각 → 이번 실행 전에 쓴 줄만 브라우저 차이만큼 (이미 옮겼으면 기록기가 건너뜀)
+            self.hist.correct_clock(float(browser_offset or 0.0), source=source, who=who,
+                                    browser_offset_s=browser_offset, before_start_only=True)
         self.pending_delta = 0.0
 
     def _on_clock_msg(self, p: dict[str, Any]) -> None:
         if p.get("boot_id") and p["boot_id"] != self.boot_id:
             return  # 지난 부팅의 retained 메시지
+        self._poll_clock_jump()  # 확인보다 점프를 먼저 처리 (점프 직후 같은 바퀴에서 확인이 오는 경우)
         ok = bool(p.get("clock_ok"))
         source = str(p.get("source") or "browser")
         if ok and not self.clock_ok:
@@ -431,6 +457,7 @@ class Collector:
         self._apply_sys_tags()
 
     def _recheck_clock(self) -> None:
+        self._poll_clock_jump()
         st = self._clock_status_fn()
         if st.ok and not self.clock_ok:
             self._clock_became_ok(st.source, None, None, False)
@@ -465,14 +492,17 @@ class Collector:
 
     def _maybe_export(self) -> None:
         h = self.hcfg
-        if not h.get("export_daily", True) or not self.clock_ok:
+        if not h.get("export_daily", True) or not self.clock_ok or self._export_busy:
             return
         local = dt.datetime.fromtimestamp(self.wall())
         if (local.hour, local.minute) < (int(h.get("export_hour", 0)), int(h.get("export_minute", 5))):
             return
         day = local.date() - dt.timedelta(days=1)
+        if self._export_tried == day:
+            return  # 어제는 이미 해 봄 (기록이 없어 파일이 없어도 매분 다시 찾지 않음)
         out_dir: Path = self.cfg.path("paths.export_dir")
         if (out_dir / f"{day:%Y%m%d}_historian_1m.csv").exists():
+            self._export_tried = day
             return
         channels = self.channels
 
@@ -480,20 +510,27 @@ class Collector:
             made = export_day(conn, day, out_dir, channels)
             if made:
                 log.info("하루 CSV 내보냄: %s", ", ".join(p.name for p in made))
+            else:
+                log.info("하루 CSV 건너뜀: %s 기록 없음", day)
 
-        threading.Thread(target=self._export_job, args=(job,), name="export", daemon=True).start()
+        self._export_busy = True
+        threading.Thread(target=self._export_job, args=(job, day), name="export", daemon=True).start()
 
-    def _export_job(self, job: Callable[[Any], None]) -> None:
+    def _export_job(self, job: Callable[[Any], None], day: dt.date) -> None:
         try:
             self.hist.call(job, timeout=600)
-        except Exception:  # noqa: BLE001
+            self._export_tried = day
+        except Exception:  # noqa: BLE001 — 실패하면 다음 분에 다시
             log.exception("CSV 내보내기 실패")
+        finally:
+            self._export_busy = False
 
     def _publish_link(self) -> None:
         self._next["link_pub"] = self.mono() + self.link_publish_s
         stats = dict(self.link.stats) if self.link else {}
         stats.update({f"cmd_{k}": v for k, v in self.cmdq.stats.items()})
         stats["bad_lines"] = self.bad_lines
+        stats["line_errors"] = self.line_errors
         payload: dict[str, Any] = {
             "state": self.link_state,
             "port": self.port_used or self.port_cfg,

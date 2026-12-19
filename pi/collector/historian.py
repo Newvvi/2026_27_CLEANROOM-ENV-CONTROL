@@ -17,7 +17,7 @@ from typing import Any, Callable, TypeVar
 
 from common import timeutil
 
-from .db import LOG_TABLES, Q_STALE_BOOT, Q_UNSYNCED, connect, get_meta, init_schema
+from .db import LOG_TABLES, Q_CORRECTED, Q_STALE_BOOT, Q_UNSYNCED, connect, get_meta, init_schema
 
 log = logging.getLogger(__name__)
 T = TypeVar("T")
@@ -70,6 +70,7 @@ class Historian:
         self._pending: dict[str, list[tuple[Any, ...]]] = {}
         self._agg: dict[int, list[Any]] = {}
         self._latest_ts = 0.0
+        self._start_rowid: dict[str, int] = {}  # 이번 실행 전에 쓴 줄의 마지막 rowid (표마다)
 
     # ── 시작 · 정지 ──
     def start(self) -> None:
@@ -122,10 +123,22 @@ class Historian:
                source: str | None, seq: str | None, q: int) -> None:
         self._put(("row", "access_log", (ts, card, action, result, reason, source, seq, q)))
 
-    def correct_clock(self, delta_s: float, *, source: str, who: str | None = None,
-                      browser_offset_s: float | None = None, ts: float | None = None) -> None:
-        """시각 미동기(q=0) 줄을 delta만큼 옮기고 q=2로 · clock_events에 기록 (줄 순서대로 처리)."""
-        self._put(("clock", delta_s, source, who, browser_offset_s, ts or time.time()))
+    def shift_unsynced(self, delta_s: float, *, ts: float | None = None) -> None:
+        """시각 점프 순간 — 지금까지 쓴 미동기(q=0) 줄을 delta만큼 옮김 (q는 0 그대로).
+
+        줄(queue) 순서대로 처리하므로 이 호출 전에 넣은 줄(옛 시각)만 옮기고, 뒤에 넣은 줄(새 시각)은 건드리지 않아요.
+        """
+        self._put(("clock", delta_s, "jump", None, None, ts or time.time(), False, False))
+
+    def correct_clock(self, delta_s: float = 0.0, *, source: str, who: str | None = None,
+                      browser_offset_s: float | None = None, ts: float | None = None,
+                      before_start_only: bool = False) -> None:
+        """시각이 맞았음 — 미동기(q=0) 줄을 q=2로 · clock_events에 기록 (줄 순서대로 처리).
+
+        점프는 `shift_unsynced`가 이미 옮겼으므로 보통 delta는 0이에요. `before_start_only`면 이번 실행 전에 쓴 줄만
+        delta만큼 옮겨요 (collector가 켜지기 전에 시각을 맞춘 경우 · 이번 부팅에 점프를 이미 옮겼으면 옮기지 않음).
+        """
+        self._put(("clock", delta_s, source, who, browser_offset_s, ts or time.time(), True, before_start_only))
 
     def retention(self, now: float, raw_days: float, agg_days: float, log_days: float) -> None:
         self._put(("retention", now, raw_days, agg_days, log_days))
@@ -183,6 +196,8 @@ class Historian:
         with conn:
             conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('q0_boot_id', ?)", (self.boot_id,))
         self._tags = {str(r[1]): int(r[0]) for r in conn.execute("SELECT id, tag FROM tags")}
+        for table in ("samples", *LOG_TABLES):
+            self._start_rowid[table] = int(conn.execute(f"SELECT COALESCE(MAX(rowid), 0) FROM {table}").fetchone()[0])
 
     def _tid(self, conn: sqlite3.Connection, tag: str) -> int:
         tid = self._tags.get(tag)
@@ -246,6 +261,7 @@ class Historian:
         return (tid, a[0], a[1], a[2], a[3], a[4] / a[1], a[5], a[6])
 
     def _agg_sweep(self, force: bool = False) -> None:
+        """끝난 분을 agg_1m 줄로 (force면 덜 찬 분도 · 같은 분이 다시 오면 _SQL의 upsert가 합쳐요)."""
         for tid, a in list(self._agg.items()):
             if force or a[0] + 60.0 <= self._latest_ts - 5.0:
                 self._pending.setdefault("agg_1m", []).append(self._agg_row(tid, a))
@@ -253,7 +269,11 @@ class Historian:
 
     _SQL = {
         "samples": "INSERT INTO samples(ts, tag_id, v, s, q) VALUES(?,?,?,?,?)",
-        "agg_1m": "INSERT OR REPLACE INTO agg_1m(tag_id, ts, n, vmin, vmax, vavg, vlast, q) VALUES(?,?,?,?,?,?,?,?)",
+        # 같은 분이 이미 있으면(시각 고침 · 멈출 때 덜 찬 분을 먼저 씀) 덮지 않고 합쳐요 (n 더하기 · 가중 평균)
+        "agg_1m": "INSERT INTO agg_1m(tag_id, ts, n, vmin, vmax, vavg, vlast, q) VALUES(?,?,?,?,?,?,?,?) "
+                  "ON CONFLICT(tag_id, ts) DO UPDATE SET n=n+excluded.n, vmin=min(vmin, excluded.vmin), "
+                  "vmax=max(vmax, excluded.vmax), vavg=(vavg*n+excluded.vavg*excluded.n)/(n+excluded.n), "
+                  "vlast=COALESCE(excluded.vlast, vlast), q=min(q, excluded.q)",
         "events": "INSERT INTO events(ts, ms, src, name, why, data, q) VALUES(?,?,?,?,?,?,?)",
         "commands": "INSERT INTO commands(ts, ts_done, rid, mega_id, op, k, v, who, src, reason, state, ok, why, dup, "
                     "tries, latency_ms, q) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -280,32 +300,64 @@ class Historian:
             log.exception("커밋 실패 (%s줄 버림)", rows)
 
     def _do_clock(self, conn: sqlite3.Connection, delta: float, source: str, who: str | None,
-                  browser_offset: float | None, ts: float) -> None:
+                  browser_offset: float | None, ts: float, confirm: bool, before_start_only: bool) -> None:
+        """미동기(q=0) 줄 옮기기 (`delta`) · 확인(`confirm` → q=2).
+
+        - 점프 (`confirm=False`): q=0 줄 전부를 옮기고 q=0 그대로 · 이번 부팅에 옮겼다고 meta에 적음
+        - 확인 (`confirm=True`): (before_start_only면 이번 실행 전 줄만 옮긴 뒤) q=0 → 2
+        """
         self._agg_sweep(force=True)
         self._commit(conn)
-        lo, hi = conn.execute("SELECT MIN(ts), MAX(ts) FROM samples WHERE q=?", (Q_UNSYNCED,)).fetchone()
-        corrected = 0
+        self._latest_ts = 0.0  # 집계를 끝낼 기준 시각도 새 시각부터 다시 (뒤로 점프하면 옛 값이 너무 큼)
+        if before_start_only and get_meta(conn, "q0_shifted_boot") == self.boot_id:
+            delta = 0.0  # 이번 부팅의 점프는 그 순간 이미 옮겼어요 (두 번 옮기지 않음)
+        moved = 0
         with conn:
-            for table in ("samples", *LOG_TABLES):
-                cur = conn.execute(f"UPDATE {table} SET ts=ts+?, q=2 WHERE q=?", (delta, Q_UNSYNCED))
-                corrected += max(0, cur.rowcount)
-            conn.execute("DELETE FROM agg_1m WHERE q=?", (Q_UNSYNCED,))
-            if lo is not None:
-                start = math.floor((lo + delta) / 60.0) * 60.0
-                end = hi + delta + 60.0
-                conn.execute(
-                    "INSERT OR REPLACE INTO agg_1m(tag_id, ts, n, vmin, vmax, vavg, vlast, q) "
-                    "SELECT tag_id, CAST(ts/60 AS INTEGER)*60.0, COUNT(v), MIN(v), MAX(v), AVG(v), NULL, MIN(q) "
-                    "FROM samples WHERE ts>=? AND ts<? AND v IS NOT NULL GROUP BY tag_id, CAST(ts/60 AS INTEGER)",
-                    (start, end),
-                )
+            if delta:
+                ranges: list[tuple[float, float]] = []
+                for table in ("samples", *LOG_TABLES):
+                    w: str = "q=?"
+                    a: tuple[Any, ...] = (Q_UNSYNCED,)
+                    if before_start_only:
+                        w, a = "q=? AND rowid<=?", (Q_UNSYNCED, self._start_rowid.get(table, 0))
+                    if table == "samples":
+                        lo, hi = conn.execute(f"SELECT MIN(ts), MAX(ts) FROM samples WHERE {w}", a).fetchone()
+                        if lo is not None:
+                            ranges.append((lo, hi))  # 옮기기 전 범위 → 그 분들의 집계도 다시
+                    cur = conn.execute(f"UPDATE {table} SET ts=ts+? WHERE {w}", (delta, *a))
+                    moved += max(0, cur.rowcount)
+                if ranges:
+                    lo, hi = ranges[0]
+                    self._reaggregate(conn, (lo, hi + 60.0), (lo + delta, hi + delta + 60.0))
+                if not confirm:
+                    conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('q0_shifted_boot', ?)", (self.boot_id,))
+            flipped = 0
+            if confirm:
+                for table in ("samples", "agg_1m", *LOG_TABLES):
+                    cur = conn.execute(f"UPDATE {table} SET q=? WHERE q=?", (Q_CORRECTED, Q_UNSYNCED))
+                    if table != "agg_1m":
+                        flipped += max(0, cur.rowcount)
             conn.execute(
                 "INSERT INTO clock_events(ts, delta_s, browser_offset_s, source, who, boot_id, corrected_rows) "
                 "VALUES(?,?,?,?,?,?,?)",
-                (ts, delta, browser_offset, source, who, self.boot_id, corrected),
+                (ts, delta, browser_offset, source, who, self.boot_id, flipped if confirm else moved),
             )
-        self.stats["corrected_rows"] += corrected
-        log.info("시각 고침: %+.3f초 · %s줄 (%s)", delta, corrected, source)
+        self.stats["corrected_rows"] += flipped
+        log.info("시각 %s: %+.3f초 · 옮김 %s줄 · q=2 %s줄 (%s)", "고침" if confirm else "점프 옮김", delta, moved, flipped,
+                 source)
+
+    @staticmethod
+    def _reaggregate(conn: sqlite3.Connection, old: tuple[float, float], new: tuple[float, float]) -> None:
+        """옮긴 줄의 1분 집계 — 옛 범위의 미동기 집계는 지우고, 두 범위를 samples 원본으로 다시 계산."""
+        conn.execute("DELETE FROM agg_1m WHERE q=? AND ts>=? AND ts<?",
+                     (Q_UNSYNCED, math.floor(old[0] / 60.0) * 60.0, old[1]))
+        for lo, hi in (old, new):
+            conn.execute(
+                "INSERT OR REPLACE INTO agg_1m(tag_id, ts, n, vmin, vmax, vavg, vlast, q) "
+                "SELECT tag_id, CAST(ts/60 AS INTEGER)*60.0, COUNT(v), MIN(v), MAX(v), AVG(v), NULL, MIN(q) "
+                "FROM samples WHERE ts>=? AND ts<? AND v IS NOT NULL GROUP BY tag_id, CAST(ts/60 AS INTEGER)",
+                (math.floor(lo / 60.0) * 60.0, hi),
+            )
 
     def _do_retention(self, conn: sqlite3.Connection, now: float, raw_days: float, agg_days: float, log_days: float) -> None:
         raw_cut, agg_cut, log_cut = now - raw_days * 86400, now - agg_days * 86400, now - log_days * 86400
