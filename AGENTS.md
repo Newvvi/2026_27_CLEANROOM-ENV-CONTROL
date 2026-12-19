@@ -34,6 +34,7 @@
 | 팀이 정한 것과 바뀐 흐름 | `docs/decisions/README.md` |
 | 측정 데이터 샘플 | `data/<파트>/` (원본은 구글 드라이브) |
 | 단계별 변경 요약 | `CHANGELOG.md` |
+| integration 코드 검증 (한 번에) | `parts/integration/verify.md` · `cd pi` → `python -m tools.verify` |
 | 사람용 작업 안내 | `CONTRIBUTING.md` · `docs/getting-started.md` |
 
 일정 · 할 일 · 역할은 팀 노션에 있어요(AI는 열 수 없음). 사용자가 노션 작업 ID를 알려 주면 커밋 · PR에 적어요.

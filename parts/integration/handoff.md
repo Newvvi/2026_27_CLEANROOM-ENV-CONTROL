@@ -2,7 +2,7 @@
 
 > 🎯 시험 기간(2026-12-16 ~ 12-18)에 AI가 진행한 integration 작업의 상태와, 나중에 사람 · AI가 이어서 할 순서 · 👤 박지원 · 🌿 `part/integration` · 상태 🔨 진행 중 (2026-12-19 갱신)
 
-> 🤖 AI가 이어서 할 때: [`AGENTS.md`](../../AGENTS.md) → 이 파일 → [`LOG.md`](LOG.md) 맨 위 3개를 읽어요. 커밋은 단위마다 · PR은 열어만 두고 합치지 않아요 (사람이 merge commit으로). PR #4는 12/18에 합쳐짐 · 12/19 작업은 `integration/review-s1-v0` → `part/integration` 초안 PR. 지난 세션의 백그라운드 작업은 이어지지 않아요 → 이 파일과 코드에서 다시 시작해요.
+> 🤖 AI가 이어서 할 때: [`AGENTS.md`](../../AGENTS.md) → 이 파일 → [`LOG.md`](LOG.md) 맨 위 3개를 읽어요. 검증은 [`verify.md`](verify.md) (`cd pi` → `python -m tools.verify`). 커밋은 단위마다 · PR은 열어만 두고 합치지 않아요 (사람이 merge commit으로). PR #4는 12/18에 합쳐짐 · 12/19 작업은 `integration/review-s1-v0` → `part/integration` 초안 PR. 지난 세션의 백그라운드 작업은 이어지지 않아요 → 이 파일과 코드에서 다시 시작해요.
 
 ## 1. 문서 — 끝난 것
 
@@ -27,7 +27,7 @@
 | `pi/collector` | 메가 연결 · 명령 · 기록(SQLite) · 경보 · 내보내기 | ✅ 연기 시험 통과 (2026-12-19 · 가짜 메가 · `--local-bus` · 약 75 s: samples 2266 · events 6 · agg_1m 69행 · traceback 0) · `tools.clock_check` 통과 |
 | `pi/dashboard` | FastAPI 서버 · PIN 로그인 · 실시간 · 시각 맞춤 · `static/` | ✅ 화면 S1 (L1~L4 · 경보 띠 · 팀원별 PIN · 역할 · 명령 확인 · 감사 기록) · API · 로그인 · 명령 확인 (12/19 · 가짜 메가) · ⏳ 실제 브라우저 확인 필요 (jsdom만 · L1 정면 그림 빗금) · 개발: `python -m dashboard.dev` |
 | `pi/deploy` | 파이 설치 · 운영 (systemd · udev `/dev/mega` · MQTT · 시각 도우미 · 핫스팟 · 사전 점검) | 🧭 사전 점검만 이 PC에서 실행 · 파이 설치는 확인 필요 |
-| `pi/vision` | ArUco · 바닥 좌표 · 감지기 · 추적 · 인쇄물 · 영상 입력 | ✅ V0 코드 (`source.py` · `calibrate.py` · `evaluate.py`) · 합성 영상 재현율 0.984 · 위치 오차 중앙값 0.145m (12/19 · PC) · ⏳ 실제 카메라 · 파이 |
+| `pi/vision` | ArUco · 바닥 좌표 · 감지기 · 추적 · 인쇄물 · 영상 입력 | ✅ V0 코드 (`source.py` · `calibrate.py` · `evaluate.py` · `selftest.py`) · 합성 영상 재현율 0.980 · 위치 오차 중앙값 0.061m (12/19 · PC · `python -m vision.selftest`) · ⏳ 실제 카메라 · 파이 |
 | `firmware/main` · `firmware/main/src/integration` | 본 코드 틀 (comm · mode · safety · servos · sh · status_led · 가짜 공기/온습도) | ✅ 호스트 빌드 ↔ 시험 벡터 통과 54 · 실패 0 · 건너뜀 1 (46.4초 · 12/19) · AVR 컴파일 플래시 25,746B (약 10%) · 전역 RAM 2,013B (약 24.6%) (avr-gcc · 가짜 공기/온습도 · 12/19) · 실제 메가 실행은 아직 |
 | `firmware/integration/host-sim` | 펌웨어를 PC에서 돌리는 빌드 (TCP `127.0.0.1:7001`) · `build.py` (g++ → clang++ → zig 순서로 찾음) | ✅ zig c++ (12/18) · g++ (12/19) · ArduinoJson 6.21.6 필요 |
 | `firmware/integration/servo` · `hc-sr04` · `rgb-led` | 부품 시험 스케치 | ✅ AVR 컴파일: 플래시 servo 6,990B · hc-sr04 6,808B · rgb-led 5,452B |
@@ -42,6 +42,7 @@ python -m tools.proto_check --list                          # 시험 목록
 python -m tools.proto_check --port COM5                     # 실제 메가 (T5 · 윈도우)
 python -m tools.proto_check --port socket://127.0.0.1:7001  # 펌웨어 호스트 빌드
 python -m dashboard.dev --set collector.port=socket://127.0.0.1:7000  # 관제 화면 → http://127.0.0.1:8080
+python -m tools.verify                                      # 위 시험을 한 번에 (verify.md)
 ```
 
 - 필요: Python 3.11 이상 · `pyserial` · 서버는 FastAPI · uvicorn (`pi/requirements.txt` · 비전은 `pi/requirements-vision.txt` — 2026-12-18 Windows venv에서 버전 확인, 파이 설치는 확인 필요)
