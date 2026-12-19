@@ -53,9 +53,9 @@ python -m tools.verify                                      # 위 시험을 한 
 | # | 할 일 | 어디 |
 |---|---|---|
 | 1 | ✅ 코드 검토 1회 · 고침 (12/19) → 초안 PR을 사람이 보고 합치기 | `pi/` · `firmware/` |
-| 2 | 관제 화면 S1: ✅ 서버 + 화면 · 운영 파일 (12/19) → 남은 것: 실제 브라우저로 화면 확인 · 파이에 [`pi/deploy`](../../pi/deploy) 설치 · `preflight.py` 통과 | `pi/dashboard` · `pi/deploy` |
-| 3 | 비전 V0: ✅ `source.py` · 보정 · 평가 · 인쇄물 다시 만듦 (12/19) → 남은 것: 인쇄물 구글 드라이브 (아직 안 올림 · 팀 확인 뒤) · 실제 6mm 렌즈 보정 · 설치 시간 측정 | `pi/vision` · [`vision.md`](vision.md) |
-| 4 | 펌웨어: ✅ 컴파일 (12/19 다시) → 남은 것: 실제 메가로 T5 (맨 메가 + 시험 벡터) · 워치독 자체 시험 · `lmax` · 실제 `ram` | `firmware/` · [`test-plan.md`](test-plan.md) |
+| 2 | 관제 화면 S1: ✅ 서버 + 화면 · 운영 파일 (12/19) · ✅ 실제 Edge 확인 · 캡처 (12/20 · [`images/dashboard-s1/`](images/dashboard-s1)) → 남은 것: 파이에 [`pi/deploy`](../../pi/deploy) 설치 · `preflight.py` 통과 · 보류(shelve)는 실제 경보로 | `pi/dashboard` · `pi/deploy` |
+| 3 | 비전 V0: ✅ `source.py` · 보정 · 평가 · 인쇄물 다시 만듦 (12/19) → ⏸ 실제 카메라 일은 보류 (12/20 결정): 인쇄물 구글 드라이브 (팀 확인 뒤) · 실제 6mm 렌즈 보정 · 설치 시간 측정 | `pi/vision` · [`vision.md`](vision.md) |
+| 4 | 펌웨어: ✅ 컴파일 (12/19 다시 · 12/20 노트북 arduino-cli로도 같은 크기) → 남은 것: 실제 메가로 T5 (맨 메가 + 시험 벡터) · 워치독 자체 시험 · `lmax` · 실제 `ram` | `firmware/` · [`test-plan.md`](test-plan.md) |
 | 5 | ✅ 노션 작업 5개 상태 갱신 (12/18) · 나머지는 12/22 회의 뒤 | 노션 |
 
 ## 5. 토 · 일에 정할 것

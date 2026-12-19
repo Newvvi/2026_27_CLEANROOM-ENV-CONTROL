@@ -41,6 +41,20 @@ python -m tools.verify --only dashboard --keep           # 한 단계만 · 로�
 | `vision` | 마커 · 고정 스탠드 모두 재현율 0.980 · 정밀도 1.000 · 위치 오차 중앙값 0.061m · p90 0.095m (합성 · 가짜 감지기) |
 | `avr` | 이 PC엔 arduino-cli가 없어 건너뜀 → 같은 날 avr-gcc 직접 빌드로 플래시 25,746B (약 10%) · 전역 RAM 2,013B (약 24.6%) (가짜 공기/온습도) |
 
+### 2-1. 노트북에서 다시 (2026-12-20 · 윈도우 11 · Python 3.11 · 실제 메가 · 파이 아님)
+
+| 단계 | 결과 |
+|---|---|
+| `clock` | 통과 |
+| `vectors-sim` | 통과 54 · 실패 0 · 건너뜀 1 · 45.4초 |
+| `vectors-fw` | 빌드 OK (zig c++ · ArduinoJson 6.21.6) · 통과 54 · 실패 0 · 건너뜀 1 · 46.0초 |
+| `collector` | 40초 · samples 1,152 · agg_1m 36 · events 5 · traceback 0 |
+| `dashboard` | 클라우드와 같음 (전부 통과) |
+| `vision` | 클라우드와 같은 숫자 (재현율 0.980 · 정밀도 1.000 · 중앙값 0.061m · p90 0.095m) |
+| `avr` | ✅ arduino-cli 1.6.0 · `arduino:avr` 1.8.8 · 플래시 25,746B (10%) · 전역 RAM 2,013B (24%) |
+
+→ 7단계 모두 실패 0. 노트북에선 `vectors-fw`에 C++ 컴파일러(`pip install ziglang`)와 `ARDUINOJSON_DIR`, `vision`에 `requirements-vision.txt`가 필요해요 (없으면 ⏭ 건너뜀).
+
 숫자가 조금 다른 건 괜찮아요 (samples는 시간 · PC에 따라). **실패 0 · 시험 벡터 실패 0**이 기준이에요.
 
 ## 3. 변경별 검토 (2026-12-19 · `integration/review-s1-v0`)
@@ -56,10 +70,10 @@ python -m tools.verify --only dashboard --keep           # 한 단계만 · 로�
 ## 4. 아직 확인 안 된 것 (하드웨어 · 실제 환경)
 
 - [ ] **T5** 실제 메가에 올려 시험 벡터 (`python -m tools.proto_check --port COM5`) · 워치독 자체 시험 · `lmax` · 실제 `ram` → [`test-plan.md`](test-plan.md)
-- [ ] **실제 브라우저**로 관제 화면 (이 PC엔 브라우저가 없어 jsdom으로만 JS 오류 0 확인) — 아래 5장
+- [x] **실제 브라우저**로 관제 화면 — 2026-12-20 노트북 Edge · 아래 5장 · 캡처 [`images/dashboard-s1/`](images/dashboard-s1)
 - [ ] **파이 설치**: [`pi/deploy/README.md`](../../pi/deploy/README.md) 순서대로 → `python3 deploy/preflight.py` 통과 · 재부팅 뒤 서비스 자동 시작 · 핫스팟 접속
 - [ ] **비전 실제**: 6mm 렌즈 보정 · 인쇄 매트 · 사람 · 파이 4 FPS · 설치 시간 (V0 7번째 기준)
-- [ ] arduino-cli로 `avr` 단계 (노트북 · 12/18 방식)
+- [x] arduino-cli로 `avr` 단계 — 2026-12-20 노트북 · 2-1장
 - [ ] 토 · 일에 정할 것 → [`control-architecture.md`](control-architecture.md) 15장
 
 ## 5. 실제 브라우저 확인 (사람 · 5분)
@@ -71,11 +85,15 @@ python -m dashboard.dev --set collector.port=socket://127.0.0.1:7000  # 창 2 �
 ```
 
 - 창 2 전에 시험 PIN 하나: PowerShell `$env:CR_OPERATOR_PIN="1234"` · bash `export CR_OPERATOR_PIN=1234` (시험 뒤 지우기)
-- [ ] L1 정면 그림 — 빗금 · 색이 깨지지 않는지 (PDF 렌더러에서 검은 상자로 보였음)
-- [ ] 경보 띠 · 확인(ack) 버튼 · 보류(shelve)
-- [ ] 로그인 창 · 수동 ↔ 자동 · 비상 정지 · 리셋 확인 창
-- [ ] L2 구역 · L3 추세 그래프 · CSV 내보내기 · L4 진단 (시스템 · 감사 기록)
-- [ ] 휴대폰 폭(약 390px)에서 글자 겹침 없음
+결과 (2026-12-20 · 노트북 Edge · Playwright로 조작 · 가짜 메가 · 시험 PIN은 끝난 뒤 지움) → 캡처 [`images/dashboard-s1/`](images/dashboard-s1)
+
+- [x] L1 정면 그림 — 빗금 · 색 정상 (Edge에서 검은 상자 없음)
+- [x] 경보 띠 · 확인(ack): 리셋 뒤 "복귀 · 미확인 1" → "모두 확인" → 미확인 0 · ① 처음 표시
+- [ ] 보류(shelve): 높음(1) 경보는 버튼이 막혀 있음(설계대로). 가짜 메가로 중간 · 낮음 경보를 만들 수 없어 실제 보류는 아직 → 메가 · 센서 시험 때
+- [x] 로그인 창 · 수동 ↔ 자동 · 정지 요청 확인 창 → 비상 정지 화면 → 리셋 → 자동 (모두 done)
+- [x] L2 구역 · L3 추세 그래프 · CSV 내보내기(200 · `text/csv`) · L4 진단 (시스템 · 감사 기록)
+- [x] 휴대폰 폭(390px) 가로 넘침 0px · 겹침 없음 · 콘솔 오류 0
+- 고친 것 (12/20): 휴대폰 시간선 "이벤트 · 감사" 칸이 한 글자씩 줄바꿈 → 줄바꿈 없음 · 고른 탭이 화면 밖 → 보이게 스크롤 · `favicon` 404 → 빈 아이콘 · 시각 출처 `assumed` 영어 그대로 → "가정 · NTP 모름"
 
 ## 🔗 관련
 
