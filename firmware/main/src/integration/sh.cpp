@@ -8,10 +8,13 @@
 //          → in_open2(안쪽 문 열고 occ 아님 1초 · leave_s) → in_close2 → idle (seq_done)
 //   exit : idle → out_open2(안쪽 문 · wait_s) → out_close2 → out_open1(바깥문 · leave_s) → out_close1 → idle
 //   wait_s 초과 → 문 닫고 seq_timeout → idle · leave_s 초과 → seq_timeout → 문 닫힘 → idle (seq_done 없음)
+//   문 열기 준비가 SH_PREP_MS 초과 → seq_timeout (why door) · 들어갈 때 기다림이면 idle · 나갈 때 기다림이면 다음 닫힘 단계
 // 문 상태는 각도 명령 + 움직임 시간 (결정 26) · 문을 열기 전에는 늘 다른 문이 "닫힘 + 멈춤"이어야 해요.
+// 시간 비교는 ms_passed (부호 있음) — 순서 시작(sh_apply)의 millis()가 update의 now보다 조금 뒤일 수 있어서요.
 #include "sh.h"
 
 static const char SRC[] = "sh";
+static const char WHY_DOOR[] = "door";  // seq_timeout why: 문 열기 준비 시간 초과
 
 enum Phase : uint8_t {
   PH_IDLE, PH_IN_OPEN1, PH_IN_CLOSE1, PH_IN_BLOW, PH_IN_OPEN2, PH_IN_CLOSE2,
@@ -84,6 +87,8 @@ static float dist_med = NAN;  // 최근 5개 중앙값 (유효 3개 미만이면
 static bool us_stable = false;
 static float base_cm = NAN;   // 빈 상태 거리 (idle · 두 문 닫힘 · 안정일 때만 갱신)
 static bool occ = false;
+static bool rebase_on = false;  // idle · 두 문 닫힘에서 occ가 계속되는 중 (기준 거리 다시 잡기 · SH_REBASE_MS)
+static uint32_t rebase_t = 0;
 
 static float us_read_cm() {
   digitalWrite(PIN_US_TRIG, LOW);
@@ -144,8 +149,15 @@ static void goto_phase(Phase p, uint32_t now) {
 }
 
 // 문을 열고 사람이 들어오기를 기다림 (wait_s) — in_open1 · out_open2
-static void open_wait_enter(Door& d, const Door& other, uint32_t now, Phase next) {
+static void open_wait_enter(Door& d, Door& other, uint32_t now, Phase next) {
+  if (step < 2 && ms_passed(now, t0, SH_PREP_MS)) {  // 문을 열지 못함 (다른 문 · 서보 줄) → 닫고 idle
+    door_cmd(d, false);
+    evt_send(SRC, "seq_timeout", WHY_DOOR);
+    goto_phase(PH_IDLE, now);
+    return;
+  }
   if (step == 0) {
+    door_cmd(other, false);  // 수동에서 열어 둔 문이 남아 있을 수 있어요 (자동 대기의 닫기가 돌기 전에 enter · exit가 옴)
     if (door_closed(other) && door_cmd(d, true)) step = 1;  // 다른 문이 닫히고 멈춘 뒤에만 연다
     return;
   }
@@ -160,7 +172,7 @@ static void open_wait_enter(Door& d, const Door& other, uint32_t now, Phase next
     evt_send(SRC, "detected");
     door_cmd(d, false);
     goto_phase(next, now);
-  } else if ((uint32_t)(now - t0) >= ms_of(sp_wait_s)) {
+  } else if (ms_passed(now, t0, ms_of(sp_wait_s))) {
     door_cmd(d, false);
     evt_send(SRC, "seq_timeout");
     goto_phase(PH_IDLE, now);  // 문은 닫히는 중 · 다음 순서는 문이 닫힌 뒤에만 다른 문을 열어요
@@ -168,8 +180,16 @@ static void open_wait_enter(Door& d, const Door& other, uint32_t now, Phase next
 }
 
 // 문을 열고 사람이 나가기를 기다림 (occ 아님 1초 · leave_s) — in_open2 · out_open1
-static void open_wait_leave(Door& d, const Door& other, uint32_t now, Phase next) {
+static void open_wait_leave(Door& d, Door& other, uint32_t now, Phase next) {
+  if (step < 2 && ms_passed(now, t0, SH_PREP_MS)) {  // 문을 열지 못함 → leave_s 초과와 같게 (안에 사람이 있을 수 있음)
+    evt_send(SRC, "seq_timeout", WHY_DOOR);
+    timed_out = true;
+    door_cmd(d, false);
+    goto_phase(next, now);
+    return;
+  }
   if (step == 0) {
+    door_cmd(other, false);
     if (door_closed(other) && door_cmd(d, true)) step = 1;
     return;
   }
@@ -181,12 +201,12 @@ static void open_wait_leave(Door& d, const Door& other, uint32_t now, Phase next
     }
     return;
   }
-  if (occ) clear_t = now;
-  if ((uint32_t)(now - clear_t) >= SH_LEFT_MS) {
+  if (occ || isnan(dist_med) || isnan(base_cm)) clear_t = now;  // 거리를 모르면(null) 나감으로 치지 않음 → 사람 위로 문이 닫히지 않게
+  if (ms_passed(now, clear_t, SH_LEFT_MS)) {
     evt_send(SRC, "left");
     door_cmd(d, false);
     goto_phase(next, now);
-  } else if ((uint32_t)(now - t0) >= ms_of(sp_leave_s)) {
+  } else if (ms_passed(now, t0, ms_of(sp_leave_s))) {
     evt_send(SRC, "seq_timeout");
     timed_out = true;
     door_cmd(d, false);
@@ -219,7 +239,7 @@ static void fsm(uint32_t now) {
       }
       break;
     case PH_IN_BLOW:
-      if ((uint32_t)(now - t0) >= ms_of(sp_blow_s)) {
+      if (ms_passed(now, t0, ms_of(sp_blow_s))) {
         blow_set(false);
         goto_phase(PH_IN_OPEN2, now);
       }
@@ -272,7 +292,8 @@ static uint16_t left_s(uint32_t now) {
       return 0;
   }
   const bool running = (ph == PH_IN_BLOW) || step == 2;
-  const uint32_t el = running ? (uint32_t)(now - t0) : 0;
+  const int32_t el_s = running ? (int32_t)(now - t0) : 0;
+  const uint32_t el = el_s > 0 ? (uint32_t)el_s : 0;  // t0가 now보다 뒤면 0
   if (el >= total) return 0;
   return (uint16_t)((total - el + 999) / 1000);  // 올림 (초)
 }
@@ -302,7 +323,8 @@ void sh_update(uint32_t now) {
   last_now = now;
   sync_after_reset();
   us_update();
-  if (us_stable && ph == PH_IDLE && door_closed(d_out) && door_closed(d_in)) {  // 빈 상태 기준 거리
+  const bool quiet = ph == PH_IDLE && door_closed(d_out) && door_closed(d_in);
+  if (us_stable && quiet) {  // 빈 상태 기준 거리
     if (isnan(base_cm) || dist_med > base_cm) {
       base_cm = dist_med;  // 사람은 거리를 줄이기만 해요 → 더 먼 안정값이 빈 상태
     } else if (base_cm - dist_med < sp_occ_cm) {
@@ -310,6 +332,20 @@ void sh_update(uint32_t now) {
     }
   }
   occ = !isnan(dist_med) && !isnan(base_cm) && (base_cm - dist_med) >= sp_occ_cm;
+  // 기준 거리가 한 번 튄 먼 값(반사 등)에 걸리면 occ가 계속 true → idle · 두 문 닫힘에서 SH_REBASE_MS 넘게 occ면 다시 잡음
+  // (사람이 남아 있었다면 나갈 때 거리가 늘어 위의 규칙으로 바로 돌아와요)
+  if (occ && quiet) {
+    if (!rebase_on) {
+      rebase_on = true;
+      rebase_t = now;
+    } else if (us_stable && ms_passed(now, rebase_t, SH_REBASE_MS)) {
+      base_cm = dist_med;
+      occ = false;
+      rebase_on = false;
+    }
+  } else {
+    rebase_on = false;
+  }
   door_report(d_out);  // 끝난 문 움직임을 먼저 알리고 (door_out_closed → blow_start 순서)
   door_report(d_in);
   if (mode_get() != MODE_ESTOP) fsm(now);
@@ -332,6 +368,7 @@ bool sh_apply(const Cmd& c, Reply& r) {
     case OP_EXIT:
       if (ph != PH_IDLE) return reply_no(r, WHY_BUSY);
       timed_out = false;
+      blow_set(false);  // 수동에서 켜 둔 분사가 남아 있을 수 있어요
       evt_send(SRC, c.op == OP_ENTER ? "enter_start" : "exit_start");
       goto_phase(c.op == OP_ENTER ? PH_IN_OPEN1 : PH_OUT_OPEN2, millis());
       fsm(millis());  // 첫 문 요청을 바로

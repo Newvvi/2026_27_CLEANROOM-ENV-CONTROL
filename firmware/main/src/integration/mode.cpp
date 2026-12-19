@@ -44,7 +44,8 @@ void mode_cmd(const Cmd& c, Reply& r) {
 void mode_touch(uint32_t now) { manual_t0 = now; }
 
 void mode_tick(uint32_t now) {
-  if (cur == MODE_MANUAL && (uint32_t)(now - manual_t0) >= MANUAL_TIMEOUT_MS) mode_set(MODE_AUTO, WHY_TIMEOUT);
+  // manual_t0는 명령을 받을 때의 millis()라서 loop 맨 앞의 now보다 조금 뒤일 수 있어요 → 부호 있는 비교 (ms_passed)
+  if (cur == MODE_MANUAL && ms_passed(now, manual_t0, MANUAL_TIMEOUT_MS)) mode_set(MODE_AUTO, WHY_TIMEOUT);
 }
 
 void mode_link_lost() {

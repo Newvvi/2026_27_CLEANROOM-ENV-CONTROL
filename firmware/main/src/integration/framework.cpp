@@ -85,6 +85,27 @@ extern "C" void fw_wdt_early_off(void) {
   wdt_disable();
 }
 uint8_t fw_reset_flags() { return g_mcusr_saved; }
+
+// 워치독 시험 표시 — MCUSR의 WDRF는 메가 기본 부트로더(stk500v2)가 지울 수 있어서 믿지 않아요.
+// .noinit은 리셋 뒤에도 값이 남고(전원을 새로 켜면 아무 값) · 마법 값과 그 반대 값이 함께 맞을 때만 "시험 멈춤 뒤"로 봐요.
+// 부트로더가 쓰는 SRAM(앞쪽 버퍼 · 맨 끝 스택)과 겹치지 않는지는 메가에서 확인 (확인 필요 · README 워치독 시험)
+static const uint32_t WDT_TEST_MAGIC = 0x57D7E571UL;
+static uint32_t g_wdt_test_mark __attribute__((section(".noinit")));
+static uint32_t g_wdt_test_mark_inv __attribute__((section(".noinit")));
+
+void fw_wdt_test_arm() {
+  g_wdt_test_mark = WDT_TEST_MAGIC;
+  g_wdt_test_mark_inv = ~WDT_TEST_MAGIC;
+}
+
+bool fw_wdt_test_returned() {
+  const bool back = g_wdt_test_mark == WDT_TEST_MAGIC && g_wdt_test_mark_inv == ~WDT_TEST_MAGIC;
+  g_wdt_test_mark = 0;  // 한 번만 (다음 리셋은 새 시험)
+  g_wdt_test_mark_inv = 0;
+  return back;
+}
 #else
 uint8_t fw_reset_flags() { return 0; }
+void fw_wdt_test_arm() {}
+bool fw_wdt_test_returned() { return false; }  // host-sim · 워치독 끔: 리셋이 없어요
 #endif

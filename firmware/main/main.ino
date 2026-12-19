@@ -37,12 +37,19 @@ static const Module MODULES[] = {
 };
 
 static uint32_t next_tick_ms = 0;
+#if USE_WATCHDOG && WDT_SELFTEST
+static bool wdt_test_done = false;  // 이번에 켜진 것이 시험 멈춤 뒤 → 통과 · 다시 멈추지 않음
+#endif
 
 void setup() {
   status_led_begin();  // 보라 = 켜지는 중
   comm_begin();
   fw_begin(MODULES, sizeof(MODULES) / sizeof(MODULES[0]));  // 각 모듈 begin (안전 상태 · 서보 등록 → loop에서 하나씩 안전 각도로)
   comm_send_hello();  // {"t":"hello","fw":"0.1.0","proto":2}
+#if USE_WATCHDOG && WDT_SELFTEST
+  wdt_test_done = fw_wdt_test_returned();  // WDRF 대신 .noinit 표시 (부트로더가 MCUSR을 지울 수 있음)
+  if (wdt_test_done) evt_send("wdt", "selftest_ok");
+#endif
   next_tick_ms = millis() + TICK_MS;
 #if USE_WATCHDOG
   wdt_enable(WDTO_2S);  // 2초 안에 loop가 못 돌면 재시작 → 안전 상태
@@ -70,8 +77,10 @@ void loop() {
 #if USE_WATCHDOG
   wdt_reset();  // ⑥
 #if WDT_SELFTEST
-  if (now > 10000UL && !(fw_reset_flags() & _BV(WDRF))) {
-    while (true) {  // 일부러 멈춤 → 2초 뒤 워치독 리셋 → hello가 다시 오면 통과 (README 워치독 시험)
+  if (!wdt_test_done && now > 10000UL) {
+    evt_send("wdt", "selftest_hang");
+    fw_wdt_test_arm();  // 리셋 뒤 setup이 이 표시를 보면 통과
+    while (true) {  // 일부러 멈춤 → 2초 뒤 워치독 리셋 → hello + evt wdt selftest_ok가 오면 통과 (README 워치독 시험)
     }
   }
 #endif

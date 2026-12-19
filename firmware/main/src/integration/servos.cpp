@@ -86,7 +86,7 @@ bool servo_moving(uint8_t id) {
 
 void servo_step(uint32_t now) {
   if (active != SERVO_NONE) {
-    if ((uint32_t)(now - active_t0) < info[active].settle_ms) return;  // 아직 움직이는 중
+    if (!ms_passed(now, active_t0, info[active].settle_ms)) return;  // 아직 움직이는 중
     release_active();
   }
   if (q_len == 0) return;

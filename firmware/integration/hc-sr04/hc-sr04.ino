@@ -7,7 +7,7 @@
 //   r 10    측정 횟수 1~15Hz (기본 10 · 핑 사이 60ms 이상 권장)
 //   p       멈춤 · 계속
 //   ?       도움말
-// 출력: CSV time_ms,echo_us,dist_cm,median5_cm,ok (# 줄은 설명 · 에코 없음 → ok 0 · 거리 칸 빔)
+// 출력: CSV time_ms,echo_us,dist_cm,median5_cm,ok (# 줄은 설명 · 에코 없음 · 2cm 미만 · 100cm 초과 → ok 0 · 거리 칸 빔 · echo_us는 그대로)
 //   median5_cm = 최근 5번 중 유효 3개 이상일 때 중앙값 (본 코드 sh의 dist_cm과 같은 방법)
 //   pulseIn 시간 제한 10ms (≈171cm) → 센서가 빠져도 loop가 10ms 넘게 멈추지 않음
 //
@@ -21,6 +21,8 @@ static const uint8_t PIN_TRIG = 34;
 static const uint8_t PIN_ECHO = 35;
 static const unsigned long TIMEOUT_US = 10000UL;  // ≤ 10ms
 static const float CM_PER_US = 0.01715f;          // 343m/s ÷ 2 (20°C)
+static const float MIN_CM = 2.0f;                 // 이보다 가까우면 무효 (본 코드 config.h US_MIN_CM과 같게)
+static const float MAX_CM = 100.0f;               // (가정) 이보다 멀면 무효 (본 코드 config.h US_MAX_CM과 같게 · 에어샤워실 높이 30cm)
 
 static uint16_t period_ms = 100;  // 10Hz
 static bool paused = false;
@@ -67,7 +69,7 @@ static void measure() {
   digitalWrite(PIN_TRIG, LOW);
   const unsigned long echo_us = pulseIn(PIN_ECHO, HIGH, TIMEOUT_US);
   const float cm = echo_us ? echo_us * CM_PER_US : NAN;
-  const bool ok = !isnan(cm) && cm >= 2.0f;
+  const bool ok = !isnan(cm) && cm >= MIN_CM && cm <= MAX_CM;  // 본 코드 sh와 같은 범위 → median5_cm도 같은 값
   ring[ring_pos] = ok ? cm : NAN;
   ring_pos = (uint8_t)((ring_pos + 1) % 5);
   if (ring_count < 5) ring_count++;
