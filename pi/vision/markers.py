@@ -465,7 +465,7 @@ def write_guide(out: Path, cfg: VisionConfig, ks: Sequence[float]) -> Path:
 1. 보정판 (렌즈 보정 · 집에서 한 번)
    - {a3}.pdf (A3 권장) 또는 {a4}.pdf
    - 우드락 같은 단단한 판에 평평하게 붙이기 → 칸 한 변 실측
-   - python -m vision.calibrate --images <사진 폴더> --board a3 --square-mm <실측> --out calib/intrinsics.json
+   - python -m vision.calibrate --images <사진 폴더> --board a3 --square-mm <실측> --out vision/local/intrinsics.json
    - 칸 크기가 조금 달라도 렌즈 값(K · 왜곡)에는 영향 없음 (가로 · 세로 비율만 같으면)
 
 2. 바닥 마커 (A4 4장 · 예비 · 매트를 못 깔 때)

@@ -1,0 +1,8 @@
+# 👁 vision — 저장소에 올리지 않는 것 (pi/.gitignore의 local/ 과 함께)
+# 실제 설정 (견본은 config.example.json)
+config.json
+# 렌즈 · 바닥 보정 · 모델 · 기록은 local/ 에 (pi/.gitignore가 이미 무시)
+*.onnx
+# 시험 영상 · 사진에는 사람이 나와요 (vision.md 11장)
+*.avi
+*.mkv
