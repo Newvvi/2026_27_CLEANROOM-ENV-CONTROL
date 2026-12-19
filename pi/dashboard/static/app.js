@@ -8,6 +8,8 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nowS = () => Date.now() / 1000;
+const CLOCK_SRC = { assumed: "가정 · NTP 모름", ntp: "NTP", browser: "이 기기 시각", browser_dry_run: "이 기기 시각 · 시험", unsynced: "못 맞춤" };
+const clockSrc = (x) => CLOCK_SRC[x] || x || "—";
 const STALE_S = 5;          // tel이 이만큼 안 오면 "오래됨" (경보 stale_* 와 같은 5초)
 const HB_STALE_S = 4;       // hb 1초 주기 → 4초 넘게 없으면 끊김으로 보여 줌
 const SVC_STALE_S = 16;     // 서비스 상태는 5초마다 → 16초 넘게 없으면 "응답 없음"
@@ -364,7 +366,7 @@ function sysCard() {
     <dt>메가</dt><dd>${esc(S.link ? LINK[S.link.state] || S.link.state : "모름")}${S.link && S.link.fw ? ` · fw ${esc(S.link.fw)}` : ""}</dd>
     <dt>에어샤워</dt><dd>${esc(PHASE[val("sh.phase").v] || "—")}</dd>
     <dt>미확인 경보</dt><dd>${(c.unack || 0) + (c.rtn_unack || 0)}${c.p1_unack ? ` (높음 ${c.p1_unack})` : ""}</dd>
-    <dt>시각</dt><dd>${cs ? (cs.ok ? `맞음 (${esc(cs.source)})` : "미동기") : "—"}</dd>${svc}</dl></div>`;
+    <dt>시각</dt><dd>${cs ? (cs.ok ? `맞음 (${esc(clockSrc(cs.source))})` : "미동기") : "—"}</dd>${svc}</dl></div>`;
 }
 function renderL1() {
   if (!Z) return;
@@ -876,7 +878,7 @@ function renderL4() {
   ])}</div>`);
   const ls = cs.last_sync;
   cards.push(`<div class="card"><h2>🕒 시각</h2>${kv([
-    ["상태", cs.ok ? `맞음 (${esc(cs.source)})` : `<b>미동기</b> (${esc(cs.source || "—")})`], ["NTP", cs.ntp_synced == null ? "모름" : cs.ntp_synced ? "맞춤" : "아님"],
+    ["상태", cs.ok ? `맞음 (${esc(clockSrc(cs.source))})` : `<b>미동기</b> (${esc(clockSrc(cs.source))})`], ["NTP", cs.ntp_synced == null ? "모름" : cs.ntp_synced ? "맞춤" : "아님"],
     ["파이 시각", esc(cs.pi_time_iso || "—")], ["이 기기와 차이", `${S.skew >= 0 ? "+" : ""}${S.skew.toFixed(2)}초 (파이 − 이 기기)`],
     ["마지막 맞춤", ls ? `${fmtTime(ls.ts, true)} · ${ls.applied ? "적용" : ls.dry_run ? "dry-run" : "안 함"} · ${esc(ls.by)} · 차이 ${ls.offset_s}초` : "—"],
   ])}${can("clock") ? `<p><button id="syncbtn" ${cs.can_sync === false ? "disabled" : ""}>이 기기 시각으로 파이 시각 맞추기</button></p>` : `<p class="note">시각 맞춤은 엔지니어 로그인 뒤 (로그인하면 자동으로 해요)</p>`}${cs.dry_run_only ? `<p class="note">이 서버는 dry-run만 해요 (리눅스가 아니거나 clock.allow_apply=false)</p>` : ""}</div>`);
@@ -922,7 +924,7 @@ async function loadAlarmLogs() {
   const ACT = { activate: "울림", clear: "사라짐", ack: "확인", shelve: "보류", unshelve: "보류 풀림", shelve_end: "보류 끝" };
   $("alarmhist").innerHTML = AL.hist.slice(0, 150).map((r) => `<tr><td class="num">${fmtTime(r.ts, true)}</td><td>${r.priority ? priIcon(r.priority, "acked", false, 16) : ""}</td><td>${esc(ACT[r.action] || r.action)}</td><td>${esc(r.msg || r.alarm)}</td><td class="dim">${esc(r.who || "")} ${esc(r.note || "")}</td></tr>`).join("") || `<tr><td class="muted">없음</td></tr>`;
   const K = { evt: "이벤트", cmd: "명령", alarm: "경보", access: "출입", audit: "감사" };
-  $("timeline").innerHTML = AL.tl.map((e) => `<tr><td class="num">${fmtTime(e.ts)}</td><td>${K[e.kind] || e.kind}</td><td class="mono">${esc(e.src || "")}</td><td>${esc(e.name || "")}</td><td class="dim">${esc(e.text || "")}${e.q === 0 ? " · 시각 미동기" : ""}</td></tr>`).join("") || `<tr><td class="muted">없음</td></tr>`;
+  $("timeline").innerHTML = AL.tl.map((e) => `<tr><td class="num">${fmtTime(e.ts)}</td><td class="nowrap">${K[e.kind] || e.kind}</td><td class="mono">${esc(e.src || "")}</td><td>${esc(e.name || "")}</td><td class="dim">${esc(e.text || "")}${e.q === 0 ? " · 시각 미동기" : ""}</td></tr>`).join("") || `<tr><td class="muted">없음</td></tr>`;
 }
 
 // ───────────────────────── 화면 전환 · 그리기 ─────────────────────────
@@ -933,6 +935,8 @@ function route() {
   if (view === "l2" && h[1]) L2.zone = h[1];
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + view));
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  const onTab = document.querySelector("#tabs a.on");  // 휴대폰: 고른 탭이 화면 밖이면 보이게
+  if (onTab) onTab.scrollIntoView({ block: "nearest", inline: "nearest" });
   if (!Z) return;
   if (view === "l2") { L2.built = null; }
   if (view === "l3") { buildL3(); loadL3(); }
