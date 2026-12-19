@@ -1,0 +1,21 @@
+# 비전 (pi/vision) — 비전 파이에만 설치 · 설정 vision/config.json (견본 vision/config.example.json)
+# MQTT 브로커가 제어부 파이에 있으면 config.json의 publish.host를 그 주소로 (파이에서 확인 필요)
+[Unit]
+Description=Cleanroom vision (person position -> MQTT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=video
+WorkingDirectory=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi
+ExecStart=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi/.venv/bin/python -m vision.pipeline --config vision/config.json
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+# VISION_MQTT_PASSWORD (config.json의 mqtt.password_env) — 비전 파이의 pi/.env에
+EnvironmentFile=-/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi/.env
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+#!/bin/sh
+# cr-settime — 관제 화면(브라우저) 시각으로 파이 시각을 맞추는 좁은 도우미 (dashboard/clock.py가 sudo -n으로 실행)
+# 설치: sudo install -m 0755 -o root -g root cr-settime /usr/local/sbin/cr-settime (README.md)
+# 사용: cr-settime <epoch초[.밀리초]>
+# 끝 코드: 0 맞춤 · 2 인자 잘못 · 3 NTP로 이미 맞춤(바꾸지 않음) · 4 date 실패
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+[ "$#" -eq 1 ] || { echo "usage: cr-settime <epoch>" >&2; exit 2; }
+case "$1" in
+  *[!0-9.]* | "" | .* | *.*.*) echo "숫자가 아님" >&2; exit 2 ;;
+esac
+SEC=${1%%.*}
+# 2026-01-01 ~ 2040-01-01 밖이면 거절 (브라우저 시각이 틀렸을 때 엉뚱한 해로 가지 않게)
+if [ "$SEC" -lt 1767225600 ] || [ "$SEC" -gt 2208988800 ]; then
+  echo "범위 밖: $SEC" >&2; exit 2
+fi
+if [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo no)" = "yes" ]; then
+  echo "NTP로 이미 맞춤" >&2; exit 3
+fi
+date -u -s "@$1" >/dev/null || exit 4
+mkdir -p /run/cleanroom
+touch /run/cleanroom/clock_synced
+chmod 0644 /run/cleanroom/clock_synced
+echo "ok $(date -u +%Y-%m-%dT%H:%M:%SZ)"

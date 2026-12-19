@@ -8,9 +8,10 @@
 |---|---|
 | [`collector/`](collector) | 📥 메가 → USB 시리얼 데이터 수신 · 저장 |
 | [`dashboard/`](dashboard) | 🌐 웹 관제 화면 |
+| [`deploy/`](deploy) | 🚀 파이 설치 · 운영 (systemd · udev · MQTT · 핫스팟 · 사전 점검) |
 | [`access/`](access) | 🪪 RFID RC522 출입 (SPI) |
 | [`camera/`](camera) | 📷 OV5647 관제 카메라 (CSI · 영상만) |
-| [`vision/`](vision) | 👁 외부 HQ 카메라 사람 감지 · 바닥 위치 (비전 Pi · 🧭 계획) |
+| [`vision/`](vision) | 👁 외부 HQ 카메라 사람 감지 · 바닥 위치 (비전 Pi · V0 코드) |
 
 ## ✍️ 규칙
 
