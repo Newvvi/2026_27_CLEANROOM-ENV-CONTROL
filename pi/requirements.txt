@@ -6,3 +6,4 @@ pyserial>=3.5
 paho-mqtt>=2.2.0
 python-dotenv>=1.2.4
 itsdangerous>=2.2.0
+websockets>=17.0  # 관제 화면 실시간 /ws (없으면 2초마다 다시 읽기) · 2026-12-19 17.4로 시험
