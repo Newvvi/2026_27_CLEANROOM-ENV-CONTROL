@@ -8,11 +8,11 @@ local/
 *.sqlite
 cards.json
 
-# 비밀 (.env와 그 복사본) — 견본은 ops/env.example
+# 비밀 (.env와 그 복사본) — 견본은 deploy/env.example
 .env
 .env.*
 *.env
-!ops/env.example
+!deploy/env.example
 
 # 파이 venv · 시험 캐시
 .venv/

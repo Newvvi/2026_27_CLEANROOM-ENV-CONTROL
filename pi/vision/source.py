@@ -50,6 +50,16 @@ class Picamera2Source:
 
         self.name = "picamera2"
         self.cam = Picamera2()
+        try:
+            self._start(size, sensor_size, fps, rotate_180)
+        except BaseException:
+            self.cam.close()  # 설정 · 시작에 실패해도 카메라를 놓아 줌 (다음 실행이 "busy"로 막히지 않게)
+            raise
+        self.index = 0
+        self.t0 = time.monotonic()
+
+    def _start(self, size: tuple[int, int], sensor_size: tuple[int, int] | None, fps: float,
+               rotate_180: bool) -> None:
         kwargs: dict = {"main": {"size": tuple(size), "format": "RGB888"},
                         "controls": {"FrameRate": float(fps)}, "buffer_count": 4}
         try:
@@ -66,8 +76,6 @@ class Picamera2Source:
                 if sensor_size else self.cam.create_video_configuration(**kwargs)
         self.cam.configure(config)
         self.cam.start()
-        self.index = 0
-        self.t0 = time.monotonic()
 
     def read(self) -> Frame | None:
         req = self.cam.capture_request()

@@ -9,8 +9,10 @@ RC카 프로젝트와 똑같이 옮겼어요 (읽기 전용 참고 · 2026-12-16
 - NMS: Preprocess.cpp nms() — 점수 내림차순 (같으면 x · y · w · h 작은 순) · IoU > 0.5면 지움 · 최대 100개
 - 되돌리기: unletterbox() — (x − 여백) ÷ scale → 원본 px · 0 ~ W(H)로 자름
 - 설정값: rc_car_v2/config/config.json "rc_v2_B_320" (conf 0.25 · nms 0.5 · max_det 100 · intra 3 threads · spin 끔)
-- 더한 것 하나 (선택 · 기본 끔): pre_size — 큰 프레임(2028×1520)을 먼저 INTER_AREA로 줄여 RC카 카메라 크기(448×336)와
-  비슷한 그림을 만든 뒤 위 전처리를 그대로 적용 (6배 INTER_LINEAR 축소의 계단 현상 방지 · pipeline은 config 기본값으로 켬)
+- 더한 것 하나: pre_size — 큰 프레임(2028×1520)을 먼저 INTER_AREA로 줄여 RC카 카메라 크기(448×336)와 비슷한 그림을
+  만든 뒤 위 전처리를 그대로 적용 (6배 INTER_LINEAR 축소의 계단 현상 방지). 비율은 지켜요: s = min(pw/w, ph/h) →
+  (round(w·s), round(h·s)) · 남는 부분은 letterbox가 채움. config 기본값 (448, 336)으로 **켜져 있음** · 끄려면
+  detector.pre_size = null 또는 detector CLI의 --no-pre (OrtDetector를 직접 만들 때의 기본값은 끔)
 
 실행 예 (pi/ 폴더에서)
   python -m vision.detector --model models/rc_v2_B_320x240_fp32.onnx photo1.jpg photo2.jpg --out out/
@@ -210,8 +212,12 @@ class OrtDetector:
         """전처리 + 추론 → (boxes [N, 4] 입력 px, scores [N], Letterbox)."""
         t0 = time.perf_counter()
         src = frame_bgr
-        if self.pre_size and frame_bgr.shape[1] > self.pre_size[0] and frame_bgr.shape[0] > self.pre_size[1]:
-            src = cv2.resize(frame_bgr, (int(self.pre_size[0]), int(self.pre_size[1])), interpolation=cv2.INTER_AREA)
+        if self.pre_size:
+            h0, w0 = frame_bgr.shape[:2]
+            s = min(self.pre_size[0] / w0, self.pre_size[1] / h0)  # 비율 유지 (남는 부분은 letterbox가 채움)
+            if s < 1.0:
+                nw, nh = max(1, int(round(w0 * s))), max(1, int(round(h0 * s)))
+                src = cv2.resize(frame_bgr, (nw, nh), interpolation=cv2.INTER_AREA)
         canvas, lb = letterbox(src, self.input_w, self.input_h, self.stretch, self.pad_value)
         x = to_tensor(canvas)
         t1 = time.perf_counter()

@@ -2,7 +2,7 @@
 
 - NTP로 이미 맞춰져 있으면 하지 않아요 (409).
 - 파이(리눅스)에서는 좁게 허락한 도우미만 실행: `sudo -n /usr/local/sbin/cr-settime <epoch초.밀리초>`
-  (pi/ops/cr-settime · pi/ops/sudoers.d/cr-settime). 도우미가 다시 검사하고 `/run/cleanroom/clock_synced`를 만들어요.
+  (`pi/deploy/cr-settime` · `pi/deploy/sudoers.d/cr-settime` · 설치는 pi/deploy/README.md). 도우미가 다시 검사하고 `/run/cleanroom/clock_synced`를 만들어요.
 - 윈도우 등 리눅스가 아니면 실행하지 않고 "이렇게 실행했을 것"만 기록해요 (dry-run). 개발 흐름을 시험할 수 있게
   dry-run이 성공하면 이 실행 동안은 "맞춤"으로 봐요 (`source=browser_dry_run`).
 """

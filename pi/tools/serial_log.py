@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import re
 import sys
@@ -50,6 +51,8 @@ class CsvLogger:
         self.csv = csv_fh
         self.log = log_fh
         self.header_written = False
+        self.raw_mode = False  # 머리줄이 없으면 줄 전체를 `raw` 열 하나에
+        self._raw_writer = csv.writer(csv_fh, lineterminator="\n")
         self.rows = 0
 
     def feed(self, line: str, now: float) -> None:
@@ -67,19 +70,14 @@ class CsvLogger:
                 return
             self.csv.write("pc_time_iso,pc_epoch_s,raw\n")
             self.header_written = True
+            self.raw_mode = True
         stamp = dt.datetime.fromtimestamp(now).astimezone().isoformat(timespec="milliseconds")
-        if "," not in line and not _numberish(line):
-            line = '"' + line.replace('"', '""') + '"'
-        self.csv.write(f"{stamp},{now:.3f},{line}\n")
+        if self.raw_mode:
+            # 줄 전체가 한 칸 — 쉼표 · 따옴표가 있어도 열이 밀리지 않게 CSV 규칙으로 감싸요
+            self._raw_writer.writerow([stamp, f"{now:.3f}", line])
+        else:
+            self.csv.write(f"{stamp},{now:.3f},{line}\n")
         self.rows += 1
-
-
-def _numberish(text: str) -> bool:
-    try:
-        float(text)
-        return True
-    except ValueError:
-        return False
 
 
 def main(argv: list[str] | None = None) -> int:

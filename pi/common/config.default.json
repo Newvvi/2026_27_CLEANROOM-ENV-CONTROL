@@ -1,5 +1,5 @@
 {
-  "note": "기본 설정 — 비밀(PIN · 비밀번호 · 와이파이)은 여기 두지 않고 .env에만 (pi/ops/env.example). 덮어쓰기: pi/local/config.json · CR_CONFIG · --config · --set",
+  "note": "기본 설정 — 비밀(PIN · 비밀번호 · 와이파이)은 여기 두지 않고 .env에만 (pi/deploy/env.example). 덮어쓰기: pi/local/config.json · CR_CONFIG · --config · --set",
   "paths": {
     "data_dir": "local",
     "db": "local/cleanroom.db",
