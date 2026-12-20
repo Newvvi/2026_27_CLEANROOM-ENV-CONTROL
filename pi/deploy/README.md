@@ -60,7 +60,7 @@ python3 deploy/preflight.py
 
 - `.env`에 PIN이 없으면 화면은 **보기만** 돼요 (조작 · 경보 확인 버튼 꺼짐 · 서버 로그에 경고).
 - 팀원마다: `CR_OPERATOR_PINS=jiwon:<PIN>:engineer,gunwoo:<PIN>,namhyun:<PIN>` → 기록(감사 로그)에 누가 했는지 남아요. 역할 `engineer`만 목표값(`sp`)을 바꿔요 (사유 필수).
-- 공유 하나: `CR_OPERATOR_PIN=<PIN>` (역할 engineer · 이름은 `operator#xxxx`).
+- 공유 하나: `CR_OPERATOR_PIN=<PIN>` (역할 operator · 이름은 `operator#xxxx` · 목표값 · 리셋 · 보류는 `CR_OPERATOR_PINS`의 engineer로).
 - PIN을 5번 틀리면 60초 잠김 (`dashboard.login_max_fail` · `login_window_s`).
 
 ## 🧪 파이 없이 (노트북 · 개발)

@@ -29,7 +29,8 @@ from common import timeutil  # noqa: E402
 from common.config import ConfigError, load_config  # noqa: E402
 
 SERVICES = ("mosquitto", "cleanroom-collector", "cleanroom-dashboard")
-PACKAGES = ("fastapi", "uvicorn", "serial", "paho.mqtt", "itsdangerous", "websockets")
+PACKAGES = ("fastapi", "uvicorn", "serial", "paho.mqtt", "itsdangerous")
+OPTIONAL_PACKAGES = ("websockets",)  # 없으면 관제 화면이 2초마다 다시 읽기 (requirements.txt 주석)
 MIN_FREE_GB = 1.0
 
 results: list[tuple[str, str, str]] = []
@@ -97,7 +98,7 @@ def check_clock() -> None:
     elif not timeutil.IS_LINUX:
         report("WARN", "시각", "리눅스가 아님 · 파이에서 다시 확인")
     else:
-        report("WARN", "시각", "미동기 → 운영 노트북으로 관제 화면에 접속하면 맞춰요 (기록은 나중에 고쳐짐)")
+        report("WARN", "시각", "미동기 → 운영 노트북으로 관제 화면에 로그인하면 맞춰요 (기록은 나중에 고쳐짐)")
 
 
 def check_packages() -> None:
@@ -106,6 +107,9 @@ def check_packages() -> None:
         report("FAIL", "파이썬 패키지", "없음: " + ", ".join(missing) + " → pip install -r requirements.txt")
     else:
         report("PASS", "파이썬 패키지", f"{len(PACKAGES)}개 있음 (Python {sys.version.split()[0]})")
+    opt = [p for p in OPTIONAL_PACKAGES if importlib.util.find_spec(p) is None]
+    if opt:
+        report("WARN", "선택 패키지", "없음: " + ", ".join(opt) + " → 실시간 대신 2초마다 다시 읽기")
 
 
 def check_services() -> None:

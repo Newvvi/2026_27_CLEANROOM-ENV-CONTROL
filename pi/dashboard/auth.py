@@ -4,7 +4,7 @@ PIN 두 가지 방법 (둘 다 `pi/.env` · 저장소에 올리지 않음 · 예
 
 - `CR_OPERATOR_PINS=op1:<PIN>:engineer,op2:<PIN>,op3:<PIN>` — 팀원마다 PIN (control-architecture.md 5 · 8장).
   `표시:PIN[:역할]` · 역할은 `operator`(기본) 또는 `engineer` · 기록의 `who`는 `op1`처럼 (이름 대신 표시).
-- `CR_OPERATOR_PIN=<PIN>` — 공유 PIN 하나 (예전 방식). 역할은 `engineer`(모든 조작) · `who`는 `operator#ab12`
+- `CR_OPERATOR_PIN=<PIN>` — 공유 PIN 하나 (예전 방식). 역할은 `operator` (엔지니어 일은 `CR_OPERATOR_PINS`에 `:engineer`) · `who`는 `operator#ab12`
   (세션마다 다른 짧은 표시 · 개인 정보 없음).
 
 둘 다 없으면 로그인이 꺼져요 → 화면은 보기만 (서버 시작 때 경고 · `/api/me`의 `login_hint`).
@@ -73,7 +73,7 @@ def parse_accounts(pins: str | None, pin: str | None) -> tuple[list[Account], li
         if accounts:
             warnings.append("CR_OPERATOR_PINS가 있어서 CR_OPERATOR_PIN(공유)은 쓰지 않아요")
         else:
-            accounts.append(Account(None, pin, "engineer"))
+            accounts.append(Account(None, pin, "operator"))
     for a in accounts:
         if len(a.pin) < 4 or a.pin in _WEAK or len(set(a.pin)) == 1:
             warnings.append(f"PIN이 너무 쉬움 ({a.label or '공유 PIN'}) — 4자리 이상 · 같은 숫자 반복 · 1234 같은 순서 피하기")

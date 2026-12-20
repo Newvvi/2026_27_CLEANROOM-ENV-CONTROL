@@ -59,7 +59,7 @@
 #define DOOR_SETTLE_MS 800         // (가정) 움직임 시간 · mega-framework.md 8장 기본
 
 // ── 초음파 · 감지 (가정 · hc-sr04 시험 뒤 고침) ────────────────
-#define US_TIMEOUT_US 10000UL      // pulseIn 시간 제한 (10ms ≈ 171cm 왕복)
+#define US_TIMEOUT_US 10000UL      // pulseIn 시간 제한 (10ms ≈ 거리 171cm · 소리는 343m/s로 왕복 343cm)
 #define US_CM_PER_US 0.01715f      // 음속 343m/s ÷ 2 (20°C)
 #define US_MIN_CM 2.0f             // 이보다 가까우면 무효 (HC-SR04 최소 거리)
 #define US_MAX_CM 100.0f           // (가정) 이보다 멀면 무효 (에어샤워실 높이 30cm)

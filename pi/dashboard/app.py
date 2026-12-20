@@ -1,4 +1,4 @@
-"""관제 서버 — FastAPI REST + WebSocket. 전체 API는 `pi/dashboard/README.md`.
+"""관제 서버 — FastAPI REST + WebSocket. 전체 API는 이 파일의 `@app` 경로들 (따로 README는 없음).
 
 읽기(GET · /ws)는 로그인 없이 누구나 (관람 화면). 조작은 로그인한 사람만, 역할에 따라 (`PERMS`):
 운영(`operator`) = 경보 확인 · 모드 · 수동 조작 · 정지 요청 · 리셋 · 출입 · 나가기 버튼,
@@ -49,11 +49,11 @@ DAY = re.compile(r"^\d{8}$")
 MAX_TREND_TAGS = 12
 MAX_RAW_SPAN_S = 86400 + 3600
 MAX_WIDE_SPAN_S = 31 * 86400
-OPERATOR_PERMS = frozenset({"ack", "cmd", "access_exit"})
+OPERATOR_PERMS = frozenset({"ack", "cmd", "access_exit", "clock"})  # clock: 운영 노트북 로그인 때 시각 맞춤 (12/16 결정)
 PERMS: dict[str, frozenset[str]] = {
     "viewer": frozenset(),
     "operator": OPERATOR_PERMS,
-    "engineer": OPERATOR_PERMS | {"sp", "shelve", "clock", "access_card"},
+    "engineer": OPERATOR_PERMS | {"sp", "shelve", "reset", "access_card"},
 }
 
 
@@ -75,7 +75,7 @@ class AckBody(BaseModel):
 
 
 class ShelveBody(BaseModel):
-    minutes: float = Field(gt=0, le=1440)
+    minutes: float = Field(gt=0, le=60)
     reason: str = Field(min_length=1, max_length=200)
 
 
@@ -104,7 +104,7 @@ class Ctx:
         self.cmd_wait_s = float(d.get("cmd_wait_s", 4.5))
         self.camera_url: str | None = d.get("camera_url")
         self.camera_port = int(cfg.get("camera.port", 8081))
-        self.max_shelve_min = float(cfg.get("alarms.max_shelve_min", 480))
+        self.max_shelve_min = float(cfg.get("alarms.max_shelve_min", 15))
         self.db_path = cfg.path("paths.db")
         self.channels = ChannelRegistry.load()
         self.started = time.time()
@@ -410,6 +410,8 @@ def create_app(
     def post_command(body: CommandBody, sess: Session = require("cmd")) -> JSONResponse:
         if body.op not in CMD_OPS:
             raise HTTPException(400, {"reason": "unknown_op"})
+        if body.op == "reset" and "reset" not in PERMS.get(sess.role, frozenset()):  # 비상 정지 해제 = 엔지니어 (control-architecture.md 역할표)
+            raise HTTPException(403, {"reason": "role_required", "need": "reset", "role": sess.role})
         if body.op == "sp":  # 목표값 변경 = 엔지니어 · 사유 필수 (control-architecture.md 5 · 8장)
             if "sp" not in PERMS.get(sess.role, frozenset()):
                 raise HTTPException(403, {"reason": "role_required", "need": "sp", "role": sess.role})
