@@ -72,7 +72,7 @@
   "port": 1883,
   "client_id": "vision-pi",
   "keepalive_s": 30,
-  "username": "",
+  "username": "vision",
   "password_env": "VISION_MQTT_PASSWORD",
   "_password_env": "비밀번호는 이 이름의 환경 변수에만 (파일에 적지 않음)",
   "topics": {"persons": "vision/persons", "events": "vision/events", "status": "vision/status"},

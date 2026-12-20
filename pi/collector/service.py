@@ -66,7 +66,8 @@ class Collector:
                               commit_max_rows=int(h.get("commit_max_rows", 500)))
         a = cfg.section("alarms")
         self.alarms = AlarmEngine.from_file(cfg.path("alarms.file"), mono=mono, wall=wall,
-                                            max_shelve_min=float(a.get("max_shelve_min", 480)))
+                                            max_shelve_min=float(a.get("max_shelve_min", 15)),
+                                            allow_shelve_p1=bool(a.get("allow_shelve_p1", False)))
         self.alarm_publish_s = float(a.get("publish_s", 10.0))
         self._clock_status_fn = clock_status_fn or (
             lambda: timeutil.clock_status(assume_ok_non_linux=bool(cfg.get("clock.assume_ok_non_linux", True))))

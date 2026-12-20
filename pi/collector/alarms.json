@@ -19,7 +19,7 @@
     {"id": "mega_ram_low", "type": "lo", "tag": "mega.ram", "limit": 500, "deadband": 100, "priority": 3,
      "group": "sys", "msg": "메가 남은 SRAM 부족 (가정 500B)", "assumed": true},
     {"id": "clock_unsynced", "type": "eq", "tag": "sys.clock_ok", "value": false, "priority": 3, "group": "sys",
-     "msg": "파이 시각 미동기 — 운영 노트북으로 관제 화면에 접속하면 맞춰요"},
+     "msg": "파이 시각 미동기 — 운영 노트북으로 관제 화면에 로그인하면 맞춰요"},
 
     {"id": "stale_air", "type": "stale", "tag": "tel/air", "stale_s": 5, "priority": 2, "group": "air",
      "suppress": [{"tag": "sys.link_online", "op": "eq", "value": false}], "msg": "air 값이 5초 넘게 안 옴"},
@@ -30,8 +30,8 @@
 
     {"id": "dp_low", "type": "lo", "tag": "air.dp_pa", "limit": 5.0, "deadband": 1.0, "on_delay_s": 10,
      "off_delay_s": 5, "priority": 1, "group": "air", "assumed": true,
-     "door_suppress": {"tags": ["sh.door_out", "sh.door_in"], "after_open_s": 20, "after_close_s": 15},
-     "msg": "청정 구역 차압 낮음 (가정 5Pa · 결정 21 임시 목표 +10~15Pa) — 문이 열린 뒤 20초 · 닫힌 뒤 15초는 억제"},
+     "door_suppress": {"tags": ["sh.door_out", "sh.door_in"], "after_close_s": 15},
+     "msg": "청정 구역 차압 낮음 (가정 5Pa · 결정 21 임시 목표 +10~15Pa) — 문이 열려 있는 동안 · 닫힌 뒤 15초는 억제"},
     {"id": "dp_high", "type": "hi", "tag": "air.dp_pa", "limit": 30.0, "deadband": 2.0, "on_delay_s": 10,
      "priority": 3, "group": "air", "assumed": true, "msg": "차압 높음 (가정 30Pa)"},
     {"id": "pm25_high", "type": "hi", "tag": "air.pm25", "limit": 12.0, "deadband": 2.0, "on_delay_s": 30,

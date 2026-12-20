@@ -166,11 +166,13 @@ class AlarmEngine:
         *,
         mono: Callable[[], float] = time.monotonic,
         wall: Callable[[], float] = time.time,
-        max_shelve_min: float = 480,
+        max_shelve_min: float = 15,
+        allow_shelve_p1: bool = False,
     ) -> None:
         self._mono = mono
         self._wall = wall
         self.max_shelve_min = max_shelve_min
+        self.allow_shelve_p1 = allow_shelve_p1
         self.alarms: dict[str, Alarm] = {d.id: Alarm(d) for d in defs}
         self.values: dict[str, Any] = {}
         self.seen_at: dict[str, float] = {}
@@ -250,6 +252,8 @@ class AlarmEngine:
         now = self._mono() if now is None else now
         if minutes <= 0:
             return self._unshelve(a, who, "unshelve", reason) if a.shelved_until is not None else []
+        if (a.d.priority == 1 and not self.allow_shelve_p1) or not reason.strip():
+            return []  # 높음(1)은 보류 불가 · 사유 필수 — MQTT로 바로 와도 같은 규칙 (control-architecture.md 셸빙)
         minutes = min(float(minutes), self.max_shelve_min)
         prev = a.state
         a.shelved_until = now + minutes * 60
@@ -299,7 +303,7 @@ class AlarmEngine:
             if st is None:
                 continue
             is_open, since = st
-            if is_open and now - since < d.door.after_open_s:
+            if is_open:  # 문이 열려 있는 동안은 계속 억제 · 닫힌 뒤 after_close_s 동안 회복 (control-architecture.md)
                 return True
             if not is_open and now - since < d.door.after_close_s:
                 return True

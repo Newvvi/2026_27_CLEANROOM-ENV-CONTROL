@@ -84,7 +84,7 @@ python -m sim                                                         # 창 1 ·
 python -m dashboard.dev --set collector.port=socket://127.0.0.1:7000  # 창 2 → http://127.0.0.1:8080
 ```
 
-- 창 2 전에 시험 PIN 하나: PowerShell `$env:CR_OPERATOR_PIN="1234"` · bash `export CR_OPERATOR_PIN=1234` (시험 뒤 지우기)
+- 창 2 전에 시험 PIN: PowerShell `$env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"` · bash `export CR_OPERATOR_PINS=eng:2580:engineer,op:1470` (리셋 · 목표값은 eng · 시험 뒤 지우기 · 12/20부터 공유 PIN은 운영자 권한)
 결과 (2026-12-20 · 노트북 Edge · Playwright로 조작 · 가짜 메가 · 시험 PIN은 끝난 뒤 지움) → 캡처 [`images/dashboard-s1/`](images/dashboard-s1)
 
 - [x] L1 정면 그림 — 빗금 · 색 정상 (Edge에서 검은 상자 없음)

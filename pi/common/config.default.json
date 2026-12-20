@@ -34,7 +34,7 @@
     "export_hour": 0,
     "export_minute": 5
   },
-  "alarms": {"file": "collector/alarms.json", "max_shelve_min": 480, "publish_s": 10.0},
+  "alarms": {"file": "collector/alarms.json", "max_shelve_min": 15, "allow_shelve_p1": false, "publish_s": 10.0},
   "clock": {
     "assume_ok_non_linux": true,
     "settime_cmd": ["sudo", "-n", "/usr/local/sbin/cr-settime"],

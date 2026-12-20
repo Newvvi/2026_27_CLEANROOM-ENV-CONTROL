@@ -271,7 +271,7 @@ function renderBanners() {
   const col = S.services.collector;
   const colAge = S.svcRx.collector ? nowS() - S.svcRx.collector : Infinity;
   if (!col || col.state === "offline" || colAge > SVC_STALE_S) {
-    out.push(`<div class="banner offline">📥 collector ${col ? (col.state === "offline" ? "꺼짐" : "응답 없음") : "상태 모름"} <span class="muted">— 새 값 · 경보 · 명령이 오지 않아요 (systemctl status cr-collector)</span></div>`);
+    out.push(`<div class="banner offline">📥 collector ${col ? (col.state === "offline" ? "꺼짐" : "응답 없음") : "상태 모름"} <span class="muted">— 새 값 · 경보 · 명령이 오지 않아요 (systemctl status cleanroom-collector)</span></div>`);
   } else if (!linkOk()) {
     const l = S.link || {};
     out.push(`<div class="banner offline">🔌 메가 연결 ${esc(LINK[l.state] || l.state || "모름")} <span class="muted">— ${esc(l.port || "")} ${l.error ? "· " + esc(l.error) : ""} · 값은 마지막 값이에요 (빗금) · 메가는 혼자 자동 운전을 계속해요</span></div>`);
@@ -658,7 +658,7 @@ async function syncClock(auto) {
   await loadClock(); renderHeader();
 }
 function autoClockSync() {
-  // 12/16 결정: 운영 노트북이 로그인하면 브라우저 시각으로 파이 시각을 맞춤 (NTP로 맞춰져 있으면 서버가 거절)
+  // 12/16 결정: 운영 노트북이 로그인하면(운영자 · 엔지니어) 브라우저 시각으로 파이 시각을 맞춤 (NTP로 맞춰져 있으면 서버가 거절)
   const c = S.clockStatus;
   if (can("clock") && c && !c.ok && c.can_sync) syncClock(true);
 }
@@ -881,7 +881,7 @@ function renderL4() {
     ["상태", cs.ok ? `맞음 (${esc(clockSrc(cs.source))})` : `<b>미동기</b> (${esc(clockSrc(cs.source))})`], ["NTP", cs.ntp_synced == null ? "모름" : cs.ntp_synced ? "맞춤" : "아님"],
     ["파이 시각", esc(cs.pi_time_iso || "—")], ["이 기기와 차이", `${S.skew >= 0 ? "+" : ""}${S.skew.toFixed(2)}초 (파이 − 이 기기)`],
     ["마지막 맞춤", ls ? `${fmtTime(ls.ts, true)} · ${ls.applied ? "적용" : ls.dry_run ? "dry-run" : "안 함"} · ${esc(ls.by)} · 차이 ${ls.offset_s}초` : "—"],
-  ])}${can("clock") ? `<p><button id="syncbtn" ${cs.can_sync === false ? "disabled" : ""}>이 기기 시각으로 파이 시각 맞추기</button></p>` : `<p class="note">시각 맞춤은 엔지니어 로그인 뒤 (로그인하면 자동으로 해요)</p>`}${cs.dry_run_only ? `<p class="note">이 서버는 dry-run만 해요 (리눅스가 아니거나 clock.allow_apply=false)</p>` : ""}</div>`);
+  ])}${can("clock") ? `<p><button id="syncbtn" ${cs.can_sync === false ? "disabled" : ""}>이 기기 시각으로 파이 시각 맞추기</button></p>` : `<p class="note">시각 맞춤은 운영자 · 엔지니어 로그인 뒤 (로그인하면 자동으로 해요)</p>`}${cs.dry_run_only ? `<p class="note">이 서버는 dry-run만 해요 (리눅스가 아니거나 clock.allow_apply=false)</p>` : ""}</div>`);
   const au = diag.auth || {};
   cards.push(`<div class="card"><h2>🔑 로그인 설정</h2>${kv([
     ["로그인", au.login_enabled ? "켜짐" : "<b>꺼짐 (보기만)</b>"], ["PIN 출처", esc(au.source || "없음")], ["계정 수", esc(au.accounts ?? "—")],
@@ -987,6 +987,9 @@ function onMessage(msg) {
     case "clock": S.clock = p; loadClock(); break;
     case "status": S.services[p.service] = p; S.svcRx[p.service] = t; break;
     case "hello": S.hello = p; S.events.push({ kind: msg.type, ...p }); break;
+    case "vision_persons": S.vision.persons = p; break;  // 초당 여러 번 → 이벤트 목록에 넣지 않음 (비상 정지 원인이 밀려나지 않게)
+    case "vision_status":
+      S.vision.status = p; S.services.vision = { service: "vision", state: p.ok === false ? "error" : "online" }; S.svcRx.vision = t; break;
     case "pong": return;
     default:
       S.events.push({ kind: msg.type, ...p });

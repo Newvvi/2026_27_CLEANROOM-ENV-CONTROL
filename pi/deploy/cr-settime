@@ -11,8 +11,8 @@ case "$1" in
   *[!0-9.]* | "" | .* | *.*.*) echo "숫자가 아님" >&2; exit 2 ;;
 esac
 SEC=${1%%.*}
-# 2026-01-01 ~ 2040-01-01 밖이면 거절 (브라우저 시각이 틀렸을 때 엉뚱한 해로 가지 않게)
-if [ "$SEC" -lt 1767225600 ] || [ "$SEC" -gt 2208988800 ]; then
+# 2026-01-01 ~ 2100-01-01 밖이면 거절 (common/timeutil.py MAX_VALID_EPOCH과 같음) (브라우저 시각이 틀렸을 때 엉뚱한 해로 가지 않게)
+if [ "$SEC" -lt 1767225600 ] || [ "$SEC" -gt 4102444800 ]; then
   echo "범위 밖: $SEC" >&2; exit 2
 fi
 if [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null || echo no)" = "yes" ]; then

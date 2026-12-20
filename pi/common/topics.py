@@ -1,6 +1,6 @@
 """버스 토픽 — 한 곳에서만 정해요 (UNS 방식 `cr/…` · 비전은 vision.md의 `vision/*` 그대로).
 
-모든 페이로드는 JSON 객체이고 `ts`(파이 벽시계 epoch 초)를 가져요. 모양은 common/README.md.
+모든 페이로드는 JSON 객체이고 `ts`(파이 벽시계 epoch 초)를 가져요. 모양은 보내는 쪽 코드(`collector/service.py` · `vision/publish.py`)와 `parts/integration/interface.md`.
 """
 
 from __future__ import annotations

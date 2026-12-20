@@ -297,7 +297,6 @@ class MegaModel:
         if not overflow and not content.strip():
             return  # 빈 줄은 무시
         self.stats["rx_lines"] += 1
-        self._rx_activity(now)
         if overflow:
             self.stats["bad_lines"] += 1
             self._evt(now, "comm", "bad_line", "too_long")
@@ -305,6 +304,8 @@ class MegaModel:
         parsed = parse_pi_line(content)
         if parsed is None:
             return
+        if not (isinstance(parsed, BadLine) and parsed.why != "missing"):
+            self._rx_activity(now)  # 펌웨어 comm.cpp와 같게: JSON으로 읽힌 줄만 "파이가 살아 있음"
         if isinstance(parsed, BadLine):
             self.stats["bad_lines"] += 1
             self._evt(now, "comm", "bad_line", parsed.why)
@@ -315,6 +316,8 @@ class MegaModel:
         prev = self.ring.get(parsed.id)
         if prev is not None:
             self.stats["dups"] += 1
+            if parsed.op == "estop":
+                self._enter_estop(now, "cmd")  # 펌웨어와 같게: 같은 id라도 비상 정지는 다시 실행 (interface.md 4장)
             self._emit({**prev, "dup": True})
             return
         ok, why = self._execute(parsed, now)
@@ -349,15 +352,18 @@ class MegaModel:
             return True, None
         if self.mode == "estop":
             return False, "estop"
-        if self.mode == "manual":
-            self.last_manual = now  # 수동에서 받은 명령은 모두 시간 제한을 다시 시작
+        was_manual = self.mode == "manual"
         if c.op == "mode":
-            return self._cmd_mode(c, now)
-        if c.op == "sp":
-            return self._cmd_sp(c)
-        if c.op == "set":
-            return self._cmd_set(c, now)
-        return self._cmd_seq(c, now)  # enter · exit
+            res = self._cmd_mode(c, now)
+        elif c.op == "sp":
+            res = self._cmd_sp(c)
+        elif c.op == "set":
+            res = self._cmd_set(c, now)
+        else:
+            return self._cmd_seq(c, now)  # enter · exit
+        if was_manual and self.mode == "manual" and res[0]:
+            self.last_manual = now  # 펌웨어와 같게: 성공한 mode · sp · set만 수동 시간 제한을 다시 시작
+        return res
 
     def _cmd_mode(self, c: Command, now: float) -> tuple[bool, str | None]:
         if c.v not in ("auto", "manual"):
@@ -545,14 +551,16 @@ class MegaModel:
             self._occ_clear_since = None
             if not self.occ:
                 self.occ = True
-                self._evt(now, "sh", "detected")
+                if self.phase in ("in_open1", "out_open2"):  # 펌웨어와 같게: 들어오기 기다릴 때만 알림
+                    self._evt(now, "sh", "detected")
         elif self.occ:
             if self._occ_clear_since is None:
                 self._occ_clear_since = now
             elif now - self._occ_clear_since >= OCC_CLEAR_MS:
                 self.occ = False
                 self._occ_clear_since = None
-                self._evt(now, "sh", "left")
+                if self.phase in ("in_open2", "out_open1"):  # 펌웨어와 같게: 나가기 기다릴 때만 알림
+                    self._evt(now, "sh", "left")
 
     def _seq_step(self, now: float) -> None:
         s = self.seq
@@ -583,7 +591,8 @@ class MegaModel:
             if self.occ:
                 go("in_close1", "door_out")
             elif expired():
-                go("in_close1", "door_out", timed_out=True)
+                self._door(now, "door_out", "closed")  # 펌웨어 sh.cpp와 같게: 문 닫기 → 바로 seq_timeout → idle
+                self._end_seq(now, "seq_timeout")
         elif p == "in_close1" and closed(d_out):
             if s["timed_out"]:
                 self._end_seq(now, "seq_timeout")
@@ -599,15 +608,17 @@ class MegaModel:
             if not self.occ:
                 go("in_close2", "door_in")
             elif expired():
+                self._evt(now, "sh", "seq_timeout")  # 펌웨어와 같게: 먼저 seq_timeout → 문 닫힘 단계 (seq_done 없음)
                 go("in_close2", "door_in", timed_out=True)
         elif p == "in_close2" and closed(d_in):
-            self._end_seq(now, "seq_timeout" if s["timed_out"] else "seq_done")
+            self._end_seq(now, None if s["timed_out"] else "seq_done")
         elif p == "out_open2" and d_in.state == "open":
             start_timer(self.sp["sh.wait_s"])
             if self.occ:
                 go("out_close2", "door_in")
             elif expired():
-                go("out_close2", "door_in", timed_out=True)
+                self._door(now, "door_in", "closed")  # 펌웨어 sh.cpp와 같게: 문 닫기 → 바로 seq_timeout → idle
+                self._end_seq(now, "seq_timeout")
         elif p == "out_close2" and closed(d_in):
             if s["timed_out"]:
                 self._end_seq(now, "seq_timeout")
@@ -618,14 +629,16 @@ class MegaModel:
             if not self.occ:
                 go("out_close1", "door_out")
             elif expired():
+                self._evt(now, "sh", "seq_timeout")  # 펌웨어와 같게: 먼저 seq_timeout → 문 닫힘 단계 (seq_done 없음)
                 go("out_close1", "door_out", timed_out=True)
         elif p == "out_close1" and closed(d_out):
-            self._end_seq(now, "seq_timeout" if s["timed_out"] else "seq_done")
+            self._end_seq(now, None if s["timed_out"] else "seq_done")
 
-    def _end_seq(self, now: float, name: str) -> None:
+    def _end_seq(self, now: float, name: str | None) -> None:
         self.seq = None
         self.phase = "idle"
-        self._evt(now, "sh", name)
+        if name:
+            self._evt(now, "sh", name)
 
     def _watchdogs(self, now: float) -> None:
         if self.link_ok and now - self.last_rx >= self.cfg.link_timeout_s * 1000:

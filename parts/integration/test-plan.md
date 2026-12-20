@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart LR
-  T5["T5 · 메가만 USB<br/>시험 벡터 48개"] --> T3["T3 · RGB LED"]
+  T5["T5 · 메가만 USB<br/>시험 벡터 52개"] --> T3["T3 · RGB LED"]
   T3 --> T2["T2 · 초음파"]
   T2 --> T1["T1 · 서보 7개"]
   T1 --> T9["T9 · 워치독 리셋"]

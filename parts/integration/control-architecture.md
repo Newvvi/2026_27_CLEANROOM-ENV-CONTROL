@@ -21,7 +21,7 @@
 | OT 보안 (IEC 62443 구역 · 통로) | 오프라인 핫스팟 · PIN | 구역도 · 자격 증명 점검표 (10장) |
 | 디지털 트윈 · KPI 대시보드 | 3D 설계 도구 (three.js) | 2D 평면도 먼저 · KPI 표 · 다시 보기 (11장) |
 | 예지 보전 · FDC (필터 막힘 추세) | 확장 D (선택) | 차압 ÷ 팬 출력 추세 · EWMA (12장) |
-| 시운전 (FAT · SAT · IQ/OQ/PQ · 추적성) | ✅ 가짜 메가 · 시험 벡터 48개 · 시험 계획 | 요구사항 ID · 같은 시험 ID로 FAT → SAT · 사전 점검표 (13장) |
+| 시운전 (FAT · SAT · IQ/OQ/PQ · 추적성) | ✅ 가짜 메가 · 시험 벡터 52개 · 시험 계획 | 요구사항 ID · 같은 시험 ID로 FAT → SAT · 사전 점검표 (13장) |
 
 ```mermaid
 flowchart TB
@@ -271,7 +271,7 @@ stateDiagram-v2
 
 ```mermaid
 flowchart LR
-  Z3["Z3 · 노트북 · 휴대폰"] -->|"C2 · 파이 핫스팟 Wi-Fi · WPA2 · 웹만"| Z2["Z2 · 파이 서비스<br/>서버 · collector · DB · MQTT (파이 안에서만)"]
+  Z3["Z3 · 노트북 · 휴대폰"] -->|"C2 · 파이 핫스팟 Wi-Fi · WPA2 · 웹만"| Z2["Z2 · 파이 서비스<br/>서버 · collector · DB · MQTT (파이 안 + 핫스팟은 비밀번호로 · 비전 파이용)"]
   Z2 -->|"C1 · USB 시리얼 · 명령 목록 · 범위 검사"| Z1["Z1 · 메가 · 센서 · 구동부"]
   NET["🌐 인터넷"] -.-x|"없음"| Z2
 ```
@@ -279,7 +279,7 @@ flowchart LR
 | 점검 💡 | 내용 |
 |---|---|
 | 기본 비밀번호 없음 | 파이 사용자 · 핫스팟 · 운영자 PIN 모두 고유 값 · 저장소에 올리지 않음 (`.env`) · 전시 뒤 바꿈 ([CISA](https://www.cisa.gov/sites/default/files/2023-12/SbD-Alert-How-Software-Manufacturers-Can-Protect-Customers-by-Eliminating-Default-Passwords-508c_0.pdf)) |
-| 열린 문은 웹 하나 | MQTT는 파이 안에서만 · SSH는 전시 중 끄거나 키만 |
+| 열린 문은 웹 + MQTT | MQTT는 파이 안 + 핫스팟 주소(10.42.0.1:1883 · 비밀번호 · 비전 파이용) · SSH는 전시 중 끄거나 키만 |
 | 앱 통제 | 로그인 · 역할 · 세션 시간 제한 · 실패 기록 · 조작 속도 제한 |
 | 메가도 스스로 검사 | 파이가 잘못돼도 명령 목록 · 범위 · 모드를 메가가 다시 확인 (✅ v0.2) |
 | 전시 전 | 휴대폰에서 로그인 없이 조작 시도 → 거부 확인 |
