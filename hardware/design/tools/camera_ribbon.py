@@ -2,8 +2,8 @@
 """카메라 리본 근거 — 결정 34 💡의 (A) 파이 옮기기 · (B) 긴 리본 · (C) 카메라 옮기기를 숫자로 비교해요.
 
 목적: 우드락 실측 전에 세 안의 리본 길이 · 보이는 범위를 미리 계산 → parts/integration/camera-ribbon.md
-기준 (설계 v3.5 · 3D 좌표 계산값 · 모두 가정)
-  - 지금 경로 = 3D 25번 구간 5개 (gen_design_v3.5.js) 그대로
+기준 (설계 v3.6 · 3D 좌표 계산값 · 모두 가정 · 치수는 setup()이 설계 JSON의 구역에서 읽음)
+  - 지금 경로 = 3D 25번 구간 5개 (gen_design_v3.x.js) 그대로
   - 리본은 15핀 1mm 피치 FFC · 폭 약 1.6cm (추정)
     · 리본 면 안에서 90° 꺾기 = 45° 접기 1번 = 폭만큼 (1.6cm) 더 듦 (추정)
     · 리본 면 밖으로 굽히기 = 1번에 0.5cm (추정 · 굽힘 반지름 여유)
@@ -32,12 +32,39 @@ SLACK_R = 0.10         # 리본 여유
 HFOV, VFOV = 53.5, 41.4  # OV5647 표준 렌즈 (추정 · 모듈 렌즈 확인 필요)
 PI_W, PI_H = 8.5, 5.6
 CSI_U, CSI_V = 4.65, 1.1   # 기판 모서리(USB-C · HDMI 쪽)에서 CSI 단자 가운데 (추정)
-PI_Z_CONN = -15.2          # 뒷벽(-13)에 받침 1cm로 붙였을 때 단자 입구 z (추정)
-PI_Z_BACK = -15.6          # 기판 + 부품 뒤 끝 (추정)
-ZB, ZIN = -14.2, -12.7
-Q_B: Vec = (49.0, -0.5, -15.5)   # (B) 제어부 바닥에 눕힌 파이의 CSI 단자 (가정)
-Q_C: Vec = (46.5, 5.0, -12.5)    # (C) 제어부 왼쪽 앞 모서리에 세운 파이의 CSI 단자 (가정 · 가장 가까운 경우)
-MODULE_TOP = 35.3                # 하단 모듈 위 (버클 · 패킹 36 아래)
+# 아래 값은 설계 v3.6 기본값 · main()이 setup(objs)로 설계 JSON에서 다시 계산해요 (v3.5 → 같은 숫자)
+ZH = 10.0                  # 상자 안 깊이의 반 (뒷벽 z = -ZH)
+WB, WT = 24.0, 38.0        # B · D 칸막이 x · D 오른벽 x
+YB0, YB1 = 6.0, 26.0       # B 바닥 y · 하단 모듈 위 y
+DOOR_TOP = 20.0            # 3D 15 · 17 문 열림구 위 끝 y
+DOOR_Z = 5.0               # 문 열림구 z 반폭
+DOOR_Z0 = -4.97            # 바깥문 문짝 뒤 끝 z (경첩 쪽)
+PI_Z_CONN = -12.2          # 뒷벽(-ZH)에 받침 1cm로 붙였을 때 단자 입구 z (추정)
+PI_Z_BACK = -12.6          # 기판 + 부품 뒤 끝 (추정)
+ZB, ZIN = -11.2, -9.7
+XR = 39.2                  # 오른벽 밖 경로 x (harness.py R2와 같음)
+Q_B: Vec = (47.0, -0.5, -12.5)   # (B) 제어부 바닥에 눕힌 파이의 CSI 단자 (가정 · 23 왼쪽 뒤 +3 · +1.5 · 앞 −3.5)
+Q_C: Vec = (44.5, 5.0, -9.5)     # (C) 제어부 왼쪽 앞 모서리에 세운 파이의 CSI 단자 (가정 · 가장 가까운 경우)
+MODULE_TOP = 25.3                # 하단 모듈 위 (버클 · 패킹 아래 0.7)
+
+
+def setup(objs: list[dict]) -> None:
+    """설계 JSON의 구역 · 23 · 문에서 위 치수를 다시 읽어요."""
+    global ZH, WB, WT, YB0, YB1, DOOR_TOP, DOOR_Z, DOOR_Z0, PI_Z_CONN, PI_Z_BACK, ZB, ZIN, XR, Q_B, Q_C, MODULE_TOP
+    (_, YB0, bz0), (WB, YB1, _) = m.aabb(m.zone(objs, "B 청정 구역"))
+    (_, _, _), (WT, _, _) = m.aabb(m.zone(objs, "D 에어샤워실"))
+    ZH = -bz0
+    door = next(o for o in objs if m.part_id(o) == "17" and o["name"] == "문")
+    (_, _, dz0), (_, DOOR_TOP, _) = m.aabb(door)
+    DOOR_Z = round(-dz0)
+    DOOR_Z0 = dz0
+    PI_Z_CONN, PI_Z_BACK = -ZH - 2.2, -ZH - 2.6
+    ZB, ZIN = -ZH - 1.2, -ZH + 0.3
+    XR = WT + 1.2
+    (cx0, cy0, _), (_, cy1, cz1) = m.aabb(m.one(objs, "23"))
+    Q_B = (cx0 + 3.0, cy0 + 1.5, cz1 - 3.5)
+    Q_C = (cx0 + 0.5, cy1 - 1.0, cz1 - 0.5)
+    MODULE_TOP = YB1 - 0.7
 
 
 def need_len(raw: float, folds: int, bends: int, slack: float = SLACK_R) -> float:
@@ -87,9 +114,13 @@ def keepouts(objs: list[dict]) -> list[tuple[str, float, float, float, float]]:
     out.append(("SDP810 (+1cm)", lo[0] - 1, hi[0] + 1, lo[1] - 1, hi[1] + 1))
     lo, hi = m.aabb(m.one(objs, "24"))
     out.append(("관통부 24 (+1cm · 다른 선 15가닥도 지나감)", lo[0] - 1, hi[0] + 1, lo[1] - 1, hi[1] + 1))
-    out.append(("24로 오는 다른 선 띠 (harness.md · y 27)", hi[0], 47.0, 26.0, 28.0))
-    out.append(("💡 P-D 관통부 (harness.md 가정)", 35.5, 38.5, 25.5, 28.5))
-    out.append(("💡 P-C 관통부 (harness.md 가정)", 11.5, 14.5, 1.5, 4.5))
+    import harness as h   # 같은 관통부 · 선 띠 가정을 쓰려고
+    h.setup(objs)
+    yp = h.G["yp"]
+    out.append((f"24로 오는 다른 선 띠 (harness.md · y {m.f1(yp)})", hi[0], h.T0[0], yp - 1.0, yp + 1.0))
+    for k in ("P-D", "P-C"):
+        _, px, py, _ = h.PASS[k]
+        out.append((f"💡 {k} 관통부 (harness.md 가정)", px - 1.5, px + 1.5, py - 1.5, py + 1.5))
     for o in m.by_part(objs, "0"):
         if o["name"].startswith("버클 뒤"):
             lo, hi = m.aabb(o)
@@ -107,12 +138,12 @@ def option_a(objs: list[dict]) -> tuple[list[Placement], list[tuple[str, str]]]:
     kos = keepouts(objs)
     found: list[Placement] = []
     for rot in (0, 90, 180, 270):
-        for ix in range(0, 81):
+        for ix in range(0, int(WT * 2) + 1):
             for iy in range(0, 72):
                 x0, y0 = ix * 0.5, iy * 0.5
                 w, h, cx, cy = csi_point(rot, x0, y0)
                 rect = (x0, x0 + w, y0, y0 + h)
-                if rect[1] > 40 or rect[3] > MODULE_TOP:
+                if rect[1] > WT or rect[3] > MODULE_TOP:
                     continue
                 if any(overlaps(rect, k[1:]) for k in kos):
                     continue
@@ -133,11 +164,12 @@ def option_a(objs: list[dict]) -> tuple[list[Placement], list[tuple[str, str]]]:
     found.sort(key=lambda p: p.need)
     # 손으로 고른 자리: 24 바로 위 · 24 왼쪽 · 24 오른쪽(SDP810 쪽) — 왜 안 되는지도 보여 줌
     named: list[tuple[str, str]] = []
+    mid24 = (lo24[0] + hi24[0]) / 2
     checks = [
-        ("24 바로 위 (가로 · HDMI 변 아래)", 0, 13.0 - CSI_U, hi24[1] + 1.0),
-        ("24 왼쪽 (세로 · HDMI 변 오른쪽)", 90, lo24[0] - 1.0 - PI_H, 22.0),
-        ("24 오른쪽 (가로)", 0, hi24[0] + 1.0, 24.0),
-        ("24 아래 (가로)", 0, 13.0 - CSI_U, lo24[1] - 1.0 - PI_H),
+        ("24 바로 위 (가로 · HDMI 변 아래)", 0, mid24 - CSI_U, hi24[1] + 1.0),
+        ("24 왼쪽 (세로 · HDMI 변 오른쪽)", 90, lo24[0] - 1.0 - PI_H, lo24[1] - 3.5),
+        ("24 오른쪽 (가로)", 0, hi24[0] + 1.0, lo24[1] - 1.5),
+        ("24 아래 (가로)", 0, mid24 - CSI_U, lo24[1] - 1.0 - PI_H),
     ]
     for label, rot, x0, y0 in checks:
         w, h, cx, cy = csi_point(rot, x0, y0)
@@ -161,13 +193,13 @@ Box = tuple[Vec, Vec]
 
 GPIO_U, GPIO_V = 3.25, 0.35  # 40핀 헤더 가운데: USB-C 쪽 끝에서 3.25cm · HDMI 반대 변에서 0.35cm (추정)
 USBC_U = 1.12                # USB-C 단자 가운데: USB-C 쪽 끝에서 1.12cm · HDMI 변 (추정)
-DOOR_TOP = 22.0              # 3D 17 바깥문 열림구 위 끝 y (설계 v3.5)
 
 
 def a_other_cables(objs: list[dict], p: Placement) -> list[list[str]]:
     """(A) 자리에서 파이에 붙는 다른 선 길이 — harness.py 경로 규칙 (벽 따라 · 문 피함 · 여유 20%) 그대로."""
     import harness as h   # 같은 경로 규칙을 쓰려고 (순환 import 피함)
     assert p.rot == 0, "가로 · HDMI 변 아래 자리만 계산"
+    h.setup(objs)
     runs = {r.key: r for r in h.build_runs(objs)}
     spi, rf = runs["Pi SPI"], runs["Pi SPI"].pts[-1]
     g: Vec = (p.x0 + GPIO_U, p.y0 + p.h - GPIO_V, ZB)
@@ -184,7 +216,7 @@ def a_other_cables(objs: list[dict], p: Placement) -> list[list[str]]:
     ceil = lambda v: m.f1(m.ceil_to(v * (1 + h.SLACK), h.STEP_CM))  # noqa: E731
     return [
         ["카메라 리본 (CSI)", f"30cm 세트로 안 닿음 (지금 경로 {m.f1(m.polyline(current_path(objs)[0]))}cm)",
-         f"**{m.f1(p.need)}** ✓ (30cm 세트)", "위 표 맨 윗줄 (여유 10%)"],
+         f"**{m.f1(p.need)}** ✓ (30cm 세트)", "이 가로 자리 기준 (여유 10%)"],
         ["RFID RC522 SPI (7가닥)", f"{m.f1(spi.need)}", f"**{m.f1(spi_need)}** ({how}로)",
          f"40핀 헤더 {m.fv(g)} → 뒷벽 밖 → 오른벽 밖 · 경로 {m.f1(raw)}cm × 1.2"],
         ["파이 USB → 메가 USB", "제어부 안 (짧음)", f"**{ceil(usb_raw)}**", "USB-A 변 → 뒷벽 밖 → 제어부 + 안 10cm (메가는 23에 그대로)"],
@@ -227,15 +259,15 @@ def seg_hits_box(p: Vec, q: Vec, b: Box) -> bool:
 
 
 def blocked_by_partition(p: Vec, q: Vec, door_open: bool) -> bool:
-    xw = 26.0
+    xw = WB
     if (p[0] - xw) * (q[0] - xw) >= 0:
         return False
     t = (xw - p[0]) / (q[0] - p[0])
     y = p[1] + t * (q[1] - p[1])
     z = p[2] + t * (q[2] - p[2])
-    if not (0 <= y <= 36 and -13 <= z <= 13):
+    if not (0 <= y <= YB1 and -ZH <= z <= ZH):
         return False
-    in_door = -5 <= z <= 5 and 6 <= y <= 22
+    in_door = -DOOR_Z <= z <= DOOR_Z and YB0 <= y <= DOOR_TOP
     return not (door_open and in_door)
 
 
@@ -277,20 +309,22 @@ def targets(objs: list[dict], step: float) -> dict[str, list[Target]]:
               or (m.part_id(o) == "S7" and o["name"] == "받침대")]
 
     def covered(x: float, z: float) -> bool:
-        return any(b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2] and b[0][1] <= 6.3 for b in covers)
+        return any(b[0][0] <= x <= b[1][0] and b[0][2] <= z <= b[1][2] and b[0][1] <= YB0 + 0.3 for b in covers)
 
     up: Vec = (0.0, 1.0, 0.0)
     t: dict[str, list[Target]] = {}
-    t["B 바닥"] = [((x, 6.05, z), up) for x in grid(0, 26, step) for z in grid(-13, 13, step) if not covered(x, z)]
-    t["D 바닥"] = [((x, 6.05, z), up) for x in grid(26, 40, step) for z in grid(-13, 13, step)]
+    yf = YB0 + 0.05
+    t["B 바닥"] = [((x, yf, z), up) for x in grid(0, WB, step) for z in grid(-ZH, ZH, step) if not covered(x, z)]
+    t["D 바닥"] = [((x, yf, z), up) for x in grid(WB, WT, step) for z in grid(-ZH, ZH, step)]
     eq_pts: list[Target] = []
     for lo, hi in eq:
         eq_pts += [((x, hi[1] + 0.05, z), up) for x in grid(lo[0], hi[0], step) for z in grid(lo[2], hi[2], step)]
         eq_pts += [((x, y, hi[2] + 0.05), (0.0, 0.0, 1.0)) for x in grid(lo[0], hi[0], step)
                    for y in grid(lo[1], hi[1], step)]
     t["B 장비 (윗면 · 앞면)"] = eq_pts
-    t["안쪽 문 자리"] = [((26.0, y, z), (0.0, 0.0, 0.0)) for y in grid(6, 22, step) for z in grid(-5, 5, step)]
-    t["바깥문 자리 (안에서)"] = [((39.95, y, z), (-1.0, 0.0, 0.0)) for y in grid(6, 22, step) for z in grid(-5, 5, step)]
+    dy, dz = grid(YB0, DOOR_TOP, step), grid(-DOOR_Z, DOOR_Z, step)
+    t["안쪽 문 자리"] = [((WB, y, z), (0.0, 0.0, 0.0)) for y in dy for z in dz]
+    t["바깥문 자리 (안에서)"] = [((WT - 0.05, y, z), (-1.0, 0.0, 0.0)) for y in dy for z in dz]
     return t
 
 
@@ -337,30 +371,41 @@ class CSpot:
 
 
 def reach_right_wall(yc: float, zc: float) -> CSpot:
-    conn: Vec = (39.4, yc - 1.25, zc)
-    pts = [conn, (41.2, conn[1], zc), (41.2, Q_C[1], zc), (41.2, Q_C[1], Q_C[2]), Q_C]
+    conn: Vec = (WT - 0.6, yc - 1.25, zc)
+    pts = [conn, (XR, conn[1], zc), (XR, Q_C[1], zc), (XR, Q_C[1], Q_C[2]), Q_C]
     folds = 1 if abs(conn[1] - Q_C[1]) > 0.5 and abs(zc - Q_C[2]) > 0.5 else 0
-    return CSpot(f"D 오른벽 안 (y {m.f1(yc)} · z {m.f1(zc)})", (39.1, yc, zc), conn, m.manhattan(pts), folds, 4)
+    return CSpot(f"D 오른벽 안 (y {m.f1(yc)} · z {m.f1(zc)})", (WT - 0.9, yc, zc), conn, m.manhattan(pts), folds, 4)
 
 
 def reach_back_wall(x: float, yc: float) -> CSpot:
-    conn: Vec = (x, yc - 1.25, -12.6)
+    conn: Vec = (x, yc - 1.25, -ZH + 0.4)
     pts = [conn, (x, conn[1], ZB), (Q_C[0], conn[1], ZB), (Q_C[0], Q_C[1], ZB), Q_C]
     folds = 1 if abs(x - Q_C[0]) > 0.5 and abs(conn[1] - Q_C[1]) > 0.5 else 0
-    zone = "B" if x < 26 else "D"
-    return CSpot(f"{zone} 뒷벽 안 (x {m.f1(x)} · y {m.f1(yc)})", (x, yc, -12.3), conn, m.manhattan(pts), folds, 4)
+    zone = "B" if x < WB else "D"
+    return CSpot(f"{zone} 뒷벽 안 (x {m.f1(x)} · y {m.f1(yc)})", (x, yc, -ZH + 0.7), conn, m.manhattan(pts), folds, 4)
+
+
+# D 오른벽 카메라 깊이 3곳: 뒷벽 + 1.5 · 뒷벽 + 4 (문 경첩에 닿으면 가운데) · 문짝 뒤 끝 − 1.33
+# (v3.5: z -11.5 · -9 · -6.8 · v3.6: -8.5 · -7.4 · -6.3)
+RW_Z: tuple[float, ...] = (-8.5, -7.4, -6.3)
 
 
 def option_c(objs: list[dict]) -> tuple[list[CSpot], CSpot, CSpot]:
+    global RW_Z
+    z_first, z_last = -ZH + 1.5, round(DOOR_Z0 - 1.33, 1)
+    z_mid = -ZH + 4.0 if -ZH + 4.0 < z_last else round((z_first + z_last) / 2, 1)
+    RW_Z = (z_first, z_mid, z_last)
     fan_lo, fan_hi = m.aabb(m.one(objs, "20", "P12 Pro"))
     feas: list[CSpot] = []
-    for yi in range(15, 70):                     # 보드 가운데 y 7.5 ~ 34.5
+    yis = range(int((YB0 + 1.5) * 2), int((YB1 - 1.5) * 2) + 1)   # 보드 가운데 y: 바닥 + 1.5 ~ 모듈 위 − 1.5
+    xis_d = range(int((WB + 0.5) * 2), int((WT - 0.5) * 2) + 1)   # D 뒷벽
+    for yi in yis:
         yc = yi * 0.5
-        for zc in (-11.5, -9.0, -6.8):           # 문 경첩(z -5) · D29 서보 뒤쪽
+        for zc in RW_Z:                          # 문 경첩 · D29 서보 뒤쪽
             s = reach_right_wall(yc, zc)
             if s.need <= SET_CM:
                 feas.append(s)
-        for xi in range(53, 80):                 # D 뒷벽 x 26.5 ~ 39.5
+        for xi in xis_d:
             x = xi * 0.5
             on_fan = (fan_lo[0] - 1.3 <= x <= fan_hi[0] + 1.3) and (fan_lo[1] - 1.3 <= yc <= fan_hi[1] + 1.3)
             if on_fan:
@@ -368,9 +413,9 @@ def option_c(objs: list[dict]) -> tuple[list[CSpot], CSpot, CSpot]:
             s = reach_back_wall(x, yc)
             if s.need <= SET_CM:
                 feas.append(s)
-    best_b = min((reach_back_wall(xi * 0.5, yi * 0.5) for xi in range(1, 52) for yi in range(15, 70)),
+    best_b = min((reach_back_wall(xi * 0.5, yi * 0.5) for xi in range(1, int(WB * 2)) for yi in yis),
                  key=lambda s: s.need)
-    best_d_back = min((reach_back_wall(xi * 0.5, yi * 0.5) for xi in range(53, 80) for yi in range(15, 70)
+    best_d_back = min((reach_back_wall(xi * 0.5, yi * 0.5) for xi in xis_d for yi in yis
                        if not ((fan_lo[0] - 1.3 <= xi * 0.5 <= fan_hi[0] + 1.3)
                                and (fan_lo[1] - 1.3 <= yi * 0.5 <= fan_hi[1] + 1.3))), key=lambda s: s.need)
     return feas, best_b, best_d_back
@@ -378,8 +423,8 @@ def option_c(objs: list[dict]) -> tuple[list[CSpot], CSpot, CSpot]:
 
 def best_aim(spot_pos: Vec, label: str, tg_coarse: dict[str, list[Target]], occ: list[Box]) -> Cam:
     best: tuple[float, Cam] | None = None
-    for ax in (27.0, 30.0, 33.0):
-        for ay in (6.0, 10.0, 14.0):
+    for ax in (WB + 1.0, WB + 4.0, WB + 7.0):
+        for ay in (YB0, YB0 + 4.0, YB0 + 8.0):
             for az in (-2.0, 3.0, 8.0):
                 cam = Cam(label, spot_pos, (ax, ay, az))
                 cv = coverage(cam, tg_coarse, occ, door_open=False)
@@ -392,9 +437,10 @@ def best_aim(spot_pos: Vec, label: str, tg_coarse: dict[str, list[Target]], occ:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--design", type=Path, default=m.DESIGN)
+    ap.add_argument("--design", type=Path, default=m.DESIGN_LATEST)
     a = ap.parse_args()
     objs = m.load(a.design)
+    setup(objs)
     pts, segs = current_path(objs)
     print(f"<!-- camera_ribbon.py · {a.design.name} -->\n")
 
@@ -428,7 +474,7 @@ def main() -> None:
     # 3. (A)
     found, named = option_a(objs)
     print("### 3 · (A) 파이를 B 뒷벽 밖 · 관통부 24 바로 옆에\n")
-    print(f"- 하단 모듈 뒷벽 밖 (x 0~40 · y 0~{m.f1(MODULE_TOP)}) 0.5cm 간격 · 4방향으로 기판을 놓아 보고 피할 곳과 겹치지 않는 자리 "
+    print(f"- 하단 모듈 뒷벽 밖 (x 0~{m.f1(WT)} · y 0~{m.f1(MODULE_TOP)}) 0.5cm 간격 · 4방향으로 기판을 놓아 보고 피할 곳과 겹치지 않는 자리 "
           f"{len(found)}개 중 리본이 짧은 순\n")
     rows = []
     rot_name = {0: "가로 · HDMI 변 아래", 180: "가로 · HDMI 변 위", 90: "세로 · HDMI 변 오른쪽", 270: "세로 · HDMI 변 왼쪽"}
@@ -441,7 +487,7 @@ def main() -> None:
     print(m.md_table(["손으로 고른 자리", "결과"], named) + "\n")
     print("- 피할 곳: " + " · ".join(k[0] for k in keepouts(objs)) + "\n")
     a0 = next(p for p in found if p.rot == 0)
-    print(f"#### (A)로 길이가 바뀌는 다른 선 · 맨 위 자리 (x {m.f1(a0.x0)}~{m.f1(a0.x0 + a0.w)} · "
+    print(f"#### (A)로 길이가 바뀌는 다른 선 · 가로(HDMI 변 아래) 자리 중 가장 짧은 곳 (x {m.f1(a0.x0)}~{m.f1(a0.x0 + a0.w)} · "
           f"y {m.f1(a0.y0)}~{m.f1(a0.y0 + a0.h)}) 기준\n")
     print(m.md_table(["선", "파이가 제어부 23에 (지금)", "(A) 파이가 B 뒷벽 밖에", "근거"], a_other_cables(objs, a0)) + "\n")
 
@@ -455,8 +501,8 @@ def main() -> None:
     rw = [s for s in feas if s.label.startswith("D 오른벽")]
     if rw:
         ys = sorted({s.pos[1] for s in rw})
-        print(f"- ✓ 닿는 곳: D 오른벽 안 · 뒤쪽 (z -11.5 ~ -6.8) · 보드 가운데 높이 y {m.f1(ys[0])} ~ {m.f1(ys[-1])} "
-              f"(D 바닥 6에서 {m.f1(ys[0] - 6)} ~ {m.f1(ys[-1] - 6)}cm 위) · {len(rw)}곳\n")
+        print(f"- ✓ 닿는 곳: D 오른벽 안 · 뒤쪽 (z {m.f1(RW_Z[0])} ~ {m.f1(RW_Z[-1])}) · 보드 가운데 높이 y {m.f1(ys[0])} ~ "
+              f"{m.f1(ys[-1])} (D 바닥 {m.f1(YB0)}에서 {m.f1(ys[0] - YB0)} ~ {m.f1(ys[-1] - YB0)}cm 위) · {len(rw)}곳\n")
 
     # 5. 보이는 범위
     occ = occluders(objs)
@@ -464,12 +510,12 @@ def main() -> None:
     tg_coarse = targets(objs, 2.0)
     cams: list[tuple[str, Cam, bool]] = []
     cam22 = m.one(objs, "22", "카메라 보드")
-    pos22: Vec = (cam22["x"] + 0.3, cam22["y"], cam22["z"])  # 렌즈 = 보드 앞 (gen_design: cam = (1.6, 33.5, -11.4))
-    cams.append(("지금 22 · (A) · (B)", Cam("22", pos22, (26.0, 13.0, 2.0)), True))
+    pos22: Vec = (cam22["x"] + 0.3, cam22["y"], cam22["z"])  # 렌즈 = 보드 앞 (gen_design의 22번 카메라 보드)
+    cams.append(("지금 22 · (A) · (B)", Cam("22", pos22, (WB, YB0 + 7.0, 2.0)), True))
     # (C) 후보: 30cm로 닿는 D 오른벽 자리 중 높이 · 깊이를 나눠 평가 → 점수(D 바닥 + 안쪽 문 + 바깥문) 높은 2곳
     scored: list[tuple[float, CSpot, Cam]] = []
     for s in rw:
-        if s.pos[1] not in (8.0, 11.0, 14.0, 17.0, 20.0, 21.5):
+        if s.pos[1] - YB0 not in (2.0, 5.0, 8.0, 11.0, 14.0, 15.5):
             continue
         cam = best_aim(s.pos, s.label, tg_coarse, occ)
         cv = coverage(cam, tg_coarse, occ, door_open=False)

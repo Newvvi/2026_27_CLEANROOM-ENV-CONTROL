@@ -1,5 +1,5 @@
 // 🎯 목적: 메가 통합 본 코드 💡 초안 — 모듈 표 · 0.1초 박자 (parts/integration/mega-framework.md · interface.md v0.2)
-// 📍 핀: src/integration/config.h (hardware/pinmap.md 설계 v3.5)
+// 📍 핀: src/integration/config.h (hardware/pinmap.md 설계 v3.6 · 핀은 v3.5와 같음)
 // 👤 담당: integration · 박지원 (모듈은 각 파트 · src/<파트>/)
 // 📅 2026-12-17
 // 📦 라이브러리: ArduinoJson 6.21.6 · Servo 1.3.0 · 보드 Arduino Mega 2560 (firmware/main/README.md)

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """설계 3D 데이터 공통 도구 — JSON 읽기 · 좌표 · 꺾은선 길이 · 표 출력.
 
-좌표 (설계 v3.5 · 단위 cm · gen_design_v3.5.js와 같음)
-  x  왼쪽 → 오른쪽   0 = B 왼쪽 벽 · 26 = B | D 칸막이 · 40 = D 오른쪽 벽 (바깥문 벽)
-  y  아래 → 위       0 = 상자 바닥 · -2 = 책상 면 (다리 2cm) · 36 = 하단 모듈 위 · 45.5 = 중단 위 · 80.5 = A 천장
-  z  뒤 → 앞         -13 = 뒷벽 · +13 = 정면 (아크릴 쪽)
+좌표 (설계 v3.6 · 단위 cm · gen_design_v3.6.js와 같음 · 괄호는 v3.5)
+  x  왼쪽 → 오른쪽   0 = B 왼쪽 벽 · 24 (26) = B | D 칸막이 · 38 (40) = D 오른쪽 벽 (바깥문 벽)
+  y  아래 → 위       0 = 상자 바닥 · -2 = 책상 면 (다리 2cm) · 26 (36) = 하단 모듈 위 · 35.5 (45.5) = 중단 위 · 70.5 (80.5) = A 천장
+  z  뒤 → 앞         -10 (-13) = 뒷벽 · +10 (+13) = 정면 (아크릴 쪽)
 3D 모델에는 벽 두께가 없어요 (0) → 두께는 우드락 실측 뒤 반영 (결정 25)
 담당: 박지원 (integration) · 2026-12-16 · 표준 라이브러리만 (Python 3.11 이상)
 """
@@ -18,8 +18,8 @@ from typing import Iterable, Sequence
 Vec = tuple[float, float, float]
 
 DESIGN: Path = Path(__file__).resolve().parent.parent / "design_v3.5.json"
-# v3.6 (12/21): 재단표(cut_sheet.py)는 좌표를 JSON에서 읽어 v3.6을 기본으로 씀.
-# harness.py · camera_ribbon.py는 관통부 · 제어부 좌표가 v3.5 값으로 코드에 들어 있어 v3.5 기본을 유지 (전기 설계 갱신 때 함께 바꿈)
+# v3.6 (12/21): cut_sheet.py · harness.py · camera_ribbon.py · overview.py 모두 치수를 JSON에서 읽어 DESIGN_LATEST(v3.6)를 기본으로 씀.
+# DESIGN(v3.5)은 옛 버전 비교 · 회귀 확인용 (--design ../design_v3.5.json으로 돌리면 v3.5 문서 숫자가 그대로 나옴)
 DESIGN_LATEST: Path = Path(__file__).resolve().parent.parent / "design_v3.6.json"
 
 

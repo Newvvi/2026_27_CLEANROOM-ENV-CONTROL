@@ -27,7 +27,7 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 ## ✏️ 편집한 설계를 팀과 나누기
 
 1. 도구에서 **JSON 내려받기**
-2. 새 버전 이름으로 [`hardware/design/`](../../hardware/design)에 올리기 (예: `design_v3.4.json`)
+2. 새 버전 이름으로 [`hardware/design/`](../../hardware/design)에 올리기 (예: `design_v3.7.json`)
 3. 같은 내용을 **`docs/3d/design_latest.json`**에도 덮어쓰기 → 팀원 휴대폰과 「저장소 최신본 불러오기」에 반영
 4. 큰 변경이면 [`docs/decisions/`](../decisions)에 한 줄 추가
 
@@ -40,11 +40,11 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 | [`design_latest.json`](design_latest.json) | 지금 기준 최신 설계 (휴대폰이 읽는 파일) |
 | [`hardware/design/design_v3.6.json`](../../hardware/design/design_v3.6.json) | v3.6 보관본 (v3.5 · v3.4 · v3.3 파일도 같은 폴더에 있어요) · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
 | [`hardware/design/gen_design_v3.6.js`](../../hardware/design/gen_design_v3.6.js) | 설계 데이터 생성 스크립트 (three.js 필요 · 실행하면 `seed.json`) · 맨 위 치수 값만 바꾸면 전체가 따라 움직여요 |
-| [`docs/images/overview_v3.4.png`](../images/overview_v3.4.png) | 정면도 · 측면도 미리보기 (v3.4 · 치수는 v3.6과 다름 · 다시 그릴 예정) |
+| [`docs/images/overview_v3.6.png`](../images/overview_v3.6.png) | 정면도 · 측면도 미리보기 (v3.6) · 설계 JSON에서 [`overview.py`](../../hardware/design/tools/overview.py)로 만들어요 (`python3 hardware/design/tools/overview.py`) · 옛 그림 `overview_v3.4.png`는 기록으로 남김 |
 
 ## 🗒 버전 규칙
 
-바꿀 때마다 버전을 올려요 (v3.4 → v3.5 · 규격 확정은 v4).
+바꿀 때마다 버전을 올려요 (v3.5 → v3.6 → v3.7 · 규격 확정은 v4). 버전을 올리면 정면도 · 측면도도 `overview.py`로 다시 만들어요.
 
 > v3.6 (12/21): **청정 구역(B) 24 × 20 × 20 기준으로 전체 재설계** ([결정 41](../decisions/README.md)) · HEPA · 팬 판 · 타공판 · 에어샤워 · 상자 깊이 20 · 문 10×14 · 장비 · 센서 자리 다시 맞춤 · 상류 챔버 높이 35와 안쪽 장치는 그대로 · 컴퓨터 자동 저장 키를 새로 바꿔서 v3.5 때 저장한 작업은 덮어쓰지 않고 남겨 둠
 
