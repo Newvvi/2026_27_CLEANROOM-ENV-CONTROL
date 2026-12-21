@@ -7,17 +7,17 @@
 <text x="125.0" y="54.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">D3</text>
 <line x1="210" y1="54" x2="238" y2="54" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="240" y="40" width="400" height="28" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="252" y="54.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">HW-532 #1 PWM → 제습 펠티어</text>
+<text x="252" y="54.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">AOD4184 모듈 #1 PWM → 제습 펠티어</text>
 <rect x="40" y="76" width="170" height="28" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="125.0" y="90.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">D5</text>
 <line x1="210" y1="90" x2="238" y2="90" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="240" y="76" width="400" height="28" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="252" y="90.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">HW-532 #2 PWM → 재가열 펠티어</text>
+<text x="252" y="90.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">AOD4184 모듈 #2 PWM → 재가열 펠티어</text>
 <rect x="40" y="112" width="170" height="28" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="125.0" y="126.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">D6</text>
 <line x1="210" y1="126" x2="238" y2="126" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="240" y="112" width="400" height="28" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
-<text x="252" y="126.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">HW-532 #3 PWM → 가습실 팬 (보류)</text>
+<text x="252" y="126.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">AOD4184 모듈 #3 PWM → 가습실 팬 (보류)</text>
 <rect x="40" y="148" width="170" height="28" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
 <text x="125.0" y="162.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">D11</text>
 <line x1="210" y1="162" x2="238" y2="162" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>

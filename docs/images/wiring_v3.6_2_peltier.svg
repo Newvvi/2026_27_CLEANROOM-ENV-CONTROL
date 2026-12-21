@@ -28,15 +28,15 @@
 <path d="M380 300 L380 240" fill="none" stroke="#888780" stroke-width="2"/>
 <rect x="345" y="160" width="70" height="80" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
 <text x="380.0" y="182.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">키트 팬</text>
-<text x="380.0" y="200.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">12V 0.2A</text>
+<text x="380.0" y="200.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">92mm 12V</text>
 <text x="380.0" y="218.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">상시 회전</text>
 <rect x="435" y="140" width="95" height="120" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
-<text x="482.5" y="191.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">HW-532</text>
-<text x="482.5" y="209.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">#1 / #2</text>
-<text x="440" y="156" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">VIN+</text>
-<text x="440" y="246" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">VIN−</text>
-<text x="525" y="176" text-anchor="end" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">OUT+</text>
-<text x="525" y="226" text-anchor="end" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">OUT−</text>
+<text x="482.5" y="191.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">AOD4184</text>
+<text x="482.5" y="209.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">모듈 #1 / #2</text>
+<text x="440" y="156" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">입력 +</text>
+<text x="440" y="246" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">입력 −</text>
+<text x="525" y="176" text-anchor="end" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">출력 +</text>
+<text x="525" y="226" text-anchor="end" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">출력 −</text>
 <path d="M530 176 L560 176" fill="none" stroke="#E24B4A" stroke-width="2"/>
 <path d="M530 226 L560 226" fill="none" stroke="#888780" stroke-width="2"/>
 <rect x="560" y="150" width="80" height="100" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
@@ -48,7 +48,7 @@
 <text x="540.0" y="366.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">Mega 2560</text>
 <text x="540.0" y="384.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#534AB7">D3·D5 → PWM · GND → GND</text>
 <text x="190" y="130" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">퓨즈 홀더는 어댑터 쪽 30cm 안</text>
-<text x="130" y="330" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">HW-532 광절연 확인 (검수 10) · 아니면 이 설계 다시 봄</text>
+<text x="130" y="330" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">AOD4184 모듈 광절연 확인 (검수 10) · 아니면 이 설계 다시 봄</text>
 <path d="M40 362 L70 362" fill="none" stroke="#E24B4A" stroke-width="2"/>
 <text x="78" y="362" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">+12V · 16AWG 실리콘 적</text>
 <path d="M40 384 L70 384" fill="none" stroke="#888780" stroke-width="2"/>

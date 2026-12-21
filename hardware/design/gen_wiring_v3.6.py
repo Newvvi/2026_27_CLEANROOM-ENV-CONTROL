@@ -47,12 +47,12 @@ def note(x,y,t): return text(x,y,t,11,'start','#185FA5',500)
 b=[]
 b.append(box(40,40,110,398,'gray',[('8구 멀티탭',1),('개별 스위치',0),('접지 · 학교',0),('',0),('1~7구 사용',0),('8구 예비',0)]))
 rows=[
- ('coral','1 · 12V 10A #1','DC선 절단 · 16AWG','amber','퓨즈 7.5A','coral','제습 키트','HW-532 #1 · D3'),
- ('coral','2 · 12V 10A #2','DC선 절단 · 16AWG','amber','퓨즈 7.5A','coral','재가열 키트','HW-532 #2 · D5'),
+ ('coral','1 · 12V 10A #1','DC선 절단 · 16AWG','amber','퓨즈 7.5A','coral','제습 키트','AOD4184 모듈 #1 · D3'),
+ ('coral','2 · 12V 10A #2','DC선 절단 · 16AWG','amber','퓨즈 7.5A','coral','재가열 키트','AOD4184 모듈 #2 · D5'),
  ('coral','3 · 12V 5A','DC 암-탈피선','amber','퓨즈 2A ★','coral','팬 보드','P12 Pro ×3'),
  ('teal','4 · SRM05020 #1','USB-A 탈피 2A↑','gray','퓨즈 없음','teal','서보 보드','SG90 ×7'),
  ('teal','5 · SRM05020 #2','USB-A 탈피 2A↑','gray','퓨즈 없음','teal','센서 레일 MB-102','센서 VCC 13곳'),
- ('teal','6 · SRM05020 #3','USB-A 탈피 2A↑','gray','퓨즈 없음','teal','가습실 팬 (보류)','HW-532 #3 · D6'),
+ ('teal','6 · SRM05020 #3','USB-A 탈피 2A↑','gray','퓨즈 없음','teal','가습실 팬 (보류)','AOD4184 모듈 #3 · D6'),
  ('gray','7 · W&T 5V 3A','USB-C','gray','퓨즈 없음','gray','라즈베리파이 4','USB → Mega'),
 ]
 for i,(c1,a1,a2,cf,f,c2,d1,d2) in enumerate(rows):
@@ -75,15 +75,15 @@ b.append(path('M270 100 L285 100',R)); b.append(box(285,85,40,30,'gray',[('3구'
 b.append(path('M325 100 L455 100 L455 140',R)); b.append(path('M380 100 L380 160',R))
 b.append(path('M120 300 L285 300',G)); b.append(box(285,285,40,30,'gray',[('3구',0)],rx=4))
 b.append(path('M325 300 L455 300 L455 260',G)); b.append(path('M380 300 L380 240',G))
-b.append(box(345,160,70,80,'coral',[('키트 팬',1),('12V 0.2A',0),('상시 회전',0)],rx=6))
-b.append(box(435,140,95,120,'coral',[('HW-532',1),('#1 / #2',0)],rx=6))
-b.append(text(440,156,'VIN+',12,'start','#993C1D')); b.append(text(440,246,'VIN−',12,'start','#993C1D'))
-b.append(text(525,176,'OUT+',12,'end','#993C1D')); b.append(text(525,226,'OUT−',12,'end','#993C1D'))
+b.append(box(345,160,70,80,'coral',[('키트 팬',1),('92mm 12V',0),('상시 회전',0)],rx=6))
+b.append(box(435,140,95,120,'coral',[('AOD4184',1),('모듈 #1 / #2',0)],rx=6))
+b.append(text(440,156,'입력 +',12,'start','#993C1D')); b.append(text(440,246,'입력 −',12,'start','#993C1D'))
+b.append(text(525,176,'출력 +',12,'end','#993C1D')); b.append(text(525,226,'출력 −',12,'end','#993C1D'))
 b.append(path('M530 176 L560 176',R)); b.append(path('M530 226 L560 226',G))
 b.append(box(560,150,80,100,'coral',[('펠티어',1),('TEC1-12706',0)],rx=6))
 b.append(path('M480 260 L480 350',P,1.5,'5 4')); b.append(path('M515 260 L515 350',P,1.5,'5 4'))
 b.append(box(440,350,200,50,'purple',[('Mega 2560',1),('D3·D5 → PWM · GND → GND',0)]))
-b.append(note(190,130,'퓨즈 홀더는 어댑터 쪽 30cm 안')); b.append(note(130,330,'HW-532 광절연 확인 (검수 10) · 아니면 이 설계 다시 봄'))
+b.append(note(190,130,'퓨즈 홀더는 어댑터 쪽 30cm 안')); b.append(note(130,330,'AOD4184 모듈 광절연 확인 (검수 10) · 아니면 이 설계 다시 봄'))
 b.append(path('M40 362 L70 362',R)); b.append(text(78,362,'+12V · 16AWG 실리콘 적',12))
 b.append(path('M40 384 L70 384',G)); b.append(text(78,384,'−(0V) · 16AWG 실리콘 흑',12))
 b.append(path('M40 406 L70 406',P,1.5,'5 4')); b.append(text(78,406,'제어 신호 · 점퍼선',12))
@@ -98,7 +98,7 @@ def row(y,c,a,board):
 b+=row(40,'coral',[('12V 5A',1),('암-탈피선',0),('→ 퓨즈 2A ★',0)],[('팬 보드 (만능기판 #2)',1),('470µF 35V ★ · 4핀 헤더 ×3',0),('TACH: Mega 5V-10k 풀업 + 10k 직렬 ★',0),('1 GND · 2 +12V · 3 TACH · 4 PWM',0)])
 b+=row(152,'teal',[('5V 2A',1),('SRM05020 #1',0),('USB-A 탈피',0)],[('서보 보드 (만능기판 #1)',1),('560µF 16V ×2 + 470µF 25V ×2 ★',0),('= 2,060µF · 갈 GND · 빨 5V · 주황 신호',0),('SG90 ×7 · Mega 5V 사용 안 함',0)])
 b+=row(264,'teal',[('5V 2A',1),('SRM05020 #2',0),('USB-A 탈피',0)],[('센서 레일 (MB-102 한쪽)',1),('100µF 50V ★ + 104 세라믹 · VCC 13곳',0),('DHT11 ×6 · PM-G7 · PPD42NS · SDP810',0),('MQ-135 ×3 · HC-SR04 (NTC는 Mega 5V)',0)])
-b+=row(376,'teal',[('5V 2A',1),('SRM05020 #3',0),('USB-A 탈피',0)],[('가습실 팬 80mm 5V 0.35A (보류)',1),('충전기 → HW-532 #3 VIN · OUT → 팬',0),('1N4007 팬 양 끝 (은색 띠 → +)',0),('이 −는 공통 GND에 묶지 않음',0)])
+b+=row(376,'teal',[('5V 2A',1),('SRM05020 #3',0),('USB-A 탈피',0)],[('가습실 팬 80mm 5V 0.35A (보류)',1),('충전기 → AOD4184 모듈 #3 전원 입력 · 출력 → 팬',0),('1N4007 팬 양 끝 (은색 띠 → +)',0),('이 −는 공통 GND에 묶지 않음',0)])
 b.append(box(40,488,110,44,'gray',[('Pi USB',1)])); b.append(arr(150,510,158,510))
 b.append(box(160,488,360,44,'purple',[('Mega 2560 GND 핀',1)]))
 b.append(box(560,40,80,492,'gray',[('공통 GND',1),('PCT-1-5',0),('4선 사용',0)]))
@@ -107,7 +107,7 @@ b.append(text(40,552,'★ v3.6에서 바뀜 · 헤더마다 1번(GND) 옆 기판
 svg('wiring_v3.6_3_boards',562,'③ 보드별 전원 · 공통 GND v3.6','\n'.join(b))
 
 # 4 signals
-rows=[('purple','D3','HW-532 #1 PWM → 제습 펠티어'),('purple','D5','HW-532 #2 PWM → 재가열 펠티어'),('purple','D6','HW-532 #3 PWM → 가습실 팬 (보류)'),
+rows=[('purple','D3','AOD4184 모듈 #1 PWM → 제습 펠티어'),('purple','D5','AOD4184 모듈 #2 PWM → 재가열 펠티어'),('purple','D6','AOD4184 모듈 #3 PWM → 가습실 팬 (보류)'),
 ('purple','D11','팬 보드 4번 핀 · P12 Pro 챔버 1·2 (Timer1 25kHz)'),('purple','D12','팬 보드 4번 핀 · P12 Pro 에어샤워 (Timer1)'),
 ('purple','D18 · D19 · D2','TACH · 직렬 10kΩ ★ → 팬 3번 핀 (Mega 5V 풀업 ★)'),('purple','D26','서보 · 외기 문'),
 ('purple','D27 · D38 · D39','서보 · 리턴 플랩 1 · 2 · 3'),('purple','D28 · D29 · D30','서보 · 안쪽 자동문 · 바깥문 · 가습실 문'),

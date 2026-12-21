@@ -40,7 +40,7 @@
 <line x1="150" y1="424" x2="158" y2="424" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#a)"/>
 <rect x="160" y="376" width="360" height="96" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
 <text x="340.0" y="397.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#085041">가습실 팬 80mm 5V 0.35A (보류)</text>
-<text x="340.0" y="415.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">충전기 → HW-532 #3 VIN · OUT → 팬</text>
+<text x="340.0" y="415.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">충전기 → AOD4184 모듈 #3 전원 입력 · 출력 → 팬</text>
 <text x="340.0" y="433.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">1N4007 팬 양 끝 (은색 띠 → +)</text>
 <text x="340.0" y="451.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">이 −는 공통 GND에 묶지 않음</text>
 <rect x="40" y="488" width="110" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
