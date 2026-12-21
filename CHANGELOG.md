@@ -15,6 +15,8 @@
 
 ### 2026-12-21
 
+- 📐 설계 v3.6: 청정 구역(B) 24 × 20 × 20 기준으로 전체 재설계 ([결정 41](docs/decisions/README.md)) · `gen_design_v3.6.js` · `design_v3.6.json` · 3D 도구 · `design_latest.json` 갱신
+- 🪚 우드락 재단표를 v3.6 숫자로 다시 뽑음 (`cut_sheet.py`가 뚫을 곳을 설계 JSON에서 읽도록 바꿈 · 장수 4 → 3장 계산값)
 - 🔌 배선도 v3.6 (결정 40 💡): 보유 부품 기준 콘덴서 교체 · 팬 12V 줄 2A 퓨즈 · TACH 직렬 10kΩ 보호 · 헤더 GND 표시 · 그림 5장 (`wiring_v3.6_*`) · power · pinmap · bom · electrical-prep 갱신 (v3.5 그림은 그대로 보관)
 
 ### 2026-12-16
