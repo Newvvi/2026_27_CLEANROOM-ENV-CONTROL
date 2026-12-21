@@ -21,7 +21,7 @@ python3 hardware/design/tools/cut_sheet.py --board 90 60
 
 - Python 3.11 이상 · 표준 라이브러리만 (설치할 것 없음) · Windows는 `py -3` · 3.11 · 3.14에서 출력이 같음을 확인 (2026-12-17)
 - 출력은 마크다운이에요 → 문서의 표를 이 출력으로 바꿔 붙여요
-- `--design 파일`: 다른 설계 JSON (기본 `../design_v3.5.json`) · `--board 가로 세로`: 우드락 판 크기 cm (`cut_sheet.py`만)
+- `--design 파일`: 다른 설계 JSON (기본: `cut_sheet.py`는 `../design_v3.6.json` · `harness.py` · `camera_ribbon.py`는 관통부 · 제어부 좌표가 v3.5 값으로 코드에 있어 `../design_v3.5.json` · v3.6 배선 · 리본 길이는 전기 설계 갱신 때 다시 계산) · `--board 가로 세로`: 우드락 판 크기 cm (`cut_sheet.py`만)
 - 숫자는 모두 **3D 좌표 계산값 + 가정** (벽 두께 0) · 실측 전이에요
 
 ## ✏️ 실측 뒤 고칠 값

@@ -18,6 +18,9 @@ from typing import Iterable, Sequence
 Vec = tuple[float, float, float]
 
 DESIGN: Path = Path(__file__).resolve().parent.parent / "design_v3.5.json"
+# v3.6 (12/21): 재단표(cut_sheet.py)는 좌표를 JSON에서 읽어 v3.6을 기본으로 씀.
+# harness.py · camera_ribbon.py는 관통부 · 제어부 좌표가 v3.5 값으로 코드에 들어 있어 v3.5 기본을 유지 (전기 설계 갱신 때 함께 바꿈)
+DESIGN_LATEST: Path = Path(__file__).resolve().parent.parent / "design_v3.6.json"
 
 
 def load(path: Path = DESIGN) -> list[dict]:
@@ -48,6 +51,14 @@ def part_label(objs: Iterable[dict], pid: str) -> str:
     for o in objs:
         if part_id(o) == pid:
             return str(o["part"])
+    raise KeyError(pid)
+
+
+def zone_in(objs: Iterable[dict], pid: str) -> dict:
+    """부품 번호(pid) 안의 구역(zone) 물체."""
+    for o in by_part(objs, pid):
+        if o["type"] == "zone":
+            return o
     raise KeyError(pid)
 
 
