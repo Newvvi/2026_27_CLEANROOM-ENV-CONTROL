@@ -12,7 +12,7 @@
  "mat": {
   "k": 3.0,
   "_k": "집 V0 작은 매트 = k 3 (1.2 × 0.78 m · markers.py 인쇄 안내) · 전시는 5 또는 8 (vision.md 5장) · 인쇄한 매트와 같아야 해요",
-  "plan_cm": [40.0, 26.0],
+  "plan_cm": [38.0, 20.0],
   "dictionary": "DICT_4X4_50",
   "marker_ids": [40, 41, 42, 43],
   "marker_size_m": 0.15,
@@ -27,13 +27,13 @@
   "_floor_file": "pipeline --save-floor vision/local/floor.json 으로 만든 고정 스탠드 대비 값 (auto에서 마커를 못 찾으면 이걸 씀 · 없어도 됨)"
  },
  "zones": [
-  {"name": "B", "rect_cm": [0.0, 0.0, 26.0, 26.0], "polygon_cm": null, "max_persons": 2},
-  {"name": "D", "rect_cm": [26.0, 0.0, 40.0, 26.0], "polygon_cm": null, "max_persons": null}
+  {"name": "B", "rect_cm": [0.0, 0.0, 24.0, 20.0], "polygon_cm": null, "max_persons": 2},
+  {"name": "D", "rect_cm": [24.0, 0.0, 38.0, 20.0], "polygon_cm": null, "max_persons": null}
  ],
  "_zones": "모형 평면 cm · B 청정 구역 x 0~26 · D 에어샤워실 x 26~40 · max_persons 2는 시연용 설정 (vision.md 7장 예)",
  "doors_cm": {
-  "outer": [[40.0, 8.0], [40.0, 18.0]],
-  "inner": [[26.0, 8.0], [26.0, 18.0]]
+  "outer": [[38.0, 5.0], [38.0, 15.0]],
+  "inner": [[24.0, 5.0], [24.0, 15.0]]
  },
  "detector": {
   "model": "local/models/rc_v2_B_320x240_fp32.onnx",

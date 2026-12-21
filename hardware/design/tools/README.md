@@ -1,6 +1,6 @@
 # 🧮 tools
 
-> 🎯 3D 설계 데이터 (`design_v3.5.json`)에서 배선 길이 · 카메라 리본 · 우드락 재단 숫자를 다시 계산하는 스크립트 · 👤 박지원 · 🌿 `part/integration`
+> 🎯 3D 설계 데이터 (기본 `design_v3.6.json`)에서 배선 길이 · 카메라 리본 · 우드락 재단 숫자와 정면도 · 측면도 그림을 다시 만드는 스크립트 · 👤 박지원 · 🌿 `part/integration`
 
 ## 📂 내용
 
@@ -10,6 +10,7 @@
 | [`harness.py`](harness.py) | 배선 길이 표 (pinmap · power의 연결 32개 · 관통부 · I2C · 어댑터) → [`harness.md`](../../../parts/integration/harness.md) |
 | [`camera_ribbon.py`](camera_ribbon.py) | 카메라 리본 세 안 (A 파이 옮기기 · B 긴 리본 · C 카메라 옮기기) 길이 · 보이는 범위 → [`camera-ribbon.md`](../../../parts/integration/camera-ribbon.md) |
 | [`cut_sheet.py`](cut_sheet.py) | 우드락 판 목록 · 바깥 크기 · 장수 어림 (5mm · 10mm) → [`cut-sheet.md`](../../../parts/integration/cut-sheet.md) |
+| [`overview.py`](overview.py) | 정면도 · 측면도 SVG (구역 · 부품 번호 · 센서 · 치수선) → [`docs/images/overview_v3.6.svg`](../../../docs/images/overview_v3.6.svg) · PNG는 브라우저로 열어 캡처 (README 메인 그림) |
 
 ## ▶️ 실행
 
@@ -17,18 +18,19 @@
 python3 hardware/design/tools/harness.py
 python3 hardware/design/tools/camera_ribbon.py
 python3 hardware/design/tools/cut_sheet.py --board 90 60
+python3 hardware/design/tools/overview.py --out docs/images --date 2026-12-21
 ```
 
 - Python 3.11 이상 · 표준 라이브러리만 (설치할 것 없음) · Windows는 `py -3` · 3.11 · 3.14에서 출력이 같음을 확인 (2026-12-17)
 - 출력은 마크다운이에요 → 문서의 표를 이 출력으로 바꿔 붙여요
-- `--design 파일`: 다른 설계 JSON (기본: `cut_sheet.py`는 `../design_v3.6.json` · `harness.py` · `camera_ribbon.py`는 관통부 · 제어부 좌표가 v3.5 값으로 코드에 있어 `../design_v3.5.json` · v3.6 배선 · 리본 길이는 전기 설계 갱신 때 다시 계산) · `--board 가로 세로`: 우드락 판 크기 cm (`cut_sheet.py`만)
+- `--design 파일`: 다른 설계 JSON (기본: 모두 `../design_v3.6.json` · 상자 · 관통부 · 제어부 좌표는 각 스크립트의 `setup()`이 JSON의 구역 · 부품에서 읽음 · `--design ../design_v3.5.json`으로 돌리면 v3.5 문서 숫자가 그대로 나와요 (12/21 확인)) · `--board 가로 세로`: 우드락 판 크기 cm (`cut_sheet.py`만)
 - 숫자는 모두 **3D 좌표 계산값 + 가정** (벽 두께 0) · 실측 전이에요
 
 ## ✏️ 실측 뒤 고칠 값
 
 | 스크립트 | 값 | 지금 (가정) |
 |---|---|---|
-| `harness.py` | `T0` · `E_TABLE` (제어부 출구) | (47, 6, −14.2) · (46, −1, −14.2) |
+| `harness.py` | `T0` · `E_TABLE` (제어부 출구 · 23에서 계산) | (45, 6, −11.2) · (44, −1, −11.2) (설계 v3.6) |
 | 〃 | `PASS` (관통부) | 24 + 💡 6곳 (P-D · P-A · P-M · P-C · P-K4 · P-K7) |
 | 〃 | `IN_ZONE_CM` · `SLACK` · `JUMPER_CM` | 10cm · 20% · 20cm (추정) |
 | 〃 | 각 `Run`의 `lead_cm` (장치 자체 선) | 서보 약 25 (추정) · P12 Pro 40 (제조사 표기) · 나머지 확인 필요 |

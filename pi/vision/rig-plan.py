@@ -17,9 +17,9 @@ from dataclasses import dataclass
 # IMX477 유효 영역 (mm) = 4056 × 3040 px × 1.55 µm
 SENSOR_W_MM: float = 6.287
 SENSOR_H_MM: float = 4.712
-# 모형 평면 (B 청정 구역 26 + D 에어샤워실 14) × 깊이 26 cm
-PLAN_W_M: float = 0.40
-PLAN_D_M: float = 0.26
+# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm (설계 v3.6 · v3.5는 40 × 26)
+PLAN_W_M: float = 0.38
+PLAN_D_M: float = 0.20
 
 
 @dataclass(frozen=True)
@@ -76,7 +76,7 @@ def fmt_m(x: float) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description="HQ 카메라 전시 키트 계산 (핀홀 모델 · 계산값)")
     ap.add_argument("--lens", type=float, nargs="+", default=[6.0, 4.0], help="렌즈 초점 거리 mm (보유 6 · 선택 4)")
-    ap.add_argument("--scale", type=float, nargs="+", default=[5.0, 8.0], help="매트 배율 k (모형 평면 40×26 cm × k)")
+    ap.add_argument("--scale", type=float, nargs="+", default=[5.0, 8.0], help="매트 배율 k (모형 평면 38×20 cm × k)")
     ap.add_argument("--height", type=float, default=2.3, help="카메라 높이 m")
     ap.add_argument("--tall", type=float, default=1.85, help="전신이 화면에 들어와야 하는 키 m")
     ap.add_argument("--person", type=float, default=1.7, help="화면 속 크기를 잴 사람 키 m")

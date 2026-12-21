@@ -207,17 +207,17 @@ def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
         u = min(max(u, 0.0), 1.0)
         return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
 
-    path = [((46.0, 13.0), 0.0), ((33.0, 13.0), 3.0), ((33.0, 13.0), 6.0), ((18.0, 13.0), 9.0), ((10.0, 8.0), 12.0),
-            ((10.0, 8.0), 26.0)]
+    path = [((44.0, 10.0), 0.0), ((31.0, 10.0), 3.0), ((31.0, 10.0), 6.0), ((16.0, 10.0), 9.0), ((10.0, 6.0), 12.0),
+            ((10.0, 6.0), 26.0)]   # 설계 v3.6 평면 (38 × 20 · 문 가운데 y 10)
     pts: list[tuple[float, float]] = []
     for (a, ta), (b, tb) in zip(path[:-1], path[1:]):
         if ta <= t <= tb:
             pts.append(lerp(a, b, (t - ta) / max(tb - ta, 1e-9)))
             break
     if t >= 12.0:
-        pts.append(lerp((46.0, 18.0), (16.0, 20.0), (t - 12.0) / 6.0))
+        pts.append(lerp((44.0, 14.0), (16.0, 15.0), (t - 12.0) / 6.0))
     if t >= 15.0:
-        pts.append(lerp((46.0, 8.0), (22.0, 6.0), (t - 15.0) / 6.0))
+        pts.append(lerp((44.0, 6.0), (20.0, 5.0), (t - 15.0) / 6.0))
     return [(x * k / 100.0, y * k / 100.0) for x, y in pts]
 
 

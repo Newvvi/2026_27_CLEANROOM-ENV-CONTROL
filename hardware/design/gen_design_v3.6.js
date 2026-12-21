@@ -282,7 +282,7 @@ const eu = new THREE.Euler().setFromQuaternion(q, 'XYZ');
 add(p, '촬영 범위 (약 54°)', 'cone', cc.x, cc.y, cc.z, rad * 2, L, rad * 2, '#ffd43b', { op: 0.12, rx: eu.x * 180 / Math.PI, ry: eu.y * 180 / Math.PI, rz: eu.z * 180 / Math.PI });
 
 /* 23 제어부 · 24 케이블 관통부 */
-zone('23 제어부 (상자 밖 · 물과 떨어뜨림)', '퓨즈 박스 · MOSFET · 아두이노 · 파이', WT + 6, -2, -z0 - 11, WT + 18, 6, -z0 + 1, '#999999', 0.2, { dim: '제어부' });
+zone('23 제어부 (상자 밖 · 물과 떨어뜨림)', '퓨즈 홀더 · 레버 · MOSFET · 아두이노 · 파이', WT + 6, -2, -z0 - 11, WT + 18, 6, -z0 + 1, '#999999', 0.2, { dim: '제어부' });
 const yP = yB0 + 14;   // 관통부 높이 (B 바닥에서 14)
 add('24 케이블 관통부 (B 뒷벽 · 그로밋 + 실리콘)', '관통부', 'box', WB / 2, yP, -z0 - 0.3, 8, 3, 0.6, '#343a40', { dim: '케이블 관통부 8×3' });
 

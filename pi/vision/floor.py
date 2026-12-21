@@ -3,7 +3,7 @@
 좌표계 (README "📐 좌표" · vision.md 1장)
 - 프레임 px: u 오른쪽 · v 아래 (처리 프레임 크기 기준)
 - 매트 m: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → 오른쪽(D 쪽) · y → 앞(카메라 쪽) · z → 바닥 아래
-- 모형 평면 cm = 매트 m × 100 ÷ k · B는 x 0~26 · D는 x 26~40 (3D 설계의 x와 같음 · y = z_3d + 13)
+- 모형 평면 cm = 매트 m × 100 ÷ k · B는 x 0~24 · D는 x 24~38 (3D 설계 v3.6의 x와 같음 · y = z_3d + 10)
 - 마커 그림의 위쪽은 매트 뒤(y = 0 쪽)를 향해요 → 꼭짓점 순서: 뒤-왼 · 뒤-오 · 앞-오 · 앞-왼
 
 실행 예 (pi/ 폴더에서)
@@ -74,7 +74,7 @@ class MatLayout:
         return None
 
 
-def corner_layout(k: float, plan_cm: tuple[float, float] = (40.0, 26.0), ids: Sequence[int] = (40, 41, 42, 43),
+def corner_layout(k: float, plan_cm: tuple[float, float] = (38.0, 20.0), ids: Sequence[int] = (40, 41, 42, 43),
                   size_m: float = 0.15, inset_m: float = 0.02, dictionary: str = "DICT_4X4_50",
                   extra: Sequence[dict[str, Any]] = ()) -> MatLayout:
     """네 귀퉁이 마커 배치 · 마커 바깥 변이 매트 가장자리에서 inset_m 안쪽."""
