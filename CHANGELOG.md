@@ -13,6 +13,10 @@
 
 ## 🔜 미출시
 
+### 2026-12-21
+
+- 🔌 배선도 v3.6 (결정 40 💡): 보유 부품 기준 콘덴서 교체 · 팬 12V 줄 2A 퓨즈 · TACH 직렬 10kΩ 보호 · 헤더 GND 표시 · 그림 5장 (`wiring_v3.6_*`) · power · pinmap · bom · electrical-prep 갱신 (v3.5 그림은 그대로 보관)
+
 ### 2026-12-16
 
 - 🐙 저장소 구조: 파트별 집 `parts/` · 파트 브랜치 3개 · `AGENTS.md`(AI 공통 규칙) · `CONTRIBUTING.md`
