@@ -8,7 +8,7 @@
 | 2 | [cut-sheet.md](cut-sheet.md) | 우드락을 어떤 크기로 자르고, 어떻게 조립하나 |
 | 3 | [electrical-prep.md](electrical-prep.md) | 전기를 어떤 순서로 조립하고, 검사하고, 처음 켜나 |
 | 4 | [power.md](power.md) | 어댑터에서 부품까지 + 쪽과 − 쪽이 어떻게 이어지나 |
-| 5 | [harness.md](harness.md) | 선이 몇 cm 필요한가, 카메라 리본은 어떻게 하나 |
+| 5 | [harness.md](harness.md) | 선이 몇 cm 필요한가, 안쪽 카메라를 나중에 켜려면 어떻게 하나 |
 | 6 | [pinmap.md](pinmap.md) | 메가와 파이의 몇 번 핀에 무엇을 꽂나 |
 
 완성된 모습은 [정면도](../docs/images/overview.png)와 [3D](../docs/3d)에서 봐요.

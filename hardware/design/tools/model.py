@@ -34,7 +34,7 @@ def visible(doc: dict) -> list[dict]:
 
 
 def part_id(o: dict) -> str:
-    """'22 관제 카메라 …' → '22' · 'S9 차압 …' → 'S9'."""
+    """'22 안쪽 카메라 …' → '22' · 'S9 차압 …' → 'S9'."""
     return str(o["part"]).split(" ")[0]
 
 

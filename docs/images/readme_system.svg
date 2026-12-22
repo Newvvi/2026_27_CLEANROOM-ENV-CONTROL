@@ -31,7 +31,7 @@
 <text x="720" y="271.6" text-anchor="start" font-size="17" font-weight="400" fill="#212529">관제 화면</text>
 <text x="720" y="301.4" text-anchor="start" font-size="17" font-weight="400" fill="#212529">RFID 카드</text>
 <text x="720" y="331.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">S1 온습도 센서 읽기</text>
-<text x="720" y="360.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">카메라 (비전)</text>
+<text x="720" y="360.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">사람 위치 (외부 카메라)</text>
 <rect x="1030" y="96" width="140" height="300" rx="12" fill="#e7f5ff" fill-opacity="1" stroke="#1864ab" stroke-width="2"/>
 <text x="1100" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">브라우저</text>
 <text x="1100" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#1864ab">보기</text>

@@ -117,7 +117,7 @@ $env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"        # PowerShell
 
 다른 파트를 기다리지 않고 할 수 있는 순서예요. T5는 메가와 USB 케이블만 있으면 돼요. 통과 기준은 시작값이고 실측을 보고 고쳐요.
 
-순서: **T5 → T3 → T2 → T1 → T9** (메가), **T6 → T4 → T7** (파이), T8은 비전을 할 때.
+순서: **T5 → T3 → T2 → T1 → T9** (메가), **T6 → T4** (파이). T7은 안쪽 카메라를 켤 때, T8은 비전을 할 때 해요.
 
 | 시험 | 준비물 | 방법 | 통과 기준 |
 |---|---|---|---|
@@ -128,7 +128,7 @@ $env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"        # PowerShell
 | **T9 워치독** | 메가 | [시험 순서](../firmware/main/README.md#11-워치독-시험) | 멈춘 뒤 `hello`가 다시 오고 정상 |
 | **T6 파이 서비스** | 파이 4, microSD, T5를 마친 메가 | [`pi/deploy`](../pi/deploy/README.md) 설치 → 핫스팟 → 노트북으로 시각 맞춤 → `preflight.py` | 전원을 켜고 2분 안에 화면 "온라인", 휴대폰 2대 접속, 점검 전부 통과 |
 | **T4 RFID** | RC522 (**3.3V만**), 카드, 키태그 | SPI 켜기 → 0, 1, 2, 3, 4cm에서 20번씩 → 우드락 한 장을 사이에 두고 반복 → 두 개를 번갈아 | 우드락을 두고 2cm에서 20번 중 19번 이상. 선 100cm에서 안 되면 SPI 속도를 낮춤 |
-| **T7 관제 카메라** | OV5647 | `rpicam-hello --list-cameras` → 화면에서 영상 → 30cm 거리에서 보이는 폭 재기 | 640×480, 초당 10장 이상, CPU 30% 이하 |
+| **T7 안쪽 카메라** (지금은 모형, 결정 74) | OV5647, 파이 한 대 더 | `rpicam-hello --list-cameras` → 화면에서 영상 → 30cm 거리에서 보이는 폭 재기 | 640×480, 초당 10장 이상, CPU 30% 이하 |
 | **T8 비전 렌즈 보정** | HQ 카메라, 6mm 렌즈, 인쇄한 ChArUco 보드 (A3) | [`pi/vision`](../pi/vision/README.md) 순서 | 다시 그린 점의 오차 RMS 0.5픽셀 이하 |
 
 기록 파일은 [`data/README.md`](../data/README.md) 이름 규칙을 따라요. 예: `20270105_hc-sr04_empty.csv`, `20270105_rc522_distance.csv`(`distance_cm,board_mm,tries,ok`). 시리얼 값은 [`serial_log.py`](../pi/tools/serial_log.py)가 PC 시각을 붙여 저장해요. 장소, 전원(USB인지 어댑터인지), 부품 이름을 LOG에 함께 적어요. 센서 보정은 [`sensors.md`](sensors.md#3-보정-순서)에 있어요.

@@ -177,8 +177,8 @@
 <path d="M670 889L790 889" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
 <text x="730" y="883.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">RST</text>
 <text x="660" y="893.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">22 (GPIO25)</text>
-<text x="30" y="872" text-anchor="start" font-size="14" font-weight="400" fill="#212529">카메라 OV5647은 CSI 단자에</text>
-<text x="30" y="893" text-anchor="start" font-size="14" font-weight="400" fill="#212529">리본으로 꽂아요.</text>
+<text x="30" y="872" text-anchor="start" font-size="14" font-weight="400" fill="#212529">안쪽 카메라 OV5647은</text>
+<text x="30" y="893" text-anchor="start" font-size="14" font-weight="400" fill="#212529">모형이라 안 이어요.</text>
 <text x="30" y="950.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">RC522 #2 (나가기, 정면 안쪽 문 옆): SDA만 26번(GPIO7)에, 나머지 6선은 #1에서 이어 와요. 없으면 #1 하나로 안과 밖을 기억해요.</text>
 <path d="M30 973L970 973" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="30" y="1005.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">RGB LED 한 개 (3개가 모두 같아요)</text>

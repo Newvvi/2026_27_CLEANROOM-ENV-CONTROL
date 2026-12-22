@@ -409,7 +409,7 @@ def signals(rev: dict) -> tuple[Wires, float]:
         s.wire([(670, y), (790, y)], k)
         s.text(730, y - 10, t, 13, STY[k][0], "middle", 700)
         s.text(660, y, p, 13.5, d.INK, "end")
-    s.para(30, y0 + 200, ("카메라 OV5647은 CSI 단자에", "리본으로 꽂아요."), 14)
+    s.para(30, y0 + 200, ("안쪽 카메라 OV5647은", "모형이라 안 이어요."), 14)
     s.para(30, y0 + 278, ("RC522 #2 (나가기, 정면 안쪽 문 옆): SDA만 26번(GPIO7)에, 나머지 6선은 #1에서 이어 와요. 없으면 #1 하나로 안과 밖을 기억해요.",), 14.5)
     # RGB LED
     y1 = y0 + 306

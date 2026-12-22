@@ -392,17 +392,15 @@ add(p, '바닥판', 'box', WB / 2, 0.25, 0, WB - 0.4, 0.5, D - 0.4, '#adb5bd', {
 [[1, -z0 + 1], [1, z0 - 1], [WT - 1, -z0 + 1], [WT - 1, z0 - 1]].forEach((c, i) => add(p, '다리 ' + (i + 1), 'box', c[0], -1, c[1], 2, 2, 2, C.servo, i === 0 ? { dim: '다리 높이 2' } : {}));
 
 /* ---------- 22 카메라 · 23 제어부 · 24 관통부 · 27 전원 (3D에는 선을 그리지 않음 · 선 길이는 tools/harness.py) ---------- */
-p = '22 관제 카메라 OV5647 #1 (입구 · 청정 구역 관제 영상 · 감지 없음)';
-const cam = V(1.6, yB1 - 2.5, -z0 + 1.6), dir = V(WB, yB0 + 7, 2).sub(cam).normalize();
-add(p, '카메라 보드', 'box', cam.x - 0.3, cam.y, cam.z, 0.4, 2.5, 2.4, C.cam, { badge: '카메라' });
+p = '22 안쪽 카메라 OV5647 (모형 · 전원과 리본 안 이음)';
+const cam = V(1.6, yB1 - 2.5, -z0 + 1.6);
+add(p, '카메라 보드', 'box', cam.x - 0.3, cam.y, cam.z, 0.4, 2.5, 2.4, C.cam, { badge: '카메라 (모형)' });
 /* 촬영 범위를 원뿔로: apex에서 dir 쪽으로 길이 L · 가로 hw · 세로 vw (밑면 지름) */
 function viewCone(part, name, apex, d, L, hw, vw, op) {
   const c = apex.clone().add(d.clone().multiplyScalar(L / 2));
   const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.clone().negate()), 'XYZ');
   add(part, name, 'cone', c.x, c.y, c.z, hw, L, vw, '#ffd43b', { op, rx: deg(e.x), ry: deg(e.y), rz: deg(e.z) });
 }
-const camW = 2 * 20 * Math.tan(rad(27));
-viewCone(p, '촬영 범위 (약 54°)', cam, dir, 20, camW, camW, 0.12);
 
 /* 보드 크기: 메가 101.5×53.3 · 파이 4 85×56 · MB-102 165×55 · AOD4184 35×16×14mm (판매 규격) · 만능기판 9×7은 실측 전 */
 p = '23 제어부 2층 (상자 밖 오른쪽 뒤 · 물과 떨어뜨림)';
@@ -446,7 +444,7 @@ add('24 케이블 관통부 (B 뒷벽 · 그로밋 + 글루건)', '관통부', '
    청정 구역 센서는 B 바닥에서 약 10cm 같은 높이: HEPA 바로 아래보다 고르고, 바닥의 플랩 구멍 바람도 피해요. */
 const S = (part, name, x, y, z, sx, sy, sz, color, badge, extra) => add(part, name, 'box', x, y, z, sx, sy, sz, color, Object.assign({ badge: part.split(' ')[0] + ' ' + badge }, extra || {}));
 /* S1 · S2 팔: 뒷벽에서 2.8cm. x 14.3 ~ 18.3은 플랩 3(x 13.5까지)과 SDP810 호스(x 19) 사이,
-   안쪽 문이 도는 자리(z −4.75)보다 뒤, 카메라가 문을 보는 줄(이 x에서 z −5.8보다 앞)보다 뒤예요. */
+   안쪽 문이 도는 자리(z −4.75)보다 뒤, 안쪽 카메라 자리에서 문을 보는 줄(이 x에서 z −5.8보다 앞)보다 뒤예요. */
 const yS1 = yB0 + 10, armX = 16.3, zArm = -z0 + 1.7;                       // 팔 끝 = 받침판 뒷면
 p = 'S1 온습도·기압-청정 (메인 · 기준) — AHT20+BMP280 온도 · 습도 · 기압 (파이 3.3V I2C)';
 S(p, 'AHT20+BMP280 기판', armX - 0.9, yS1, zArm + 0.7, 2, 1.5, 0.4, C.thMain, '온습도·기압-청정 (메인)', { main: true, dim: 'AHT20+BMP280 2.0×1.5 (가정)' });
