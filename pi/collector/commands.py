@@ -1,7 +1,7 @@
 """명령 줄 — 한 번에 하나 · 1초 안에 ack가 없으면 같은 id로 다시(최대 2번) · id는 무작위 시작 · 9999 다음 1.
 
 모든 요청은 결과를 하나 받아요 (`state`):
-`done`(ack ok) · `rejected`(ack ok:false · `why`) · `no_response` · `offline` · `invalid` · `queue_full` · `aborted`.
+`done`(ack ok · `queued`면 지금은 기억만 해 둔 것 — 출입 중에 온 exit) · `rejected`(ack ok:false · `why`) · `no_response` · `offline` · `invalid` · `queue_full` · `aborted`.
 """
 
 from __future__ import annotations
@@ -152,6 +152,7 @@ class CommandQueue:
         self.stats["done" if ok else "rejected"] += 1
         latency = int((self._mono() - f.first_sent) * 1000)
         self._result(f.req, "done" if ok else "rejected", mega_id=f.mega_id, ok=ok, why=ack.get("why"), dup=dup,
+                     queued=bool(ack.get("q", False)),
                      tries=f.tries, latency_ms=latency)
         return True
 
@@ -171,6 +172,7 @@ class CommandQueue:
         ok: bool = False,
         why: str | None = None,
         dup: bool = False,
+        queued: bool = False,
         tries: int = 0,
         latency_ms: int | None = None,
         detail: str = "",
@@ -180,6 +182,8 @@ class CommandQueue:
             "who": req.who, "src": req.src, "reason": req.reason, "ts_req": req.ts,
             "state": state, "ok": ok, "why": why, "dup": dup, "tries": tries, "latency_ms": latency_ms,
         }
+        if queued:
+            res["queued"] = True
         if detail:
             res["detail"] = detail
         self._on_result(res)

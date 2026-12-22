@@ -1,4 +1,4 @@
-// 🎯 목적: 메가 ↔ 파이 통신 (interface.md v0.2) — main.ino가 부르는 함수
+// 🎯 목적: 메가 ↔ 파이 통신 (interface.md v0.3) — main.ino가 부르는 함수
 // 📍 핀: USB 시리얼 (Serial · 115200 8N1)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17

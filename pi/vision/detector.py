@@ -44,7 +44,7 @@ class Detection:
 
     @property
     def foot(self) -> tuple[float, float]:
-        """발 위치 = 상자 아래 가운데 (vision.md 3장)."""
+        """발 위치 = 상자 아래 가운데 (README "좌표")."""
         return (self.x1 + self.x2) / 2.0, self.y2
 
     @property

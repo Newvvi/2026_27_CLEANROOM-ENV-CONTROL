@@ -1,7 +1,8 @@
 # Copilot 안내
 
-이 저장소의 규칙은 루트의 [`AGENTS.md`](../AGENTS.md) 하나에 있어요. 작업 전에 `AGENTS.md`를 먼저 읽고 그대로 따르세요.
+이 저장소의 규칙은 맨 위 폴더의 [`AGENTS.md`](../AGENTS.md) 하나에 있어요. 작업 전에 먼저 읽고 그대로 따라요. 가장 자주 어기는 것만 옮기면 이래요.
 
-- 파트: `air-clean` · `temp-humid` · `integration` · `common`
-- 내 파트 폴더만 고치고, 끝나면 `parts/<파트>/LOG.md` 맨 위에 기록
-- 커밋: `종류(파트): 한국어 설명` · main은 PR로만 (merge commit)
+- 자기 파트(`air-clean`, `temp-humid`, `integration`)의 폴더만 고쳐요. `main`에는 PR로만, merge commit으로만 합쳐요.
+- 커밋은 `종류(파트): 무엇을 했는지`를 한국어로 적어요.
+- 숫자는 조건과 함께, 재지 않은 값은 `(계산)`, `(추정)`, `(확인 필요)`를 붙여요.
+- 비밀번호, 개인 정보, 구글 드라이브와 노션의 주소나 ID를 적지 않아요.

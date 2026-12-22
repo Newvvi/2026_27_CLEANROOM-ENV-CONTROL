@@ -1,6 +1,7 @@
-"""메가 ↔ 파이 메시지 형식 v0.2 — parts/integration/interface.md를 코드로.
+"""메가 ↔ 파이 메시지 형식 v0.3 — docs/interface.md를 코드로.
 
 - 파이 → 메가: `encode_cmd()` (한 줄 56바이트 이하 · 키 순서 id · op · k · v)
+- 파이 → 메가 온습도 값: `encode_env()` (2초마다 · id 없음 · 답 없음)
 - 메가 → 파이: `decode_mega_line()` (200바이트 이하 · 형식 검사)
 - 메가가 파이 줄을 읽는 규칙: `parse_pi_line()` (가짜 메가와 시험이 같은 규칙을 쓰도록)
 """
@@ -18,25 +19,26 @@ BAUD = 115200
 MAX_PI_LINE = 56  # 파이 → 메가 · 줄 끝(\n) 포함
 MAX_PI_CONTENT = MAX_PI_LINE - 1  # \n 뺀 내용 (\r은 메가가 무시)
 MAX_MEGA_LINE = 200  # 메가 → 파이
-MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 64}  # 2장 · 줄 끝 포함
-# 받을 때 쓰는 한계 — 규칙대로 가장 긴 ack(id 9999 · 모듈 이유 12자 · "dup":true)가 65바이트라 2장의 64를 넘어요
-# → 맞는 ack를 버리지 않게 ack만 72까지 받아요 (interface.md 2장 숫자 고칠지 확인 필요)
-RX_MAX_LEN_BY_T = {**MAX_LEN_BY_T, "ack": 72}
+MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 72}  # interface.md 2장 · 줄 끝 포함 (가장 긴 ack는 65)
 MAX_K_LEN = 12
 MAX_V_LEN = 6
 MAX_WHY_LEN = 12
 ID_MIN, ID_MAX = 1, 9999
 
-OPS = ("ping", "mode", "sp", "set", "estop", "reset", "enter", "exit")
-CMD_OPS = OPS[1:]  # id · ack가 있는 명령
+CMD_OPS = ("mode", "sp", "set", "estop", "reset", "enter", "exit", "clear")  # id · ack가 있는 명령
+OPS = ("ping", *CMD_OPS, "env")  # ping · env는 id · ack 없음
 MODES = ("auto", "manual", "estop")
 SETTABLE_MODES = ("auto", "manual")
 MSG_TYPES = ("hello", "hb", "tel", "evt", "ack")
 SH_PHASES = (
     "idle", "in_open1", "in_close1", "in_blow", "in_open2", "in_close2",
     "out_open2", "out_close2", "out_open1", "out_close1",
+    "drain", "drain_close", "fault", "fault_close",
 )
-DOOR_STATES = ("closed", "open", "moving")
+DOOR_STATES = ("closed", "open", "moving", "ajar")  # ajar: 닫으라고 했는데 덜 닫힘 (문 접점)
+# `env`(파이의 메인 온습도 값)로 받는 범위 — 센서가 낼 수 있는 값 (메가 env_ref.cpp와 같게)
+ENV_T_MIN, ENV_T_MAX = -40.0, 85.0  # 양 끝 값은 안 받음
+ENV_H_MIN, ENV_H_MAX = 0.0, 100.0
 BAD_LINE_WHY = ("parse", "too_long", "missing")
 MODE_WHY = ("cmd", "timeout", "link", "trip", "reset")
 SEQ_END = ("seq_done", "seq_timeout", "seq_abort")
@@ -45,12 +47,14 @@ SEQ_END = ("seq_done", "seq_timeout", "seq_abort")
 REJECT_WHY = {
     "bad_mode": "지금 모드에서 안 됨",
     "estop": "비상 정지 중 (reset만 됨)",
-    "busy": "출입 순서가 도는 중",
+    "busy": "출입 순서가 도는 중 · 안에 사람이 있음",
     "interlock": "두 문이 동시에 열리게 됨",
     "range": "범위 밖 값",
     "unknown_k": "모르는 키",
     "unknown_op": "모르는 명령",
-    "not_ready": "위험 원인이 남아 있어 reset 거절",
+    "not_ready": "아직 준비되지 않음 (enter: 차압 · 먼지 / reset · th.kit_ok: 위험 원인이 남음)",
+    "sensor": "에어샤워 거리 센서 값이 없음",
+    "door": "문이 끝까지 닫히지 않음",
 }
 
 # 7장 이벤트 이름
@@ -62,6 +66,12 @@ EVENTS: dict[str, tuple[str, ...]] = {
         "enter_start", "exit_start", "detected", "left",
         "door_out_open", "door_out_closed", "door_in_open", "door_in_closed",
         "blow_start", "blow_end", "seq_done", "seq_timeout", "seq_abort",
+        "drain_start", "sensor_fault", "sensor_ok", "door_jam",
+    ),
+    "ready": ("start_ok", "fan_bad", "ready", "not_ready"),
+    "th": (
+        "env_src", "leak", "leak_ok", "kit_dehum_off", "kit_dehum_ok", "kit_reheat_off", "kit_reheat_ok",
+        "kit_stuck", "frost", "frost_end",
     ),
     "servo": ("queue_full",),
 }
@@ -121,6 +131,8 @@ def encode_cmd(op: str, cmd_id: int | None = None, k: str | None = None, v: Any 
         if cmd_id is not None or k is not None or v is not None:
             raise ProtocolError("range", "ping에는 id · k · v 없음")
         return b'{"op":"ping"}\n'
+    if op == "env":
+        raise ProtocolError("unknown_op", "env는 encode_env()로")
     if not valid_id(cmd_id):
         raise ProtocolError("missing", f"id는 {ID_MIN}~{ID_MAX}: {cmd_id!r}")
     parts = [f'"id":{cmd_id}', f'"op":"{op}"']
@@ -144,6 +156,18 @@ def encode_cmd(op: str, cmd_id: int | None = None, k: str | None = None, v: Any 
     if len(line) > MAX_PI_LINE:
         raise ProtocolError("too_long", f"{len(line)}바이트 > {MAX_PI_LINE}")
     return line
+
+
+def env_ok(t: Any, h: Any) -> bool:
+    """메인 온습도 값이 센서가 낼 수 있는 범위인가."""
+    return is_number(t) and is_number(h) and ENV_T_MIN < t < ENV_T_MAX and ENV_H_MIN <= h <= ENV_H_MAX
+
+
+def encode_env(t: float, h: float) -> bytes:
+    """파이 → 메가: 메인 온습도 값 (°C · %RH · 소수 1자리). 범위 밖이면 ProtocolError."""
+    if not env_ok(t, h):
+        raise ProtocolError("range", f"온습도 값: {t!r} · {h!r}")
+    return f'{{"op":"env","t":{t:.1f},"h":{h:.1f}}}\n'.encode("ascii")
 
 
 def _reject_constant(name: str) -> Any:
@@ -207,6 +231,8 @@ def validate_mega_msg(msg: dict[str, Any]) -> None:
         raise ProtocolError("missing", f"{t}.why는 글자")
     if "dup" in msg and not isinstance(msg["dup"], bool):
         raise ProtocolError("missing", f"{t}.dup은 true/false")
+    if "q" in msg and not isinstance(msg["q"], bool):
+        raise ProtocolError("missing", f"{t}.q는 true/false")
 
 
 def decode_mega_line(raw: bytes | str) -> dict[str, Any]:
@@ -225,7 +251,7 @@ def decode_mega_line(raw: bytes | str) -> dict[str, Any]:
     if not isinstance(msg, dict):
         raise ProtocolError("parse", "JSON 객체가 아님")
     validate_mega_msg(msg)
-    limit = RX_MAX_LEN_BY_T[msg["t"]]
+    limit = MAX_LEN_BY_T[msg["t"]]
     if len(data) + 1 > limit:
         raise ProtocolError("too_long", f"{msg['t']} {len(data) + 1}바이트 > {limit}")
     return msg
@@ -272,6 +298,9 @@ def parse_pi_line(content: bytes) -> Command | BadLine | None:
     raw_id = obj.get("id")
     if op == "ping":
         return Command("ping", raw_id if valid_id(raw_id) else None)
+    if op == "env":
+        t, h = obj.get("t"), obj.get("h")
+        return Command("env", None, None, (float(t), float(h))) if env_ok(t, h) else BadLine("missing")
     if not isinstance(op, str) or not op or not valid_id(raw_id):
         return BadLine("missing")
     k = obj.get("k")

@@ -17,6 +17,10 @@ typedef bool boolean;
 #define INPUT 0
 #define OUTPUT 1
 #define INPUT_PULLUP 2
+#define A0 54  // 메가 아날로그 핀 번호
+#define A1 55
+#define A2 56
+#define A3 57
 #define DEC 10
 #define PROGMEM
 #ifndef _BV
@@ -33,6 +37,8 @@ void delayMicroseconds(unsigned int us);
 void pinMode(uint8_t pin, uint8_t mode);
 void digitalWrite(uint8_t pin, uint8_t val);
 int digitalRead(uint8_t pin);
+int analogRead(uint8_t pin);
+void analogWrite(uint8_t pin, int val);
 unsigned long pulseIn(uint8_t pin, uint8_t state, unsigned long timeout_us = 1000000UL);
 
 // Serial = TCP 소켓 (sim_main.cpp가 연결) · ArduinoJson은 write() 두 개로 씀

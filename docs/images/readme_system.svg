@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="498" viewBox="0 0 1200 498" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>한눈에 보는 시스템</title>
+<rect width="1200" height="498" fill="#ffffff"/>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">한눈에 보는 시스템</text>
+<rect x="30" y="96" width="220" height="300" rx="12" fill="#f1f8f4" fill-opacity="1" stroke="#2b8a3e" stroke-width="2"/>
+<text x="140" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">센서 15개</text>
+<text x="140" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">재기</text>
+<path d="M48 178L232 178" fill="none" stroke="#2b8a3e" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="50" y="212.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">온도, 습도, 기압</text>
+<text x="50" y="241.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">차압</text>
+<text x="50" y="271.6" text-anchor="start" font-size="17" font-weight="400" fill="#212529">먼지, 가스</text>
+<text x="50" y="301.4" text-anchor="start" font-size="17" font-weight="400" fill="#212529">방열판 온도</text>
+<text x="50" y="331.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">사람, 문 닫힘</text>
+<text x="50" y="360.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">물 샘</text>
+<rect x="350" y="96" width="250" height="300" rx="12" fill="#f3f0ff" fill-opacity="1" stroke="#6741d9" stroke-width="2"/>
+<text x="475" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">Arduino Mega 2560</text>
+<text x="475" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#6741d9">바로 제어</text>
+<path d="M368 178L582 178" fill="none" stroke="#6741d9" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="370" y="212.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">0.1초마다 판단</text>
+<text x="370" y="241.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">출입문 2개, 공기 문 5개</text>
+<text x="370" y="271.6" text-anchor="start" font-size="17" font-weight="400" fill="#212529">P12 Pro 팬 3개</text>
+<text x="370" y="301.4" text-anchor="start" font-size="17" font-weight="400" fill="#212529">펠티어 소자 2개</text>
+<text x="370" y="331.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">가습실 팬</text>
+<text x="370" y="360.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">이상하면 스스로 끔</text>
+<rect x="700" y="96" width="250" height="300" rx="12" fill="#fff4e6" fill-opacity="1" stroke="#c25e00" stroke-width="2"/>
+<text x="825" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">Raspberry Pi 4</text>
+<text x="825" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#c25e00">모으고 보여 주기</text>
+<path d="M718 178L932 178" fill="none" stroke="#c25e00" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="720" y="212.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">1초마다 기록</text>
+<text x="720" y="241.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">경보</text>
+<text x="720" y="271.6" text-anchor="start" font-size="17" font-weight="400" fill="#212529">관제 화면</text>
+<text x="720" y="301.4" text-anchor="start" font-size="17" font-weight="400" fill="#212529">RFID 카드</text>
+<text x="720" y="331.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">S1 온습도 센서 읽기</text>
+<text x="720" y="360.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">카메라 (비전)</text>
+<rect x="1030" y="96" width="140" height="300" rx="12" fill="#e7f5ff" fill-opacity="1" stroke="#1864ab" stroke-width="2"/>
+<text x="1100" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">브라우저</text>
+<text x="1100" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#1864ab">보기</text>
+<path d="M1048 178L1152 178" fill="none" stroke="#1864ab" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="1050" y="212.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">노트북</text>
+<text x="1050" y="241.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">휴대폰</text>
+<path d="M254 286L332.4 286" fill="none" stroke="#2b8a3e" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="346,286 330.5,279.1 330.5,292.9" fill="#2b8a3e"/>
+<text x="300" y="269.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">측정값</text>
+<path d="M604 252L682.4 252" fill="none" stroke="#6741d9" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="696,252 680.5,245.1 680.5,258.9" fill="#6741d9"/>
+<path d="M696 320L617.6 320" fill="none" stroke="#c25e00" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="604,320 619.5,326.9 619.5,313.1" fill="#c25e00"/>
+<text x="650" y="233.8" text-anchor="middle" font-size="16" font-weight="700" fill="#6741d9">상태</text>
+<text x="650" y="291.6" text-anchor="middle" font-size="15.5" font-weight="700" fill="#212529">USB 시리얼</text>
+<text x="650" y="349.8" text-anchor="middle" font-size="16" font-weight="700" fill="#c25e00">요청</text>
+<path d="M967.6 286L1012.4 286" fill="none" stroke="#1864ab" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1026,286 1010.5,279.1 1010.5,292.9" fill="#1864ab"/>
+<polygon points="954,286 969.5,292.9 969.5,279.1" fill="#1864ab"/>
+<text x="990" y="267.8" text-anchor="middle" font-size="16" font-weight="700" fill="#1864ab">Wi-Fi</text>
+<text x="600" y="443.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">안전 판단은 Mega가 해요. Raspberry Pi 4가 멈춰도 자동 운전은 이어져요.</text>
+<text x="600" y="473.8" text-anchor="middle" font-size="16" font-weight="400" fill="#5c636a">메인 온습도 센서 S1은 Raspberry Pi 4가 읽어 Mega로 보내요. 공기 문은 리턴 플랩 3개, 외기 문, 가습실 문이에요.</text>
+</svg>

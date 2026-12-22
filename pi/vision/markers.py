@@ -476,10 +476,10 @@ def write_guide(out: Path, cfg: VisionConfig, ks: Sequence[float]) -> Path:
 3. 바닥 매트 (k = {', '.join(f'{k:g}' for k in ks)})
    - mat_k*_full.pdf : 실제 크기 (대형 출력 · 현수막) · mat_k*_overview_a3.pdf : 치수 도면
    - gt_points_k*.csv : 위치 오차 시험 기준점 (P01~P12 십자 표시) → python -m vision.evaluate
-   - 집 시험(작은 매트)은 k = 3 (1.2 × 0.78 m) 도면대로 바닥에 테이프 + A4 마커 4장
+   - 집 시험(작은 매트)은 k = 3 (1.14 × 0.60 m) 도면대로 바닥에 테이프 + A4 마커 4장
 
 좌표: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → D 쪽 · y → 앞(카메라 쪽) · 모형 cm = 매트 m × 100 ÷ k
-모두 계산값이에요 · 인쇄 · 설치 뒤 실측으로 확인 (vision.md 9장 V0)
+모두 계산값이에요 · 인쇄 · 설치 뒤 실측으로 확인 (docs/vision.md 6장 V0)
 """
     p = out / "PRINT_GUIDE.txt"
     p.write_text(txt, encoding="utf-8")

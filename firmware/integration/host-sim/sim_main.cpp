@@ -1,13 +1,16 @@
 // 🎯 목적: host-sim 실행부 — firmware/main 틀(setup · loop)을 노트북에서 돌리고 Serial을 TCP 127.0.0.1:7001로
-// 📍 핀: 없음 (초음파 D35 대역 = 빈 에어샤워실 거리 · --person이면 사람 모형이 문을 따라 드나듦)
+// 📍 핀: 없음 (초음파 D35 대역 = 빈 에어샤워실 거리 · --person이면 사람 모형이 문을 따라 드나듦 · D22 · D24 접점은 서보를 따라감)
 // 👤 담당: integration · 박지원
-// 📅 2026-12-17
+// 📅 2026-12-23
 //
 // 진짜 메가처럼 "포트를 열면 리셋": 연결 하나 = 보드 한 번 켜짐. 연결이 끊기면 새 프로세스로 다시 켜져서 기다려요.
-//   host-sim [--port 7001] [--once] [--person] [--dist 27.5] [--noise 0.3] [--person-cm 15] [--boot-ms 800] [--verbose]
+//   host-sim [--port 7001] [--once] [--person] [--dist 18.4] [--noise 0.3] [--person-cm 12] [--boot-ms 800] [--verbose]
+//            [--stay] 들어온 사람이 안 나감 · [--jam-out] [--jam-in] 문이 덜 닫힘 · [--us-dead] 초음파 값 없음 · [--wet] 누수
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+
+#include <Arduino.h>
 
 #include "../../main/src/integration/config.h"
 #include "sim.h"
@@ -18,9 +21,14 @@ void loop();
 static uint16_t opt_port = 7001;
 static bool opt_once = false;
 static bool opt_person = false;
-static double opt_empty_cm = 27.5;   // pi/common/channels_placeholder.json sh.dist_cm sim base
+static double opt_empty_cm = 18.4;   // pi/common/channels_placeholder.json sh.dist_cm sim base
 static double opt_noise_cm = 0.3;
-static double opt_person_cm = 15.0;  // (가정) 사람 모형 머리까지 거리
+static double opt_person_cm = 12.0;  // (가정) 사람 모형 머리까지 거리 · 빈 거리보다 5cm(sh.occ_cm) 넘게 짧아야 함
+static bool opt_stay = false;
+static bool opt_jam_out = false;
+static bool opt_jam_in = false;
+static bool opt_us_dead = false;
+static bool opt_wet = false;
 static int opt_boot_ms = 800;        // (가정) 부트로더 대기 · 실제 메가는 더 길 수 있음
 
 // ── 초음파 대역 · 사람 모형 ───────────────────────────────────
@@ -49,26 +57,44 @@ static void go(Where w, uint32_t now, const char* what) {
 }
 
 unsigned long sim_echo_us(uint8_t pin, uint32_t now) {
-  if (pin != PIN_US_ECHO) return 0;
+  if (pin != PIN_US_ECHO || opt_us_dead) return 0;
   if (opt_person) {
     switch (where) {
       case OUTSIDE:
         if (door_open_for(PIN_DOOR_OUT, DOOR_OUT_OPEN_DEG, now)) go(SHOWER_IN, now, "enters the air shower");
         break;
       case SHOWER_IN:
-        if (door_open_for(PIN_DOOR_IN, DOOR_IN_OPEN_DEG, now)) go(CLEAN, now, "walks into the clean room");
+        if (!opt_stay && door_open_for(PIN_DOOR_IN, DOOR_IN_OPEN_DEG, now)) go(CLEAN, now, "walks into the clean room");
         break;
       case CLEAN:
         if (door_open_for(PIN_DOOR_IN, DOOR_IN_OPEN_DEG, now)) go(SHOWER_OUT, now, "comes back into the air shower");
         break;
       case SHOWER_OUT:
-        if (door_open_for(PIN_DOOR_OUT, DOOR_OUT_OPEN_DEG, now)) go(OUTSIDE, now, "leaves outside");
+        if (!opt_stay && door_open_for(PIN_DOOR_OUT, DOOR_OUT_OPEN_DEG, now)) go(OUTSIDE, now, "leaves outside");
         break;
     }
   }
   const bool inside = where == SHOWER_IN || where == SHOWER_OUT;
   const double cm = (inside ? opt_person_cm : opt_empty_cm) + noise();
   return (unsigned long)(cm / US_CM_PER_US);
+}
+
+// ── 문 닫힘 접점 · 아날로그 대역 ─────────────────────────────
+int sim_digital_in(uint8_t pin, uint32_t now) {
+  if (pin == PIN_DC_OUT) {
+    const bool shut = sim_servo_angle(PIN_DOOR_OUT) == DOOR_OUT_CLOSED_DEG && now - sim_servo_since(PIN_DOOR_OUT) >= 500;
+    return shut && !opt_jam_out ? LOW : HIGH;
+  }
+  if (pin == PIN_DC_IN) {
+    const bool shut = sim_servo_angle(PIN_DOOR_IN) == DOOR_IN_CLOSED_DEG && now - sim_servo_since(PIN_DOOR_IN) >= 500;
+    return shut && !opt_jam_in ? LOW : HIGH;
+  }
+  return -1;
+}
+int sim_analog_in(uint8_t pin, uint32_t now) {
+  (void)now;
+  if (pin == PIN_LEAK) return opt_wet ? 300 : 1023;
+  return 545;  // NTC 약 22℃
 }
 
 // ── 보드 한 번 (연결 하나) ───────────────────────────────────
@@ -137,8 +163,8 @@ static int supervise(int argc, char** argv) {
 
 static void usage() {
   fprintf(stderr,
-          "host-sim [--port 7001] [--once] [--person] [--dist 27.5] [--noise 0.3] [--person-cm 15] [--boot-ms 800] "
-          "[--verbose]\n");
+          "host-sim [--port 7001] [--once] [--person] [--dist 18.4] [--noise 0.3] [--person-cm 12] [--boot-ms 800] "
+          "[--verbose] [--stay] [--jam-out] [--jam-in] [--us-dead] [--wet]\n");
 }
 
 int main(int argc, char** argv) {
@@ -153,6 +179,11 @@ int main(int argc, char** argv) {
     else if (!strcmp(a, "--person-cm") && more) opt_person_cm = atof(argv[++i]);
     else if (!strcmp(a, "--boot-ms") && more) opt_boot_ms = atoi(argv[++i]);
     else if (!strcmp(a, "--verbose")) g_sim_verbose = true;
+    else if (!strcmp(a, "--stay")) opt_person = opt_stay = true;
+    else if (!strcmp(a, "--jam-out")) opt_jam_out = true;
+    else if (!strcmp(a, "--jam-in")) opt_jam_in = true;
+    else if (!strcmp(a, "--us-dead")) opt_us_dead = true;
+    else if (!strcmp(a, "--wet")) opt_wet = true;
     else {
       usage();
       return 2;

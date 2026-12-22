@@ -1,4 +1,4 @@
-"""MQTT 보내기 — vision.md 3장 형식 그대로 (JSON 한 줄 · 빈칸 없음).
+"""MQTT 보내기 — README "메시지" 형식 그대로 (JSON 한 줄 · 빈칸 없음).
 
 | 주제 | 언제 | 형식 |
 |---|---|---|
@@ -6,7 +6,7 @@
 | vision/events  | 일이 생겼을 때 | {"ts":…, "name":"zone_enter", "id":3, "zone":"B"} |
 | vision/status  | 1 Hz | {"ts":…, "fps":5.1, "markers":4, "ok":true} |
 
-vision.md에 예시가 없는 이벤트의 항목은 💡 제안 (README "📨 메시지"):
+README에 예시가 없는 이벤트의 항목 (제안):
   over_capacity {"ts","name","zone","count","max"} · count_mismatch {"ts","name","zone","rfid","camera"}
   vision_lost {"ts","name","reason"} — 브로커 LWT로 보낼 때는 끊긴 시각을 몰라서 "ts":null
 
@@ -46,7 +46,7 @@ def persons_message(ts: float, persons: Iterable[PersonState]) -> dict[str, Any]
 
 def event_message(ev: ZoneEvent) -> dict[str, Any]:
     if ev.name not in EVENT_NAMES:
-        raise ValueError(f"vision.md에 없는 이벤트 이름: {ev.name}")
+        raise ValueError(f"README '메시지'에 없는 이벤트 이름: {ev.name}")
     msg: dict[str, Any] = {"ts": round(ev.ts, 3), "name": ev.name}
     if ev.id is not None:
         msg["id"] = int(ev.id)
@@ -197,7 +197,7 @@ def make_publisher(cfg: MqttConfig, dry_run: bool, log: Any = print) -> Publishe
 
 # ---------------------------------------------------------------- 가짜 비전 (관제 화면 개발용)
 def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
-    """시연 순서 (vision.md 7장): 밖 → 바깥문 → D (3초 대기 · 분사) → 안쪽 문 → B · 12초 뒤 둘째 · 셋째 사람.
+    """시연 순서: 밖 → 바깥문 → D (3초 대기 · 분사) → 안쪽 문 → B · 12초 뒤 둘째 · 셋째 사람.
 
     좌표는 모형 cm로 정하고 k배 → 매트 m. 26초마다 반복.
     """
@@ -208,7 +208,7 @@ def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
         return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
 
     path = [((44.0, 10.0), 0.0), ((31.0, 10.0), 3.0), ((31.0, 10.0), 6.0), ((16.0, 10.0), 9.0), ((10.0, 6.0), 12.0),
-            ((10.0, 6.0), 26.0)]   # 설계 v3.7 평면 (38 × 20 · 문 가운데 y 10)
+            ((10.0, 6.0), 26.0)]   # 모형 평면 (38 × 20 · 문 가운데 y 10)
     pts: list[tuple[float, float]] = []
     for (a, ta), (b, tb) in zip(path[:-1], path[1:]):
         if ta <= t <= tb:

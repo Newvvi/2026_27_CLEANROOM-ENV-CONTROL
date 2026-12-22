@@ -1,5 +1,5 @@
-// 🎯 목적: RGB LED 3개 시험 — 공통 음극/양극 확인 · 7색 · 핀 확인 (#1 상태 표시 · #2 · #3 미니어처 조명)
-// 📍 핀 (제안 · parts/integration/mega-framework.md 10장): #1 D41 R · D42 G · D43 B · #2 D47 · D48 · D49 · #3 D31 · D32 · D33
+// 🎯 목적: RGB LED 3개 시험 — 공통 음극/양극 확인 · 7색 · 핀 확인 (#1 상태 표시 · #2 · #3 문 안내등)
+// 📍 핀 (제안 · firmware/main/README.md 10장): #1 D41 R · D42 G · D43 B · #2 D47 · D48 · D49 · #3 D31 · D32 · D33
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
@@ -15,7 +15,7 @@
 //   ?        도움말
 // 출력: CSV time_ms,module,color,polarity,r_level,g_level,b_level (# 줄은 설명)
 // ⚠️ 핀 하나 20mA 이하 · 모듈에 저항이 없으면 색마다 220~330Ω (확인 필요) · 처음엔 핀을 입력(꺼짐)으로 둬요
-// 밝기가 필요하면 PWM 핀: #2 D7 · D8 · D9 · #3 D10 · D4 · D13 (mega-framework.md 10장)
+// 밝기가 필요하면 PWM 핀: #2 D7 · D8 · D9 · #3 D10 · D4 · D13 (firmware/main/README.md 10장)
 
 static const uint8_t PINS[3][3] = {{41, 42, 43}, {47, 48, 49}, {31, 32, 33}};
 

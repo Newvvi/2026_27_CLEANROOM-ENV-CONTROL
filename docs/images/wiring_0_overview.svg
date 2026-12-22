@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1075" viewBox="0 0 1000 1075" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>⓪ 전기 전체: 멀티탭에서 부하까지</title>
+<rect width="1000" height="1075" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⓪ 전기 전체: 멀티탭에서 부하까지</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-22 · 어댑터마다 + 쪽과 − 쪽</text>
+<text x="70" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">멀티탭</text>
+<text x="220" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">어댑터</text>
+<text x="390" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">퓨즈</text>
+<text x="535" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">나누는 곳</text>
+<text x="775" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">부하</text>
+<text x="940" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">공통 GND</text>
+<rect x="30" y="145" width="80" height="392" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="70" y="256.6" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">멀티탭 A</text>
+<text x="70" y="276.5" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">12V만</text>
+<text x="70" y="296.3" text-anchor="middle" font-size="14" font-weight="400" fill="#212529"></text>
+<text x="70" y="316.2" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">A1</text>
+<text x="70" y="336.1" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">A2</text>
+<text x="70" y="356" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">A3</text>
+<text x="70" y="375.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529"></text>
+<text x="70" y="395.7" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">접지형</text>
+<text x="70" y="415.6" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">(확인</text>
+<text x="70" y="435.5" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">필요)</text>
+<rect x="30" y="555" width="80" height="330" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="70" y="675.3" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">멀티탭 B</text>
+<text x="70" y="695.2" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">5V, 파이</text>
+<text x="70" y="715.1" text-anchor="middle" font-size="14" font-weight="400" fill="#212529"></text>
+<text x="70" y="735" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">B1</text>
+<text x="70" y="754.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">B2</text>
+<text x="70" y="774.7" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">B3</text>
+<rect x="900" y="400" width="80" height="485" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
+<text x="940" y="591.8" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">PCT-214</text>
+<text x="940" y="610.3" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">4구</text>
+<text x="940" y="628.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529"></text>
+<text x="940" y="647.2" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">팬 보드 −</text>
+<text x="940" y="665.6" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">서보 보드 −</text>
+<text x="940" y="684.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">센서 레일 −</text>
+<text x="940" y="702.6" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">Mega GND</text>
+<path d="M110 200L140 200" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="145" width="160" height="110" rx="6" fill="#e6effb" fill-opacity="1" stroke="#1e5bb8" stroke-width="1.3"/>
+<text x="220" y="195.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">A1: 12V 10A #1</text>
+<text x="220" y="215" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">DC선을 잘라 씀</text>
+<text x="312" y="161.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1e5bb8">+</text>
+<text x="312" y="223.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">−</text>
+<path d="M300 169L690 169" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M300 231L690 231" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="345" y="152" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="390" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">7.5A</text>
+<rect x="470" y="145" width="90" height="110" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="177" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">레버</text>
+<text x="515" y="195.5" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">커넥터</text>
+<text x="515" y="213.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">PCT-</text>
+<text x="515" y="232.4" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">212~214</text>
+<rect x="585" y="210" width="80" height="42" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="625" y="226.5" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">AOD4184</text>
+<text x="625" y="244.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">#1 (D3)</text>
+<rect x="690" y="145" width="170" height="110" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="775" y="185.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">제습 쿨링 키트</text>
+<text x="775" y="205" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">TEC1-12706</text>
+<text x="775" y="224.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">+ 팬 2개 (늘 켬)</text>
+<text x="940" y="194.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d02b2b">공통 GND에</text>
+<text x="940" y="212.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d02b2b">안 묶음</text>
+<path d="M110 328L140 328" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="273" width="160" height="110" rx="6" fill="#e6effb" fill-opacity="1" stroke="#1e5bb8" stroke-width="1.3"/>
+<text x="220" y="323.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">A2: 12V 10A #2</text>
+<text x="220" y="343" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">DC선을 잘라 씀</text>
+<text x="312" y="289.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1e5bb8">+</text>
+<text x="312" y="351.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">−</text>
+<path d="M300 297L690 297" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M300 359L690 359" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="345" y="280" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="390" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">7.5A</text>
+<rect x="470" y="273" width="90" height="110" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">레버</text>
+<text x="515" y="323.4" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">커넥터</text>
+<text x="515" y="341.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">PCT-</text>
+<text x="515" y="360.4" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">212~214</text>
+<rect x="585" y="338" width="80" height="42" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="625" y="354.4" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">AOD4184</text>
+<text x="625" y="372.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">#2 (D5)</text>
+<rect x="690" y="273" width="170" height="110" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="775" y="313.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">재가열 쿨링 키트</text>
+<text x="775" y="333" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">TEC1-12706</text>
+<text x="775" y="352.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">+ 팬 2개 (늘 켬)</text>
+<text x="940" y="322.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d02b2b">공통 GND에</text>
+<text x="940" y="340.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d02b2b">안 묶음</text>
+<path d="M110 461L140 461" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="401" width="160" height="120" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="220" y="456.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">A3: 12V 5A</text>
+<text x="220" y="476" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">DC 암-탈피선</text>
+<text x="312" y="417.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="312" y="489.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M300 425L690 425" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="345" y="408" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="390" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">2A</text>
+<path d="M300 497L900 497" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="470" y="401" width="90" height="120" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="447.2" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">팬 보드</text>
+<text x="515" y="465.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">만능기판</text>
+<text x="515" y="484.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">470µF</text>
+<path d="M560 475L690 475" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="690" y="401" width="170" height="50" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="775" y="431" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">P12 Pro ×3</text>
+<rect x="690" y="459" width="170" height="32" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="775" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬 12V</text>
+<rect x="585" y="456" width="80" height="36" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="625" y="469.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">AOD4184</text>
+<text x="625" y="487.4" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">#3 (D6)</text>
+<circle cx="900" cy="497" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<path d="M110 600L140 600" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="555" width="160" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="220" y="595.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">B1: SRM05020 #1</text>
+<text x="220" y="615" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">5V 2A</text>
+<text x="312" y="573.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="312" y="615.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M300 579L690 579" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M300 621L900 621" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="900" cy="621" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<text x="390" y="570.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">퓨즈 없음</text>
+<rect x="470" y="555" width="90" height="90" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="586.2" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">서보 보드</text>
+<text x="515" y="604.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">만능기판</text>
+<text x="515" y="623.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">2,060µF</text>
+<rect x="690" y="555" width="170" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="775" y="595.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">서보 SG90 ×7</text>
+<text x="775" y="614.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">한 번에 1개만 움직임</text>
+<path d="M110 713L140 713" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="668" width="160" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="220" y="708.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">B2: SRM05020 #2</text>
+<text x="220" y="728" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">5V 2A</text>
+<text x="312" y="686.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="312" y="728.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M300 692L690 692" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M300 734L900 734" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="900" cy="734" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<text x="390" y="683.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">퓨즈 없음</text>
+<rect x="470" y="668" width="90" height="90" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="699.2" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">센서 레일</text>
+<text x="515" y="717.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">MB-102</text>
+<text x="515" y="736.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">100µF</text>
+<rect x="690" y="668" width="170" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="775" y="708.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">5V 센서 9개</text>
+<text x="775" y="727.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">S2 ~ S10</text>
+<path d="M110 826L140 826" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="140" y="781" width="160" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="220" y="821.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">B3: W&amp;T 5V 3A</text>
+<text x="220" y="841" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">USB-C</text>
+<text x="312" y="799.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="312" y="841.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M300 805L690 805" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M300 847L900 847" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="900" cy="847" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<text x="390" y="796.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">퓨즈 없음</text>
+<rect x="470" y="781" width="90" height="90" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="515" y="821.4" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">Raspberry</text>
+<text x="515" y="839.9" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">Pi 4</text>
+<rect x="690" y="781" width="170" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="775" y="821.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">Arduino Mega 2560</text>
+<text x="775" y="840.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">파이 USB로 전원과 통신</text>
+<text x="30" y="926.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">꼭 지킬 것 3가지</text>
+<circle cx="38" cy="952" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="957.6" text-anchor="start" font-size="15.5" font-weight="400" fill="#212529">12V 10A #1과 #2의 −는 공통 GND에 묶지 않아요. 서로도 묶지 않아요.</text>
+<circle cx="38" cy="978.4" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="983.9" text-anchor="start" font-size="15.5" font-weight="400" fill="#212529">Mega 핀에는 5V까지만, 파이 핀에는 3.3V까지만 넣어요. 12V가 닿으면 망가져요.</text>
+<circle cx="38" cy="1004.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1010.3" text-anchor="start" font-size="15.5" font-weight="400" fill="#212529">켤 때는 파이, 5V, 12V 5A, 12V 10A 순서예요. TEC1-12706은 마지막에 Mega가 켜요.</text>
+<path d="M30 1047L64 1047" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="1052.1" text-anchor="start" font-size="14" font-weight="400" fill="#212529">220V 플러그</text>
+<path d="M173.2 1047L207.2 1047" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="215.2" y="1052.1" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 16AWG 파랑</text>
+<path d="M324.8 1047L358.8 1047" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="366.8" y="1052.1" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 16AWG 검정</text>
+<path d="M476.4 1047L510.4 1047" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="518.4" y="1052.1" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
+<path d="M580.4 1047L614.4 1047" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="622.4" y="1052.1" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+</svg>

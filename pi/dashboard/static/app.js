@@ -23,24 +23,28 @@ const PHASE = {
   idle: "대기", in_open1: "들어옴 ① 바깥문 열림", in_close1: "들어옴 ② 바깥문 닫힘", in_blow: "들어옴 ③ 분사",
   in_open2: "들어옴 ④ 안쪽 문 열림", in_close2: "들어옴 ⑤ 안쪽 문 닫힘", out_open2: "나감 ① 안쪽 문 열림",
   out_close2: "나감 ② 안쪽 문 닫힘", out_open1: "나감 ③ 바깥문 열림", out_close1: "나감 ④ 바깥문 닫힘",
+  drain: "비우기 ① 바깥문 열어 둠", drain_close: "비우기 ② 문 닫고 안 확인",
+  fault: "멈춤 ① 문 · 센서 확인 필요", fault_close: "멈춤 ② 다시 닫아 봄",
 };
-const DOOR = { closed: "■ 닫힘", open: "□ 열림", moving: "◧ 움직임" };
+const DOOR = { closed: "■ 닫힘", open: "□ 열림", moving: "◧ 움직임", ajar: "◪ 덜 닫힘" };
 const WHY = {
-  bad_mode: "지금 모드에서 안 됨", estop: "비상 정지 중 (reset만 됨)", busy: "출입 순서가 도는 중",
+  bad_mode: "지금 모드에서 안 됨", estop: "비상 정지 중 (reset만 됨)", busy: "출입 순서가 도는 중이거나 안에 사람이 있음",
   interlock: "두 문이 동시에 열리게 됨", range: "범위 밖 값", unknown_k: "모르는 키", unknown_op: "모르는 명령",
-  not_ready: "위험 원인이 남아 있어 reset 거절", offline: "메가 연결 끊김", no_response: "메가 응답 없음",
+  not_ready: "아직 준비되지 않음 (들어가기: 차압 · 먼지 / 리셋: 위험 원인이 남음)",
+  sensor: "에어샤워 거리 센서 값이 없음", door: "문이 끝까지 닫히지 않음", offline: "메가 연결 끊김", no_response: "메가 응답 없음",
   queue_full: "명령 줄이 가득 참", version_mismatch: "메가 형식 버전이 달라 막음", mega_reboot: "메가가 다시 시작됨",
   stop: "collector 멈춤", access_offline: "출입(access) 서비스가 꺼져 있음", p1_no_shelve: "높음(1) 경보는 보류할 수 없어요",
   reason_required: "사유를 적어 주세요", role_required: "역할이 부족해요 (엔지니어만)", login_required: "로그인이 필요해요",
   too_long: "보류 시간이 너무 길어요", ntp_synced: "NTP로 이미 맞춰져 있어요", too_soon: "잠시 뒤 다시", helper_failed: "시각 도우미 실행 실패",
 };
-const OPNAME = { mode: "모드", sp: "목표값", set: "수동 조작", estop: "정지 요청", reset: "리셋", enter: "들어가기 순서", exit: "나가기 순서" };
+const OPNAME = { mode: "모드", sp: "목표값", set: "수동 조작", estop: "정지 요청", reset: "리셋", enter: "들어가기 순서", exit: "나가기 순서", clear: "비었음 확인" };
 
 const S = {
   tel: {}, rx: {}, hb: null, hbRx: 0, link: null, hello: null, alarms: null, access: null, clock: null,
   services: {}, svcRx: {}, events: [], vision: {}, me: { role: "viewer", perms: [], login_enabled: true },
   clockStatus: null, skew: 0, lastMsg: 0,
 };
+const readyText = (v) => (v === true ? "● 준비됨" : v === false ? "○ 준비 중 (차압 · 먼지)" : "—");
 let CH = {};       // tag → 채널 (이름 · 단위)
 let Z = null;      // zones.json
 let wsUp = false;
@@ -137,6 +141,7 @@ function fmtVal(tag, v, withUnit = true) {
   if (tag === "sh.door_out" || tag === "sh.door_in") return DOOR[v] || String(v);
   if (typeof v === "boolean") {
     if (tag === "sh.occ") return v ? "● 사람 있음" : "○ 없음";
+    if (tag === "sh.ready") return readyText(v);
     if (tag === "sh.blow") return v ? "● 분사 중" : "○ 꺼짐";
     return v ? "● 켜짐" : "○ 꺼짐";
   }
@@ -288,9 +293,9 @@ function renderBanners() {
 }
 
 // ───────────────────────── L1 한눈에 ─────────────────────────
-const PLAN = {  // 정면 배치 (README 구역 표 · 1cm = 10 · 비율은 대략)
-  A: { x: 0, y: 0, w: 400, h: 350 }, F: { x: 0, y: 350, w: 260, h: 95 },
-  B: { x: 0, y: 445, w: 260, h: 300 }, D: { x: 260, y: 445, w: 140, h: 300 }, C: { x: 0, y: 745, w: 260, h: 60 },
+const PLAN = {  // 정면 배치 (hardware/README.md 치수 · 1cm = 10)
+  A: { x: 0, y: 0, w: 380, h: 350 }, F: { x: 0, y: 350, w: 240, h: 95 },
+  B: { x: 0, y: 445, w: 240, h: 200 }, D: { x: 240, y: 445, w: 140, h: 200 }, C: { x: 0, y: 645, w: 240, h: 80 },
 };
 function zoneById(id) { return Z ? Z.zones.find((z) => z.id === id) : null; }
 function zoneTags(z) { return [...new Set([...(z.tags || []), ...Object.values(z.summary || {}), ...(z.equip || [])])]; }
@@ -316,20 +321,20 @@ function renderPlan() {
   };
   zoneRect("A", PLAN.A, [["A 상류 챔버", "zn"], [`제습 ${v("th.pel_dehum_pct")} · 재가열 ${v("th.pel_reheat_pct")}`],
     [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`], [`HEPA 앞 ${v("th.t_sup")} · ${v("th.rh_sup")}`]]);
-  g.push(`<g><rect x="0" y="350" width="260" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
-  g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 410, `출력 ${v("air.fan_ch_pct")} · ${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)}/${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
-  g.push(`<rect x="260" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);
+  g.push(`<g><rect x="0" y="350" width="240" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
+  g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 406, `출력 ${v("air.fan_ch_pct")}`), planText(12, 434, `${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)} / ${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
+  g.push(`<rect x="240" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);
   zoneRect("B", PLAN.B, [["B 청정 구역", "zn"], [`${v("air.dp_pa")}`, "zv"], [`${v("th.t_main")} · ${v("th.rh_main")}`], [`PM2.5 ${v("air.pm25")}`]]);
   const ph = (PHASE[val("sh.phase").v] || "—").split(" ");
   zoneRect("D", PLAN.D, [["D 에어샤워", "zn"], [ph.slice(0, 2).join(" ")], [ph.slice(2).join(" ")], [`${v("sh.occ")}`]]);
-  zoneRect("C", PLAN.C, [["C 하부 리턴"]]);
+  zoneRect("C", PLAN.C, [["C 하부 리턴", "zn"]]);
   const door = (x, tag) => {
     const st = val(tag).v;
-    const dash = st === "open" ? ` stroke-dasharray="3 7" stroke-width="3"` : st === "moving" ? ` stroke-dasharray="10 5" stroke-width="7"` : ` stroke-width="7"`;
-    g.push(`<line class="door ${esc(st || "")}" x1="${x}" y1="525" x2="${x}" y2="685" stroke="#222"${dash}><title>${esc(chan(tag).label)}: ${esc(fmtVal(tag, st))}</title></line>`);
+    const dash = st === "open" ? ` stroke-dasharray="3 7" stroke-width="3"` : st === "moving" || st === "ajar" ? ` stroke-dasharray="10 5" stroke-width="7"` : ` stroke-width="7"`;
+    g.push(`<line class="door ${esc(st || "")}" x1="${x}" y1="505" x2="${x}" y2="645" stroke="#222"${dash}><title>${esc(chan(tag).label)}: ${esc(fmtVal(tag, st))}</title></line>`);
   };
-  door(260, "sh.door_in");
-  door(400, "sh.door_out");
+  door(240, "sh.door_in");
+  door(380, "sh.door_out");
   $("planz").innerHTML = g.join("");
 }
 
@@ -365,6 +370,7 @@ function sysCard() {
     <dt>모드</dt><dd>${mode ? esc(MODE[mode]) : "모름"}</dd>
     <dt>메가</dt><dd>${esc(S.link ? LINK[S.link.state] || S.link.state : "모름")}${S.link && S.link.fw ? ` · fw ${esc(S.link.fw)}` : ""}</dd>
     <dt>에어샤워</dt><dd>${esc(PHASE[val("sh.phase").v] || "—")}</dd>
+    <dt>들어가기</dt><dd>${esc(readyText(val("sh.ready").v))}</dd>
     <dt>미확인 경보</dt><dd>${(c.unack || 0) + (c.rtn_unack || 0)}${c.p1_unack ? ` (높음 ${c.p1_unack})` : ""}</dd>
     <dt>시각</dt><dd>${cs ? (cs.ok ? `맞음 (${esc(clockSrc(cs.source))})` : "미동기") : "—"}</dd>${svc}</dl></div>`;
 }
@@ -456,14 +462,14 @@ function buildL2Ctl(z) {
     `<h3>운전 모드</h3><div class="line"><button data-cmd="auto">자동</button><button data-cmd="manual">수동</button><button class="danger" data-cmd="estop">⏹ 정지 요청</button><button data-cmd="reset">리셋</button></div>
      <div class="note">정지 요청 = 메가에 estop을 보내는 화면 버튼이에요. 물리 비상 정지(멀티탭 스위치)를 대신하지 않아요.</div>`];
   if (z.id === "D") {
-    parts.push(`<h3>출입 (자동 모드)</h3><div class="line"><button data-cmd="enter">들어가기 순서</button><button data-cmd="exit">나가기 순서</button><button data-exitbtn="1">🚪 나가기 버튼 (카드)</button></div>
-      <div class="note" id="accessnote"></div>`);
+    parts.push(`<h3>출입 (자동 모드)</h3><div class="line"><button data-cmd="enter">들어가기 순서</button><button data-cmd="exit">나가기 순서</button><button data-exitbtn="1">🚪 나가기 버튼 (카드)</button><button data-cmd="clear">비었음 확인</button></div>
+      <div class="note" id="readynote"></div><div class="note" id="accessnote"></div>`);
   }
   if ((z.set || []).length) {
     parts.push(`<h3>수동 조작 (수동 모드만 · set)</h3>` + z.set.map((s) => `<div class="line"><label>${esc(s.label)}</label><button data-set="${esc(s.k)}" data-v="1">${esc(s.on)}</button><button data-set="${esc(s.k)}" data-v="0">${esc(s.off)}</button></div>`).join(""));
   }
   if ((z.sp || []).length) {
-    parts.push(`<h3>목표값 (sp · 엔지니어 · 사유 필수)</h3>` + z.sp.map((s, i) => `<div class="line"><label>${esc(s.label)}</label><input type="number" id="sp${i}" min="${s.min}" max="${s.max}" step="1" placeholder="${s.default}"> <span class="muted">${esc(s.unit)} (${s.min}~${s.max})</span><button data-sp="${i}">바꾸기</button></div>`).join("")
+    parts.push(`<h3>목표값 (sp · 엔지니어 · 사유 필수)</h3>` + z.sp.map((s, i) => `<div class="line"><label>${esc(s.label)}</label><input type="number" id="sp${i}" min="${s.min}" max="${s.max}" step="${s.step || 1}" placeholder="${s.default}"> <span class="muted">${esc(s.unit)} (${s.min === s.max ? s.min : `${s.min}~${s.max}`})</span><button data-sp="${i}">바꾸기</button></div>`).join("")
       + `<div class="note">기본값은 가정이에요 (interface.md 5장). 메가가 범위를 다시 검사해요.</div>`);
   }
   $("l2ctl").innerHTML = parts.join("");
@@ -474,11 +480,19 @@ function updateL2Ctl() {
   lock.innerHTML = lockNote("cmd");
   const mode = S.hb && linkOk() ? S.hb.mode : null;
   const ok = can("cmd") && linkOk();
+  const phase = val("sh.phase").v, ready = val("sh.ready").v;
   $("l2ctl").querySelectorAll("button[data-cmd]").forEach((b) => {
     const c = b.dataset.cmd;
     b.disabled = !ok || (c === "reset" ? mode !== "estop" : c === "estop" ? mode === "estop"
-      : mode === "estop" || (c === "auto" && mode === "auto") || (c === "manual" && mode === "manual") || ((c === "enter" || c === "exit") && mode !== "auto"));
+      : mode === "estop" || (c === "auto" && mode === "auto") || (c === "manual" && mode === "manual") || ((c === "enter" || c === "exit" || c === "clear") && mode !== "auto")
+        || (c === "enter" && (phase !== "idle" || ready === false)) || (c === "clear" && phase !== "fault" && phase !== "drain"));
   });
+  const rn = $("readynote");
+  if (rn) {
+    rn.textContent = phase === "fault" ? "멈춤: 안쪽 문은 닫고 바깥문은 열어 두었어요. 문과 거리 센서를 고치고 안이 빈 것을 눈으로 본 뒤 '비었음 확인'을 눌러요."
+      : phase === "drain" ? "안에 사람이 있는 것으로 보여 바깥문을 열어 두었어요. 정말 비었으면 '비었음 확인'을 눌러요."
+        : `${readyText(ready)} — 들어가기는 차압과 먼지가 목표에 들어온 채 30초 뒤에 열려요. 나가기는 늘 돼요.`;
+  }
   $("l2ctl").querySelectorAll("button[data-set]").forEach((b) => { b.disabled = !ok || mode !== "manual"; });
   $("l2ctl").querySelectorAll("button[data-sp]").forEach((b) => { b.disabled = !can("sp") || !linkOk() || mode === "estop"; });
   const eb = $("l2ctl").querySelector("button[data-exitbtn]");
@@ -523,7 +537,7 @@ function cmdResultText(op, r) {
   if (r.status === 202 || (r.data && r.data.state === "pending")) return `… ${name}: 메가 응답 기다리는 중 (L4 진단 · 명령 기록에서 확인)`;
   if (r.status !== 200) return `✗ ${name}: ${whyText(reasonOf(r))}`;
   const d = r.data;
-  if (d.state === "done") return `✓ ${name} 완료${d.dup ? " (같은 명령 다시 받음)" : ""}`;
+  if (d.state === "done") return `✓ ${name} ${d.queued ? "기억해 둠 — 지금 순서가 끝나면 시작해요" : "완료"}${d.dup ? " (같은 명령 다시 받음)" : ""}`;
   if (d.state === "rejected") return `✗ ${name} 거절: ${whyText(d.why)}`;
   return `✗ ${name}: ${whyText(d.why || d.state)}`;
 }
@@ -531,9 +545,10 @@ const CMD_SPEC = {
   auto: { op: "mode", v: "auto", title: "자동 운전으로 바꿀까요?", html: "수동 출력이 풀리고 메가 자동 제어로 돌아가요." },
   manual: { op: "mode", v: "manual", title: "수동 운전으로 바꿀까요?", html: "자동 제어가 멈추고 화면에서 출력을 직접 조작해요. 마지막 수동 명령 10분 뒤 자동으로 돌아가요. 출입 순서 중에는 거절돼요.", danger: true },
   estop: { op: "estop", title: "⏹ 정지 요청 (estop)을 보낼까요?", html: "메가가 출력을 안전 상태로 · 분사 끔 · 출입 순서 중단 · 서보 힘을 풀어요. 다시 시작은 리셋으로만 돼요.<br><b>화면 버튼은 물리 비상 정지가 아니에요</b> — 위험하면 멀티탭 스위치를 끄세요.", danger: true, okLabel: "정지 요청 보내기" },
-  reset: { op: "reset", title: "리셋할까요?", html: "비상 정지를 풀고 <b>바로 자동 운전</b>으로 돌아가요 (v0.2 동작). 두 문을 하나씩 닫아요. 위험 원인이 남아 있으면 메가가 거절해요.", danger: true, okLabel: "리셋" },
-  enter: { op: "enter", title: "들어가기 순서를 시작할까요?", html: "바깥문 열림 → 기다림 → 닫힘 → 분사 → 안쪽 문 열림 → 닫힘. 보통은 카드를 찍어 시작해요 (화면은 예비).", danger: true },
-  exit: { op: "exit", title: "나가기 순서를 시작할까요?", html: "안쪽 문 열림 → 닫힘 → 바깥문 열림 → 닫힘 (분사 없음). 메가 exit 명령을 바로 보내요 — 카드 안/밖 기록은 바뀌지 않아요.", danger: true },
+  reset: { op: "reset", title: "리셋할까요?", html: "비상 정지를 풀고 <b>바로 자동 운전</b>으로 돌아가요. 두 문을 하나씩 닫고, 청정 구역 팬(P12 Pro ×2)을 먼저 30초 돌린 뒤 온습도 제어를 켜요. 위험 원인이 남아 있으면 메가가 거절해요.", danger: true, okLabel: "리셋" },
+  enter: { op: "enter", title: "들어가기 순서를 시작할까요?", html: "바깥문 열림 → 닫힘 → 분사 → 먼지 빠지기 기다림 → 안쪽 문 열림 → 닫힘. 차압 · 먼지가 준비됨일 때만 돼요. 보통은 카드를 찍어 시작해요 (화면은 예비).", danger: true },
+  exit: { op: "exit", title: "나가기 순서를 시작할까요?", html: "안쪽 문 열림 → 닫힘 → 바깥문 열림 → 닫힘 (분사 없음). 다른 순서가 도는 중이면 메가가 하나 기억했다가 이어서 해요. 메가 exit 명령을 바로 보내요 — 카드 안/밖 기록은 바뀌지 않아요.", danger: true },
+  clear: { op: "clear", title: "에어샤워 안이 비었나요?", html: "<b>안을 눈으로 보고</b> 비어 있을 때만 눌러요. 문을 다시 닫아 보고 대기로 돌아가요. 문이 또 안 닫히면 다시 멈춰요.", danger: true, okLabel: "비었음 확인" },
 };
 async function sendCmd(key) {
   const spec = CMD_SPEC[key];
@@ -874,7 +889,7 @@ function renderL4() {
     ["DB", db.path ? `${esc(db.path)} · ${fmtBytes(db.bytes)} · 값 약 ${db.samples_approx} · 태그 ${db.tags}` : "아직 없음"],
     ["시각 미동기 줄", db.unsynced_rows != null ? esc(db.unsynced_rows) : "—"],
     ["버스 · 화면", diag.bus ? `발행 ${diag.bus.published} · 전달 ${diag.bus.delivered} · 핸들러 오류 ${diag.bus.handler_errors} · WS ${diag.ws.clients}명 (버림 ${diag.ws.dropped})` : "—"],
-    ["카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a>` : "—"],
+    ["카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a> <span class="muted">(카메라 프로그램은 준비 중)</span>` : "준비 중"],
   ])}</div>`);
   const ls = cs.last_sync;
   cards.push(`<div class="card"><h2>🕒 시각</h2>${kv([

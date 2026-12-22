@@ -1,7 +1,7 @@
 """여러 사람 추적 — 매트 좌표(m) 위 등속 칼만 필터 + 가까운 순 짝짓기 → 번호 · 구역 출입 이벤트.
 
 - 상태 [x, y, vx, vy] (m, m/s) · 측정 [x, y] · 가속도 잡음 모델 (RC카 KalmanBox와 같은 등속 가정 · 바닥 좌표로 단순화)
-- 짝짓기: 예측 위치와 측정의 거리가 짧은 쌍부터 (gate_m 안에서만) — vision.md 3장 "가까운 순 짝짓기"
+- 짝짓기: 예측 위치와 측정의 거리가 짧은 쌍부터 (gate_m 안에서만)
 - 번호 공개: min_hits번 잡힌 뒤 · 지움: lost_timeout_s 동안 안 보이면 (구역 안이었으면 zone_leave)
 - 구역 바꾸기: 새 구역 경계에서 zone_margin_cm(모형 cm) 안쪽 + zone_debounce번 연속일 때만 → 경계에서 깜빡임 방지
 - over_capacity: 구역 인원이 max_persons를 넘는 순간 한 번 (다시 내려가면 재무장)

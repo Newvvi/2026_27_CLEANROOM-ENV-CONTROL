@@ -1,8 +1,8 @@
 """관제 서버 — FastAPI REST + WebSocket. 전체 API는 이 파일의 `@app` 경로들 (따로 README는 없음).
 
 읽기(GET · /ws)는 로그인 없이 누구나 (관람 화면). 조작은 로그인한 사람만, 역할에 따라 (`PERMS`):
-운영(`operator`) = 경보 확인 · 모드 · 수동 조작 · 정지 요청 · 리셋 · 출입 · 나가기 버튼,
-엔지니어(`engineer`) = 그 위에 목표값(`sp` · 사유 필수) · 경보 보류 · 시각 맞춤 · 카드 안/밖 고침.
+운영(`operator`) = 경보 확인 · 모드 · 수동 조작 · 정지 요청 · 출입 · 나가기 버튼 · 시각 맞춤,
+엔지니어(`engineer`) = 그 위에 비상 정지 리셋 · 목표값(`sp` · 사유 필수) · 경보 보류 · 카드 안/밖 고침.
 오류 모양: `{"detail": {"reason": "<짧은 영어 코드>", ...}}`.
 """
 
@@ -410,9 +410,9 @@ def create_app(
     def post_command(body: CommandBody, sess: Session = require("cmd")) -> JSONResponse:
         if body.op not in CMD_OPS:
             raise HTTPException(400, {"reason": "unknown_op"})
-        if body.op == "reset" and "reset" not in PERMS.get(sess.role, frozenset()):  # 비상 정지 해제 = 엔지니어 (control-architecture.md 역할표)
+        if body.op == "reset" and "reset" not in PERMS.get(sess.role, frozenset()):  # 비상 정지 해제 = 엔지니어 (docs/control-system.md 8장)
             raise HTTPException(403, {"reason": "role_required", "need": "reset", "role": sess.role})
-        if body.op == "sp":  # 목표값 변경 = 엔지니어 · 사유 필수 (control-architecture.md 5 · 8장)
+        if body.op == "sp":  # 목표값 변경 = 엔지니어 · 사유 필수 (docs/control-system.md 8장)
             if "sp" not in PERMS.get(sess.role, frozenset()):
                 raise HTTPException(403, {"reason": "role_required", "need": "sp", "role": sess.role})
             if not body.reason.strip():

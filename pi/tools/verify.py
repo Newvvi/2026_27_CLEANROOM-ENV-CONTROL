@@ -1,10 +1,10 @@
 """integration 한 번에 검증 — 하드웨어 없이 돌릴 수 있는 시험을 차례로 실행하고 표로 보여 줘요.
 
 🎯 목적: 코드를 고친 뒤(사람 · AI) 같은 방법으로 다시 확인 · 👤 integration · 박지원 · 📅 2026-12-19
-안내: parts/integration/verify.md (무엇을 보는지 · 기대값 · 확인 안 된 것)
+안내: docs/verify.md (무엇을 보는지 · 기대값 · 확인 안 된 것)
 
     cd pi
-    python -m tools.verify                    # 전부 (약 4~5분)
+    python -m tools.verify                    # 전부 (약 3~4분)
     python -m tools.verify --quick            # 비전 · AVR 빼고 (약 3분)
     python -m tools.verify --only vectors-sim,dashboard
     python -m tools.verify --list
@@ -155,6 +155,7 @@ def st_vectors_fw(tmp: Path) -> str:
     fw = start([str(exe), "--port", str(port)], tmp / "host-sim.log")
     try:
         wait_port(port, proc=fw)
+        time.sleep(0.5)  # 확인하느라 연 연결이 끊기면 host-sim이 포트를 잠깐(약 0.06초) 닫았다가 다시 열어요
         return "빌드 OK · " + vectors_against(port, tmp)
     finally:
         stop(fw)
@@ -247,7 +248,7 @@ def st_dashboard(tmp: Path) -> str:
         op = Client(base)
         st, me = op.req("POST", "/api/login", {"pin": pin_op})
         assert st == 200, f"operator 로그인 → {st} {me}"
-        st, body = op.req("POST", "/api/commands", {"op": "sp", "k": "dp_sp", "v": 12, "reason": "verify"})
+        st, body = op.req("POST", "/api/commands", {"op": "sp", "k": "sh.blow_s", "v": 12, "reason": "verify"})
         assert st == 403, f"operator 목표값 → {st} {body}"
         checks.append("operator 목표값 403")
         eng = Client(base)

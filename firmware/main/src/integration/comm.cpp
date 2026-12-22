@@ -3,10 +3,11 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
-// 규칙은 parts/integration/interface.md v0.2 · 시험은 pi/common/protocol_vectors.json
+// 규칙은 docs/interface.md v0.3 · 시험은 pi/common/protocol_vectors.json
 // JSON: 받기는 ArduinoJson 6 (고정 크기 문서 · 받은 줄 버퍼 안에서 바로 해석 · 힙 없음)
 //       보내기는 tel만 ArduinoJson (모듈 약속이 JsonObject) · hb · evt · ack · hello는 직접 씀 (메모리 절약)
 #include "comm.h"
+#include "env_ref.h"
 #include "mode.h"
 #include "safety.h"
 
@@ -26,6 +27,7 @@ static bool link_up = true;   // 켜진 뒤 3초 안에 파이 줄이 없으면 
 struct Seen {
   uint16_t id;  // 0 = 빈 칸
   bool ok;
+  bool queued;
   const char* why;
 };
 static Seen seen[DEDUPE_SIZE];
@@ -119,11 +121,12 @@ static void evt_core(const char* src, const char* name, const char* why, bool ha
 void evt_send(const char* src, const char* name, const char* why) { evt_core(src, name, why, false, 0.0f); }
 void evt_send_v(const char* src, const char* name, const char* why, float v) { evt_core(src, name, why, true, v); }
 
-static void ack_send(uint16_t id, bool ok, const char* why, bool dup) {
+static void ack_send(uint16_t id, bool ok, const char* why, bool queued, bool dup) {
   Serial.print(F("{\"t\":\"ack\",\"id\":"));
   Serial.print(id);
   Serial.print(ok ? F(",\"ok\":true") : F(",\"ok\":false"));
   if (!ok && why) put_str(F(",\"why\":\""), why);
+  if (ok && queued) Serial.print(F(",\"q\":true"));  // 기억해 둠 (exit)
   if (dup) Serial.print(F(",\"dup\":true"));
   Serial.print(F("}\n"));
 }
@@ -248,7 +251,7 @@ void comm_link_tick(uint32_t now) {
 
 // ── 명령 ────────────────────────────────────────────────────
 static Op parse_op(const char* s) {
-  static const char* const NAMES[] = {"ping", "mode", "sp", "set", "estop", "reset", "enter", "exit"};
+  static const char* const NAMES[] = {"ping", "mode", "sp", "set", "estop", "reset", "enter", "exit", "clear", "env"};
   for (uint8_t i = 0; i < sizeof(NAMES) / sizeof(NAMES[0]); i++) {
     if (strcmp(s, NAMES[i]) == 0) return (Op)i;
   }
@@ -264,7 +267,7 @@ static void copy_text(char* dst, size_t cap, JsonVariant v) {  // 너무 길면 
 }
 
 static Reply dispatch(const Cmd& c, uint32_t now) {
-  Reply r = {true, nullptr};
+  Reply r = {true, nullptr, false};
   switch (c.op) {
     case OP_UNKNOWN:
       reply_no(r, WHY_UNKNOWN_OP);
@@ -294,8 +297,9 @@ static Reply dispatch(const Cmd& c, uint32_t now) {
       if (m != MODE_MANUAL) reply_no(r, WHY_BAD_MODE);
       else if (!fw_apply(c, r)) reply_no(r, WHY_UNKNOWN_K);
       break;
-    case OP_ENTER:  // 자동만
+    case OP_ENTER:  // 자동만 (준비 중이면 sh가 enter만 not_ready로 거절 · 나가기는 됨)
     case OP_EXIT:
+    case OP_CLEAR:
       if (m != MODE_AUTO) reply_no(r, WHY_BAD_MODE);
       else if (!fw_apply(c, r)) reply_no(r, WHY_UNKNOWN_OP);
       break;
@@ -336,6 +340,14 @@ static void handle_line() {
   }
   const Op op = parse_op(opv.as<const char*>());
   if (op == OP_PING) return;  // id가 있어도 ack 없음
+  if (op == OP_ENV) {         // 파이의 AHT20 값 (2초마다) · id · ack 없음 · 같은 줄이 또 와도 괜찮아요
+    JsonVariant tv = o["t"];
+    JsonVariant hv = o["h"];
+    if (!tv.is<float>() || !hv.is<float>() || !env_from_pi(now, tv.as<float>(), hv.as<float>())) {
+      evt_send(SRC_COMM, "bad_line", "missing");
+    }
+    return;
+  }
 
   JsonVariant idv = o["id"];
   const long id = idv.is<long>() ? idv.as<long>() : 0;
@@ -348,10 +360,10 @@ static void handle_line() {
     if (seen[i].id == (uint16_t)id) {
       if (op == OP_ESTOP) {  // 비상 정지는 같은 id여도 실행 (여러 번 해도 결과가 같음 · id가 겹쳐 묻히지 않게)
         safety_estop(WHY_CMD);
-        ack_send(seen[i].id, true, nullptr, true);
+        ack_send(seen[i].id, true, nullptr, false, true);
         return;
       }
-      ack_send(seen[i].id, seen[i].ok, seen[i].why, true);
+      ack_send(seen[i].id, seen[i].ok, seen[i].why, seen[i].queued, true);
       return;
     }
   }
@@ -365,10 +377,11 @@ static void handle_line() {
   c.v = vv.is<float>() ? vv.as<float>() : NAN;
 
   const Reply r = dispatch(c, now);
-  ack_send(c.id, r.ok, r.why, false);
+  ack_send(c.id, r.ok, r.why, r.queued, false);
   seen[seen_next].id = c.id;
   seen[seen_next].ok = r.ok;
   seen[seen_next].why = r.ok ? nullptr : r.why;
+  seen[seen_next].queued = r.queued;
   seen_next = (uint8_t)((seen_next + 1) % DEDUPE_SIZE);
 }
 

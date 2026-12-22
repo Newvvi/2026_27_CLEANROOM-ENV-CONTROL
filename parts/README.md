@@ -1,21 +1,9 @@
-# 👥 parts
+# 👥 파트
 
-> 🎯 파트별 집 — 사람과 AI가 일을 시작하는 곳 · 👤 각 파트 담당 · 🌿 `part/<파트>`
+세 명이 한 파트씩 맡아요. 일을 시작할 때 내 파트의 `README.md`와 `LOG.md`를 먼저 읽어요.
 
-## 📂 내용
-
-| 집 | 파트 | 담당 | 브랜치 | 들어 있는 것 |
-|---|---|---|---|---|
-| [`air-clean/`](air-clean) | 🌬 공기·청정 | 임건우 | `part/air-clean` | 범위 · 현재 상태 · 내 파일 위치 (`README.md`) · 진행 기록 (`LOG.md`) |
-| [`temp-humid/`](temp-humid) | 🌡 온습도 | 허남현 | `part/temp-humid` | 〃 |
-| [`integration/`](integration) | 🧩 통합·관제 · 전체 관리 | 박지원 | `part/integration` | 〃 |
-
-## 🧭 읽는 순서
-
-1. 내 파트 `README.md` → 범위와 지금 상태
-2. 내 파트 `LOG.md` → 최근 기록 (최신이 맨 위)
-3. 코드 · 데이터는 `README.md`의 "📂 내 파일" 표에서 찾기
-
-## 🔗 관련
-
-- 작업 규칙 → [`AGENTS.md`](../AGENTS.md) · 사람용 → [`CONTRIBUTING.md`](../CONTRIBUTING.md)
+| 파트 | 누가 | 무엇을 | 브랜치 | 폴더 | 핵심 문서 |
+|---|---|---|---|---|---|
+| 공기·청정 | 임건우 | 차압 유지, 필터와 팬, 먼지와 가스 측정 | `part/air-clean` | [`air-clean/`](air-clean) | [리턴 플랩](../docs/return-flap.md), [목표 숫자의 근거](../docs/process-basis.md) |
+| 온습도 | 허남현 | 제습, 재가열, 가습 | `part/temp-humid` | [`temp-humid/`](temp-humid) | [센서](../docs/sensors.md), [펠티어 배선](../hardware/power.md#펠티어-쿨링-키트) |
+| 통합·관제 | 박지원 | 에어샤워실, 관제 화면, 메가 본 코드, 전기, 설계 | `part/integration` | [`integration/`](integration) | [관제와 제어](../docs/control-system.md), [메시지 형식](../docs/interface.md), [에어샤워실](../docs/air-shower.md) |

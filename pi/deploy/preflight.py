@@ -4,8 +4,8 @@
 🎯 목적: 메가 포트 · 디스크 · 시각 · 서비스 · 설정 · 비밀(.env)을 확인해 PASS / WARN / FAIL로 보여 줘요
 👤 integration · 박지원 · 📅 2026-12-19 · (파이에서 확인 필요 — 이 PC에서는 리눅스가 아닌 항목이 WARN으로 나와요)
 
-    cd pi && python3 deploy/preflight.py            # 끝 코드 0 = FAIL 없음
-    python3 deploy/preflight.py --no-services        # 서비스 없이 (노트북 · 개발)
+    cd pi && .venv/bin/python deploy/preflight.py   # 끝 코드 0 = FAIL 없음
+    python3 deploy/preflight.py --no-services       # 서비스 없이 (노트북 · 개발)
 """
 
 from __future__ import annotations
@@ -84,6 +84,35 @@ def check_port(cfg) -> None:
         report("FAIL", "메가 포트", f"{port} 없음 · USB 장치 없음 → 메가 USB · 전원 확인")
 
 
+def check_env_sensor(cfg) -> None:
+    """메인 온습도 센서 S1 (AHT20) — 한 번 읽어 봐요 (collector가 도는 중이면 읽지 않고 장치 파일만)."""
+    path = str(cfg.get("collector.env_dev", "") or "") if cfg else "/dev/i2c-1"
+    if not path:
+        report("WARN", "온습도 S1", "설정에서 꺼짐 (collector.env_dev) → 메가는 예비 S2로 제어")
+        return
+    if not os.path.exists(path):
+        report("WARN", "온습도 S1", f"{path} 없음 → sudo raspi-config nonint do_i2c 0 · 그동안 메가는 예비 S2로 제어")
+        return
+    if not os.access(path, os.R_OK | os.W_OK):
+        report("FAIL", "온습도 S1", f"{path} 읽기/쓰기 권한 없음 (i2c 그룹?)")
+        return
+    if shutil.which("systemctl") and subprocess.run(["systemctl", "is-active", "--quiet", "cleanroom-collector"],
+                                                    check=False).returncode == 0:
+        report("PASS", "온습도 S1", f"{path} 있음 (값은 관제 화면에서 — collector가 읽는 중)")
+        return
+    from collector.env_sensor import AHT20_ADDR, EnvError, I2CDevice, read_aht20
+
+    try:
+        dev = I2CDevice(path, AHT20_ADDR)
+        try:
+            t, h = read_aht20(dev)
+        finally:
+            dev.close()
+        report("PASS", "온습도 S1", f"AHT20 {t:.1f}C · {h:.0f}%")
+    except (OSError, EnvError, IndexError) as exc:
+        report("FAIL", "온습도 S1", f"AHT20 답 없음 ({exc}) → SDA GPIO2 · SCL GPIO3 · 3.3V · GND 선 확인")
+
+
 def check_disk(cfg) -> None:
     target = cfg.path("paths.data_dir") if cfg else PI_DIR / "local"
     probe = target if target.exists() else PI_DIR
@@ -159,6 +188,7 @@ def main() -> int:
     check_env(cfg)
     check_packages()
     check_port(cfg)
+    check_env_sensor(cfg)
     check_disk(cfg)
     check_clock()
     if not a.no_services:

@@ -1,4 +1,4 @@
-"""collector — 메가 ↔ 버스 다리 · 기록 · 경보 · 명령 전달 · 시각 품질.
+"""collector — 메가 ↔ 버스 다리 · 기록 · 경보 · 명령 전달 · 시각 품질 · 메인 온습도(S1)를 메가로.
 
 루프 하나(이 스레드)에서 시리얼 읽기 · 명령 줄 · 경보를 모두 처리해요. 버스 핸들러는 inbox에 넣기만 해요.
 """
@@ -18,18 +18,20 @@ from common import timeutil, topics
 from common.bus import Bus
 from common.channels import ChannelRegistry
 from common.config import Config
-from common.protocol import ProtocolError, decode_mega_line, encode_cmd
+from common.protocol import ProtocolError, decode_mega_line, encode_cmd, encode_env
 from common.service import StatusPublisher
 
 from .alarms import AlarmEngine
 from .commands import CommandQueue, CommandRequest, IdAllocator
 from .db import Q_OK, Q_UNSYNCED
+from .env_sensor import EnvSensor
 from .export import export_day
 from .historian import Historian
 from .link import SerialLink, resolve_port
 
 log = logging.getLogger(__name__)
 PING = encode_cmd("ping")
+MAIN_TAGS = ("t_main", "rh_main")  # 파이가 직접 읽는 값 (S1 AHT20) → 메가의 th 묶음에 얹어 보내요
 MS_BACK_REBOOT = 1000  # ms가 이만큼 넘게 줄면 메가 재시작 (조금 줄어드는 것은 줄 순서가 섞인 것 · interface.md 9장)
 
 
@@ -44,6 +46,7 @@ class Collector:
         rng: random.Random | None = None,
         opener: Callable[..., Any] | None = None,
         clock_status_fn: Callable[[], timeutil.ClockStatus] | None = None,
+        env: EnvSensor | None = None,
     ) -> None:
         c = cfg.section("collector")
         self.bus, self.cfg = bus, cfg
@@ -59,6 +62,13 @@ class Collector:
         self.expect_proto = int(c.get("expect_proto", 2))
         self.link_publish_s = float(c.get("link_publish_s", 5.0))
         self._opener = opener
+        if env is None:  # 가짜 메가(socket://)에 붙을 때는 켜지 않아요
+            dev = "" if self.port_cfg.startswith("socket://") else str(c.get("env_dev") or "")
+            env = EnvSensor(dev, period_s=float(c.get("env_period_s", 2.0)), stale_s=float(c.get("env_stale_s", 6.0)),
+                            mono=mono)
+        self.env = env
+        self.env_period = env.period_s
+        self.next_env = 0.0
         self.channels = ChannelRegistry.load()
         h = cfg.section("historian")
         self.hcfg = h
@@ -115,6 +125,7 @@ class Collector:
     # ── 시작 · 정지 ──
     def start(self) -> None:
         self.hist.start()
+        self.env.start()
         for topic in (topics.CMD_REQ, topics.ALARM_ACK, topics.ALARM_SHELVE, topics.SYS_CLOCK, topics.ACCESS_EVENT,
                       topics.SYS_AUDIT, topics.VISION_EVENTS, topics.SYS_STATUS_ALL):
             self._subs.append(self.bus.subscribe(topic, self._enqueue))
@@ -128,6 +139,7 @@ class Collector:
             self.bus.unsubscribe(token)
         self._subs.clear()
         self.cmdq.abort_all("stop")
+        self.env.close()
         if self.link is not None:
             self.link.close()
         self.hist.event(self.epoch.stamp(), None, "sys", "collector_stop", q=self._q())
@@ -162,6 +174,7 @@ class Collector:
         now = self.mono()
         self._check_timeouts(now)
         self._ping(now)
+        self._env(now)
         self.cmdq.tick()
         self._periodic(now)
 
@@ -234,6 +247,21 @@ class Collector:
         if now >= self.next_ping:
             self.link.write_line(PING)
             self.next_ping = now + self.ping_period
+
+    def _env(self, now: float) -> None:
+        """메인 온습도(S1) → 메가 (제어용) · 기록 · 경보. 값이 없으면 보내지 않고 None으로 적어요 (예비 S2 값으로 채우지 않음)."""
+        if not self.env.enabled or now < self.next_env:
+            return
+        self.next_env = now + self.env_period
+        value = self.env.latest()
+        if value is not None and self._blocked() is None and self.link is not None:
+            self.link.write_line(encode_env(*value))
+        ts, q = self.epoch.stamp(), self._q()
+        bundle = self.bundles.setdefault("th", {})  # 화면에는 메가의 다음 tel/th에 얹혀 나가요
+        for key, v in zip(MAIN_TAGS, value or (None, None)):
+            v = None if v is None else round(v, 2)
+            bundle[key] = v
+            self._value(ts, f"th.{key}", v, q)
 
     def _blocked(self) -> str | None:
         if self.link is None or not self.link.is_open or self.link_state in ("closed", "offline", "waiting_hello"):
@@ -316,11 +344,13 @@ class Collector:
 
     def _on_tel(self, msg: dict[str, Any], ts: float) -> None:
         src, v = str(msg["src"]), msg["v"]
+        main = MAIN_TAGS if src == "th" and self.env.enabled else ()  # 파이가 직접 읽는 값
+        v = {k: x for k, x in v.items() if k not in main}  # 메가의 시험용 가짜 값이 진짜 S1 값을 덮지 않게
         bundle = self.bundles.setdefault(src, {})
         bundle.update(v)
         q = self._q()
         payload: dict[str, Any] = {"ts": ts, "ms": msg["ms"], "src": src, "v": dict(bundle), "q": q}
-        if len(v) < len(bundle):
+        if len(v) < sum(k not in main for k in bundle):
             payload["part"] = sorted(v)
         self.bus.publish(topics.mega_tel(src), payload)
         self.alarms.seen(f"tel/{src}")
@@ -532,6 +562,8 @@ class Collector:
         stats.update({f"cmd_{k}": v for k, v in self.cmdq.stats.items()})
         stats["bad_lines"] = self.bad_lines
         stats["line_errors"] = self.line_errors
+        if self.env.enabled:
+            stats.update({f"env_{k}": v for k, v in self.env.stats.items()})
         payload: dict[str, Any] = {
             "state": self.link_state,
             "port": self.port_used or self.port_cfg,

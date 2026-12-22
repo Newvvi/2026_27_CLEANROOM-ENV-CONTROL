@@ -36,7 +36,7 @@
     <div id="link">…</div>
     <h2>⌨️ 명령</h2>
     <form id="cmd">
-      <select id="op"><option>mode</option><option>sp</option><option>set</option><option>estop</option><option>reset</option><option>enter</option><option>exit</option></select>
+      <select id="op"><option>mode</option><option>sp</option><option>set</option><option>estop</option><option>reset</option><option>enter</option><option>exit</option><option>clear</option></select>
       <input id="k" placeholder="k (예: sh.blow_s)" size="12">
       <input id="v" placeholder="v (예: manual · 15)" size="8">
       <input id="reason" placeholder="이유" size="10">
@@ -101,10 +101,12 @@ function renderAlarms(snap) {
       `<td>${a.state}${a.shelved ? " (보류)" : ""}${a.suppressed ? " (억제)" : ""}</td><td>${a.value ?? ""}</td><td></td>`;
     const ack = document.createElement("button"); ack.textContent = "확인";
     ack.onclick = async () => line("ack " + JSON.stringify(await api("POST", "/api/alarms/ack", { alarm: a.id })));
-    const shelve = document.createElement("button"); shelve.textContent = a.shelved ? "보류 풀기" : "30분 보류";
+    const shelve = document.createElement("button"); shelve.textContent = a.shelved ? "보류 풀기" : "15분 보류";
     shelve.onclick = async () => {
+      const reason = a.shelved ? "" : prompt("보류 이유 (꼭 적어야 해요)");
+      if (!a.shelved && !(reason || "").trim()) return;
       const r = a.shelved ? await api("POST", `/api/alarms/${a.id}/unshelve`, {}) :
-        await api("POST", `/api/alarms/${a.id}/shelve`, { minutes: 30, reason: prompt("보류 이유") || "" });
+        await api("POST", `/api/alarms/${a.id}/shelve`, { minutes: 15, reason });
       line("shelve " + JSON.stringify(r));
     };
     tr.lastChild.append(ack, shelve);

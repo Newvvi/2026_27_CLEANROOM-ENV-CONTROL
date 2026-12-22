@@ -1,9 +1,10 @@
-"""가짜 메가 — interface.md v0.2처럼 행동하는 TCP 서버 (pyserial `socket://127.0.0.1:7000`).
+"""가짜 메가 — interface.md v0.3처럼 행동하는 TCP 서버 (pyserial `socket://127.0.0.1:7000`).
 
 - 연결하면 메가처럼 리셋 → `boot_ms` 뒤 hello → hb(+0.0초) · air(+0.1) · th(+0.3) · sh(+0.5)
 - 모든 op · 모드 · 같은 id 8개 기억 · 연결 끊김 3초 · 수동 10분 · 비상 정지 · reset
-- 서보 줄 (한 번에 하나 · `servo_ms`) · 출입 순서 (6장 그대로) · 사람 모형 (`person`, 기본 끔)
-- 고장 흉내: ack 버리기 · 명령 버리기 · 깨진 줄 · 느린 ack · null 값 · N초 뒤 리셋 · 조용히 있기
+- 서보 줄 (한 번에 하나 · `servo_ms`) · 출입 순서 (6장 · 메가 sh.cpp와 같은 단계) · 사람 모형 (`person`, 기본 끔)
+- 켜는 순서 · 준비됨: 기본은 기다리지 않음 (`real_times`면 진짜 시간 — 팬 먼저 30초 · 준비됨 30초)
+- 고장 흉내: ack 버리기 · 명령 버리기 · 깨진 줄 · 느린 ack · null 값 · N초 뒤 리셋 · 조용히 있기 · 거리 센서 끊김
 
 `MegaModel`은 시각(`now`, ms)을 받아서만 움직여요 → 시험에서 시간을 직접 넣을 수 있어요.
 """
@@ -43,10 +44,13 @@ SP_SPEC: dict[str, tuple[float, float, float]] = {
     "sh.wait_s": (5, 120, 20),
     "sh.leave_s": (5, 120, 30),
     "sh.occ_cm": (2, 20, 5),
+    "sh.ilk_s": (0.5, 10, 1.5),
+    "sh.purge_s": (0, 30, 3),
     "th.rh": (30, 70, 45),
-    "th.t": (18, 28, 23),
+    "th.t": (18, 28, 21),
     "air.dp_pa": (5, 25, 12),
 }
+SP_FLAGS: dict[str, tuple[int, ...]] = {"sh.dc": (0, 1), "th.kit_ok": (1,)}  # 정해진 값만 받는 키 (문 접점 보기 · 잠근 키트 풀기)
 # `set` 키: (최소, 최대, 켜기/끄기만) — air · th 이름은 k 12자 제한 때문에 짧게 (가정 · 각 파트가 정함)
 SET_SPEC: dict[str, tuple[float, float, bool]] = {
     "sh.door_out": (0, 1, True),
@@ -61,7 +65,16 @@ SET_SPEC: dict[str, tuple[float, float, bool]] = {
 DOOR_KEYS = {"sh.door_out": "door_out", "sh.door_in": "door_in"}
 DEDUPE_SIZE = 8
 SERVO_QUEUE_SIZE = 8
-OCC_CLEAR_MS = 1000  # "occ 아님 1초"
+OCC_CLEAR_MS = 1000  # "occ 아님 1초" = 나감
+OCC_SETTLE_MS = 500  # 문이 멈춘 뒤 이만큼은 감지를 바꾸지 않음
+OCC_IDLE_MS = 2000  # 대기 중 감지가 이만큼 이어지면 drain
+DIST_DEAD_MS = 3000  # 거리 값이 이만큼 없으면 sensor_fault
+DIST_OK_MS = 1000
+ENV_STALE_MS = 10000  # env가 이만큼 안 오면 S2(DHT11) 값으로
+READY_DP_PA = 10.0
+READY_CNT05 = 35.0
+FAN_RPM_MIN = 300.0
+IN_SEQ = ("in_open1", "in_close1", "in_blow", "in_open2", "in_close2", "out_open2", "out_close2", "out_open1", "out_close1")
 TEL_OFFSETS_MS = (("air", 100), ("th", 300), ("sh", 500))
 PART_GAP_MS = 50  # 200바이트가 넘는 묶음을 나눠 보낼 때 간격
 BLOW_FAN_PCT = 80
@@ -76,7 +89,17 @@ class SimConfig:
     link_timeout_s: float = 3.0
     person: bool = False
     walk_ms: int = 1500
-    fw: str = "0.1.0-sim"
+    real_times: bool = False  # 팬 먼저 · 준비됨을 진짜 시간으로
+    fw: str = "0.3.0-sim"
+
+    @property
+    def fan_first_ms(self) -> int:
+        return 30000 if self.real_times else 0
+
+    @property
+    def ready_ms(self) -> tuple[int, int, int]:
+        """(이어져야 준비됨 · 이어서 깨지면 준비 중 · 문이 닫힌 뒤 세지 않는 시간)"""
+        return (30000, 10000, 15000) if self.real_times else (0, 0, 0)
 
 
 @dataclass
@@ -89,6 +112,8 @@ class Faults:
     reset_after_s: float | None = None
     silence_after_s: float | None = None
     silence_for_s: float = 0.0
+    dist_dead_after_s: float | None = None  # 켜진 뒤 N초부터 거리 값 null
+    dist_dead_for_s: float = 10.0
 
 
 @dataclass
@@ -96,10 +121,12 @@ class Door:
     name: str
     state: str = "closed"  # tel 값: closed · open · moving
     settled: str = "closed"  # 마지막으로 다 움직인 상태 (unknown = 비상 정지로 중간에 멈춤)
+    tgt: str | None = "closed"  # 지금 목표 (None = 비상 정지로 끊겨 모름)
+    told: str | None = None  # 마지막으로 evt를 보낸 상태
 
 
 class ServoQueue:
-    """서보 줄 — 한 번에 하나 · 같은 서보는 마지막 요청만 (mega-framework.md 8장)."""
+    """서보 줄 — 한 번에 하나 · 같은 서보는 마지막 요청만 (firmware/main/README.md 8장)."""
 
     def __init__(self, settle_ms: int, size: int = SERVO_QUEUE_SIZE) -> None:
         self.settle_ms = settle_ms
@@ -182,7 +209,9 @@ class Person:
         elif self.where == "in" and in_open and seq_kind == "out":
             self._walk(now, "shower")
         elif self.where == "shower":
-            if self.heading == "in" and in_open:
+            if seq_kind == "drain" and out_open:
+                self._walk(now, "out")
+            elif self.heading == "in" and in_open:
                 self._walk(now, "in")
             elif self.heading == "out" and out_open:
                 self._walk(now, "out")
@@ -213,7 +242,7 @@ class MegaModel:
         self.faults = faults or Faults()
         self._emit_fn = emit
         self.lock = threading.RLock()
-        self._empty_cm = (channels.get("sh.dist_cm").sim_base if channels.get("sh.dist_cm") else None) or 27.5
+        self._empty_cm = (channels.get("sh.dist_cm").sim_base if channels.get("sh.dist_cm") else None) or 18.4
         self.boots = 0
         self._reset(0.0)
 
@@ -229,11 +258,28 @@ class MegaModel:
         self.blow = False
         self.doors = {"door_out": Door("door_out"), "door_in": Door("door_in")}
         self.servo = ServoQueue(self.cfg.servo_ms)
-        self.phase = "idle"
-        self.seq: dict[str, Any] | None = None
-        self.occ = False
-        self._occ_clear_since: float | None = None
+        self.phase = "drain_close"  # 켜지면 두 문을 닫고 안을 본 뒤 idle
+        self.step = 0
+        self.phase_t = now
+        self.busy_t = now
+        self.timed_out = False
+        self.exit_q = False
+        self.fault_why = ""
+        self.occ = True  # 모르면 "사람 있음"
+        self.still_t = self.empty_t = now
         self.dist: float | None = self._empty_cm
+        self.dist_val_t = self.dist_null_t = now
+        self.dist_dead = False
+        self.started = False  # 팬 먼저가 끝남
+        self.start_t = now
+        self.fan_told = False
+        self.ready = False
+        self.ready_acc = 0.0
+        self.ready_t = now
+        self.door_open_t = now
+        self.env: tuple[float, float] | None = None
+        self.env_t = now
+        self.env_src = ""
         self.interlock_trip = False  # 두 문 감시가 trip을 보냈음 (조건이 풀릴 때까지 다시 보내지 않음)
         self.ring: OrderedDict[int, dict[str, Any]] = OrderedDict()
         self.rx_buf = bytearray()
@@ -247,7 +293,7 @@ class MegaModel:
         self._parts_done: dict[str, int] = {}
         self.person = Person(self.cfg.walk_ms) if self.cfg.person else None
         self._phys_t = now
-        self.phys = {"dp": self.sp["air.dp_pa"], "pm": 0.0, "rpm_sh": 0.0, "rpm_ch": 2100 * 0.55}
+        self.phys = {"dp": self.sp["air.dp_pa"], "pm": 0.0, "rpm_sh": 0.0, "rpm_ch": 2100 * 0.55, "cnt05": 10.0}
         self.stats = {"rx_lines": 0, "bad_lines": 0, "acks": 0, "dups": 0}
 
     def boot(self, now: float) -> None:
@@ -262,10 +308,12 @@ class MegaModel:
     def _emit(self, msg: dict[str, Any]) -> None:
         self._emit_fn(msg)
 
-    def _evt(self, now: float, src: str, name: str, why: str | None = None) -> None:
+    def _evt(self, now: float, src: str, name: str, why: str | None = None, v: float | None = None) -> None:
         msg: dict[str, Any] = {"t": "evt", "ms": self.ms(now), "src": src, "name": name}
         if why:
             msg["why"] = why
+        if v is not None:
+            msg["v"] = round(v, 2)
         self._emit(msg)
 
     # ── 받기 ──
@@ -312,6 +360,9 @@ class MegaModel:
             return
         if parsed.op == "ping":
             return
+        if parsed.op == "env":  # 메인 온습도 값 · id · ack 없음
+            self.env, self.env_t = parsed.v, now
+            return
         assert parsed.id is not None
         prev = self.ring.get(parsed.id)
         if prev is not None:
@@ -322,7 +373,9 @@ class MegaModel:
             return
         ok, why = self._execute(parsed, now)
         ack: dict[str, Any] = {"t": "ack", "id": parsed.id, "ok": ok}
-        if why:
+        if ok and why == "q":
+            ack["q"] = True  # 기억해 둠 (exit)
+        elif why:
             ack["why"] = why
         self.ring[parsed.id] = ack
         while len(self.ring) > DEDUPE_SIZE:
@@ -360,7 +413,7 @@ class MegaModel:
         elif c.op == "set":
             res = self._cmd_set(c, now)
         else:
-            return self._cmd_seq(c, now)  # enter · exit
+            return self._cmd_seq(c, now)  # enter · exit · clear
         if was_manual and self.mode == "manual" and res[0]:
             self.last_manual = now  # 펌웨어와 같게: 성공한 mode · sp · set만 수동 시간 제한을 다시 시작
         return res
@@ -369,10 +422,12 @@ class MegaModel:
         if c.v not in ("auto", "manual"):
             return False, "range"
         if c.v == "manual":
-            if self.seq is not None:
+            if self.phase in IN_SEQ:
                 return False, "busy"
             if self.mode != "manual":
                 self.mode = "manual"
+                self.exit_q = False
+                self._go(now, "idle")
                 self.last_manual = now
                 self._evt(now, "mode", "to_manual", "cmd")
             return True, None
@@ -381,6 +436,8 @@ class MegaModel:
         return True, None
 
     def _cmd_sp(self, c: Command) -> tuple[bool, str | None]:
+        if c.k in SP_FLAGS:
+            return (True, None) if is_number(c.v) and c.v in SP_FLAGS[c.k] else (False, "range")
         if c.k is None or c.k not in SP_SPEC:
             return False, "unknown_k"
         lo, hi, _d = SP_SPEC[c.k]
@@ -416,19 +473,33 @@ class MegaModel:
     def _cmd_seq(self, c: Command, now: float) -> tuple[bool, str | None]:
         if self.mode != "auto":
             return False, "bad_mode"
-        doors_idle = all(d.state == "closed" for d in self.doors.values()) and self.servo.active is None and not self.servo.queue
-        if self.seq is not None or not doors_idle:
-            return False, "busy"
-        kind = "in" if c.op == "enter" else "out"
-        self.seq = {"kind": kind, "timed_out": False, "deadline": None}
-        if kind == "in":
-            self._evt(now, "sh", "enter_start")
-            self.phase = "in_open1"
-            self._door(now, "door_out", "open")
-        else:
-            self._evt(now, "sh", "exit_start")
-            self.phase = "out_open2"
-            self._door(now, "door_in", "open")
+        if c.op == "clear":  # 사람이 안을 눈으로 보고 알림
+            if self.phase == "fault":
+                if self.dist_dead:
+                    return False, "sensor"
+                self._go(now, "fault_close")
+                return True, None
+            if self.phase == "drain":
+                self._go(now, "drain_close")
+                return True, None
+            return False, "bad_mode"
+        if self.phase in ("fault", "fault_close"):
+            return False, self.fault_why
+        idle = self.phase == "idle" and not self.occ
+        if c.op == "enter":
+            if not idle or self.exit_q:
+                return False, "busy"
+            if not self.ready:
+                return False, "not_ready"  # 차압 · 먼지가 아직
+            self._start_seq(now, "in")
+        else:  # 나가기는 준비 중에도 됨
+            if self.exit_q:
+                return False, "busy"
+            if not idle:
+                self.exit_q = True  # 지금 순서가 끝나면 이어서
+                return True, "q"
+            self._start_seq(now, "out")
+        self._fsm(now)
         return True, None
 
     # ── 모드 · 안전 ──
@@ -439,22 +510,28 @@ class MegaModel:
         self._evt(now, "mode", "to_estop", why)
         if self.blow:
             self._set_blow(now, False)
-        if self.seq is not None:
+        if self.phase in IN_SEQ:
             self._evt(now, "sh", "seq_abort")
-            self.seq = None
-            self.phase = "idle"
+        self._go(now, "idle")
+        self.exit_q = False
         if self.servo.active is not None:
             self.doors[self.servo.active[0]].settled = "unknown"  # 중간에 힘이 풀림
+            self.doors[self.servo.active[0]].tgt = None
         self.servo.clear()  # 서보 힘을 풀어 문을 손으로 움직일 수 있게
         for k in ("air.fan_sh", "th.dehum", "th.reheat", "th.hum_fan"):
-            self.out[k] = 0
+            self.out[k] = 0  # P12 Pro ×2 (air.fan_ch)는 그대로 돌아요
 
     def _reset_from_estop(self, now: float) -> None:
         self.mode = "auto"
         self._evt(now, "mode", "to_auto", "reset")
-        # 두 문을 하나씩 닫힘으로 — 닫혀 있지 않은 문(열림 · 중간에 멈춤)부터 (닫힌 문을 먼저 움직이면 두 문 감시에 걸림)
-        names = sorted(("door_in", "door_out"), key=lambda n: self._door_shut(n))
-        for name in names:
+        self._shut_all(now)
+        self._go(now, "drain_close")
+        self._ready_restart(now)
+
+    def _shut_all(self, now: float) -> None:
+        """두 문을 하나씩 닫힘으로 — 닫혀 있지 않은 문(열림 · 중간에 멈춤)부터 (닫힌 문을 먼저 움직이면 두 문 감시에 걸림)."""
+        for name in sorted(("door_in", "door_out"), key=lambda n: self._door_shut(n)):
+            self.doors[name].told = None  # 닫힘 evt를 다시 보냄
             self._door(now, name, "closed", force=True)
 
     def _to_auto(self, now: float, why: str) -> None:
@@ -462,9 +539,8 @@ class MegaModel:
         self._evt(now, "mode", "to_auto", why)
         self._set_blow(now, False)
         self.out["air.fan_sh"] = 0
-        for name, d in self.doors.items():  # 수동에서 열어 둔 문은 자동이 닫아요 (가정)
-            if d.state != "closed" or self.servo.opening(name):
-                self._door(now, name, "closed")
+        shut = self._closed("door_out") and self._closed("door_in")
+        self._go(now, "idle" if shut else "drain_close")  # 수동에서 열어 둔 문은 자동이 닫고 안을 봐요
 
     def inject_trip(self, why: str, now: float, latched: bool = True) -> None:
         """시험용 — 모듈이 위험을 알림 → 비상 정지 (`latched`면 clear_trip() 전까지 reset 거절)."""
@@ -481,10 +557,12 @@ class MegaModel:
     # ── 문 · 분사 ──
     def _door(self, now: float, name: str, target: str, force: bool = False) -> None:
         d = self.doors[name]
-        if not force and not self.servo.busy_with(name) and d.settled == target and d.state == target:
-            return
+        if not force and d.tgt == target:
+            return  # 이미 그쪽 (움직이는 중 포함)
         if not self.servo.request(name, target):
             self._evt(now, "servo", "queue_full")
+            return
+        d.tgt = target
 
     def _set_blow(self, now: float, on: bool) -> None:
         if on == self.blow:
@@ -503,13 +581,19 @@ class MegaModel:
                     self.cycle = now
                     self.sent = set()
                     self._emit({"t": "hello", "fw": self.cfg.fw, "proto": PROTO})
+                    self._shut_all(now)
+                    self.dist_val_t = self.dist_null_t = self.still_t = self.empty_t = now
+                    self._go(now, "drain_close")
+                    self._ready_restart(now)
                 return
+            self._env_step(now)
             self._servo_step(now)
             self._occupancy(now)
-            if self.seq is not None:
-                self._seq_step(now)
-            self._watchdogs(now)
+            if self.mode == "auto":
+                self._fsm(now)
             self._physics(now)
+            self._ready_step(now)
+            self._watchdogs(now)
             self._schedule(now)
 
     def _door_shut(self, name: str) -> bool:
@@ -527,10 +611,10 @@ class MegaModel:
         finished, started = self.servo.step(now)
         for name, target in finished:
             d = self.doors[name]
-            prev = d.settled
             d.settled = target
             d.state = target
-            if prev != target:
+            if d.told != target:
+                d.told = target
                 self._evt(now, "sh", f"{name}_{'open' if target == 'open' else 'closed'}")
         for name, _target in started:
             self.doors[name].state = "moving"
@@ -540,105 +624,226 @@ class MegaModel:
             self.inject_trip("interlock", now, latched=False)
         self.interlock_trip = conflict
 
+    # ── 온습도 값 출처 · 켜는 순서 · 준비됨 (메가 env_ref.cpp · ready.cpp와 같은 규칙) ──
+    def _env_step(self, now: float) -> None:
+        src = "main" if self.env is not None and now - self.env_t < ENV_STALE_MS else "backup"  # S2는 늘 있다고 봄
+        if src != self.env_src:
+            self.env_src = src
+            self._evt(now, "th", "env_src", src)
+
+    def _ready_restart(self, now: float) -> None:
+        self.started = self.fan_told = self.ready = False
+        self.ready_acc = 0.0
+        self.start_t = self.ready_t = now
+        self.door_open_t = now
+
+    def _ready_step(self, now: float) -> None:
+        dt, self.ready_t = now - self.ready_t, now
+        if not self.started and now - self.start_t >= self.cfg.fan_first_ms:
+            if self.phys["rpm_ch"] >= FAN_RPM_MIN:
+                self.started = True
+                self._evt(now, "ready", "start_ok")
+            elif not self.fan_told:
+                self.fan_told = True
+                self._evt(now, "ready", "fan_bad", v=self.phys["rpm_ch"])
+        if any(d.settled != "closed" for d in self.doors.values()):
+            self.door_open_t = now
+        hold, lost, after = self.cfg.ready_ms
+        if now - self.door_open_t < after:
+            return  # 문이 열린 동안과 닫힌 뒤 잠깐은 세지 않음
+        dp = self.phys["dp"] if self.cfg.real_times else self.sp["air.dp_pa"]  # 기본은 목표값으로 (문을 닫자마자 다시 시험할 수 있게)
+        good = dp >= READY_DP_PA and self.phys["cnt05"] < READY_CNT05
+        if good == self.ready:
+            self.ready_acc = 0.0
+            return
+        self.ready_acc += dt
+        if self.ready_acc >= (hold if good else lost):
+            self.ready, self.ready_acc = good, 0.0
+            self._evt(now, "ready", "ready" if good else "not_ready")
+
+    # ── 에어샤워 순서 (메가 sh.cpp와 같은 단계) ──
+    def _seq_kind(self) -> str | None:
+        return next((k for k in ("in", "out", "drain") if self.phase.startswith(k)), None)
+
     def _occupancy(self, now: float) -> None:
         if self.person is not None:
-            self.person.step(now, self.doors, self.seq["kind"] if self.seq else None)
+            self.person.step(now, self.doors, self._seq_kind())
         base = OCC_DIST_CM if (self.person is not None and self.person.in_shower) else self._empty_cm
         noise = (self.channels.get("sh.dist_cm").sim_noise if self.channels.get("sh.dist_cm") else 0.3) or 0.0
         self.dist = round(base + self.rng.gauss(0, noise), 2)
-        raw = self.dist is not None and self.dist < self._empty_cm - self.sp["sh.occ_cm"]
-        if raw:
-            self._occ_clear_since = None
-            if not self.occ:
-                self.occ = True
-                if self.phase in ("in_open1", "out_open2"):  # 펌웨어와 같게: 들어오기 기다릴 때만 알림
-                    self._evt(now, "sh", "detected")
-        elif self.occ:
-            if self._occ_clear_since is None:
-                self._occ_clear_since = now
-            elif now - self._occ_clear_since >= OCC_CLEAR_MS:
-                self.occ = False
-                self._occ_clear_since = None
-                if self.phase in ("in_open2", "out_open1"):  # 펌웨어와 같게: 나가기 기다릴 때만 알림
-                    self._evt(now, "sh", "left")
+        dead_at = self.faults.dist_dead_after_s
+        if dead_at is not None and dead_at * 1000 <= now - self.t0 < (dead_at + self.faults.dist_dead_for_s) * 1000:
+            self.dist = None
+        if self.dist is None:
+            self.dist_null_t = now
+        else:
+            self.dist_val_t = now
+        if not self.dist_dead and now - self.dist_val_t >= DIST_DEAD_MS:
+            self.dist_dead = True
+            self._evt(now, "sh", "sensor_fault")
+        elif self.dist_dead and now - self.dist_null_t >= DIST_OK_MS:
+            self.dist_dead = False
+            self._evt(now, "sh", "sensor_ok")
 
-    def _seq_step(self, now: float) -> None:
-        s = self.seq
-        assert s is not None
-        d_out, d_in = self.doors["door_out"], self.doors["door_in"]
+        if any(self.servo.busy_with(n) for n in self.doors):
+            self.still_t = self.empty_t = now  # 움직이는 문이 거리 값을 흔듦 → 앞의 판단 그대로
+            return
+        if now - self.still_t < OCC_SETTLE_MS:
+            self.empty_t = now
+            return
+        self.occ = self.dist is None or self._empty_cm - self.dist >= self.sp["sh.occ_cm"]  # 모르면 "사람 있음"
+        if self.occ:
+            self.empty_t = now
 
-        def start_timer(seconds: float) -> None:
-            if s["deadline"] is None:
-                s["deadline"] = now + seconds * 1000
+    def _closed(self, name: str) -> bool:
+        d = self.doors[name]
+        return d.tgt == "closed" and d.state == "closed" and not self.servo.busy_with(name)
 
-        def expired() -> bool:
-            return s["deadline"] is not None and now >= s["deadline"]
+    def _go(self, now: float, phase: str) -> None:
+        self.phase = phase
+        self.step = 0
+        self.phase_t = self.busy_t = now
 
-        def go(phase: str, door: str | None = None, target: str = "closed", timed_out: bool = False) -> None:
-            s["deadline"] = None
-            if timed_out:
-                s["timed_out"] = True
-            self.phase = phase
-            if door:
-                self._door(now, door, target)
+    def _start_seq(self, now: float, kind: str) -> None:
+        self.timed_out = False
+        self._set_blow(now, False)
+        self._evt(now, "sh", "enter_start" if kind == "in" else "exit_start")
+        self._go(now, "in_open1" if kind == "in" else "out_open2")
 
-        def closed(d: Door) -> bool:
-            return d.state == "closed" and not self.servo.busy_with(d.name)
+    def _finish(self, now: float, name: str) -> None:
+        self._evt(now, "sh", name)
+        self.timed_out = False
+        self._go(now, "idle")
 
-        p = self.phase
-        if p == "in_open1" and d_out.state == "open":
-            start_timer(self.sp["sh.wait_s"])
-            if self.occ:
-                go("in_close1", "door_out")
-            elif expired():
-                self._door(now, "door_out", "closed")  # 펌웨어 sh.cpp와 같게: 문 닫기 → 바로 seq_timeout → idle
-                self._end_seq(now, "seq_timeout")
-        elif p == "in_close1" and closed(d_out):
-            if s["timed_out"]:
-                self._end_seq(now, "seq_timeout")
-            else:
-                go("in_blow")
-                self._set_blow(now, True)
-                start_timer(self.sp["sh.blow_s"])
-        elif p == "in_blow" and expired():
+    def _start_drain(self, now: float) -> None:
+        self._evt(now, "sh", "drain_start")
+        self.timed_out = False
+        self._go(now, "drain")
+
+    def _open_step(self, now: float, door: str, other: str) -> bool:
+        """다른 문이 닫힌 뒤에 연다 → 다 열렸으면 True (phase_t = 열린 때)."""
+        if self.step == 0:
+            self._door(now, other, "closed")
+            if self._closed(other):
+                self._door(now, door, "open")
+                self.step = 1
+            return False
+        if self.step == 1:
+            if self.doors[door].state == "open":
+                self.step = 2
+                self.phase_t = now
+            return False
+        return True
+
+    def _close_step(self, now: float, door: str) -> bool:
+        """닫는다 → 닫히고 ilk_s가 지나면 True (그때 안을 다시 봄)."""
+        self._door(now, door, "closed")
+        if not self._closed(door):
+            self.phase_t = now
+            return False
+        return self._past(now, self.sp["sh.ilk_s"])
+
+    def _past(self, now: float, seconds: float) -> bool:
+        return now - self.phase_t >= seconds * 1000
+
+    def _fsm(self, now: float) -> None:
+        if self.phase != "fault" and self.dist_dead:
             self._set_blow(now, False)
-            go("in_open2", "door_in", "open")
-        elif p == "in_open2" and d_in.state == "open":
-            start_timer(self.sp["sh.leave_s"])
+            if self.phase in IN_SEQ:
+                self._evt(now, "sh", "seq_abort")
+            self.exit_q = self.timed_out = False
+            self.fault_why = "sensor"
+            self._go(now, "fault")
+        p, sp = self.phase, self.sp
+        if p == "idle":
+            self._door(now, "door_out", "closed")
+            self._door(now, "door_in", "closed")
             if not self.occ:
-                go("in_close2", "door_in")
-            elif expired():
-                self._evt(now, "sh", "seq_timeout")  # 펌웨어와 같게: 먼저 seq_timeout → 문 닫힘 단계 (seq_done 없음)
-                go("in_close2", "door_in", timed_out=True)
-        elif p == "in_close2" and closed(d_in):
-            self._end_seq(now, None if s["timed_out"] else "seq_done")
-        elif p == "out_open2" and d_in.state == "open":
-            start_timer(self.sp["sh.wait_s"])
-            if self.occ:
-                go("out_close2", "door_in")
-            elif expired():
-                self._door(now, "door_in", "closed")  # 펌웨어 sh.cpp와 같게: 문 닫기 → 바로 seq_timeout → idle
-                self._end_seq(now, "seq_timeout")
-        elif p == "out_close2" and closed(d_in):
-            if s["timed_out"]:
-                self._end_seq(now, "seq_timeout")
+                self.busy_t = now
+                if self.exit_q:
+                    self.exit_q = False
+                    self._start_seq(now, "out")
+            elif now - self.busy_t >= OCC_IDLE_MS:
+                self._start_drain(now)
+        elif p in ("in_open1", "out_open2"):  # 들어오기를 기다림
+            door, other = ("door_out", "door_in") if p == "in_open1" else ("door_in", "door_out")
+            if not self._open_step(now, door, other):
+                return
+            if self.occ and self.dist is not None:
+                self._evt(now, "sh", "detected")
+                self.timed_out = False
+            elif self._past(now, sp["sh.wait_s"]):
+                self.timed_out = True
             else:
-                go("out_open1", "door_out", "open")
-        elif p == "out_open1" and d_out.state == "open":
-            start_timer(self.sp["sh.leave_s"])
+                return
+            self._go(now, "in_close1" if p == "in_open1" else "out_close2")
+        elif p in ("in_close1", "out_close2"):
+            if not self._close_step(now, "door_out" if p == "in_close1" else "door_in"):
+                return
+            if self.occ:
+                self.timed_out = False
+                if p == "in_close1":
+                    self._set_blow(now, True)
+                self._go(now, "in_blow" if p == "in_close1" else "out_open1")
+            elif self.timed_out:
+                self._finish(now, "seq_timeout")
+            else:  # 들어왔다가 도로 나감 → 다시 기다림
+                self._go(now, "in_open1" if p == "in_close1" else "out_open2")
+        elif p == "in_blow":
+            if self.step == 0:
+                if self._past(now, sp["sh.blow_s"]):
+                    self._set_blow(now, False)
+                    self.step = 1
+            elif self._past(now, sp["sh.blow_s"] + sp["sh.purge_s"]):
+                self._go(now, "in_open2")
+        elif p == "in_open2":
+            if not self._open_step(now, "door_in", "door_out"):
+                return
+            if now - self.empty_t >= OCC_CLEAR_MS:
+                self._evt(now, "sh", "left")
+                self._go(now, "in_close2")
+            elif self._past(now, sp["sh.leave_s"]):
+                self.timed_out = True
+                self._go(now, "in_close2")
+        elif p == "in_close2":
+            if not self._close_step(now, "door_in"):
+                return
             if not self.occ:
-                go("out_close1", "door_out")
-            elif expired():
-                self._evt(now, "sh", "seq_timeout")  # 펌웨어와 같게: 먼저 seq_timeout → 문 닫힘 단계 (seq_done 없음)
-                go("out_close1", "door_out", timed_out=True)
-        elif p == "out_close1" and closed(d_out):
-            self._end_seq(now, None if s["timed_out"] else "seq_done")
-
-    def _end_seq(self, now: float, name: str | None) -> None:
-        self.seq = None
-        self.phase = "idle"
-        if name:
-            self._evt(now, "sh", name)
+                self._finish(now, "seq_done")
+            elif self.timed_out:  # 안 나감 → 바깥으로 내보냄
+                self._evt(now, "sh", "seq_abort")
+                self._start_drain(now)
+            else:
+                self._go(now, "in_open2")
+        elif p == "out_open1":  # 밖으로 나갈 때까지 열어 둠
+            if not self._open_step(now, "door_out", "door_in"):
+                return
+            if now - self.empty_t >= OCC_CLEAR_MS:
+                self._evt(now, "sh", "left")
+                self._go(now, "out_close1")
+            elif not self.timed_out and self._past(now, sp["sh.leave_s"]):
+                self.timed_out = True
+                self._evt(now, "sh", "seq_timeout")
+        elif p == "out_close1":
+            if self._close_step(now, "door_out"):
+                if self.occ:
+                    self._go(now, "out_open1")
+                else:
+                    self._finish(now, "seq_done")
+        elif p == "drain":
+            if self._open_step(now, "door_out", "door_in") and now - self.empty_t >= OCC_CLEAR_MS:
+                self._go(now, "drain_close")
+        elif p in ("drain_close", "fault_close"):
+            a, b = self._close_step(now, "door_out"), self._close_step(now, "door_in")
+            if a and b:
+                if self.occ:
+                    self._start_drain(now)
+                else:
+                    self._go(now, "idle")
+        elif p == "fault":  # 안쪽 문은 닫고 바깥문은 열어 둠 · clear까지
+            self._door(now, "door_in", "closed")
+            if self._closed("door_in"):
+                self._door(now, "door_out", "open")
 
     def _watchdogs(self, now: float) -> None:
         if self.link_ok and now - self.last_rx >= self.cfg.link_timeout_s * 1000:
@@ -650,9 +855,13 @@ class MegaModel:
             self._to_auto(now, "timeout")
 
     def left_s(self, now: float) -> int:
-        if self.seq is None or self.seq["deadline"] is None:
+        total = {"in_open1": self.sp["sh.wait_s"], "out_open2": self.sp["sh.wait_s"],
+                 "in_open2": self.sp["sh.leave_s"], "out_open1": self.sp["sh.leave_s"],
+                 "in_blow": self.sp["sh.blow_s"] + self.sp["sh.purge_s"]}.get(self.phase)
+        if total is None:
             return 0
-        return max(0, math.ceil((self.seq["deadline"] - now) / 1000))
+        passed = (now - self.phase_t) / 1000 if self.phase == "in_blow" or self.step == 2 else 0.0
+        return max(0, math.ceil(total - passed))
 
     # ── 가짜 air · th (지연 1차 · 문이 열리면 차압이 떨어지고 먼지가 늘어남) ──
     def _physics(self, now: float) -> None:
@@ -671,6 +880,7 @@ class MegaModel:
             drop += 6.0
         self.phys["dp"] = lag(self.phys["dp"], max(0.5, self.sp["air.dp_pa"] - drop), 1.5)
         self.phys["pm"] = lag(self.phys["pm"], 6.0 if drop else 0.0, 4.0 if drop else 20.0)
+        self.phys["cnt05"] = 10.0 + self.phys["pm"]
         fan_sh = BLOW_FAN_PCT if self.blow else self.out["air.fan_sh"]
         self.phys["rpm_sh"] = lag(self.phys["rpm_sh"], 1650 * fan_sh / 100, 1.0)
         self.phys["rpm_ch"] = lag(self.phys["rpm_ch"], 2100 * self.out["air.fan_ch"] / 100, 1.5)
@@ -693,6 +903,7 @@ class MegaModel:
                 "blow": self.blow,
                 "phase": self.phase,
                 "left_s": self.left_s(now),
+                "ready": self.ready,
             }
         special: dict[str, Any] = {
             "air.dp_pa": self._num("air.dp_pa", self.phys["dp"]),
@@ -702,6 +913,7 @@ class MegaModel:
             "air.rpm_ch2": self._num("air.rpm_ch2", self.phys["rpm_ch"] - 10),
             "air.rpm_sh": self._num("air.rpm_sh", self.phys["rpm_sh"]) if self.phys["rpm_sh"] > 1 else 0,
             "air.pm25": self._num("air.pm25", 3 + self.phys["pm"]),
+            "air.cnt05": round(self.phys["cnt05"] + self.rng.gauss(0, 1)),
             "th.rh_main": self._num("th.rh_main", self.sp["th.rh"]),
             "th.t_main": self._num("th.t_main", self.sp["th.t"]),
             "th.rh_work": self._num("th.rh_work", self.sp["th.rh"] + 1),

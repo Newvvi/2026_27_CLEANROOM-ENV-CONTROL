@@ -11,7 +11,7 @@
  },
  "mat": {
   "k": 3.0,
-  "_k": "집 V0 작은 매트 = k 3 (1.2 × 0.78 m · markers.py 인쇄 안내) · 전시는 5 또는 8 (vision.md 5장) · 인쇄한 매트와 같아야 해요",
+  "_k": "집 V0 작은 매트 = k 3 (1.14 × 0.60 m · markers.py 인쇄 안내) · 전시는 5 또는 8 (docs/vision.md 2장) · 인쇄한 매트와 같아야 해요",
   "plan_cm": [38.0, 20.0],
   "dictionary": "DICT_4X4_50",
   "marker_ids": [40, 41, 42, 43],
@@ -30,14 +30,14 @@
   {"name": "B", "rect_cm": [0.0, 0.0, 24.0, 20.0], "polygon_cm": null, "max_persons": 2},
   {"name": "D", "rect_cm": [24.0, 0.0, 38.0, 20.0], "polygon_cm": null, "max_persons": null}
  ],
- "_zones": "모형 평면 cm · B 청정 구역 x 0~26 · D 에어샤워실 x 26~40 · max_persons 2는 시연용 설정 (vision.md 7장 예)",
+ "_zones": "모형 평면 cm · B 청정 구역 x 0~24 · D 에어샤워실 x 24~38 · max_persons 2는 시연용 설정",
  "doors_cm": {
   "outer": [[38.0, 5.0], [38.0, 15.0]],
   "inner": [[24.0, 5.0], [24.0, 15.0]]
  },
  "detector": {
   "model": "local/models/rc_v2_B_320x240_fp32.onnx",
-  "_model": "RC카 저장소 model zoo에서 복사 (저장소에 올리지 않음 · vision.md 12장)",
+  "_model": "RC카 저장소 model zoo에서 복사 (저장소에 올리지 않음)",
   "sha256": "",
   "_sha256": "모델 파일의 sha256 (확인 필요 · 비우면 검사 안 함)",
   "threshold": 0.25,
@@ -72,7 +72,7 @@
   "port": 1883,
   "client_id": "vision-pi",
   "keepalive_s": 30,
-  "username": "vision",
+  "username": "cleanroom",
   "password_env": "VISION_MQTT_PASSWORD",
   "_password_env": "비밀번호는 이 이름의 환경 변수에만 (파일에 적지 않음)",
   "topics": {"persons": "vision/persons", "events": "vision/events", "status": "vision/status"},

@@ -21,6 +21,9 @@
     "queue_max": 32,
     "reconnect_s": 2.0,
     "expect_proto": 2,
+    "env_dev": "/dev/i2c-1",
+    "env_period_s": 2.0,
+    "env_stale_s": 6.0,
     "link_publish_s": 5.0
   },
   "historian": {
