@@ -55,7 +55,7 @@ flowchart LR
 
 - 🔌 전원 · 배선 → [`hardware/power.md`](hardware/power.md) · 핀 → [`hardware/pinmap.md`](hardware/pinmap.md)
 - 📦 부품 목록 (보유 · 구매 · 학교 요청) → [`hardware/bom.md`](hardware/bom.md)
-- ⚡ 배선도 v3.7 → [① 전원](docs/images/wiring_v3.7_1_power.png) · [② 펠티어 키트](docs/images/wiring_v3.7_2_peltier.png) · [③ 보드 · GND](docs/images/wiring_v3.7_3_boards.png) · [④ 신호](docs/images/wiring_v3.7_4_signals.png) · [⑤ 팬 TACH · 콘덴서 회로](docs/images/wiring_v3.7_5_detail.png)
+- ⚡ 전기 전체 도면 v3.8 → [⓪ 전체](docs/images/wiring_v3.8_full_0_overview.png) · [① 펠티어 키트](docs/images/wiring_v3.8_full_1_peltier.png) · [② 팬 보드](docs/images/wiring_v3.8_full_2_fanboard.png) · [③ 5V 보드](docs/images/wiring_v3.8_full_3_5v.png) · [④ 신호 · 파이](docs/images/wiring_v3.8_full_4_signals_pi.png) · [PDF](docs/images/wiring_v3.8_full.pdf)
 - 🔗 배선 길이 · 우드락 재단 · 카메라 리본 (설계 v3.7 계산) → [`harness.md`](parts/integration/harness.md) · [`cut-sheet.md`](parts/integration/cut-sheet.md) · [`camera-ribbon.md`](parts/integration/camera-ribbon.md)
 - 🧭 결정 로그 → [`docs/decisions/`](docs/decisions)
 
