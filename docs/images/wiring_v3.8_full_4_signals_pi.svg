@@ -84,7 +84,7 @@
 <text x="375.0" y="538.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="600" fill="#1F1F1D">D36 D37 D40</text>
 <path d="M450 538 L480 538" fill="none" stroke="#7A4FD1" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
 <rect x="480" y="524" width="420" height="28" rx="4" fill="#FFFFFF" stroke="#6B6A65" stroke-width="1"/>
-<text x="488" y="538.0" text-anchor="start" dy=".35em" font-size="11" font-weight="400" fill="#6B6A65">DHT11 S4 ~ S6 DATA</text>
+<text x="488" y="538.0" text-anchor="start" dy=".35em" font-size="11" font-weight="400" fill="#6B6A65">DHT11 S6 · S4 · S5 DATA (공기 정화부 · 에어샤워실 · 외부)</text>
 <path d="M250 576 L300 576" fill="none" stroke="#7A4FD1" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
 <rect x="300" y="562" width="150" height="28" rx="4" fill="#F2F1EC" stroke="#6B6A65" stroke-width="1"/>
 <text x="375.0" y="576.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="600" fill="#1F1F1D">A2 A3 A4</text>
