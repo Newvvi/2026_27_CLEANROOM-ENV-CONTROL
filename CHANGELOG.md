@@ -15,6 +15,7 @@
 
 ### 2026-12-22
 
+- 📦 NTC 써미스터 MF5A-3 10K 5% 2개 구매 반영: 1,800원 · 박지원 124,300원 · 합계 195,935원 ([`purchases.md`](hardware/purchases.md)) · 전기 문서의 'NTC 미정'을 구매한 제품으로 고침
 - 📦 부품 결제 완료 반영: 박지원 122,500원 · 임건우 71,635원 · 합계 194,135원 ([`purchases.md`](hardware/purchases.md)) · `bom.md`에 '주문 완료' 상태와 '아직 안 산 것' 표 추가 · 레버 수를 도면 v3.8에 맞춤 · 6구 멀티탭 2개 · 만능기판 3개 받음
 - 🔌 전기 전체 도면 v3.8 💡: 모든 부품을 + 쪽 · − 쪽으로 나눈 5장 + PDF (`wiring_v3.8_full_*` · `gen_wiring_full_v3.8.py`) · 쿨링 키트 JK-A-CH1의 두 팬은 키트 쪽 3구 레버 2개에서 모음 · 16AWG 파랑 + · 검정 − · 파이 GPIO 핀 번호 (RC522 · AHT20+BMP280 💡) · power · pinmap · electrical-prep · 배선 길이 (harness) v3.8
 - 📐 설계 v3.8 ([결정 43](docs/decisions/README.md)): 펠티어 키트 SZH-CO001 → JK-A-CH1 ×2 + TEC1-12706 ×2 · 키트마다 팬 2개 · 상단 오른판 아크릴 5T 💡 · `gen_design_v3.8.js` · `design_v3.8.json` · 3D 도구 · `design_latest.json` · `overview_v3.8.png` · 재단표 T4

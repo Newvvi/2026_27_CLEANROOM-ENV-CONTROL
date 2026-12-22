@@ -4,6 +4,12 @@
 
 <!-- 새 기록은 이 줄 바로 아래에 추가 -->
 
+## 2026-12-22 · NTC 써미스터 MF5A-3 10K 2개 구매 반영
+- 한 일: `purchases.md` · `bom.md` · `power.md` · `pinmap.md` · `electrical-prep.md` · `harness.md`(`tools/harness.py`) · [`meeting-2026-12-22.md`](meeting-2026-12-22.md) · 온습도 README에서 NTC를 '미정'에서 구매한 제품으로 고침
+- 왜: 박지원 12/22 — 구매 내역에 900원 2개를 더 올리고 다른 곳도 모두 고치라고 함 · 추가 배송비 없음
+- 결과: 박지원 124,300원 · 임건우 71,635원 · 합계 195,935원 · 배선은 Mega 5V → 10kΩ → A0 · A1 자리 → NTC → Mega GND
+- 다음: 전기 전체 도면 v3.8 ① · ③ · ④와 PDF에는 아직 'NTC 미정'이 남아 있음 → 다시 그릴지 정하기 · NTC에 이을 선 길이와 방열판에 붙이는 방법 · 바이메탈 KSD301도 함께 쓸지 (허남현 · 박지원)
+
 ## 2026-12-22 · 온습도 README의 가습실 팬 12V로 맞춤
 - 한 일: `parts/temp-humid/README.md` 부품표의 가습실 팬을 5V → 12V 80×80×20mm · 0.2A · 2선으로 고침 · MOSFET은 기판 이름 AOD4184로 적음
 - 왜: 박지원 12/22 — 고쳐서 같이 올리라고 함 · 산 팬이 12V이고 [`bom.md`](../../hardware/bom.md) · [`pinmap.md`](../../hardware/pinmap.md) D6도 12V
