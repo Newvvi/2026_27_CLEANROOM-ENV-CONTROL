@@ -59,7 +59,7 @@ flowchart LR
 | `reset` | 비상 정지 풀기 → 자동 (팬 먼저, 한꺼번에 켜지지 않음) | `{"id":16,"op":"reset"}` | 비상 정지만 |
 | `enter` | 들어가는 순서 시작 (파이가 카드를 확인한 뒤) | `{"id":17,"op":"enter"}` | 자동 + 준비됨 |
 | `exit` | 나가는 순서 시작 (카드를 다시 찍음, 화면 버튼) | `{"id":18,"op":"exit"}` | 자동만 |
-| `clear` | 운영자가 에어샤워실이 비었음을 눈으로 확인 | `{"id":19,"op":"clear"}` | `fault` 단계일 때만 |
+| `clear` | 운영자가 에어샤워실이 비었음을 눈으로 확인 | `{"id":19,"op":"clear"}` | `fault`나 `drain` 단계일 때만 |
 
 - `k`는 `<묶음>.<이름>`이고 12자 이하예요 (예: `th.rh`, `sh.door_in`, `air.fan_pct`).
 - `v`는 숫자(6자 이하, 켜기와 끄기는 1과 0)이거나 짧은 글자(`mode`만)예요.
@@ -122,6 +122,8 @@ flowchart LR
 | `sh.occ_cm` | 5 | 2~20 | 빈 방 거리보다 이만큼 가까우면 `occ` |
 | `sh.dc` | 1 | 0, 1 | 문 접점을 볼지. 접점이 고장 났을 때 운영자가 0으로 바꿔 접점 없이 운전 |
 
+온습도 묶음에는 `th.kit_ok`가 있어요. 과열로 꺼진 TEC1-12706을 사람이 1을 보내 다시 켜는 값이고, 아직 뜨겁거나 NTC가 고장이면 `not_ready`로 거절해요.
+
 수동 모드의 `set` 키는 `sh.door_out`과 `sh.door_in`(1 열기, 0 닫기, 두 문이 함께 열리게 되면 `interlock`), `sh.blow`(1, 0)예요.
 
 ## 6. 출입 순서 (`phase`)
@@ -182,7 +184,7 @@ stateDiagram-v2
 | 그 밖의 단계 | 언제 | 하는 일 |
 |---|---|---|
 | 켜질 때, `reset` 뒤 | 항상 | 두 문을 하나씩 닫고 확인. 비었으면 `idle`, 사람이 있으면 `drain` |
-| `fault` | 초음파 고장(`dist_cm`이 계속 `null`), 또는 문이 안 닫힘(`door_jam`) | 안쪽 문은 닫아 두고 바깥문은 열어 둠. 새 `enter`와 `exit`는 거절 (초음파 고장이면 `sensor`). 운영자의 `clear`를 받아야 `fault_close` |
+| `fault` | 초음파 고장(`dist_cm`이 계속 `null`), 또는 문이 안 닫힘(`door_jam`) | 안쪽 문은 닫아 두고 바깥문은 열어 둠. 덜 닫힌 문이 안쪽 문이면 바깥문도 열지 않음. 새 `enter`와 `exit`는 거절 (`sensor` 또는 `door`). 운영자의 `clear`를 받아야 `fault_close` |
 | `fault_close` | `clear` 뒤 | 바깥문을 닫고 다시 확인. 초음파와 문이 정상이고 비었으면 `idle`, 아니면 다시 `fault`나 `drain` |
 
 | 규칙 | 뜻 |
@@ -211,7 +213,7 @@ stateDiagram-v2
 | `sh` | `blow_start`, `blow_end` | 분사 |
 | `sh` | `seq_done`, `seq_timeout`, `seq_abort` | 순서 끝, 시간 초과, 중단 |
 | `sh` | `drain_start`, `sensor_fault`, `sensor_ok` | 바깥문만 열어 내보내기 시작, 초음파 고장, 다시 정상 |
-| `sh` | `door_jam` | 2번 더 밀어도 문이 안 닫힘 |
+| `sh` | `door_jam` | 2번 더 밀어도 문이 안 닫힘 (`why`: `out` 바깥문, `in` 안쪽 문) |
 | `servo` | `queue_full` | 서보 줄이 넘침 (진단용) |
 
 ## 8. 거절 이유 (`ack`의 `why`)
@@ -223,6 +225,7 @@ stateDiagram-v2
 | `busy` | 출입 순서가 도는 중 (기억한 `exit`가 이미 있을 때 포함) |
 | `not_ready` | 준비됨이 아니라 `enter` 거절, 또는 위험 원인이 남아 있어 `reset` 거절 |
 | `sensor` | 초음파 고장이라 비었는지 모름 |
+| `door` | 덜 닫힌 문이 있음 |
 | `interlock` | 두 문이 동시에 열리게 됨 |
 | `range` | 범위 밖 값 |
 | `unknown_k`, `unknown_op` | 모르는 키, 모르는 명령 |
@@ -265,12 +268,12 @@ stateDiagram-v2
 | 설계 | 지금 코드 | 고칠 곳 |
 |---|---|---|
 | 출입 순서 v0.3: `drain`, `drain_close`, `fault`, `fault_close`, `clear`, `exit` 한 건 기억, `sh.purge_s`, `sh.ilk_s`, `occ` null이면 true | v0.2. 순서 중 `exit`는 `busy`, 초음파가 `null`이면 비었다고 봄, 60초 뒤 빈 방 거리를 다시 잡음 | `sh.cpp`, `comm.cpp`, `protocol.py`, 가짜 메가, 시험 벡터 |
-| 문 접점 S14, S15(D22, D24)로 닫힘 확인, `ajar`, `door_jam`, `sh.dc` | 서보에 보낸 각도와 움직임 시간 0.8초만 봄 | `config.h`, `sh.cpp`, `safety.cpp` |
+| 문 접점 S14, S15(D22, D24)로 닫힘 확인, `ajar`, `door_jam`, `door`, `sh.dc` | 서보에 보낸 각도와 움직임 시간 0.8초만 봄 | `config.h`, `sh.cpp`, `safety.cpp` |
 | `env` 줄 (2초마다, 10초 넘게 끊기면 S2) | 메시지 없음. S1을 읽는 파이 서비스도 없음 | `protocol.py`, collector, `comm.cpp`, 온습도 코드 |
 | 준비됨 `ready`, 준비 중 `enter`를 `not_ready`로 거절 | 자동 모드이고 순서가 안 돌면 바로 받음 | `mode.cpp`, `sh.cpp`, 관제 화면 |
 | 문 안내등 #2와 #3, 상태 LED #1의 준비 중 표시 | #1만 있고 준비 중 색이 없음 | `sh.cpp`, `status_led.cpp` |
 | 비상 정지에도 P12 Pro ×2 유지, 켜질 때와 `reset` 뒤 팬 먼저 30초와 회전수 확인 | 모든 파트의 `safe()`를 부르고 `reset` 뒤 바로 자동 (팬 코드는 아직 가짜 값) | 공기 코드의 `air_safe()`, `safety.cpp` |
-| TEC1-12706을 끄는 기준([`kit_guard`](control-system.md#tec1-12706을-끄는-기준)), 재가열 30% 제한, 누수 S13(A3), 가습실 문으로 습도 맞추기 | 없음 | 온습도 코드 |
+| TEC1-12706을 끄는 기준([`kit_guard`](control-system.md#tec1-12706을-끄는-기준)), `th.kit_ok`, 재가열 30% 제한, 누수 S13(A3), 가습실 문으로 습도 맞추기 | 없음 | 온습도 코드 |
 | 리턴 플랩으로 차압 맞추기([규칙](return-flap.md#1-하는-일)) | 없음 | 공기 코드 |
 | 워치독 켜기 | 있지만 꺼 둠 (`USE_WATCHDOG 0`). [시험](../firmware/main/README.md#11-워치독-시험) 뒤 켬 | `config.h` |
 | 메가의 센서 14개 가운데 S10(HC-SR04)을 뺀 13개, P12 Pro, TEC1-12706, 서보 7개 가운데 5개 | `air`와 `th`는 가짜 값(`mock_air.cpp`, `mock_th.cpp`) | 공기와 온습도 코드 |
