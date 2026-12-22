@@ -17,6 +17,8 @@
     {"tag": "air.rpm_ch2", "label": "챔버 팬 2 회전수", "kind": "number", "unit": "rpm", "owner": "air-clean", "status": "placeholder", "pin": "D19", "sim": {"base": 1140, "noise": 15}},
     {"tag": "air.rpm_sh", "label": "에어샤워 팬 회전수", "kind": "number", "unit": "rpm", "owner": "air-clean", "status": "placeholder", "pin": "D2", "sim": {"base": 0, "noise": 0}},
     {"tag": "air.pm25", "label": "PM2.5 (청정)", "kind": "number", "unit": "ug/m3", "owner": "air-clean", "status": "placeholder", "pin": "D17 PM-G7", "sim": {"base": 3, "noise": 1}},
+    {"tag": "air.cnt03", "label": "먼지 수 0.3um 초과 (청정)", "kind": "number", "unit": "cnt/0.1L", "owner": "air-clean", "status": "placeholder", "pin": "D17 PM-G7", "sim": {"base": 300, "noise": 20}},
+    {"tag": "air.cnt05", "label": "먼지 수 0.5um 초과 (청정)", "kind": "number", "unit": "cnt/0.1L", "owner": "air-clean", "status": "placeholder", "pin": "D17 PM-G7", "sim": {"base": 80, "noise": 8}},
     {"tag": "air.ppd_pct", "label": "외부 먼지 (PPD42NS 저펄스 비율)", "kind": "number", "unit": "%", "owner": "air-clean", "status": "placeholder", "pin": "D25", "sim": {"base": 2.5, "noise": 0.4}},
     {"tag": "air.gas_in", "label": "가스 · 외기 흡입구 (MQ-135)", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A2", "sim": {"base": 210, "noise": 5}},
     {"tag": "air.gas_door", "label": "가스 · 바깥문", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A3", "sim": {"base": 190, "noise": 5}},
