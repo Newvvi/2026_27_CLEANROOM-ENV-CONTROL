@@ -11,7 +11,7 @@
   - 빼는 판(팬 판)은 3D처럼 사방 0.2cm 틈 (안쪽 치수 − 0.4)
   - 우드락 한 장 90 × 60cm (확인 필요 · 판매 규격 600×900mm) · 자를 때 판마다 0.3cm 여유 (가정)
 실행: python3 hardware/design/tools/cut_sheet.py [--board 90 60] [--design 파일]
-담당: 박지원 (integration) · 2026-12-16 · v3.6 (12/21): 뚫을 곳 · 띠 · 참고 치수를 설계 JSON에서 읽음 · 기본 설계 design_v3.7.json · 표준 라이브러리만
+담당: 박지원 (integration) · 2026-12-16 · v3.6 (12/21): 뚫을 곳 · 띠 · 참고 치수를 설계 JSON에서 읽음 · 기본 설계 design_v3.8.json · 표준 라이브러리만
 """
 from __future__ import annotations
 
@@ -140,8 +140,19 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
     dr_lo, dr_hi = _box(objs, "5", "앞판")
     hose = m.one(objs, "11", "급수 호스 1")
     k4 = m.one(objs, "4", "펠티어"); k7 = m.one(objs, "7", "펠티어")
-    a4 = m.one(objs, "4", "알루미늄"); a7 = m.one(objs, "7", "알루미늄")
     sp = m.one(objs, "4", "스펀지")
+    if m.has(objs, "4", "벽 구멍"):   # v3.8부터: 키트 JK-A-CH1 · 알루미늄 덧판 없음 · 아크릴 5T + ㄴ자 앵글 (💡)
+        w4, w7 = m.one(objs, "4", "벽 구멍"), m.one(objs, "7", "벽 구멍")
+        kit_t4 = (f"💡 제습 키트 구멍 약 {m.f1(w4['sy'])} × {m.f1(w4['sz'])} (y {m.f1(k4['y'])} · z {m.f1(k4['z'])}) · "
+                  f"💡 재가열 키트 구멍 약 {m.f1(w7['sy'])} × {m.f1(w7['sz'])} (y {m.f1(k7['y'])} · z {m.f1(k7['z'])}) · "
+                  f"실물 키트를 재고 뚫음 (스펀지 바깥 약 {m.f1(sp['sy'])} × {m.f1(sp['sz'])} · 사진 비율 추정) · ㄴ자 앵글 볼트 구멍 · 💡 P-K4 · P-K7 선 구멍")
+        kit_note = "💡 투명 아크릴 5T (우드락 아님) · 키트 구멍마다 위아래 알루미늄 ㄴ자 앵글"
+    else:
+        a4 = m.one(objs, "4", "알루미늄"); a7 = m.one(objs, "7", "알루미늄")
+        kit_t4 = (f"제습 키트 구멍 약 {m.f1(sp['sy'])} × {m.f1(sp['sz'])} (y {m.f1(k4['y'])} · z {m.f1(k4['z'])} · 덧판 {m.f1(a4['sy'])} × {m.f1(a4['sz'])}가 덮음) · "
+                  f"재가열 키트 구멍 약 {m.f1(sp['sy'])} × {m.f1(sp['sz'])} (y {m.f1(k7['y'])} · z {m.f1(k7['z'])} · 덧판 {m.f1(a7['sy'])} × {m.f1(a7['sz'])}) · "
+                  "💡 P-K4 · P-K7 선 구멍")
+        kit_note = "설계: 오른쪽 아크릴 · 키트 구멍 = 키트 스펀지 크기 (확인 필요)"
     il, ih = _box(objs, "1", "외기 필터")
     cas = m.one(objs, "1", "카세트 틀 앞")
     return [
@@ -181,9 +192,7 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
         P("T3", "상단 왼판", "상단", "A 왼벽", 1, dep, H_top,
           f"급수 호스 Ø0.6 (y {m.f1(hose['y'])} · z {m.f1(hose['z'])}) · {duct_t3}"),
         P("T4", "상단 오른판", "상단", "4 · 7 키트 벽", 1, dep, H_top,
-          f"제습 키트 구멍 약 {m.f1(sp['sy'])} × {m.f1(sp['sz'])} (y {m.f1(k4['y'])} · z {m.f1(k4['z'])} · 덧판 {m.f1(a4['sy'])} × {m.f1(a4['sz'])}가 덮음) · "
-          f"재가열 키트 구멍 약 {m.f1(sp['sy'])} × {m.f1(sp['sz'])} (y {m.f1(k7['y'])} · z {m.f1(k7['z'])} · 덧판 {m.f1(a7['sy'])} × {m.f1(a7['sz'])}) · "
-          "💡 P-K4 · P-K7 선 구멍", "설계: 오른쪽 아크릴 · 키트 구멍 = 키트 스펀지 크기 (확인 필요)"),
+          kit_t4, kit_note),
         P("T5", "상단 천장", "상단", "1 외기 흡입구", 1, W_out, D_out,
           f"외기 흡입구 {m.f1(ih[0] - il[0])} × {m.f1(ih[2] - il[2])} (x {_r(il[0], ih[0])} · z {_r(il[2], ih[2])} · 카세트 {m.f1(cas['sx'])} × {m.f1(cas['sx'])})"),
         P("T6", f"A 오른쪽 바닥 (x {m.f1(dm.wb)}~{m.f1(wt)})", "상단", "중단 빈 공간 위", 1, k(dm.wd), dep, "—",

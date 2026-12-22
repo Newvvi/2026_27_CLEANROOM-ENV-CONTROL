@@ -8,7 +8,7 @@
   - 정면도 = 앞(+z)에서 본 모습 · 측면도 = 옆에서 본 모습 (가로축 z · 왼쪽이 뒤 · 오른쪽이 정면)
   - 숨김(hidden) 부품 · 공기 흐름 화살표(8-1)는 그리지 않음
 실행: python3 hardware/design/tools/overview.py [--design 파일] [--out docs/images]
-      → overview_v<버전>.svg · PNG는 브라우저로 열어 저장하거나 `rsvg-convert -z 1 overview_v3.7.svg -o overview_v3.7.png`
+      → overview_v<버전>.svg · PNG는 브라우저로 열어 저장하거나 `rsvg-convert -z 1 overview_v3.8.svg -o overview_v3.8.png`
 담당: 박지원 (integration) · 2026-12-21 · 표준 라이브러리만
 """
 from __future__ import annotations
