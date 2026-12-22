@@ -15,6 +15,7 @@
 
 ### 2026-12-22
 
+- 🔌 전기 전체 도면 v3.8 💡: 모든 부품을 + 쪽 · − 쪽으로 나눈 5장 + PDF (`wiring_v3.8_full_*` · `gen_wiring_full_v3.8.py`) · 쿨링 키트 JK-A-CH1의 두 팬은 키트 쪽 3구 레버 2개에서 모음 · 16AWG 파랑 + · 검정 − · 파이 GPIO 핀 번호 (RC522 · AHT20+BMP280 💡) · power · pinmap · electrical-prep · 배선 길이 (harness) v3.8
 - 📐 설계 v3.8 ([결정 43](docs/decisions/README.md)): 펠티어 키트 SZH-CO001 → JK-A-CH1 ×2 + TEC1-12706 ×2 · 키트마다 팬 2개 · 상단 오른판 아크릴 5T 💡 · `gen_design_v3.8.js` · `design_v3.8.json` · 3D 도구 · `design_latest.json` · `overview_v3.8.png` · 재단표 T4
 - 📦 부품 목록에 12/22 구매 묶음 반영: 레버 · 16AWG 전선 · 퓨즈 · 어댑터 수량과 금액 · AHT20+BMP280 추가
 - 📐 설계 v3.7 ([결정 42](docs/decisions/README.md) 💡): 하부 리턴 높이 6 → 8cm · 재순환 주름관 안지름 7cm · 순환 팬 없음 · 바닥 바늘구멍 16개와 에어샤워 먼지 받이 뺌 · 안쪽 전체 높이 72.5cm · `gen_design_v3.7.js` · `design_v3.7.json` · 3D 도구 · `design_latest.json` · `overview_v3.7.png`
