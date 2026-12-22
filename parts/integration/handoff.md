@@ -65,7 +65,7 @@ python -m tools.verify                                      # 위 시험을 한 
 
 - [`control-architecture.md`](control-architecture.md) 15장: 전원 복귀 뒤 자동 시작? · `reset` 뒤 바로 자동? · 비상 정지 때 서보 문 · 나갈 때 퍼지 · 물리 비상 정지 버튼 · 화면 버튼 이름 · 연결 끊김 3초/5초
 - ⛔ 팬 TACH 10kΩ 풀업은 **5V로** — 12V로 풀업하면 메가 핀이 망가져요 · 5V 출처는 Mega 5V + 직렬 10kΩ 제안 (결정 40 💡) · 12/22 회의에서 정하기 ([`electrical-prep.md`](electrical-prep.md) · [`harness.md`](harness.md) 10장)
-- 3D와 문서가 다른 곳 (관통부 · BH1750 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
+- 3D와 문서가 다른 곳 (관통부 · 메인 센서 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
 - 12/22 회의 안건 (노션 12/22 회의 페이지 · 통합 · 관제 안건)
 
 ## 6. AI로 이어서 할 때 드는 양 (2026-12-18 · 실측 + 추정)

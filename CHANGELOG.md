@@ -14,8 +14,13 @@
 ## 🔜 미출시
 
 ### 2026-12-22
+- 📐 **설계 v4.1** 💡 ([결정 53 ~ 56](docs/decisions/README.md) · **[v4 → v4.1에서 바뀐 것 29개와 도면별 반영 여부](hardware/design/CHANGES_v4.1.md)**): 메인 센서 AHT20+BMP280을 작업 높이 한가운데로 옮기고 크게 표시 · 센서 17 → 12개 (DHT11 6 → 3 · MQ-135 3 → 2 · BH1750 뺌)와 이름 통일 ([`sensors.md`](parts/integration/sensors.md)) · 에어샤워실 평평한 바닥, 배기 그릴 2개, 뒷벽 구멍 25개, 바깥 팬 상자, 갈아 끼우는 필터 ([`air-shower.md`](parts/integration/air-shower.md)) · 펠티어 키트 구멍 7.4 × 7.9 · 공기 흐름 화살표 뺌
+- 🔌 전기 전체 도면 v4.1 (`wiring_v4.1_full_*`): 센서 레일 13 → 9곳 · 메인 센서 표시 · 비는 핀 D22 · D24 · D37 · A3
+- 🐛 3D 도구: 전에 저장된 예전 배치가 새 파일을 가리던 문제를 고침 (저장 칸을 버전마다 나눔) · 제목에 버전과 고친 날짜 표시
+- 🛠 `sensor_table.py` (센서 표) · `changes.py` (바뀐 것이 도면마다 들어갔는지 파일을 열어 확인) 추가 · 관제 화면 센서 이름을 새 이름으로 맞춤 (연습용 값)
 - 📐 설계 v4 💡 ([결정 45 ~ 49](docs/decisions/README.md)): 리턴 플랩을 치우친 축 + 아래 스토퍼로 ([`return-flap.md`](parts/integration/return-flap.md)) · 나가기 RC522 #2 · 문 안내 LED · 출입 순서 v0.3 ([`air-shower.md`](parts/integration/air-shower.md)) · 에어샤워 팬 흡입구 Ø11 · 외부 HQ 카메라 자리 · 장비 모형과 사람 뺌 · 제어부 20 × 12 × 11 2층 · `gen_design_v4.js` · `design_v4.json` · 3D 도구 · 그림 4장
-- 🔌 전기 전체 도면 v4 (`wiring_v4_full_*`): 그림 ④에 RC522 #2와 문 안내등 · ⓪ ~ ③ 배선은 v3.8과 같음 · 핀맵 · 전원 · 배선 길이 · 재단표 · 리본 v4로 다시 계산
+- 🧱 설계 v4 받침 · 가스 센서 💡 ([결정 51 · 52](docs/decisions/README.md)): 가습실은 우드락 다리, 급수병은 우드락 기둥으로 아래에서 받침 · 키트 벽 아크릴 5T → 우드락 2겹 · MQ-135 ③ 책상 위 → 청정 구역 · 5mm 우드락 3 → 4장
+- 🔌 전기 전체 도면 v4 (`wiring_v4_full_*`): 그림 ④에 RC522 #2와 문 안내등 · 멀티탭 8구 1개 → **6구 2개** (A 12V · B 5V와 파이 · [결정 50](docs/decisions/README.md)) · 나머지 ⓪ ~ ③ 배선은 v3.8과 같음 · 핀맵 · 전원 · 배선 길이 · 재단표 · 리본 v4로 다시 계산
 - 🔁 출입 순서 검사 도구 [`airlock_check.py`](pi/tools/airlock_check.py): v0.2는 사람이 갇히는 경우가 있고 v0.3은 문제 0 (모형 계산 · 실물 시험 아님)
 - 🧪 공정 기준표 💡 ([결정 44](docs/decisions/README.md) · [`process-basis.md`](parts/integration/process-basis.md)): 노광 공정 기준 · 먼지 개수 값 2개 추가 · 결과 숫자는 AHT20 · 습도 낮음 경보 30 → 40%
 - ⚡ 전기 전체 도면 v3.8: NTC 써미스터 MF5A-3 10K ×2 (+ 쪽 10kΩ · − 쪽 Mega GND) 반영 · DHT11 번호를 3D와 같게 (S6 공기 정화부 D36 · S4 에어샤워실 D37 · S5 외부 D40)

@@ -237,6 +237,8 @@ def a_other_cables(objs: list[dict], p: Placement) -> list[list[str]]:
 
 def occluders(objs: list[dict]) -> list[Box]:
     pids = {"M1", "M2", "M3", "M4", "M5", "S1", "S2", "S3", "S4", "S7", "S10", "S16", "15", "17", "20"}
+    if m.has(objs, "S1", "AHT20"):   # v4.1 번호: 청정 구역 안 센서
+        pids = (pids - {"S3", "S4", "S16"}) | {"S6"}
     out: list[Box] = []
     for o in objs:
         pid = m.part_id(o)
@@ -244,7 +246,7 @@ def occluders(objs: list[dict]) -> list[Box]:
             continue
         if pid in ("15", "17") and not o["name"].startswith("서보"):
             continue  # 문짝 · 문틀 턱은 제외 (문은 '열림/닫힘'으로 따로)
-        if pid == "20" and o["name"] != "P12 Pro":
+        if pid == "20" and (o["name"] != "P12 Pro" or o["z"] < -ZH):   # v4.1 팬은 뒷벽 밖이라 가리지 않음
             continue
         out.append(m.aabb(o))
     return out
@@ -402,18 +404,29 @@ def reach_back_wall(x: float, yc: float) -> CSpot:
 RW_Z: tuple[float, ...] = (-8.5, -7.4, -6.3)
 
 
+def grills_on(objs: list[dict]) -> bool:
+    return m.has(objs, "19", "배기 그릴")
+
+
 def option_c(objs: list[dict]) -> tuple[list[CSpot], CSpot, CSpot]:
     global RW_Z
     z_first, z_last = -ZH + 1.5, round(DOOR_Z0 - 1.33, 1)
     z_mid = -ZH + 4.0 if -ZH + 4.0 < z_last else round((z_first + z_last) / 2, 1)
     RW_Z = (z_first, z_mid, z_last)
-    fan_lo, fan_hi = m.aabb(m.one(objs, "20", "P12 Pro"))
+    if m.has(objs, "20", "노즐 구멍"):          # v4.1: 팬 상자가 뒷벽 밖에 붙은 자리와 구멍 25개를 피함
+        bs = [m.aabb(o) for o in m.by_part(objs, "20") if o["name"].startswith("상자 ")]
+        fan_lo, fan_hi = (tuple(min(b[0][i] for b in bs) for i in range(3)), tuple(max(b[1][i] for b in bs) for i in range(3)))
+    else:
+        fan_lo, fan_hi = m.aabb(m.one(objs, "20", "P12 Pro"))
+    grills = [m.aabb(o) for o in m.by_part(objs, "19") if o["name"].startswith("배기 그릴")]   # v4.1: 바깥벽 아래 배기 그릴
     feas: list[CSpot] = []
     yis = range(int((YB0 + 1.5) * 2), int((YB1 - 1.5) * 2) + 1)   # 보드 가운데 y: 바닥 + 1.5 ~ 모듈 위 − 1.5
     xis_d = range(int((WB + 0.5) * 2), int((WT - 0.5) * 2) + 1)   # D 뒷벽
     for yi in yis:
         yc = yi * 0.5
         for zc in RW_Z:                          # 문 경첩 · D29 서보 뒤쪽
+            if any(g[0][1] - 1.3 <= yc <= g[1][1] + 1.3 and g[0][2] - 1.3 <= zc <= g[1][2] + 1.3 for g in grills):
+                continue
             s = reach_right_wall(yc, zc)
             if s.need <= SET_CM:
                 feas.append(s)
@@ -509,7 +522,7 @@ def main() -> None:
     print("### 4 · (C) 제어부 파이에서 30cm로 닿는 카메라 자리\n")
     print(f"- 파이 CSI 단자를 제어부의 상자 쪽 모서리 {m.fv(Q_C)}에 둔다고 가정 (가장 가까운 경우)")
     print(f"- B 안에서 가장 가까운 자리: {best_b.label} → 필요 {m.f1(best_b.need)}cm → ✗ 30cm 넘음")
-    print(f"- D 뒷벽 (에어샤워 팬 자리 제외)에서 가장 가까운 자리: {best_d_back.label} → 필요 {m.f1(best_d_back.need)}cm"
+    print(f"- D 뒷벽 ({"에어샤워 팬 상자" if m.has(objs, "20", "노즐 구멍") else "에어샤워 팬"} 자리 제외)에서 가장 가까운 자리: {best_d_back.label} → 필요 {m.f1(best_d_back.need)}cm"
           + (" → ✗" if best_d_back.need > SET_CM else " → ✓"))
     rw = [s for s in feas if s.label.startswith("D 오른벽")]
     if rw:
@@ -540,7 +553,7 @@ def main() -> None:
         picked.append(s)
     worst = scored[-1] if scored else None
     if worst is not None:
-        cams.append((f"참고 · {worst[1].label} · 필요 {m.f1(worst[1].need)}cm (팬 옆 · 점수 가장 낮음)", worst[2], False))
+        cams.append((f"참고 · {worst[1].label} · 필요 {m.f1(worst[1].need)}cm ({"" if grills_on(objs) else "팬 옆 · "}점수 가장 낮음)", worst[2], False))
     print("### 5 · 보이는 범위 (화각 53.5° × 41.4° · 추정 · 모듈 렌즈 확인 필요)\n")
     head = ["카메라", "렌즈 자리", "겨냥점"]
     keys = list(tg.keys())

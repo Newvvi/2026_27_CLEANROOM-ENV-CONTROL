@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="3691" viewBox="0 0 1080 3691" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<rect width="1080" height="3691" fill="#ffffff"/>
+<text x="40.0" y="48.0" text-anchor="start" dy=".35em" font-size="34" font-weight="700" fill="#212529">v4 → v4.1 바뀐 것 · 모두 29개</text>
+<text x="40.0" y="88.0" text-anchor="start" dy=".35em" font-size="19" font-weight="400" fill="#495057">2026-12-22 21:35 고침 · ✓ = 만든 파일을 열어 확인함 · 줄표 = 그 그림에는 안 나오는 것</text>
+<text x="40.0" y="152.0" text-anchor="start" dy=".35em" font-size="24" font-weight="700" fill="#0b5563">센서</text>
+<text x="760.0" y="152.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">3D</text>
+<text x="838.0" y="152.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">정면도</text>
+<text x="916.0" y="152.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">전기</text>
+<text x="994.0" y="152.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">문서</text>
+<rect x="40" y="174" width="1000" height="146" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="196.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">1. 메인 센서</text>
+<text x="58.0" y="224.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 작고 보조 센서와 같은 색 · 이름표가 겹쳐 안 보임 · 처음 v4에는 아예</text>
+<text x="58.0" y="248.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">없었음</text>
+<text x="58.0" y="272.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: AHT20+BMP280(온도 · 습도 · 기압)을 작업 높이 한가운데에</text>
+<text x="58.0" y="297.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">두고 진한 색과 큰 이름표로 표시</text>
+<text x="760.0" y="247.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="247.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="247.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="247.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="328" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="350.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">2. DHT11 개수</text>
+<text x="58.0" y="378.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 6개</text>
+<text x="58.0" y="402.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 3개 (청정 예비 · HEPA 앞 감시 · 외기 비교) · 청정 위, 청정</text>
+<text x="58.0" y="427.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">아래, 에어샤워실은 뺌</text>
+<text x="760.0" y="389.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="389.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="389.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="389.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="458" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="480.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">3. DHT11 보정 자리</text>
+<text x="58.0" y="508.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 없음</text>
+<text x="58.0" y="532.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 메인 센서 옆 빈 자리 2곳 (보정할 때만 꽂음)</text>
+<text x="760.0" y="506.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="506.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="506.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="506.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="563" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="585.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">4. MQ-135 ③ 자리와 이름</text>
+<text x="58.0" y="613.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 책상 위 · MQ③ 실내</text>
+<text x="58.0" y="637.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 청정 구역 바닥, 리턴 플랩 3 옆 · 가스-청정 (비교)</text>
+<text x="760.0" y="611.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="611.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="611.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="611.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="668" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="690.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">5. MQ-135 ② 바깥문</text>
+<text x="58.0" y="718.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 바깥문 옆 1개</text>
+<text x="58.0" y="742.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 뺌 (외기 흡입구 옆과 같은 바깥 공기) · 가스 센서는 3개 →</text>
+<text x="58.0" y="767.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">2개</text>
+<text x="760.0" y="729.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="729.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="729.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="729.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="798" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="820.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">6. BH1750 밝기 센서</text>
+<text x="58.0" y="848.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 선택 부품으로 그려 둠</text>
+<text x="58.0" y="872.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 뺌 (목적이 문서에 없고, 밝기로 움직이는 장치도 없음)</text>
+<text x="760.0" y="846.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="846.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="846.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="846.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="903" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="925.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">7. 센서 이름과 번호</text>
+<text x="58.0" y="953.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: S1 ~ S16, MQ①②③처럼 섞여 있음</text>
+<text x="58.0" y="977.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 종류-자리(역할)로 통일 · S1 ~ S12 · 같은 종류는 같은 색</text>
+<text x="760.0" y="951.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="951.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="951.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="951.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1008" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1030.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">8. 바깥 먼지 센서 PPD42NS 자리</text>
+<text x="58.0" y="1058.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: B 왼벽 바깥</text>
+<text x="58.0" y="1082.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 윗면, 외기 흡입구 옆 (급수병 기둥 자리를 비움)</text>
+<text x="760.0" y="1056.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1056.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="1056.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1056.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="40.0" y="1147.0" text-anchor="start" dy=".35em" font-size="24" font-weight="700" fill="#0b5563">구조</text>
+<text x="760.0" y="1147.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">3D</text>
+<text x="838.0" y="1147.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">정면도</text>
+<text x="916.0" y="1147.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">전기</text>
+<text x="994.0" y="1147.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">문서</text>
+<rect x="40" y="1169" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1191.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">9. 가습실 받침</text>
+<text x="58.0" y="1219.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 우드락 벽에 거는 ㄴ 받침</text>
+<text x="58.0" y="1243.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 팬 판 위에 세운 우드락 2겹 다리판</text>
+<text x="760.0" y="1217.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1217.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="1217.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1217.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1274" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1296.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">10. 급수병 받침</text>
+<text x="58.0" y="1324.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 벽에 거는 선반</text>
+<text x="58.0" y="1348.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 책상부터 올라오는 9 × 9cm 우드락 기둥</text>
+<text x="760.0" y="1322.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1322.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="1322.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1322.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1379" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1401.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">11. 펠티어 쿨링 키트를 다는 벽</text>
+<text x="58.0" y="1429.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 투명 아크릴 5mm</text>
+<text x="58.0" y="1453.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 우드락 5mm 2겹 + ㄴ자 앵글 + 넓은 와셔</text>
+<text x="760.0" y="1427.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1427.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="1427.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1427.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1484" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1506.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">12. 펠티어 쿨링 키트 벽 구멍 2개</text>
+<text x="58.0" y="1534.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 7 × 7cm · 키트에 든 단열 스펀지(약 7.2 × 7.7cm)보다 작아 안 들어감</text>
+<text x="58.0" y="1558.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 7.4 × 7.9cm (스펀지 + 사방 1mm) · 제습과 재가열 둘 다 ·</text>
+<text x="58.0" y="1583.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">실물 스펀지를 재고 뚫기</text>
+<text x="760.0" y="1545.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1545.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="1545.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1545.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1614" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1636.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">13. 5mm 우드락 장수</text>
+<text x="58.0" y="1664.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 3장</text>
+<text x="58.0" y="1688.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 4장 (다리, 기둥, 2겹 벽이 늘어남)</text>
+<text x="760.0" y="1662.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="838.0" y="1662.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="1662.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1662.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="40.0" y="1753.0" text-anchor="start" dy=".35em" font-size="24" font-weight="700" fill="#0b5563">에어샤워</text>
+<text x="760.0" y="1753.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">3D</text>
+<text x="838.0" y="1753.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">정면도</text>
+<text x="916.0" y="1753.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">전기</text>
+<text x="994.0" y="1753.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">문서</text>
+<rect x="40" y="1775" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1797.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">14. 바닥</text>
+<text x="58.0" y="1825.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 격자 바닥 (구멍 뚫린 우드락)</text>
+<text x="58.0" y="1849.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 청정 구역 바닥과 높이가 같은 평평한 판 · 가운데 받침판으로</text>
+<text x="58.0" y="1874.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">처짐을 막음</text>
+<text x="760.0" y="1836.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1836.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="1836.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1836.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="1905" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="1927.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">15. 바람이 나가는 곳</text>
+<text x="58.0" y="1955.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 바닥 밑 10 × 2cm 배기구</text>
+<text x="58.0" y="1979.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 바깥문 양옆 벽 아래 그릴 2개 (4 × 8cm, 3.4 × 4cm) ·</text>
+<text x="58.0" y="2004.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">부직포 · 바닥 밑 구멍은 막음</text>
+<text x="760.0" y="1966.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="1966.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="1966.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="1966.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2035" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2057.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">16. 바람이 나오는 곳</text>
+<text x="58.0" y="2085.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 팬이 방 안에서 바로 붊</text>
+<text x="58.0" y="2109.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 뒷벽에 지름 1cm 구멍 25개 · 왼쪽 두 줄이 서는 자리를 향함</text>
+<text x="760.0" y="2083.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="2083.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="2083.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="2083.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2140" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2162.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">17. 팬 자리</text>
+<text x="58.0" y="2190.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 뒷벽 안쪽</text>
+<text x="58.0" y="2214.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 뒷벽 바깥 우드락 상자 · 팬과 벽 사이에 빈 공간 3cm ·</text>
+<text x="58.0" y="2239.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">책상까지 다리로 받침</text>
+<text x="760.0" y="2201.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="2201.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="2201.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="2201.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2270" width="1000" height="122" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2292.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">18. 팬 앞 필터</text>
+<text x="58.0" y="2320.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 흡입구에 부직포 1장</text>
+<text x="58.0" y="2344.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 갈아 끼우는 필터 틀 · 남는 HEPA를 쓰고, 없으면 마스크 필터</text>
+<text x="58.0" y="2369.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">· 주름 접어 넣음</text>
+<text x="760.0" y="2331.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="2331.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="2331.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="2331.0" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="40.0" y="2434.0" text-anchor="start" dy=".35em" font-size="24" font-weight="700" fill="#0b5563">전기</text>
+<text x="760.0" y="2434.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">3D</text>
+<text x="838.0" y="2434.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">정면도</text>
+<text x="916.0" y="2434.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">전기</text>
+<text x="994.0" y="2434.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">문서</text>
+<rect x="40" y="2456" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2478.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">19. 멀티탭</text>
+<text x="58.0" y="2506.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 8구 1개</text>
+<text x="58.0" y="2530.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 6구 2개 · A는 12V 어댑터, B는 5V 충전기와 파이</text>
+<text x="760.0" y="2504.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="2504.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="2504.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="2504.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2561" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2583.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">20. 상태 LED #1</text>
+<text x="58.0" y="2611.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 3D에 없음</text>
+<text x="58.0" y="2635.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 제어부 앞에 넣음 (D41 ~ D43)</text>
+<text x="760.0" y="2609.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="2609.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="2609.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="2609.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2666" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2688.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">21. 공통 GND 커넥터</text>
+<text x="58.0" y="2716.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 사지 않은 PCT-1-5</text>
+<text x="58.0" y="2740.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 산 PCT-214 (4구)</text>
+<text x="760.0" y="2714.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="838.0" y="2714.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="2714.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="2714.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2771" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2793.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">22. 5V 센서 레일에 꽂는 수</text>
+<text x="58.0" y="2821.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 13곳</text>
+<text x="58.0" y="2845.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 9곳 · 메인 센서는 파이 3.3V에 따로</text>
+<text x="760.0" y="2819.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="838.0" y="2819.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="2819.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="2819.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="2876" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="2898.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">23. 센서 선 길이</text>
+<text x="58.0" y="2926.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 메인 센서 줄이 표에 없음</text>
+<text x="58.0" y="2950.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 새 자리로 모두 다시 계산 · 메인 센서 약 135cm</text>
+<text x="760.0" y="2924.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="838.0" y="2924.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="2924.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="2924.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="40.0" y="3015.0" text-anchor="start" dy=".35em" font-size="24" font-weight="700" fill="#0b5563">화면</text>
+<text x="760.0" y="3015.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">3D</text>
+<text x="838.0" y="3015.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">정면도</text>
+<text x="916.0" y="3015.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">전기</text>
+<text x="994.0" y="3015.0" text-anchor="middle" dy=".35em" font-size="17" font-weight="700" fill="#495057">문서</text>
+<rect x="40" y="3037" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3059.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">24. 이름표 겹침</text>
+<text x="58.0" y="3087.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 센서 이름표가 서로 가림</text>
+<text x="58.0" y="3111.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 겹치지 않는 자리로 밀고 선으로 이음</text>
+<text x="760.0" y="3085.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="3085.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="3085.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="3085.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<rect x="40" y="3142" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3164.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">25. 가습실 문 옆 파란 화살표 2개</text>
+<text x="58.0" y="3192.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 공기 흐름을 보여 주는 화살표가 3D에 있음</text>
+<text x="58.0" y="3216.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 뺌 (정면 · 측면도에는 처음부터 없었음)</text>
+<text x="760.0" y="3190.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="3190.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="3190.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="3190.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="3247" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3269.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">26. 버전과 고친 시각</text>
+<text x="58.0" y="3297.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 고쳐도 계속 v4라고만 적힘</text>
+<text x="58.0" y="3321.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 제목에 v4.1과 고친 날짜, 시각을 적음</text>
+<text x="760.0" y="3295.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="3295.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="916.0" y="3295.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="994.0" y="3295.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="3352" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3374.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">27. 3D가 예전 배치로 열리던 것</text>
+<text x="58.0" y="3402.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 한 번 만진 컴퓨터는 고친 파일을 열어도 저장된 예전 배치가 뜸</text>
+<text x="58.0" y="3426.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 버전마다 저장 칸을 나눔 · 새 파일은 늘 새 배치로 열림</text>
+<text x="760.0" y="3400.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="3400.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="3400.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="3400.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="3457" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3479.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">28. 3D 단추</text>
+<text x="58.0" y="3507.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 없음</text>
+<text x="58.0" y="3531.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 메인 센서 보기 · 센서 설명 · v4.1에서 바뀐 것</text>
+<text x="760.0" y="3505.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<text x="838.0" y="3505.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="3505.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="3505.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+<rect x="40" y="3562" width="1000" height="97" rx="8" fill="#f8f9fa"/>
+<text x="58.0" y="3584.0" text-anchor="start" dy=".35em" font-size="20" font-weight="700" fill="#212529">29. 관제 화면의 센서 이름</text>
+<text x="58.0" y="3612.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#868e96">전: 뺀 센서와 옛 이름</text>
+<text x="58.0" y="3636.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">지금: 새 이름 12개로 맞춤 (연습용 값)</text>
+<text x="760.0" y="3610.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="838.0" y="3610.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="916.0" y="3610.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#adb5bd">–</text>
+<text x="994.0" y="3610.5" text-anchor="middle" dy=".35em" font-size="28" font-weight="700" fill="#2b8a3e">✓</text>
+</svg>

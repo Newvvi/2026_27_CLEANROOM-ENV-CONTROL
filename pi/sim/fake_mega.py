@@ -702,6 +702,8 @@ class MegaModel:
             "air.rpm_ch2": self._num("air.rpm_ch2", self.phys["rpm_ch"] - 10),
             "air.rpm_sh": self._num("air.rpm_sh", self.phys["rpm_sh"]) if self.phys["rpm_sh"] > 1 else 0,
             "air.pm25": self._num("air.pm25", 3 + self.phys["pm"]),
+            "th.rh_main": self._num("th.rh_main", self.sp["th.rh"]),
+            "th.t_main": self._num("th.t_main", self.sp["th.t"]),
             "th.rh_work": self._num("th.rh_work", self.sp["th.rh"] + 1),
             "th.t_work": self._num("th.t_work", self.sp["th.t"] + 0.2),
             "th.pel_dehum_pct": round(self.out["th.dehum"], 2),

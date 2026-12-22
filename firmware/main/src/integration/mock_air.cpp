@@ -34,7 +34,6 @@ void mock_air_tel(JsonObject v) {
   v["pm25"] = round2(3.0f + noise(1.0f));
   v["ppd_pct"] = round2(2.5f + noise(0.4f));
   v["gas_in"] = (long)(210.0f + noise(5.0f));
-  v["gas_door"] = (long)(190.0f + noise(5.0f));
   v["gas_room"] = (long)(170.0f + noise(5.0f));
 }
 
