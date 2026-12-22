@@ -9,6 +9,7 @@
 | [`pinmap.md`](pinmap.md) | 아두이노 · 라즈베리파이 핀 | 배선도 v3.7 · 설계 v3.7 (구조 변경은 핀과 무관) |
 | [`power.md`](power.md) | 어댑터 · 12V · 5V · 퓨즈 · GND · 켜고 끄는 순서 | 배선도 v3.7 |
 | [`bom.md`](bom.md) | 부품 목록 · 보유 · 구매 · 학교 요청 | 설계 v3.8 |
+| [`purchases.md`](purchases.md) | 구매 내역 · 개인별 → 합계 | 2026-12-22 |
 | [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 · 배선도 생성 스크립트(`gen_wiring_v3.7.py` · 이전 `gen_wiring_v3.6.py` · `gen_wiring_v3.5.py`) | 설계 v3.8 (청정 구역 24×20×20 · 결정 41 · 42 · 43) |
 
 ## ✍️ 규칙
