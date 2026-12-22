@@ -155,6 +155,7 @@ def st_vectors_fw(tmp: Path) -> str:
     fw = start([str(exe), "--port", str(port)], tmp / "host-sim.log")
     try:
         wait_port(port, proc=fw)
+        time.sleep(0.5)  # 확인하느라 연 연결이 끊기면 host-sim이 포트를 잠깐(약 0.06초) 닫았다가 다시 열어요
         return "빌드 OK · " + vectors_against(port, tmp)
     finally:
         stop(fw)
