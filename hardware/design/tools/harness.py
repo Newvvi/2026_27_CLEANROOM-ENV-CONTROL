@@ -275,7 +275,7 @@ def gate_table(runs: list[Run], b: Box) -> str:
     rows = []
     for gid, (where, _, _) in b.gates.items():
         rs = [r for r in runs if r.via == gid]
-        rows.append([f"`{gid}`", where, len(rs), f"{sum(r.wires for r in rs)}" + (" + 카메라 리본" if gid == "24" else ""), ", ".join(r.key for r in rs)])
+        rows.append([f"`{gid}`", where, len(rs), f"{sum(r.wires for r in rs)}", ", ".join(r.key for r in rs)])
     return m.md_table(["관통부", "자리", "묶음", "가닥", "지나가는 선"], rows)
 
 

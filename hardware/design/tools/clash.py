@@ -3,7 +3,7 @@
 
 돌아간 물체는 돌아간 상자로, 원통은 둘러싼 상자로 봐요. 그래서 원통끼리는 실제보다 조금 넓게 잡혀요.
 0.1cm 이하로 닿는 것은 붙어 있는 것으로 봐요. 구역과 시야(투명), 일부러 겹친 자리(MEANT)는 빼요.
-문 2개는 닫힘부터 90°까지 돌려 보고, 관제 카메라가 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요.
+문 2개는 닫힘부터 90°까지 돌려 보고, 안쪽 카메라 자리에서 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요 (나중에 켤 수 있게).
 실행: python3 hardware/design/tools/clash.py   (문제가 있으면 종료 코드 1)
 """
 from __future__ import annotations
@@ -83,7 +83,7 @@ def door_sweep(doc: dict, pid: str, hinge: tuple[float, float]) -> list[tuple[st
 
 
 def camera_blocked(doc: dict) -> list[tuple[str, str, str, float]]:
-    """관제 카메라 → 안쪽 문 자리(네 모서리와 가운데) 줄을 막는 물체."""
+    """안쪽 카메라 → 안쪽 문 자리(네 모서리와 가운데) 줄을 막는 물체."""
     objs = solid(doc)
     cam, door = m.center(m.one(objs, "22", "카메라 보드")), m.one(objs, "15", "문")
     x, y, h = 24.0, door["y"], door["sy"] / 2

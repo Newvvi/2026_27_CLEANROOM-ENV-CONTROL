@@ -103,7 +103,6 @@ class Ctx:
         d = cfg.section("dashboard")
         self.cmd_wait_s = float(d.get("cmd_wait_s", 4.5))
         self.camera_url: str | None = d.get("camera_url")
-        self.camera_port = int(cfg.get("camera.port", 8081))
         self.max_shelve_min = float(cfg.get("alarms.max_shelve_min", 15))
         self.db_path = cfg.path("paths.db")
         self.channels = ChannelRegistry.load()
@@ -278,9 +277,6 @@ def create_app(
         return {"role": "viewer"}
 
     # ── 상태 ──
-    def camera_url(request: Request) -> str:
-        return ctx.camera_url or f"http://{request.url.hostname}:{ctx.camera_port}/stream.mjpg"
-
     @app.get("/api/health")
     def health() -> dict[str, Any]:
         return {"ok": True, "ts": time.time(), "version": __version__}
@@ -288,7 +284,7 @@ def create_app(
     @app.get("/api/state")
     def state(request: Request) -> dict[str, Any]:
         return {**ctx.live.snapshot(), "me": me(request), "clock_status": ctx.clock.status(),
-                "camera_url": camera_url(request)}
+                "camera_url": ctx.camera_url}
 
     @app.get("/api/channels")
     def channels() -> dict[str, Any]:
@@ -486,7 +482,7 @@ def create_app(
 
     # ── 시스템 · 기록 ──
     @app.get("/api/system")
-    def system(request: Request) -> dict[str, Any]:
+    def system() -> dict[str, Any]:
         base = ctx.db_path.parent if ctx.db_path.parent.exists() else ctx.cfg.pi_dir
         disk = shutil.disk_usage(base)
         with ctx.db() as conn:
@@ -498,7 +494,7 @@ def create_app(
             "disk": {"total_bytes": disk.total, "free_bytes": disk.free,
                      "used_pct": round(100.0 * (disk.total - disk.free) / disk.total, 1) if disk.total else None},
             "services": ctx.live.services, "link": ctx.live.link, "hello": ctx.live.hello,
-            "clock": ctx.clock.status(), "db": info, "camera_url": camera_url(request),
+            "clock": ctx.clock.status(), "db": info, "camera_url": ctx.camera_url,
         }
 
     @app.get("/api/system/diag")

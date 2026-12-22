@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""카메라 리본 세 안 비교 — A 파이를 관통부 24 옆으로 · B 긴 리본 · C 카메라를 에어샤워실로 (결정 34).
+"""안쪽 카메라 OV5647을 나중에 켤 때의 리본 길이와 보이는 범위 — 파이 한 대를 관통부 24 바로 밖에 더 두는 경우 (결정 74).
 
 계산 규칙 (모두 어림이라 실물로 확인해요)
   · 리본 폭 1.6cm: 면 안에서 90° 꺾기 1번 = 1.6cm · 면 밖으로 굽히기 1번 = 0.5cm · 여유 10%
   · 라즈베리파이 4 기판 8.5 × 5.6cm · CSI 단자는 USB-C 쪽 끝에서 4.65cm, HDMI 쪽 끝에서 1.1cm (추정)
   · OV5647 화각 53.5° × 41.4° (추정) · 보이는 비율 = 바닥이나 문을 1cm 점으로 나눠, 화각 안에 있고 가리는 물체가 없는 점의 비율
-실행: python3 hardware/design/tools/camera_ribbon.py   → hardware/harness.md의 카메라 리본 절에서 써요
+실행: python3 hardware/design/tools/camera_ribbon.py   → hardware/harness.md의 "안쪽 카메라"에서 써요
 """
 from __future__ import annotations
 
@@ -29,17 +29,8 @@ def need(raw: float, folds: int, bends: int) -> float:
     return (raw + folds * FOLD + bends * BEND) * (1 + SLACK)
 
 
-def long_ribbon(objs: list[dict], b: harness.Box) -> tuple[float, float]:
-    """B: 카메라 → 뒷벽 안 → 관통부 24 → 뒷벽 밖 → 제어부 위층 파이. (경로, 필요)"""
-    cam, gate = m.one(objs, "22", "카메라 보드"), m.center(m.one(objs, "24"))
-    lo, hi = m.aabb(m.one(objs, "23", "라즈베리파이 4 (관제)"))
-    csi: Vec = (lo[0] + CSI_U, hi[1], hi[2] - CSI_V)
-    path = m.polyline([(1.3, cam["y"] - 1.3, cam["z"]), (1.3, b.yp, b.zin), (gate[0], b.yp, b.zin), (gate[0], b.yp, b.zb), (b.t0[0], b.yp, b.zb), b.t0])
-    return path, need(path + m.manhattan([b.t0, csi]), 2, 4)
-
-
 def pi_by_gate(objs: list[dict], b: harness.Box) -> tuple[float, Rect]:
-    """A: 뒷벽 밖에서 파이를 놓을 수 있는 자리 가운데 리본이 가장 짧은 곳. (필요, 기판 자리)"""
+    """뒷벽 밖에서 파이를 놓을 수 있는 자리 가운데 리본이 가장 짧은 곳. (필요, 기판 자리)"""
     lo24, hi24 = m.aabb(m.one(objs, "24"))
     keep: list[Rect] = [(hi24[0], b.t0[0], b.yp - 1, b.yp + 1)]                     # 24로 오는 선 묶음
     for o, pad in [(m.one(objs, "S9", "SDP810"), 1.0), (m.one(objs, "24"), 1.0)] + [(o, 0.0) for o in m.by_part(objs, "0") if "버클 뒤" in o["name"]] \
@@ -63,15 +54,6 @@ def pi_by_gate(objs: list[dict], b: harness.Box) -> tuple[float, Rect]:
             if n < best[0]:
                 best = (n, r)
     return best
-
-
-def camera_in_shower(objs: list[dict], b: harness.Box) -> tuple[float, Vec]:
-    """C: 에어샤워실 오른벽 뒤쪽(바깥문 경첩 뒤)에 단 카메라 → 제어부의 상자 쪽 모서리에 세운 파이. (필요, 렌즈 자리)"""
-    lo, _ = m.aabb(m.one(objs, "23"))
-    q: Vec = (lo[0] + 0.5, lo[1] + 7.0, m.aabb(m.one(objs, "23"))[1][2] - 0.5)
-    y, z = b.yb0 + 11, b.zb + 2.7
-    raw = m.manhattan([(b.wt - 0.6, y - 1.25, z), (b.xr, y - 1.25, z), (b.xr, q[1], z), (b.xr, q[1], q[2]), q])
-    return need(raw, 1, 4), (b.wt - 0.9, y, z)
 
 
 def seen(objs: list[dict], b: harness.Box, cam: Vec, aim: Vec, door_open: bool) -> dict[str, float]:
@@ -107,27 +89,21 @@ def seen(objs: list[dict], b: harness.Box, cam: Vec, aim: Vec, door_open: bool) 
 
 def report(objs: list[dict]) -> str:
     b = harness.Box(objs)
-    o = m.one(objs, "22", "촬영 범위")
-    apex: Vec = (m.one(objs, "22", "카메라 보드")["x"] + 0.3, *m.center(m.one(objs, "22", "카메라 보드"))[1:])
-    path, n_b = long_ribbon(objs, b)
-    n_a, rect = pi_by_gate(objs, b)
-    n_c, pos_c = camera_in_shower(objs, b)
-
-    def view(cam: Vec, aim: Vec) -> str:
-        shut, opened = seen(objs, b, cam, aim, False), seen(objs, b, cam, aim, True)
-        return ", ".join(f"{k} {v:.0f}%" + (f" (문이 열리면 {opened[k]:.0f}%)" if opened[k] - v > 1 else "") for k, v in shut.items())
-
-    now, shower = view(apex, m.center(o)), view(pos_c, (b.wb + 1, b.yb0, 3.0))
-    rows = [
-        ["A. 파이를 관통부 24 옆으로", f"**{m.f1(n_a)}**", "됨", f"기판 자리: 뒷벽 밖 x {m.f1(rect[0])}~{m.f1(rect[1])}, y {m.f1(rect[2])}~{m.f1(rect[3])}", now],
-        ["B. 긴 리본", f"**{m.f1(n_b)}**", "안 됨", f"제어부까지 경로만 {m.f1(path)}", now],
-        ["C. 카메라를 에어샤워실 오른벽으로", f"**{m.f1(n_c)}**", "됨" if n_c <= SET_CM else "안 됨", f"렌즈 자리 {m.fv(pos_c)}, 파이는 제어부의 상자 쪽 모서리", shower],
-    ]
-    return m.md_table(["안", "리본 필요 (cm, 계산)", f"세트 리본 {m.f1(SET_CM)}cm로", "자리", "보이는 비율 (계산)"], rows)
+    board = m.one(objs, "22", "카메라 보드")
+    lens: Vec = (board["x"] + 0.3, *m.center(board)[1:])
+    aim: Vec = (b.wb, b.yb0 + 7, 2.0)                                     # 안쪽 문 쪽을 내려다봄
+    n, r = pi_by_gate(objs, b)
+    shut, opened = seen(objs, b, lens, aim, False), seen(objs, b, lens, aim, True)
+    view = ", ".join(f"{k} {v:.0f}%" + (f" (문이 열리면 {opened[k]:.0f}%)" if opened[k] - v > 1 else "") for k, v in shut.items())
+    return m.md_table(["무엇", "값 (계산)"], [
+        ["필요한 리본", f"{m.f1(n)}cm, 세트 리본 {m.f1(SET_CM)}cm로 " + ("됨" if n <= SET_CM else "안 됨")],
+        ["파이 기판 자리", f"청정 구역 뒷벽 밖 x {m.f1(r[0])}~{m.f1(r[1])}, y {m.f1(r[2])}~{m.f1(r[3])}"],
+        ["보이는 비율", view],
+    ])
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="카메라 리본 세 안 비교")
+    ap = argparse.ArgumentParser(description="안쪽 카메라를 켤 때의 리본 길이와 보이는 범위")
     ap.add_argument("--design", type=Path, default=m.DESIGN)
     print(report(m.load(ap.parse_args().design)))
 

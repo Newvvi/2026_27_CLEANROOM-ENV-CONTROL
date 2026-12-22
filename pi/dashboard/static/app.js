@@ -889,7 +889,7 @@ function renderL4() {
     ["DB", db.path ? `${esc(db.path)} · ${fmtBytes(db.bytes)} · 값 약 ${db.samples_approx} · 태그 ${db.tags}` : "아직 없음"],
     ["시각 미동기 줄", db.unsynced_rows != null ? esc(db.unsynced_rows) : "—"],
     ["버스 · 화면", diag.bus ? `발행 ${diag.bus.published} · 전달 ${diag.bus.delivered} · 핸들러 오류 ${diag.bus.handler_errors} · WS ${diag.ws.clients}명 (버림 ${diag.ws.dropped})` : "—"],
-    ["카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a> <span class="muted">(카메라 프로그램은 준비 중)</span>` : "준비 중"],
+    ["안쪽 카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a>` : "모형 (영상 없음)"],
   ])}</div>`);
   const ls = cs.last_sync;
   cards.push(`<div class="card"><h2>🕒 시각</h2>${kv([

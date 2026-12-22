@@ -22,7 +22,7 @@ flowchart TB
   subgraph PI["라즈베리파이 4"]
     WEB["dashboard<br/>화면 · API · 권한"] <--> BUS{{"MQTT"}}
     COL["collector<br/>시리얼 · S1 읽기 · 기록 · 경보"] <--> BUS
-    ACC["access · camera<br/>(만들 것)"] --> BUS
+    ACC["access<br/>(만들 것)"] --> BUS
     COL --> DB[("SQLite")]
     WEB --> DB
   end
@@ -37,7 +37,7 @@ flowchart TB
 | ㄴ [`env_sensor.py`](../pi/collector/env_sensor.py) | collector 안에서 S1 AHT20+BMP280을 I2C로 읽어 기록하고 2초마다 메가로 보냄 | 계산 부분만 확인함. 실제 센서로는 아직 |
 | [`dashboard`](../pi/dashboard) | 화면, API, 실시간 값, 로그인과 권한 | 가짜 메가로 확인함 |
 | `access` | RC522 카드 읽기, 카드마다 안/밖 기억 | 만들 것 |
-| `camera` | OV5647 실시간 영상 | 만들 것 |
+| `camera` | 안쪽 카메라 OV5647 영상 | 나중에. 지금은 카메라가 모형 (결정 74) |
 | [`vision`](../pi/vision) | 외부 카메라로 사람 위치 ([`vision.md`](vision.md)) | 확장, 실물 시험 보류 |
 
 서비스를 나눈 까닭은 하나가 멈춰도 나머지가 도는 거예요. 서비스 사이는 MQTT(mosquitto)로 잇고, 노트북에서 개발할 때는 `--local-bus`로 설치 없이 돌려요. 그 밖에 FastAPI(실시간 연결을 기본 지원), pyserial, SQLite(파일 하나), systemd(전원을 켜면 시작)를 써요. 앱 대신 웹으로 만든 것은 관람객이 QR 하나로 바로 볼 수 있어서예요. 전시장에 인터넷이 없어서 화면 라이브러리도 파이 안에 둬요. 설치와 운영은 [`pi/deploy/README.md`](../pi/deploy/README.md)에 있어요.

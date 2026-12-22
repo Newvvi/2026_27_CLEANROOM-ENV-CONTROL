@@ -27,7 +27,7 @@ python3 hardware/design/tools/clash.py         # 부품끼리 겹치거나 문�
 | `tools/clash.py` | 겹침, 문이 도는 자리, 카메라 시야 검사 |
 | `tools/harness.py` | 선 길이 표 |
 | `tools/cut_sheet.py` | 우드락 재단표와 판 수. 판 크기가 다르면 `--board 가로 세로`, 두께가 다르면 `--thick` |
-| `tools/camera_ribbon.py` | 카메라 리본 길이와 보이는 범위 계산 |
+| `tools/camera_ribbon.py` | 안쪽 카메라를 나중에 켤 때의 리본 길이와 보이는 범위 계산 |
 | `tools/return_flap.py --table` | 리턴 플랩의 넓이와 힘 계산 |
 | `tools/overview.py`, `sensor_table.py`, `air_shower.py`, `exhibition.py` | 그림 한 장씩. 겹치거나 작은 글자를 찾으면 `[확인]`으로 알려 줘요 |
 
