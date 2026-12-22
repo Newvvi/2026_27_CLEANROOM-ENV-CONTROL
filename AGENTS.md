@@ -80,7 +80,7 @@ git fetch origin && git merge origin/main
 
 1. 확인해요: `python3 hardware/design/make_all.py --check` (설계), `cd pi && python -m tools.verify` (코드). 무엇을 돌렸고 무엇을 못 돌렸는지 그대로 말해요.
 2. `parts/<파트>/LOG.md` 맨 위에 기록하고 `README.md`의 "지금 상태"를 고쳐요.
-3. 바뀐 파일을 사람에게 보여 주고, 확인받은 뒤 커밋하고 자기 브랜치로 push해요.
+3. 바뀐 파일을 사람에게 보여 주고, 확인받은 뒤 커밋하고 자기 브랜치로 push해요. 올리면 [GitHub 자동 검사](docs/verify.md#올리면-github이-돌리는-검사)가 돌아요. ✗가 뜨면 까닭을 보고 고쳐요.
 4. 한 덩어리가 끝났거나 정기 회의 날이면 `part/<파트>` → `main` PR을 열어요.
 
 ## 5. 브랜치와 합치기

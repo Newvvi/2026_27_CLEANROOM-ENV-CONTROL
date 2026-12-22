@@ -46,12 +46,24 @@ python -m tools.proto_check --port socket://127.0.0.1:7001  # PC용 메가 코�
 python -m tools.proto_check --port COM5                     # 실제 메가 (윈도우. 리눅스는 /dev/ttyACM0)
 ```
 
-결과 표는 `pi/local/reports/`에 남고 저장소에는 올라가지 않아요. `vectors-fw`가 가끔 "Connection refused"로 실패하면 한 번 더 돌려요. 포트를 확인하는 연결이 하나뿐인 자리를 잠깐 차지해서 그래요.
+결과 표는 `pi/local/reports/`에 남고 저장소에는 올라가지 않아요.
+
+### 올리면 GitHub이 돌리는 검사
+
+브랜치에 push하면 GitHub이 스스로 돌리고, 결과는 저장소의 **Actions** 탭과 커밋 옆 표시(✓, ✗)로 보여요. ✗가 떠도 합치는 것은 막지 않아요. 누르면 어느 파일의 몇째 줄인지 나와요.
+
+| 검사 | 언제 | 하는 일 |
+|---|---|---|
+| [`docs-check.yml`](../.github/workflows/docs-check.yml) | push할 때마다 | [`repo_check.py`](../.github/scripts/repo_check.py): 문서 링크, 핀 번호, 설계와 그림, 파일 문법. 그리고 자바스크립트 문법 |
+| [`code-check.yml`](../.github/workflows/code-check.yml) | `firmware/`나 `pi/`가 바뀔 때 | 스케치를 모두 실제 메가용으로 컴파일하고, 위의 `clock`부터 `dashboard`까지 다섯 단계를 돌려요. 비전은 빼요 |
+
+스케치에 새 라이브러리를 쓰면 `code-check.yml`의 `LIBS`에 이름과 버전을 한 줄 더해요. 안 적으면 그 스케치는 건너뛰고 노란 알림이 떠요.
 
 ### 그 밖의 검사
 
 | 명령 (저장소 맨 위에서) | 확인하는 것 |
 |---|---|
+| `python3 .github/scripts/repo_check.py` | 올리기 전에 문서, 핀, 설계, 문법을 한 번에 (몇 초, Node.js 필요) |
 | `python3 pi/tools/airlock_check.py` | 출입 순서가 꼬이지 않는지 모든 경우를 따라감 ([결과](air-shower.md#순서가-꼬이지-않는지-검사)) |
 | `python3 hardware/design/tools/return_flap.py` | 리턴 플랩 계산표 ([표](return-flap.md)) |
 | `python3 hardware/design/make_all.py --check` | 설계 파일과 그림, 선 길이 표, 재단표가 서로 맞는지 ([설명](../hardware/design/README.md)) |

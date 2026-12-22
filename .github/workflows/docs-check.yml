@@ -1,0 +1,39 @@
+# 문서 · 핀 · 설계 검사 — 올릴 때마다 돌아요 (설치하는 것 없음) · 설명: docs/verify.md 1장
+# 내 컴퓨터에서 똑같이 돌리기: python .github/scripts/repo_check.py
+name: 문서·핀·설계 검사
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+    types: [opened, reopened] # 그다음에 올리는 것은 push가 봐요 (두 번 돌지 않게)
+  workflow_dispatch: # Actions 화면에서 손으로 돌리기
+
+permissions:
+  contents: read # 저장소를 읽기만 해요
+
+concurrency:
+  group: docs-check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 문서·핀·설계
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11" # 라즈베리파이(Bookworm)와 같은 판
+
+      - name: 링크 · 핀 · 설계와 그림 · 파일 문법
+        run: python .github/scripts/repo_check.py
+
+      - name: 자바스크립트 문법
+        if: ${{ !cancelled() }}
+        run: git ls-files -z '*.js' | xargs -0 -r -n1 node --check
