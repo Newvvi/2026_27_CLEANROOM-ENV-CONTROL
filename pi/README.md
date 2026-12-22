@@ -1,23 +1,34 @@
-# 🖥 pi
+# 🖥 라즈베리파이 코드
 
-> 🎯 Raspberry Pi 4 코드 — 수집 · 저장 · 관제 · 출입 · 비전 · 👤 박지원 · 🌿 `part/integration`
+Raspberry Pi 4에서 도는 파이썬 코드예요. 메가가 보내는 값을 저장하고, 관제 화면을 보여 주고, 화면에서 누른 명령을 메가로 보내요. 제어는 메가가 해서 파이가 꺼져도 모형은 돌아요.
 
-## 📂 내용
-
-| 위치 | 내용 |
+| 폴더 | 하는 일 |
 |---|---|
-| [`collector/`](collector) | 📥 메가 → USB 시리얼 데이터 수신 · 저장 |
-| [`dashboard/`](dashboard) | 🌐 웹 관제 화면 |
-| [`deploy/`](deploy) | 🚀 파이 설치 · 운영 (systemd · udev · MQTT · 핫스팟 · 사전 점검) |
-| [`access/`](access) | 🪪 RFID RC522 출입 (SPI) |
-| [`camera/`](camera) | 📷 OV5647 관제 카메라 (CSI · 영상만) |
-| [`vision/`](vision) | 👁 외부 HQ 카메라 사람 감지 · 바닥 위치 (비전 Pi · V0 코드) |
+| [`collector/`](collector) | 메가와 USB로 이야기하고 값, 이벤트, 경보를 SQLite에 저장 |
+| [`dashboard/`](dashboard) | 웹 관제 화면과 API, PIN 로그인 |
+| [`vision/`](vision) | 외부 카메라로 사람 위치 찾기 ([안내](vision/README.md)) |
+| [`common/`](common) | 메시지 형식, 설정, 시각, 시험 벡터 |
+| [`sim/`](sim) | 가짜 메가 (하드웨어 없이 개발할 때) |
+| [`tools/`](tools) | 한 번에 검증, 시험 벡터, 시리얼 저장 |
+| [`deploy/`](deploy) | 파이에 설치하고 켤 때마다 돌게 하기 ([안내](deploy/README.md)) |
 
-## ✍️ 규칙
+카드로 드나들기(`access`, RC522)와 안쪽 카메라 영상(`camera`, OV5647)은 만들 것이에요.
 
-- Python · 폴더마다 실행 방법을 `README.md`에 적어요
-- 비밀번호 · 와이파이 정보는 `.env`에 (저장소에 올라가지 않아요)
+## 하드웨어 없이 띄우기
 
-## 🔗 관련
+Python 3.11 이상이 필요해요.
 
-- 핀 · 연결 → [`hardware/pinmap.md`](../hardware/pinmap.md#-raspberry-pi-4) · 기록 → [`parts/integration/LOG.md`](../parts/integration/LOG.md)
+```bash
+cd pi
+python -m pip install -r requirements.txt
+python -m sim                                                         # 창 1: 가짜 메가
+python -m dashboard.dev --set collector.port=socket://127.0.0.1:7000  # 창 2: http://127.0.0.1:8080
+```
+
+고친 뒤에는 `python -m tools.verify`로 전부 확인해요. 자세한 것은 [시험과 돌려 보기](../docs/verify.md)에 있어요.
+
+## 규칙
+
+- PIN, 와이파이와 MQTT 비밀번호는 `pi/.env`에만 적어요. 저장소에 올라가지 않아요. 견본은 [`env.example`](deploy/env.example)이에요.
+- 설정 기본값은 [`config.default.json`](common/config.default.json)에 있어요.
+- 메시지를 바꾸면 [메시지 형식](../docs/interface.md)과 [`protocol_vectors.json`](common/protocol_vectors.json)을 같이 고쳐요.

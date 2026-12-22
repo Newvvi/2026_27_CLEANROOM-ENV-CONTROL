@@ -1,5 +1,5 @@
 # GEMINI.md
 
-이 저장소의 규칙은 [`AGENTS.md`](AGENTS.md) 하나에 있어요. 작업 전에 `AGENTS.md`를 먼저 읽고 그대로 따르세요.
+이 저장소의 규칙은 [`AGENTS.md`](AGENTS.md) 하나에 있어요. 규칙을 바꿀 때도 그 파일만 고쳐요.
 
 @./AGENTS.md

@@ -1,37 +1,40 @@
-# 🌡 temp-humid · 온습도
+# 🌡 온습도
 
-> 🎯 청정 구역의 온도 · 습도 유지 (제습 · 재가열 · 가습) · 👤 허남현 (`namhyon0-star`) · 🌿 `part/temp-humid`
+청정 구역의 온도와 습도를 맡아요. 담당은 허남현(`namhyon0-star`), 브랜치는 `part/temp-humid`예요.
 
-## 🧭 범위
+목표는 **온도 21 ± 1°C, 습도 45 ± 5%**예요. 1차 제작 목표이고 시험하면서 조정할 수 있어요 (결정 21).
 
-| 무엇 | 부품 | 핀 (제안) |
-|---|---|---|
-| ❄️ 제습 키트 · 🔥 재가열 키트 | JK-A-CH1 ×2 + 펠티어 소자 TEC1-12706 ×2 + MOSFET 기판 AOD4184 ×2 | D3 · D5 |
-| 🌫 기화식 가습 | 가습실 12V 팬 80mm (80×80×20 · 0.2A · 2선) + MOSFET 기판 AOD4184 ×1 · 가습실 문 서보 | D6 · D30 |
-| 온습도 센서 | DHT11 ×6 | D22 · D23 · D24 · D36 · D37 · D40 |
-| 결빙 · 과열 차단 | NTC 써미스터 MF5A-3 10K 5% ×2 (📦 결제 완료) | A0 · A1 |
-| 조도 (선택) | BH1750 | I2C |
+## 범위
 
-> 핀은 [`hardware/pinmap.md`](../../hardware/pinmap.md)가 기준이에요. 펠티어는 키트 팬이 도는 상태에서만 켜요 ([`power.md`](../../hardware/power.md) 규칙).
-
-## 📍 현재 상태
-
-| 날짜 | 상태 |
+| 무엇 | 부품 |
 |---|---|
-| 2026-12-16 | 🚀 12/21 시작 · 🎯 1/15 1차 목표: 기화식 가습기 제작 |
+| 제습, 재가열 | 쿨링 키트 JK-A-CH1 ×2, 펠티어 소자 TEC1-12706 ×2, MOSFET 기판 AOD4184 ×2 |
+| 기화식 가습 | 부직포 심지 8장, 가습실 12V 팬 80 × 80 × 20mm ×1 (AOD4184 ×1), 가습실 문 서보 (D30) |
+| 메인 온습도 | AHT20+BMP280 (S1) |
+| 비교 온습도 | DHT11 ×3 (D23, D36, D40) |
+| 결빙·과열 차단 | NTC 써미스터 MF5A-3 10K ×2 |
 
-> 임시 목표: 온도 21±1°C · 습도 45±5% (결정 21 · 팀이 시험하며 조정)
+핀은 [핀맵](../../hardware/pinmap.md), 부품은 [부품 목록](../../hardware/bom.md), 센서 자리는 [센서 문서](../../docs/sensors.md)가 기준이에요.
 
-## 📂 내 파일
+## 지킬 것
 
-| 위치 | 내용 |
-|---|---|
-| [`firmware/temp-humid/`](../../firmware/temp-humid) | 시험 스케치: `dht11` · `ntc` · `peltier` · `bh1750` · `humidifier-fan` |
-| [`firmware/main/src/temp-humid/`](../../firmware/main/src/temp-humid) | 통합 본 코드에 들어갈 온습도 모듈 |
-| [`data/temp-humid/`](../../data/temp-humid) | 측정 샘플 CSV |
-| [`LOG.md`](LOG.md) | 진행 기록 |
+- **키트 팬이 도는 상태에서만** TEC1-12706을 켜요 ([배선](../../hardware/power.md#펠티어-쿨링-키트)).
+- 재가열은 최대 30%까지만 켜요 (결정 64).
+- 얼거나 뜨거워지면 메가가 끄는 기준은 [TEC1-12706을 끄는 기준](../../docs/control-system.md#tec1-12706을-끄는-기준)을 따라요.
+- 가습실 팬은 자동 운전 동안 늘 켜 두고, 습도는 가습실 문(D30)을 여닫아 맞춰요 (결정 68).
 
-## 🔗 관련
+## 지금 상태
 
-- 부품 → [`hardware/bom.md`](../../hardware/bom.md) · 전원 · 펠티어 배선 → [`hardware/power.md`](../../hardware/power.md)
-- 결정 → [11 · 12 · 21 · 27](../../docs/decisions/README.md)
+- 2026-12-21에 시작했어요.
+- 1차 목표(2027-01-15)는 기화식 가습기를 만드는 거예요.
+
+## 다음 할 일
+
+- 기화식 가습기 제작
+- DHT11, NTC, 펠티어 키트, 가습실 팬 시험 스케치
+
+시험 스케치는 `firmware/temp-humid/<부품>/`, 본 코드에 들어갈 모듈은 `firmware/main/src/temp-humid/`, 측정 샘플은 `data/temp-humid/`에 둬요. 폴더는 처음 쓸 때 만들면 돼요. 쓰는 법은 [시험 스케치 안내](../../firmware/README.md)와 [본 코드의 모듈 약속](../../firmware/main/README.md#4-모듈-약속)에 있어요.
+
+## 관련
+
+[진행 기록](LOG.md) · [결정 11, 12, 21, 27, 43, 53, 54, 62~64, 66, 68](../../docs/decisions/README.md)
