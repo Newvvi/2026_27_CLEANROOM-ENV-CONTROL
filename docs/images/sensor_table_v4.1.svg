@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1594" viewBox="0 0 1080 1594" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<rect width="1080" height="1594" fill="#ffffff"/>
+<text x="40.0" y="48.0" text-anchor="start" dy=".35em" font-size="34" font-weight="700" fill="#212529">센서 이름과 목적 v4.1 · 모두 12개</text>
+<text x="40.0" y="88.0" text-anchor="start" dy=".35em" font-size="19" font-weight="400" fill="#495057">2026-12-22 21:35 고침 · 이름 = 종류-자리(역할) · 색이 같으면 같은 종류라서 서로 비교하고 함께 보정해요</text>
+<rect x="40" y="131" width="26" height="26" rx="6" fill="#3bc9db"/>
+<text x="76.0" y="144.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">온습도</text>
+<text x="155.0" y="144.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">S1이 기준 · S2 ~ S4는 S1 옆에 모아 함께 보정한 뒤 제자리로</text>
+<rect x="40" y="170" width="1000" height="62" rx="8" fill="#0b5563"/>
+<rect x="40" y="170" width="8" height="62" rx="3" fill="#3bc9db"/>
+<text x="62.0" y="190.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#ffffff">★ S1 온습도·기압-청정 (메인 · 기준)</text>
+<text x="62.0" y="214.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#e3fafc">AHT20+BMP280 · 파이 GPIO2 · GPIO3 (3.3V)</text>
+<text x="510.0" y="190.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#ffffff">결과로 쓰는 온도 · 습도 · 기압</text>
+<text x="510.0" y="214.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#e3fafc">자리: 작업 높이 한가운데</text>
+<rect x="40" y="238" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="238" width="8" height="62" rx="3" fill="#3bc9db"/>
+<text x="62.0" y="258.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S2 온습도-청정 (예비)</text>
+<text x="62.0" y="282.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">DHT11 · 메가 D23</text>
+<text x="510.0" y="258.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">파이나 메인이 멈추면 메가가 대신 씀</text>
+<text x="510.0" y="282.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 메인 바로 옆</text>
+<rect x="40" y="306" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="306" width="8" height="62" rx="3" fill="#3bc9db"/>
+<text x="62.0" y="326.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S3 온습도-HEPA 앞 (감시)</text>
+<text x="62.0" y="350.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">DHT11 · 메가 D36</text>
+<text x="510.0" y="326.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">너무 습하거나 뜨거운 공기가 HEPA로 가기 전에 알기</text>
+<text x="510.0" y="350.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: A 챔버 바닥 · 팬 판 위</text>
+<rect x="40" y="374" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="374" width="8" height="62" rx="3" fill="#3bc9db"/>
+<text x="62.0" y="394.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S4 온습도-외기 (비교)</text>
+<text x="62.0" y="418.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">DHT11 · 메가 D40</text>
+<text x="510.0" y="394.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">들어오는 바깥 공기와 안쪽을 비교</text>
+<text x="510.0" y="418.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 윗면 · 외기 흡입구 옆</text>
+<rect x="40" y="451" width="26" height="26" rx="6" fill="#e67700"/>
+<text x="76.0" y="464.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">가스</text>
+<text x="132.0" y="464.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">S5와 S6을 바깥 공기에 나란히 두고 한 번 맞춘 뒤 비교</text>
+<rect x="40" y="490" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="490" width="8" height="62" rx="3" fill="#e67700"/>
+<text x="62.0" y="510.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S5 가스-외기 (기준)</text>
+<text x="62.0" y="534.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">MQ-135 · 메가 A2</text>
+<text x="510.0" y="510.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">안쪽 가스가 바깥보다 높은지 볼 때 기준</text>
+<text x="510.0" y="534.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 윗면 · 외기 흡입구 옆</text>
+<rect x="40" y="558" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="558" width="8" height="62" rx="3" fill="#e67700"/>
+<text x="62.0" y="578.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S6 가스-청정 (비교)</text>
+<text x="62.0" y="602.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">MQ-135 · 메가 A4</text>
+<text x="510.0" y="578.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">안에서 생긴 가스 알기 (HEPA는 가스를 못 거름)</text>
+<text x="510.0" y="602.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: B 바닥 · 리턴 플랩 3 옆</text>
+<rect x="40" y="635" width="26" height="26" rx="6" fill="#7a4fc4"/>
+<text x="76.0" y="648.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">먼지</text>
+<text x="132.0" y="648.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">S7과 S8 비교 · 부품이 달라서 숫자가 아니라 줄어든 정도를 봄</text>
+<rect x="40" y="674" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="674" width="8" height="62" rx="3" fill="#7a4fc4"/>
+<text x="62.0" y="694.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S7 먼지-청정 (메인)</text>
+<text x="62.0" y="718.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">PM-G7 · 메가 D17 (RX2)</text>
+<text x="510.0" y="694.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">결과로 쓰는 먼지 값</text>
+<text x="510.0" y="718.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 작업 높이</text>
+<rect x="40" y="742" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="742" width="8" height="62" rx="3" fill="#7a4fc4"/>
+<text x="62.0" y="762.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S8 먼지-외기 (비교)</text>
+<text x="62.0" y="786.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">PPD42NS · 메가 D25</text>
+<text x="510.0" y="762.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">바깥 먼지와 비교</text>
+<text x="510.0" y="786.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 윗면 · 외기 흡입구 옆 · 세워서</text>
+<rect x="40" y="819" width="26" height="26" rx="6" fill="#d6336c"/>
+<text x="76.0" y="832.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">차압</text>
+<text x="132.0" y="832.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">혼자 씀 · 두 구멍을 같은 곳에 두고 0을 맞춤</text>
+<rect x="40" y="858" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="858" width="8" height="62" rx="3" fill="#d6336c"/>
+<text x="62.0" y="878.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S9 차압-청정↔외기</text>
+<text x="62.0" y="902.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">SDP810 · 메가 D20 · D21</text>
+<text x="510.0" y="878.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">청정 구역 기압이 바깥보다 높은지</text>
+<text x="510.0" y="902.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: B 뒷벽 밖</text>
+<rect x="40" y="935" width="26" height="26" rx="6" fill="#364fc7"/>
+<text x="76.0" y="948.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">사람</text>
+<text x="132.0" y="948.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">혼자 씀</text>
+<rect x="40" y="974" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="974" width="8" height="62" rx="3" fill="#364fc7"/>
+<text x="62.0" y="994.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S10 사람-에어샤워실</text>
+<text x="62.0" y="1018.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">HC-SR04 · 메가 D34 · D35</text>
+<text x="510.0" y="994.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">사람이 서면 문 닫고 바람 시작</text>
+<text x="510.0" y="1018.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 에어샤워실 안쪽 문 옆</text>
+<rect x="40" y="1051" width="26" height="26" rx="6" fill="#f59f00"/>
+<text x="76.0" y="1064.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">방열판</text>
+<text x="155.0" y="1064.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#495057">각각 펠티어 쿨링 키트를 지킴</text>
+<rect x="40" y="1090" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="1090" width="8" height="62" rx="3" fill="#f59f00"/>
+<text x="62.0" y="1110.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S11 방열판-제습 (얼음 막기)</text>
+<text x="62.0" y="1134.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">NTC MF5A-3 · 메가 A0</text>
+<text x="510.0" y="1110.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">얼기 전에 펠티어 소자 끄기</text>
+<text x="510.0" y="1134.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 제습 키트 작은 방열판</text>
+<rect x="40" y="1158" width="1000" height="62" rx="8" fill="#f8f9fa"/>
+<rect x="40" y="1158" width="8" height="62" rx="3" fill="#f59f00"/>
+<text x="62.0" y="1178.0" text-anchor="start" dy=".35em" font-size="19" font-weight="700" fill="#212529">S12 방열판-재가열 (과열 막기)</text>
+<text x="62.0" y="1202.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">NTC MF5A-3 · 메가 A1</text>
+<text x="510.0" y="1178.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">너무 뜨거우면 펠티어 소자 끄기</text>
+<text x="510.0" y="1202.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">자리: 재가열 키트 큰 방열판</text>
+<text x="40.0" y="1252.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">뺀 센서 5개</text>
+<text x="50.0" y="1284.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#c92a2a">✕</text>
+<text x="76.0" y="1284.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#212529">DHT11 청정 위</text>
+<text x="250.0" y="1284.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">옛 S1 · D22</text>
+<text x="420.0" y="1284.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#212529">메인과 겨우 몇 cm 떨어진 같은 공기 · DHT11 오차가 두 자리 차이보다 큼</text>
+<text x="50.0" y="1314.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#c92a2a">✕</text>
+<text x="76.0" y="1314.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#212529">DHT11 청정 아래</text>
+<text x="250.0" y="1314.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">옛 S3 · D24</text>
+<text x="420.0" y="1314.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#212529">위와 같음 · 메인 하나로 충분</text>
+<text x="50.0" y="1344.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#c92a2a">✕</text>
+<text x="76.0" y="1344.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#212529">DHT11 에어샤워실</text>
+<text x="250.0" y="1344.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">옛 S4 · D37</text>
+<text x="420.0" y="1344.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#212529">문 순서와 바람 시간에 온습도를 쓰지 않음</text>
+<text x="50.0" y="1374.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#c92a2a">✕</text>
+<text x="76.0" y="1374.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#212529">MQ-135 바깥문</text>
+<text x="250.0" y="1374.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">옛 S14 · MQ② · A3</text>
+<text x="420.0" y="1374.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#212529">외기 흡입구 옆 센서와 같은 바깥 공기를 잼</text>
+<text x="50.0" y="1404.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#c92a2a">✕</text>
+<text x="76.0" y="1404.0" text-anchor="start" dy=".35em" font-size="18" font-weight="700" fill="#212529">BH1750 밝기</text>
+<text x="250.0" y="1404.0" text-anchor="start" dy=".35em" font-size="16" font-weight="400" fill="#495057">옛 S16</text>
+<text x="420.0" y="1404.0" text-anchor="start" dy=".35em" font-size="17" font-weight="400" fill="#212529">문서에 목적이 없고, 밝기로 움직이는 장치도 없음</text>
+<text x="40.0" y="1452.0" text-anchor="start" dy=".35em" font-size="23" font-weight="700" fill="#212529">온습도 보정 순서 (DHT11 3개)</text>
+<circle cx="56" cy="1486" r="13" fill="#fff" stroke="#212529" stroke-width="1.5"/>
+<text x="56.0" y="1486.0" text-anchor="middle" dy=".35em" font-size="15" font-weight="700" fill="#212529">1</text>
+<text x="80.0" y="1486.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">보정할 때만 메인 센서 S1 오른쪽 빈 자리 두 곳에 S3, S4를 꽂아 모아요.</text>
+<circle cx="56" cy="1520" r="13" fill="#fff" stroke="#212529" stroke-width="1.5"/>
+<text x="56.0" y="1520.0" text-anchor="middle" dy=".35em" font-size="15" font-weight="700" fill="#212529">2</text>
+<text x="80.0" y="1520.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">10 ~ 15분 두었다가 S1과의 차이를 센서마다 따로 저장해요.</text>
+<circle cx="56" cy="1554" r="13" fill="#fff" stroke="#212529" stroke-width="1.5"/>
+<text x="56.0" y="1554.0" text-anchor="middle" dy=".35em" font-size="15" font-weight="700" fill="#212529">3</text>
+<text x="80.0" y="1554.0" text-anchor="start" dy=".35em" font-size="18" font-weight="400" fill="#212529">S3은 HEPA 앞으로, S4는 외기 흡입구 옆으로 돌려놓고 저장한 차이만큼 빼서 써요.</text>
+</svg>

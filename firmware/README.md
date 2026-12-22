@@ -18,12 +18,12 @@
 | `air-clean/pm-g7/` | PM-G7 (PMS7003 계열) | 🌬 |
 | `air-clean/ppd42ns/` | Shinyei PPD42NS | 🌬 |
 | `air-clean/sdp810/` | SDP810-125Pa 차압 | 🌬 |
-| `air-clean/mq-135/` | MQ-135 ×3 | 🌬 |
+| `air-clean/mq-135/` | MQ-135 ×2 (외기 · 청정) | 🌬 |
 | `air-clean/fan-pwm/` | P12 Pro 25kHz PWM · 회전수 | 🌬 |
-| `temp-humid/dht11/` | DHT11 ×6 | 🌡 |
+| `temp-humid/dht11/` | DHT11 ×3 (청정 예비 · HEPA 앞 · 외기) | 🌡 |
 | `temp-humid/ntc/` | NTC 10k (결빙 · 과열) | 🌡 |
 | `temp-humid/peltier/` | 제습 · 재가열 키트 (MOSFET) | 🌡 |
-| `temp-humid/bh1750/` | BH1750 (선택) | 🌡 |
+| `temp-humid/bh1750/` | BH1750 (설계 v4.1에서 안 씀) | 🌡 |
 | `temp-humid/humidifier-fan/` | 가습실 12V 팬 80mm 💡 (AOD4184 모듈 #3 · D6) | 🌡 |
 | `integration/servo/` | 서보 ×7 (문 · 플랩 · 댐퍼 · 가습실 문 각도) | 🧩 |
 | `integration/hc-sr04/` | 초음파 (에어샤워) | 🧩 |

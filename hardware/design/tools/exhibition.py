@@ -2,12 +2,13 @@
 """전시 배치 그림 — 외부 사람 감지 카메라(HQ IMX477 + 6mm)를 옆 · 위에서 본 모습 (vision.md 5장).
 
 자리 · 거리는 설계 JSON의 30번 부품(처음에는 숨김)에서 읽어요 · 그 값은 pi/vision/rig-plan.py 계산값 (6mm · 5배 매트)
-실행: python3 hardware/design/tools/exhibition.py [--design 파일] [--out docs/images]  → exhibition_camera_v4.svg
+실행: python3 hardware/design/tools/exhibition.py [--design 파일] [--out docs/images]  → exhibition_camera_<버전>.svg
 담당: 박지원 (integration) · 2026-12-22 · 표준 라이브러리만
 """
 from __future__ import annotations
 
 import argparse
+import json
 import math
 from pathlib import Path
 
@@ -26,7 +27,7 @@ def dim(x0: float, y0: float, x1: float, y1: float, t: str, dx: float = 0, dy: f
             + text((x0 + x1) / 2 + dx, (y0 + y1) / 2 + dy, t, 21, PINK, anchor, 700))
 
 
-def svg(objs: list[dict]) -> str:
+def svg(objs: list[dict], ver: str) -> str:
     g = lambda n: m.one(objs, "30", n)   # noqa: E731
     mb, md, cam, desk, vpi, base = g("매트 B"), g("매트 D"), g("HQ 카메라"), g("책상"), g("비전 Pi"), g("스탠드 받침")
     floor = mb["y"] - mb["sy"] / 2
@@ -102,7 +103,7 @@ def svg(objs: list[dict]) -> str:
         o.append(f'<circle cx="52" cy="{y3 + 6 + i * 38}" r="5" fill="{INK}"/>' + text(70, y3 + 6 + i * 38, t, 21, INK))
     h = y3 + 6 + 4 * 38 + 6
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 0 {W} {h:.0f}" font-family="{esc(FONT)}">'
-            f'<title>외부 사람 감지 카메라 전시 배치 (설계 v4)</title><rect width="{W}" height="{h:.0f}" fill="#fff"/>' + "\n".join(o) + "</svg>\n")
+            f'<title>외부 사람 감지 카메라 전시 배치 (설계 {ver})</title><rect width="{W}" height="{h:.0f}" fill="#fff"/>' + "\n".join(o) + "</svg>\n")
 
 
 def main() -> None:
@@ -110,8 +111,9 @@ def main() -> None:
     ap.add_argument("--design", type=Path, default=m.DESIGN_LATEST)
     ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[3] / "docs" / "images")
     a = ap.parse_args()
-    p = a.out / "exhibition_camera_v4.svg"
-    p.write_text(svg(m.load(a.design)), encoding="utf-8")
+    ver = m.version(json.loads(a.design.read_text(encoding="utf-8")))
+    p = a.out / f"exhibition_camera_{ver}.svg"
+    p.write_text(svg(m.load(a.design), ver), encoding="utf-8")
     print(p)
 
 

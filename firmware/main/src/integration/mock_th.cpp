@@ -3,7 +3,8 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
-// 값 15개 → 한 줄이 200바이트를 넘어서 틀이 tel을 두 줄로 나눠 보내요 (같은 ms · src · 파이는 값 이름별로 합침).
+// th.*_main(AHT20+BMP280)은 실제로는 파이가 읽는 값이에요. 화면을 미리 보려고 여기서 같이 보내요 (설계 v4.1).
+// 값 14개 → 한 줄이 200바이트를 넘어서 틀이 tel을 두 줄로 나눠 보내요 (같은 ms · src · 파이는 값 이름별로 합침).
 // th.* 명령(sp · set)은 받지 않아요 → unknown_k (키는 temp-humid가 정함).
 #include "config.h"
 #if USE_MOCK_TH
@@ -23,14 +24,13 @@ void mock_th_begin() {}
 void mock_th_update(uint32_t now) { (void)now; }
 
 void mock_th_tel(JsonObject v) {
-  v["t_top"] = round2(23.0f + noise(0.2f));
-  v["rh_top"] = round2(45.0f + noise(1.0f));
+  v["t_main"] = round2(23.0f + noise(0.1f));
+  v["rh_main"] = round2(45.0f + noise(0.5f));
+  v["p_main"] = round2(1013.0f + noise(0.1f));
   v["t_work"] = round2(23.2f + noise(0.2f));
   v["rh_work"] = round2(46.0f + noise(1.0f));
-  v["t_low"] = round2(22.8f + noise(0.2f));
-  v["rh_low"] = round2(47.0f + noise(1.0f));
-  v["t_sh"] = round2(23.5f + noise(0.2f));
-  v["rh_sh"] = round2(48.0f + noise(1.0f));
+  v["t_sup"] = round2(23.4f + noise(0.2f));
+  v["rh_sup"] = round2(46.0f + noise(1.0f));
   v["t_out"] = round2(24.0f + noise(0.3f));
   v["rh_out"] = round2(40.0f + noise(1.5f));
   v["pel_dehum_pct"] = 0;

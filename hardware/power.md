@@ -1,4 +1,6 @@
-# 🔌 전원 (배선도 v4)
+# 🔌 전원 (배선도 v4.1)
+
+> 12/22 v4.1: 어댑터 · 퓨즈 · 멀티탭 · 보드는 v4와 같아요. **센서 레일에 물리는 센서만 13곳 → 9곳**으로 줄었어요 (💡 결정 54 · 55). 메인 센서 AHT20+BMP280은 센서 레일(5V)이 아니라 **파이 3.3V**에서 받아요 (💡 결정 53)
 
 > 12/22 v4: 어댑터 · 퓨즈 · 보드 · Mega 배선은 v3.8과 같아요. 바뀐 것은 두 가지예요 💡
 > ① **멀티탭이 8구 1개 → 6구 2개** (박지원이 받은 것) · A = 12V 어댑터만, B = 5V 충전기와 파이 ([결정 50](../docs/decisions/README.md)) · ② 그림 ④의 파이 RC522 #2와 RGB LED #2 · #3 쓰임 ([결정 46](../docs/decisions/README.md))
@@ -10,20 +12,32 @@
 > 12/03 v3.5: LRS-200-12 + 퓨즈 박스 → **용도별 DC 어댑터** ([결정 27](../docs/decisions/README.md))
 > 220V는 완제품 어댑터 플러그만 꽂음 · 직접 배선하는 220V 없음
 
-## 🗺 전기 전체 도면 v4 (5장 · 모든 부품 · + 쪽 · − 쪽 · 핀 번호)
+## 🗺 전기 전체 도면 v4.1 (5장 · 모든 부품 · + 쪽 · − 쪽 · 핀 번호)
 
 | 장 | 무엇 | 그림 |
 |---|---|---|
-| ⓪ | 멀티탭 → 어댑터 → 퓨즈 → 보드 → 부하 · 안 묶는 −와 금지 8가지 | [PNG](../docs/images/wiring_v4_full_0_overview.png) |
-| ① | 펠티어 쿨링 키트 1벌 (JK-A-CH1 + TEC1-12706) · 레버 구멍마다 선 · AOD4184 모듈 단자 | [PNG](../docs/images/wiring_v4_full_1_peltier.png) |
-| ② | 팬 보드 12V 5A · P12 Pro ×3 4핀 · 가습실 팬 12V · 1N4007 | [PNG](../docs/images/wiring_v4_full_2_fanboard.png) |
-| ③ | 5V 서보 보드 (H1~H7) · 센서 레일 13곳 · Mega 5V 예외 | [PNG](../docs/images/wiring_v4_full_3_5v.png) |
-| ④ | Arduino Mega 2560 핀 전체 · 라즈베리파이 4 GPIO (RC522 ×2 · AHT20+BMP280) · RGB LED (상태 표시 · 문 안내등 ×2) | [PNG](../docs/images/wiring_v4_full_4_signals_pi.png) |
+| ⓪ | 멀티탭 → 어댑터 → 퓨즈 → 보드 → 부하 · 안 묶는 −와 금지 8가지 | [PNG](../docs/images/wiring_v4.1_full_0_overview.png) |
+| ① | 펠티어 쿨링 키트 1벌 (JK-A-CH1 + TEC1-12706) · 레버 구멍마다 선 · AOD4184 모듈 단자 | [PNG](../docs/images/wiring_v4.1_full_1_peltier.png) |
+| ② | 팬 보드 12V 5A · P12 Pro ×3 4핀 · 가습실 팬 12V · 1N4007 | [PNG](../docs/images/wiring_v4.1_full_2_fanboard.png) |
+| ③ | 5V 서보 보드 (H1~H7) · 센서 레일 (센서 9곳) · Mega 5V 예외 | [PNG](../docs/images/wiring_v4.1_full_3_5v.png) |
+| ④ | Arduino Mega 2560 핀 전체 · 라즈베리파이 4 GPIO (RC522 ×2 · ★ 메인 센서 AHT20+BMP280) · RGB LED (상태 표시 · 문 안내등 ×2) | [PNG](../docs/images/wiring_v4.1_full_4_signals_pi.png) |
 
-- 한 파일로: [`wiring_v4_full.pdf`](../docs/images/wiring_v4_full.pdf) · 다시 만들기: `python3 hardware/design/gen_wiring_full_v4.py docs/images`
+- 한 파일로: [`wiring_v4.1_full.pdf`](../docs/images/wiring_v4.1_full.pdf) · 다시 만들기: `python3 hardware/design/gen_wiring_full_v4.1.py docs/images`
 - 그림의 숫자 중 (추정) · (계산값)은 실물 전 · 💡(그림에서는 ※)는 팀이 아직 정하지 않은 것
 
-![전기 전체 도면 ⓪ v4](../docs/images/wiring_v4_full_0_overview.png)
+![전기 전체 도면 ⓪ v4.1](../docs/images/wiring_v4.1_full_0_overview.png)
+
+## 🔄 v4 → v4.1 바뀐 곳
+
+| 어디 | v4 | v4.1 💡 | + 쪽 | − 쪽 |
+|---|---|---|---|---|
+| ★ 메인 센서 AHT20+BMP280 | 그림에 작게만 있음 | 그림 ④ 맨 앞에 크게 | 파이 3.3V (물리 1번) → VIN ⛔ 5V 금지 | GND → 파이 GND (물리 9번) |
+| 📡 DHT11 | 6개 | **3개** (D23 · D36 · D40) | 센서 레일 + (SRM05020 #2) | 센서 레일 − → 공통 GND (PCT-214) |
+| 📡 MQ-135 | 3개 | **2개** (A2 · A4) | 센서 레일 + | 센서 레일 − → 공통 GND |
+| 📡 BH1750 | 그림에 선택으로 있음 | 뺌 | — | — |
+| 🌀 에어샤워 팬 P12 Pro #3 | 방 안 뒤벽 | 뒷벽 밖 상자 | 팬 보드 4핀 헤더 2번 (+12V) 그대로 | 4핀 헤더 1번 (GND) 그대로 · 팬 선 40cm로 닿음 |
+
+- 센서 레일 전류: 약 0.7A → **약 0.55A** (MQ-135 히터 하나 약 150mA가 빠짐 · 계산값). SRM05020 5V 2A의 3분의 1도 안 써요.
 
 ## 🔄 v3.8 → v4 바뀐 곳
 
@@ -75,7 +89,7 @@
 | 🏷 부품 이름 (12/21) | HW-532 · VIN · OUT · '펠티어' | **AOD4184 모듈** · 파란 단자 전원 + · 부하 − · 전원 − · **펠티어 소자 본체 / 쿨링 키트 팬**으로 나눠 씀 | 실제 구매 상품 이름 (알파마이크로 AOD4184) · 선이 어디로 가는지 헷갈리지 않게 (박지원 12/21) |
 | 🧩 헤더 방향 | — | 헤더 1번(GND) 옆 기판 · 플러그 GND 쪽에 **검정 점** | 핀헤더에 홈이 없어 거꾸로 꽂힘 |
 
-- 전원 계통 그림 → 위 [전기 전체 도면 ⓪](../docs/images/wiring_v4_full_0_overview.png) (v3.7 그림: [`wiring_v3.7_1_power.png`](../docs/images/wiring_v3.7_1_power.png))
+- 전원 계통 그림 → 위 [전기 전체 도면 ⓪](../docs/images/wiring_v4.1_full_0_overview.png) (v3.7 그림: [`wiring_v3.7_1_power.png`](../docs/images/wiring_v3.7_1_power.png))
 
 ## 🔌 멀티탭 → 어댑터
 
@@ -86,7 +100,7 @@
 | **A3** | 12V 5A | DC 암-탈피선 | **ATO 2A** (v3.6) | 🌀 팬 보드 · P12 Pro ×3 + 🌫 가습실 팬 12V (AOD4184 모듈 #3 · D6) 💡 | 약 1.4A (1.2 + 0.2 · 계산값) |
 | A4 ~ A6 | — | — | — | 비워 둠 | |
 | **B1** | 5V 2A (SRM05020 #1) | USB-A 탈피 케이블 (2A 이상) | 없음 (충전기 2A 제한) | ⚙️ 서보 보드 · SG90 ×7 (한 번에 1개 · 결정 38) | 0.2 / 0.65A |
-| **B2** | 5V 2A (SRM05020 #2) | USB-A 탈피 케이블 (2A 이상) | 없음 | 📡 센서 레일 (MB-102) | 약 0.7A |
+| **B2** | 5V 2A (SRM05020 #2) | USB-A 탈피 케이블 (2A 이상) | 없음 | 📡 센서 레일 (MB-102 · 센서 9곳) | 약 0.55A (계산값) |
 | **B3** | W&T 5V 3A USB-C | Pi 4 | 없음 | 🖥 라즈베리파이 4 → USB → Mega | 최대 3A |
 | B4 ~ B6 | — | — | — | 비워 둠 | |
 
@@ -94,7 +108,7 @@
 > - 나눈 이유 💡: 개별 스위치가 없어도 멀티탭 A 하나만 끄면 12V(펠티어 · 팬)가 모두 꺼지고, B의 파이와 메가는 켜져 있어 기록이 남아요
 > - 멀티탭 A · B는 **각각 벽 콘센트에** 꽂아요 (멀티탭끼리 잇지 않음)
 > - 확인 필요: ① 접지 단자 (12V 10A 어댑터가 접지형이라 A에는 꼭 있어야 함 · 하나만 있으면 그것을 A로) ② 구마다 스위치가 있는지 ③ 실제 크기 (3D는 34 × 6.5 × 4.2cm로 가정) · 충전기가 옆 구를 가리면 한 칸 띄워 꽂기
-> - 학교 8구 멀티탭은 v4에서 쓰지 않아요
+> - 학교 8구 멀티탭은 v4부터 쓰지 않아요
 > SRM05020은 USB-A 2포트 충전기 · **포트 1개만** 사용 (두 포트는 안에서 같은 전원)
 
 > 💡 **5V 3A 어댑터 (12/21 · 아직 정하지 않음):** 팀에 5V 3A 어댑터가 3개 이상 있고 모두 DC 단자예요 (박지원 12/21) → 서보 보드 (구 B1)에 먼저 쓰는 제안 · SG90 2개가 동시에 걸리면 약 1.3A · 7개면 약 4.6A (계산값)라 3A여도 7개 동시는 안 됨
@@ -107,7 +121,7 @@
 
 ## ❄️🔥 펠티어 쿨링 키트 (키트마다 같은 배선 · v3.8)
 
-![펠티어 쿨링 키트 배선 v4](../docs/images/wiring_v4_full_1_peltier.png)
+![펠티어 쿨링 키트 배선 v4.1](../docs/images/wiring_v4.1_full_1_peltier.png)
 
 ```
 [제어부 안]
@@ -145,15 +159,15 @@ Mega D3 (제습) · D5 (재가열) ─ 모듈 초록 단자 PWM  ·  Mega GND �
 
 ## 🧩 보드 · 공통 GND
 
-![팬 보드 v4](../docs/images/wiring_v4_full_2_fanboard.png)
+![팬 보드 v4.1](../docs/images/wiring_v4.1_full_2_fanboard.png)
 
-![5V 서보 보드 · 센서 레일 v4](../docs/images/wiring_v4_full_3_5v.png)
+![5V 서보 보드 · 센서 레일 v4.1](../docs/images/wiring_v4.1_full_3_5v.png)
 
 | 보드 | 위치 | 부품 |
 |---|---|---|
 | 🌀 팬 보드 | 만능기판 #2 | ATO 2A 퓨즈 (입력) · 470µF 35V · 4핀 헤더 ×3 (1 GND · 2 +12V · 3 TACH · 4 PWM) · TACH 풀업 10kΩ ×3 (→ Mega 5V) · 직렬 10kΩ ×3 (→ 메가 핀) |
 | ⚙️ 서보 보드 | 만능기판 #1 | 560µF 16V ×2 + 470µF 25V ×2 (입력 옆에 모음) · 3핀 헤더 ×7 (갈 GND · 빨 5V · 주황 신호) |
-| 📡 센서 레일 | MB-102 한쪽 레일 | 100µF 50V + 104 세라믹 · 센서 13곳 VCC · GND |
+| 📡 센서 레일 | MB-102 한쪽 레일 | 100µF 50V + 104 세라믹 · 센서 9곳 VCC · GND (DHT11 ×3 · MQ-135 ×2 · PM-G7 · PPD42NS · SDP810 · HC-SR04) |
 | 🌫 가습실 팬 12V | AOD4184 모듈 #3 | 아래 'v3.7 가습실 팬 배선' |
 
 **🌫 v3.7 가습실 팬 배선 (12V 80×80×20mm · 0.2A · 2선 💡)**
@@ -179,12 +193,13 @@ Mega D3 (제습) · D5 (재가열) ─ 모듈 초록 단자 PWM  ·  Mega GND �
 | 선 | 연결 |
 |---|---|
 | 신호 | Mega 핀 그대로 ([pinmap](pinmap.md)) |
-| VCC | 센서 레일 + (SRM05020 #2) |
-| GND | 센서 레일 − → 공통 GND |
+| VCC | 센서 레일 + (SRM05020 #2) · 센서 9곳 |
+| GND | 센서 레일 − → 공통 GND (PCT-214) |
+| ★ 메인 센서 AHT20+BMP280 | **+ 쪽:** 파이 3.3V (물리 1번) → VIN ⛔ 5V 금지 · **− 쪽:** GND → 파이 GND (물리 9번) · 센서 레일에 물리지 않음 |
 | NTC 써미스터 MF5A-3 10K ×2 | **+ 쪽:** Mega 5V → 10kΩ 저항 → NTC 한쪽 다리 · 저항과 NTC가 만나는 곳 → A0 (제습 작은 방열판) · A1 (재가열 큰 방열판) · **− 쪽:** NTC 다른 다리 → Mega GND · 5V는 ADC 기준과 같은 Mega 것 |
 | TACH 풀업 ×3 | **Mega 5V** 10kΩ (v3.6 💡 · 3개 합 약 1.5mA) |
 
-> Mega 5V 핀은 약 0.4A까지 → 센서 합계 약 0.7A라 따로 공급 · Mega 5V는 NTC 분압 · TACH 풀업만 (v3.6 💡 · 안건 10)
+> Mega 5V 핀은 약 0.4A까지 → 센서 합계 약 0.55A라 따로 공급 · Mega 5V는 NTC 분압 · TACH 풀업만 (v3.6 💡 · 안건 10)
 
 ## ⏻ 켜고 끄기
 

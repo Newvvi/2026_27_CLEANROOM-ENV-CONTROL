@@ -1,6 +1,6 @@
 # 🧊 3D 설계 도구
 
-클린룸 3D 배치를 돌려 보고 **컴퓨터에서 편집**하는 도구예요. (설계 v4)
+클린룸 3D 배치를 돌려 보고 **컴퓨터에서 편집**하는 도구예요. (설계 v4.1 · 화면 맨 위에 버전과 고친 날짜가 보여요)
 Claude 계정이 없어도 쓸 수 있어요. 외부 서버 없이 **파일 하나**로 동작해요.
 
 ## ▶️ 여는 방법 (3가지)
@@ -9,7 +9,7 @@ Claude 계정이 없어도 쓸 수 있어요. 외부 서버 없이 **파일 하�
 |---|---|---|
 | 🌐 **웹 주소** (GitHub Pages) | `https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html` | 휴대폰 · 컴퓨터 모두 · 항상 최신 · ✅ 설정 완료 |
 | 💻 **파일 내려받기** | [`cleanroom_3d_editor.html`](cleanroom_3d_editor.html) → Raw로 내려받기 → 크롬에서 더블클릭 | 컴퓨터 · 설정 없이 바로 |
-| 📁 드라이브 | `04_도면_최신본`의 `3D설계도구_v4.html` 내려받기 | 컴퓨터 |
+| 📁 드라이브 | `04_도면_최신본`의 `3D설계도구_v4.1.html` 내려받기 | 컴퓨터 |
 
 > GitHub 파일 화면에서는 HTML이 그림으로 열리지 않아요. 내려받거나 웹 주소로 열어요.
 
@@ -22,7 +22,7 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 | 기기 | 동작 |
 |---|---|
 | 📱 휴대폰 | **보기 전용** · 저장소의 최신 설계(`design_latest.json`)가 자동으로 떠요 |
-| 💻 컴퓨터 | 편집 가능 · 브라우저에 자동 저장 · 「저장소 최신본 불러오기」 버튼 (웹 주소로 열었을 때) |
+| 💻 컴퓨터 | 편집 가능 · 브라우저에 자동 저장 (버전마다 저장 칸이 따로) · 「저장소 최신본 불러오기」 버튼 (웹 주소로 열었을 때) |
 
 ## ✏️ 편집한 설계를 팀과 나누기
 
@@ -38,15 +38,23 @@ GitHub **Settings → Pages**에서 **main / docs** 로 켜 두었어요. 저장
 | 파일 | 내용 |
 |---|---|
 | [`design_latest.json`](design_latest.json) | 지금 기준 최신 설계 (휴대폰이 읽는 파일) |
-| [`hardware/design/design_v4.json`](../../hardware/design/design_v4.json) | v4 보관본 (v3.8 · v3.7 · v3.6 · v3.5 · v3.4 · v3.3 파일도 같은 폴더에 있어요) · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
-| [`hardware/design/gen_design_v4.js`](../../hardware/design/gen_design_v4.js) | 설계 데이터 생성 스크립트 (three.js 필요 · 실행하면 `seed.json`) · 맨 위 치수 값만 바꾸면 전체가 따라 움직여요 |
-| [`docs/images/overview_v4.png`](../images/overview_v4.png) | 정면도 · 측면도 미리보기 (v4) · 설계 JSON에서 [`overview.py`](../../hardware/design/tools/overview.py)로 만들어요 (`python3 hardware/design/tools/overview.py`) · 옛 그림 `overview_v3.4.png` · `overview_v3.6.png` · `overview_v3.7.png` · `overview_v3.8.png`는 기록으로 남김 |
+| [`hardware/design/design_v4.1.json`](../../hardware/design/design_v4.1.json) | v4.1 보관본 (v4 · v3.8 · v3.7 · v3.6 · v3.5 · v3.4 · v3.3 파일도 같은 폴더에 있어요) · 글자라서 GitHub에서 변경 내용을 비교할 수 있어요 |
+| [`hardware/design/gen_design_v4.1.js`](../../hardware/design/gen_design_v4.1.js) | 설계 데이터 생성 스크립트 (three.js 필요 · 실행하면 `seed.json`) · 맨 위 치수 값만 바꾸면 전체가 따라 움직여요 |
+| [`docs/images/overview_v4.1.png`](../images/overview_v4.1.png) | 정면도 · 측면도 미리보기 (v4.1) · 설계 JSON에서 [`overview.py`](../../hardware/design/tools/overview.py)로 만들어요 (`python3 hardware/design/tools/overview.py`) · 옛 그림 `overview_v3.4.png` · `overview_v3.6.png` · `overview_v3.7.png` · `overview_v3.8.png` · `overview_v4.png`는 기록으로 남김 |
 
 ## 🗒 버전 규칙
 
 바꿀 때마다 버전을 올려요 (v3.8 → v4 → v4.1 · v4는 바뀐 것이 커서 박지원이 올린 번호이고, 규격 확정은 회의와 실측 뒤). 버전을 올리면 정면도 · 측면도도 `overview.py`로 다시 만들어요.
 
-> **v4 (12/22 · [결정 45 ~ 52](../decisions/README.md) 💡)** · 구역 치수는 v3.8 그대로
+> **v4.1 (12/22 · [결정 53 ~ 56](../decisions/README.md) 💡)** · 구역 치수는 v4 그대로 → [바뀐 것 목록](../../hardware/design/CHANGES_v4.1.md)
+> - 제목에 버전과 고친 날짜 · 시각이 보여요 · **저장 칸**을 고친 날짜마다 따로 써서, 전에 저장된 옛 설계가 새 설계를 가리지 않아요 (v4에서 고친 것이 안 보이던 까닭)
+> - 메인 센서 S1 AHT20+BMP280을 청정 구역 한가운데로 옮기고 크게 표시 · 「메인 센서 보기」 버튼
+> - 센서 17 → 12개 · 이름을 `종류-자리 (역할)`로 통일 → [센서 배치표](../../parts/integration/sensors.md)
+> - 가습실 옆 공기 흐름 화살표 2개를 뺐어요 (박지원 12/22)
+> - 펠티어 키트 벽 구멍 7 × 7 → 7.4 × 7.9 (실측 스펀지 + 2mm)
+> - 에어샤워: 평평한 바닥판 · 바깥문 양옆 배기 그릴 2개 · 뒷벽 구멍 25개 · 뒷벽 밖 팬 상자와 필터 틀 → [설명](../../parts/integration/air-shower.md)
+>
+> v4 (12/22 · [결정 45 ~ 52](../decisions/README.md) 💡) · 구역 치수는 v3.8 그대로
 > - 리턴 플랩: 가운데에서 3mm 비킨 축 + 아래 스토퍼 · 구멍 6 × 5 ×3 (앞 2 · 뒤 1) → [그림 설명](../../parts/integration/return-flap.md)
 > - 출입: 나가기 RC522 #2 · 문 위 안내 LED #2 · #3 · 초음파 자리 옮김 · 서는 자리 표시 → [순서 v0.3](../../parts/integration/air-shower.md)
 > - 에어샤워 팬 흡입구 Ø11 + 부직포 · 외부 HQ 카메라(30번 · 처음에는 숨김) · 라즈베리 파이 4 · Mega 2560 · 6구 멀티탭 2개 자리 · 청정 구역 AHT20+BMP280(S1-2) · 상태 LED #1

@@ -9,7 +9,7 @@
 <text x="140.0" y="423.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">= 파이 USB (B 단자)</text>
 <text x="140.0" y="441.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8"></text>
 <text x="140.0" y="459.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">GND → 공통 GND</text>
-<text x="140.0" y="477.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">(PCT-214)</text>
+<text x="140.0" y="477.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">(PCT-1-5)</text>
 <text x="140.0" y="495.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8"></text>
 <text x="140.0" y="513.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">모든 신호 GND는</text>
 <text x="140.0" y="531.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#5B47B8">이 메가 GND와 같음</text>
@@ -162,7 +162,7 @@
 <text x="942" y="104" text-anchor="start" dy=".35em" font-size="12" font-weight="600" fill="#6B6A65">라즈베리파이 4 (관제 Pi)</text>
 <rect x="960" y="120" width="200" height="56" rx="6" fill="#F2F1EC" stroke="#6B6A65" stroke-width="1"/>
 <text x="1060.0" y="140.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="600" fill="#1F1F1D">W&amp;T 5V 3A USB-C</text>
-<text x="1060.0" y="156.0" text-anchor="middle" dy=".35em" font-size="11" font-weight="400" fill="#6B6A65">구 B3 → 파이 USB-C</text>
+<text x="1060.0" y="156.0" text-anchor="middle" dy=".35em" font-size="11" font-weight="400" fill="#6B6A65">구 7 → 파이 USB-C</text>
 <path d="M1060 176 L1060 210" fill="none" stroke="#D02B2B" stroke-width="2.0" stroke-linejoin="round"/>
 <rect x="960" y="210" width="430" height="70" rx="6" fill="#F2F1EC" stroke="#6B6A65" stroke-width="1"/>
 <text x="1175.0" y="229.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="600" fill="#1F1F1D">라즈베리파이 4</text>

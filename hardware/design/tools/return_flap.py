@@ -8,7 +8,7 @@
   - 재순환 관 안지름 7cm 손실 = K · ½ρv² · K 3.5 (입구 1 + 꺾임 2번 + 출구 1 어림)
   - 열린 넓이 = 구멍을 위에서 내려다봤을 때 플랩 · 스토퍼가 가리지 않는 넓이 (보수적으로 작게 잡음)
   - HEPA 압력 손실 값이 없어서 실제 유량은 모름 → 15 ~ 40 m³/h 범위로 봄 (확인 필요)
-실행: python3 hardware/design/tools/return_flap.py [--design 파일] [--out docs/images]  → 표(마크다운) + return_flap_v4.svg
+실행: python3 hardware/design/tools/return_flap.py [--design 파일] [--out docs/images]  → 표(마크다운) + return_flap_<버전>.svg
 담당: 박지원 (integration) · 2026-12-22 · 표준 라이브러리만 · 🌬 임건우(공기 · 청정) 확인 필요
 """
 from __future__ import annotations

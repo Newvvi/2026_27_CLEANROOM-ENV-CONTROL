@@ -141,6 +141,10 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
     if m.has(objs, "19", "배기구"):
         vl, vh = _box(objs, "19", "배기구")
         vent = f" · 💡 배기구 {m.f1(vh[2] - vl[2])} × {m.f1(vh[1] - vl[1])} (z {_r(vl[2], vh[2])} · y {_r(vl[1], vh[1])} · 안쪽 부직포)"
+    grills = [o for o in m.by_part(objs, "19") if o["name"].startswith("배기 그릴")]
+    if grills:   # v4.1부터: 바깥문 양옆 벽 아래 그릴 2개 (바닥 밑 배기구는 없앰)
+        vent = " · 💡 배기 그릴 " + " / ".join(
+            f"{m.f1(o['sz'])} × {m.f1(o['sy'])} (z {_r(o['z'] - o['sz'] / 2, o['z'] + o['sz'] / 2)} · y {_r(o['y'] - o['sy'] / 2, o['y'] + o['sy'] / 2)})" for o in grills) + " · 바깥에 부직포"
     if m.has(objs, "2", "벽 구멍 Ø7"):
         h_lo, h_hi = m.one(objs, "2", "벽 구멍 Ø7"), m.one(objs, "2", "벽 구멍 14")
         duct_l3 = (f"재순환 주름관 구멍 Ø{m.f1(h_lo['sx'])} (C · 가운데 y {m.f1(h_lo['y'])} · z {m.f1(h_lo['z'])} · 관은 바깥에서 맞댐)")
@@ -175,8 +179,13 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
     if m.has(objs, "20", "흡입구"):
         ho20 = m.one(objs, "20", "흡입구")
         intake = f" · 에어샤워 팬 흡입구 Ø{m.f1(ho20['sx'])} (x {m.f1(ho20['x'])} · y {m.f1(ho20['y'])} · 바깥면에 부직포)"
+    noz = [o for o in m.by_part(objs, "20") if o["name"].startswith("노즐 구멍")]
+    if noz:   # v4.1부터: 팬은 뒷벽 밖 상자 · 뒷벽은 구멍 벽
+        nx, ny = sorted({o["x"] for o in noz}), sorted({o["y"] for o in noz})
+        intake = (f" · 에어샤워 노즐 구멍 Ø{m.f1(noz[0]['sx'])} ×{len(noz)} (x {_r(nx[0], nx[-1])} 간격 {m.f1(nx[1] - nx[0])} · "
+                  f"y {_r(ny[0], ny[-1])} 간격 {m.f1(ny[1] - ny[0])})")
     return [
-        # ---------- 하단 (C · B · D · D 격자 아래) ----------
+        # ---------- 하단 (C · B · D · D 바닥 아래) ----------
         P("L1", "하단 앞판", "하단", "B · D 정면", 1, W_out, H_low,
           l1_hole,
           "설계: 정면 아크릴", front=True),
@@ -191,7 +200,7 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
           f"안쪽 자동문 {m.f1(wi)} × {m.f1(hi_)} (z {_r(zi, zi + wi)} · y {_r(yi, yi + hi_)})"),
         P("L6", "B 바닥 (B · C 사이)", "하단", "B · 16 리턴 플랩", 1, k(dm.wb), dep,
           flap_hole, flap_note),
-        P("L7", "D 천장", "하단", "D 위", 1, k(dm.wd), dep, "—", "BH1750(선택) 아래에 붙음"),
+        P("L7", "D 천장", "하단", "D 위", 1, k(dm.wd), dep, "—", "BH1750(선택) 아래에 붙음" if m.has(objs, "S16", "") else ""),
         P("L8", "하단 바닥판", "하단", l8[0], 1, W_out, D_out, l8[1], l8[2]),
         # ---------- 중단 (HEPA · 분배 · 팬) ----------
         P("M1", "중단 앞판", "중단", "분배 정면", 1, W_out, H_mid, "—", "설계: 정면 아크릴", front=True),
@@ -264,6 +273,29 @@ def strips(dm: Dims, objs: list[dict]) -> list[Strip]:
             Strip("급수병 기둥 · 왼 · 오른", "11", 2, cs["sy"], cs["sz"], "💡 앞뒤 판 사이에 끼움 · 10T면 폭 7"),
             Strip("급수병 윗판", "11", 1, top["sx"], top["sz"], "💡 병과 급수 컵이 올라감"),
         ]
+    if gx:
+        shower = [
+            Strip("에어샤워 격자 · 가로", "19", len(gx), gx[0]["sx"], 0.5, "3D 각재 0.5 × 0.5"),
+            Strip("에어샤워 격자 · 세로", "19", len(gz), gz[0]["sz"], 0.5, ""),
+        ]
+    else:   # v4.1부터: 평평한 바닥 + 뒷벽 밖 팬 상자
+        s = lambda pid, n: m.one(objs, pid, n)   # noqa: E731
+        fl, sd, md = s("19", "바닥판"), s("19", "바닥 받침 왼쪽"), s("19", "바닥 받침 가운데")
+        bt, bl, st_, sl = s("20", "상자 위판"), s("20", "상자 왼판"), s("20", "받침 띠 위"), s("20", "받침 띠 왼쪽")
+        lg, lb, ft, fs_ = s("20", "팬 상자 다리판 왼쪽"), s("20", "팬 상자 다리 가로대"), s("20", "필터 틀 위"), s("20", "필터 틀 왼쪽")
+        shower = [
+            Strip("에어샤워 바닥판", "19", 1, fl["sz"], fl["sx"], "💡 윗면을 B 바닥 윗면과 맞춤"),
+            Strip("에어샤워 바닥 받침 · 옆", "19", 2, sd["sz"], sd["sy"], "💡 양쪽 벽 아래에 붙임 · 5T는 2겹", 2),
+            Strip("에어샤워 바닥 받침 · 가운데", "19", 1, md["sz"], md["sy"], "💡 처짐 막기 · 5T는 2겹", 2),
+            Strip("팬 상자 · 위 · 아래", "20", 2, bt["sx"], bt["sz"], "💡 뒷벽 밖 · 5T"),
+            Strip("팬 상자 · 왼 · 오른", "20", 2, bl["sy"], bl["sz"], "💡 위아래 판 사이에 끼움 · 꼬치 구멍 Ø3mm"),
+            Strip("팬 상자 받침 띠 · 위 · 아래", "20", 2, st_["sx"], st_["sz"], "💡 팬이 뒷벽에서 3cm 떨어지게"),
+            Strip("팬 상자 받침 띠 · 왼 · 오른", "20", 2, sl["sy"], sl["sz"], ""),
+            Strip("팬 상자 다리판", "20", 2, lg["sy"], lg["sz"], "💡 책상 ~ 상자 밑 · 5T는 2겹", 2),
+            Strip("팬 상자 다리 가로대", "20", 1, lb["sx"], lb["sy"], "💡 두 다리판 사이 · 5T는 2겹", 2),
+            Strip("필터 틀 · 위 · 아래", "20", 2, ft["sx"], ft["sz"], "💡 갈아 끼움 · 상자 뒤에 고무줄로 고정"),
+            Strip("필터 틀 · 왼 · 오른", "20", 2, fs_["sy"], fs_["sz"], ""),
+        ]
     return [
         *support,
         Strip("문틀 턱 · 자유단", "15 · 17", 2, 0.8, hi_, "3D 두께 0.4"),
@@ -274,8 +306,7 @@ def strips(dm: Dims, objs: list[dict]) -> list[Strip]:
         *flap_strips,
         Strip("HEPA 틀 · 가로 변", "14", 4, dm.wb, 1.0, "아래 틀 · 위 틀 각 2 · 3D 두께 0.5"),
         Strip("HEPA 틀 · 세로 변", "14", 4, dm.dep - 2, 1.0, ""),
-        Strip("에어샤워 격자 · 가로", "19", len(gx), gx[0]["sx"], 0.5, "3D 각재 0.5 × 0.5"),
-        Strip("에어샤워 격자 · 세로", "19", len(gz), gz[0]["sz"], 0.5, ""),
+        *shower,
     ]
 
 

@@ -132,6 +132,55 @@ def dim_v(v: View, u: float, y0: float, y1: float, off: float, t: str) -> list[s
             text(xx - 6, (ya + yb) / 2, t, 11, c, "end")]
 
 
+# 센서 묶음 (v4.1 이름 규칙 '종류-자리(역할)' · 까닭은 parts/integration/sensors.md) — 같은 묶음 = 같은 색 = 서로 비교 · 함께 보정
+SENSOR_GROUPS = [
+    ("온습도", "S1이 기준 · S2 ~ S4는 S1 옆에 모아 보정한 뒤 제자리로"),
+    ("가스", "S5 ↔ S6 비교 · 바깥 공기에서 둘을 나란히 두고 맞춤"),
+    ("먼지", "S7 ↔ S8 비교 · 바깥보다 얼마나 줄었는지"),
+    ("차압", "청정 구역이 바깥보다 높은지"),
+    ("사람", "에어샤워 시작 · 문 순서"),
+    ("방열판", "펠티어 키트 보호"),
+]
+
+
+def tw(t: str, size: float) -> float:
+    """글자 폭 어림 (한글 1em · 나머지 0.58em)."""
+    return sum(1.0 if ord(c) > 0x2E80 or c in "★↔" else 0.58 for c in t) * size
+
+
+def sensor_tags(v: View, objs: list[dict], taken: list[tuple[float, float, float, float]], xlim: tuple[float, float]) -> list[str]:
+    """센서 이름표: 서로 · 부품 번호와 안 겹치는 가장 가까운 자리를 찾아 놓고 선으로 이음. 메인 센서를 먼저 놓음."""
+    ix = "xyz".index(v.h)
+    items = [o for o in objs if o.get("badge") and m.part_id(o).startswith("S")]
+    items.sort(key=lambda o: (not o.get("main"), -o["y"]))
+    pts = {o["id"]: v.p((o["x"], o["y"], o["z"])[ix], o["y"]) for o in items}
+    taken = list(taken) + [(x - 5, y - 5, x + 5, y + 5) for x, y in pts.values()]
+    lines, tags = [], []
+    for o in items:
+        x, y = pts[o["id"]]
+        big = bool(o.get("main"))
+        fs = 15 if big else 11
+        w, h = tw(o["badge"], fs) + (20 if big else 12), 26 if big else 17
+        cand = []
+        for r in range(16, 260, 7):
+            for k in range(24):
+                t = 2 * math.pi * k / 24
+                cx, cy = x + math.cos(t) * (r + w / 2), y + math.sin(t) * (r + h / 2 - 8)
+                cand.append((math.hypot(cx - x, (cy - y) * 1.4), cx, cy))
+        cand.sort()
+        for _, cx, cy in cand:
+            b = (cx - w / 2 - 2, cy - h / 2 - 2, cx + w / 2 + 2, cy + h / 2 + 2)
+            if b[0] > xlim[0] and b[2] < xlim[1] and all(b[2] < q[0] or b[0] > q[2] or b[3] < q[1] or b[1] > q[3] for q in taken):
+                break
+        taken.append(b)
+        c = o["color"]
+        lines.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" stroke="{c}" stroke-width="{2.4 if big else 1.4}"/>')
+        tags.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{6 if big else 3.5}" fill="{c}" stroke="#fff" stroke-width="1.2"/>')
+        tags.append(f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" fill="{c if big else "#fff"}" stroke="{c}" stroke-width="1.8"/>')
+        tags.append(text(cx, cy, o["badge"], fs, "#fff" if big else "#212529", "middle", 700 if big else 600))
+    return lines + tags
+
+
 def bounds(objs: list[dict], ix: int) -> tuple[float, float]:
     vals = [c[ix] for o in objs for c in corners(o) if o["type"] != "cone"]
     return min(vals), max(vals)
@@ -145,6 +194,7 @@ def main() -> None:
     a = ap.parse_args()
     doc = json.loads(a.design.read_text(encoding="utf-8"))
     ver = m.version(doc)
+    rev = doc.get("rev") or {}
     hidden = set(doc.get("hidden", []))
     # 편집기의 hidden은 부품 이름(part) 목록 · 예전 파일을 위해 id도 받음 (v4의 30 전시 배치는 실제 크기라 여기서 빠짐)
     objs = [o for o in doc["objects"] if o["id"] not in hidden and o["part"] not in hidden and m.part_id(o) not in SKIP_PARTS]
@@ -167,13 +217,13 @@ def main() -> None:
     sw = (zmax - zmin) * S
     legend_x = side.ox + sw + 60
     H_draw = (ymax - ymin) * S
-    W = legend_x + 420
+    W = legend_x + 440
     H = max(top + H_draw + 90, 980)
 
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" font-family="{FONT}">',
            f'<rect width="{W:.0f}" height="{H:.0f}" fill="#ffffff"/>',
            text(30, 34, f"클린룸 설계 {ver} · 정면도 / 측면도", 24, weight=700),
-           text(30, 62, f"{a.date + ' · ' if a.date else ''}3D 설계 도구 {ver} 처음 배치 기준 · overview.py로 생성{decor} · 단위 cm · 안쪽 치수 (벽 두께 0)", 13, "#495057"),
+           text(30, 62, f"{(a.date or rev.get("date", "")) + " 고침 · " if a.date or rev.get("date") else ""}3D 설계 도구 {ver} 처음 배치 기준 · overview.py로 생성{decor} · 단위 cm · 안쪽 치수 (벽 두께 0)", 13, "#495057"),
            text(front.ox + fw / 2, top - 22, "정면도 (앞에서 본 모습)", 16, anchor="middle", weight=600),
            text(side.ox + sw / 2, top - 22, "측면도 (옆에서 본 모습 · 왼쪽이 뒤 · 오른쪽이 정면)", 16, anchor="middle", weight=600)]
     out += front.draw(objs)
@@ -188,14 +238,15 @@ def main() -> None:
         groups.setdefault(pid, []).append(o)
     for v in (front, side):
         ix = "xyz".index(v.h)
+        taken = []
         for pid, g in groups.items():
             main_o = max(g, key=lambda o: o["sx"] * o["sy"] * o["sz"] if o["type"] != "cone" else 0)
             x, y = v.p((main_o["x"], main_o["y"], main_o["z"])[ix], main_o["y"])
+            if any(o.get("main") and math.dist(v.p((o["x"], o["y"], o["z"])[ix], o["y"]), (x, y)) < 20 for o in objs):
+                x += 26                                  # 메인 센서를 가리지 않게 번호를 옆으로
             out.append(circle(x, y, pid))
-        for o in objs:
-            if o.get("badge") and m.part_id(o).startswith("S"):
-                x, y = v.p((o["x"], o["y"], o["z"])[ix], o["y"])
-                out.append(text(x + 4, y - 9, o["badge"], 9.5, "#0b7285", weight=600))
+            taken.append((x - 12, y - 11, x + 12, y + 11))
+        out += sensor_tags(v, objs, taken, (front.ox - 20, side.ox - 90) if v is front else (side.ox - 60, legend_x - 20))
 
     # 치수
     out += dim_h(front, bx0, bx1, ymin, 26, f"B {m.f1(bx1 - bx0)}")
@@ -219,19 +270,42 @@ def main() -> None:
             seen.append(pid)
     for pid in seen:
         label = m.part_label(objs, pid)[len(pid):].strip()
-        if len(label) > 30:
-            label = label[:29] + "…"
         out.append(circle(legend_x + 10, ly, pid))
         out.append(text(legend_x + 26, ly, label, 11.5))
         ly += 21.5
-    ly += 14
-    out.append(text(legend_x, ly, "센서 (이름표)", 15, weight=700))
-    ly += 22
-    for o in objs:
-        if o.get("badge") and m.part_id(o).startswith("S"):
-            label = m.part_label(objs, m.part_id(o))
-            out.append(text(legend_x, ly, f"{o['badge']} · {label}"[:44], 10.5, "#495057"))
-            ly += 16.5
+    grouped = any(o.get("main") for o in objs)    # v4.1부터: 센서 설명은 그림 아래에 두 줄로
+    ly_no = ly
+    ly = top + H_draw + 130 if grouped else ly + 14
+    legend_x = 60 if grouped else legend_x
+    ly_top = ly
+    out.append(text(legend_x, ly, "센서 — 같은 색 = 같은 종류 = 서로 비교하고 함께 보정", 15, weight=700))
+    ly += 24
+    sensors = [o for o in objs if o.get("badge") and m.part_id(o).startswith("S")]
+    name = lambda o: m.part_label(objs, m.part_id(o))
+    rest = list(sensors)
+    for g, why in SENSOR_GROUPS:
+        mine = [o for o in sensors if name(o).split(" ", 1)[-1].startswith(g + "-")]
+        if not mine:
+            continue
+        rest = [o for o in rest if o not in mine]
+        if g == "먼지" and grouped:                # 두 번째 칸
+            ly_no, ly, legend_x = max(ly_no, ly), ly_top + 24, 760
+        out.append(f'<rect x="{legend_x:.1f}" y="{ly - 7:.1f}" width="14" height="14" rx="3" fill="{mine[-1]["color"]}"/>')
+        out.append(text(legend_x + 20, ly, g, 13, weight=700))
+        out.append(text(legend_x + 28 + tw(g, 13), ly, why, 11.5, "#495057"))
+        ly += 19
+        for o in mine:
+            if o.get("main"):
+                out.append(f'<rect x="{legend_x + 14:.1f}" y="{ly - 9:.1f}" width="{tw("★ " + name(o), 12.5) * 0.93 + 12:.1f}" height="18" rx="4" fill="{o["color"]}"/>')
+                out.append(text(legend_x + 20, ly, "★ " + name(o), 12.5, "#fff", weight=700))
+            else:
+                out.append(text(legend_x + 20, ly, name(o), 12.5))
+            ly += 18
+        ly += 5
+    for o in rest:                       # v4까지의 옛 이름
+        out.append(text(legend_x, ly, f"{o['badge']} · {name(o)}", 10.5, "#495057"))
+        ly += 16.5
+    ly = max(ly, ly_no)
     out.append("</svg>")
     if ly + 20 > H:
         out[0] = out[0].replace(f'height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}"', f'height="{ly + 30:.0f}" viewBox="0 0 {W:.0f} {ly + 30:.0f}"')

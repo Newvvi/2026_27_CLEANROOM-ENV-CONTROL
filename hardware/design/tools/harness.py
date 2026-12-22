@@ -6,7 +6,8 @@
   · v3.6 (12/21): 상자 치수 · 관통부 높이 · 키트 높이를 설계 JSON의 구역 · 부품에서 읽음 (v3.5 때는 숫자로 적혀 있었음)
   · v3.7 (12/22): 하부 리턴 높이 8 → 위쪽 길이 +2 · 가습실 팬 12V (팬 보드에서 전원)
   · v4 (12/22): 퇴실 RC522 #2 · 문 안내 RGB LED #2 · #3 추가 · SDP810 선은 에어샤워 흡입구 Ø11을 피해 위로 · 3D에는 선을 안 그림
-  · v4 (12/22 저녁): MQ-135 ③ 책상 위 → 청정 구역 바닥 · PPD42NS 왼벽 → B 뒷벽 밖
+  · v4.1 (12/22 저녁): 메인 센서 AHT20+BMP280(파이 I2C) 추가 · 에어샤워 팬은 뒷벽 밖 상자 · DHT11 6 → 3 · MQ-135 3 → 2 (가스-청정은 청정 구역 바닥) · BH1750 뺌
+    · PPD42NS 왼벽 → 윗면 · 센서 번호를 목적 순서로 다시 매김 (parts/integration/sensors.md) — v4까지의 설계 파일은 옛 번호로 그대로 계산
   · v3.8 (12/22): 펠티어 키트 JK-A-CH1 → 키트마다 팬 2개 (큰 팬 · 작은 팬) · 팬은 16AWG 한 쌍 → 키트 쪽 3구 레버 2개에서 모음 (전기 전체 도면 ①)
   R1 메가 · 파이 · 보드는 모두 제어부(23) 안 · 선은 제어부 윗면 T0 = (오른벽 + 7, 6, 뒷벽 − 1.2)에서 나감
      (카메라 리본 경로의 끝점과 같은 자리 · v4부터 제어부는 높이 11 · 2층이고 T0는 왼쪽 옆면의 선 구멍) · 책상 위 장치만 제어부 옆면 아래 (오른벽 + 6, -1, 뒷벽 − 1.2)
@@ -44,6 +45,8 @@ JUMPER_CM = 20.0   # 키트 점퍼선 1개 (추정)
 LONG_CM = 100.0    # '긴 선' 기준
 SPI_LONG_CM = 50.0  # RFID SPI 주의 기준 (추정)
 I2C_MAX_CM = 100.0  # pinmap.md: SDP810 선 1m 이내
+PF_PER_M = 100.0            # 점퍼선 · 리본 1m의 정전용량 (추정 · 보통 50 ~ 100pF/m)
+PI_PULLUP_K = 1.8           # 파이 4 GPIO2 · 3에 붙어 있는 풀업 (kΩ)
 ADAPTER_TO_LEVER_CM = 30.0  # 어댑터 DC선 절단 끝 ~ 레버 커넥터 (가정)
 LEVER_LINKS_CM = 20.0       # 2구 레버 ~ 퓨즈 ~ 4구 레버 ~ AOD4184 모듈 전원 + 짧은 선 합 (가정)
 
@@ -163,9 +166,16 @@ def build_runs(objs: list[dict]) -> list[Run]:
                         "40 (제조사 표기 · 확인 필요)", "fan"))
     f = m.one(objs, "20", "P12 Pro")
     corner = (f["x"] + 5.5, f["y"] + 5.5, f["z"])  # 오른쪽 위 모서리 (추정)
-    runs.append(Run("D12 · D2", "팬 · 에어샤워 (PWM · 회전수)", "팬", "20", "D (뒷벽)", "P-D",
-                    via_back("P-D") + [(corner[0], yp, ZIN), (corner[0], corner[1], ZIN), corner], 4, 40.0,
-                    "40 (제조사 표기 · 확인 필요)", "fan"))
+    if m.has(objs, "20", "상자 오른판"):   # v4.1부터: 팬이 뒷벽 밖 상자에 있어 관통부를 안 지남
+        side = m.one(objs, "20", "상자 오른판")
+        xo, fzc = round(side["x"] + side["sx"] / 2, 2), f["z"]
+        runs.append(Run("D12 · D2", "팬 · 에어샤워 (PWM · 회전수)", "팬", "20", "D 뒷벽 밖 (팬 상자)", "밖",
+                        [T0, (T0[0], T0[1], fzc), (T0[0], f["y"], fzc), (xo, f["y"], fzc), (corner[0], f["y"], fzc)], 4, 40.0,
+                        "40 (제조사 표기 · 확인 필요)", "fan", notes=["팬 상자 오른판 구멍으로 바로 나옴"]))
+    else:
+        runs.append(Run("D12 · D2", "팬 · 에어샤워 (PWM · 회전수)", "팬", "20", "D (뒷벽)", "P-D",
+                        via_back("P-D") + [(corner[0], yp, ZIN), (corner[0], corner[1], ZIN), corner], 4, 40.0,
+                        "40 (제조사 표기 · 확인 필요)", "fan"))
 
     # ---------- 📡 센서 (VCC · GND는 센서 레일 · 신호는 Mega) ----------
     pm = c("S7", "PM-G7")
@@ -177,47 +187,71 @@ def build_runs(objs: list[dict]) -> list[Run]:
     runs.append(Run("D17", "PM-G7 (TX → RX2)", "센서", "S7", "B (받침대)", "24",
                     to_stand + [(stand_x, pm[1] - 0.6, pm[2])], 3, None, "확인 필요 (8핀 케이블)", "uart",
                     notes=["M2 · M3 장비 사이 바닥으로 → 받침대" if m.has(objs, "M2", "식각기") else f"리턴 플랩 3 오른쪽 바닥(x {m.f1(xs)})으로 → 받침대"]))
-    s2 = c("S2")
-    runs.append(Run("D23", "DHT11 · 청정 작업 높이 (S2)", "센서", "S2", "B (받침대)", "24",
-                    to_stand + [(stand_x, pm[1] - 0.8, pm[2]), (stand_x, pm[1] - 0.8, 3.1),
-                                (stand_x, s2[1], 3.1), (s2[0], s2[1], s2[2] + 0.3)], 3, 0.0, "핀 (점퍼선)", "digital",
-                    notes=["받침대를 PM-G7 위로 연장한다고 가정"]))
-    s1 = c("S1")
-    runs.append(Run("D22", "DHT11 · 청정 위 (S1)", "센서", "S1", "B", "24",
-                    via_back("24") + [(0.7, yp, ZIN), (0.7, yp, s1[2]), (0.7, s1[1], s1[2])], 3, 0.0,
-                    "핀 (점퍼선)", "digital"))
-    s3 = c("S3")
-    runs.append(Run("D24", "DHT11 · 청정 아래 (S3)", "센서", "S3", "B", "24",
-                    via_back("24") + [(XPI, yp, ZIN), (XPI, yp, s3[2]), (XPI, s3[1], s3[2])], 3, 0.0,
-                    "핀 (점퍼선)", "digital", notes=[f"안쪽 문 위(y {m.f1(yp)})로 돌아감"]))
-    s6 = c("S6")
-    runs.append(Run("D36", "DHT11 · 공기 정화부 (S6)", "센서", "S6", "A", "P-A",
-                    via_back("P-A") + [(8.0, s6[1], ZIN), (G["wb"] - 0.2, s6[1], ZIN), (G["wb"] - 0.2, s6[1], s6[2]),
-                                       (s6[0] + 0.8, s6[1], s6[2])], 3, 0.0, "핀 (점퍼선)", "digital",
-                    notes=["팬 흡입구 위를 피해 뒷벽 → 오른쪽 → 앞"]))
-    s4 = c("S4")
-    runs.append(Run("D37", "DHT11 · 에어샤워실 (S4)", "센서", "S4", "D", "P-D",
-                    via_back("P-D") + [(XRI, yp, ZIN), (XRI, yp, s4[2]), (XRI, s4[1], s4[2])], 3, 0.0,
-                    "핀 (점퍼선)", "digital"))
-    s5 = c("S5")
-    runs.append(Run("D40", "DHT11 · 외부 (S5)", "센서", "S5", "D 오른벽 밖", "밖",
-                    [T0, (XR, T0[1], ZB), (XR, s5[1], ZB), (XR, s5[1], s5[2]), s5], 3, 0.0, "핀 (점퍼선)", "digital"))
+    v41 = m.has(objs, "S1", "AHT20")   # v4.1부터: 이름 = 종류-자리(역할) · 번호 S1 ~ S12
+    if v41:
+        main_s, s2, s3, s4 = c("S1", "AHT20"), c("S2"), c("S3"), c("S4")
+        post = to_stand[:3] + [(xs, floor_y, 3.1), (main_s[0], floor_y, 3.1), (main_s[0], main_s[1], 3.1)]   # 센서 기둥을 타고 올라감
+        runs.append(Run("파이 GPIO2 · 3", "★ 온습도·기압-청정 (메인) AHT20+BMP280 — 3.3V · GND · SDA · SCL", "센서", "S1", "B (센서 기둥)", "24",
+                        post + [main_s], 4, 0.0, "핀 (점퍼선)", "i2c",
+                        notes=["파이 40핀 1 · 3 · 5 · 9 · 길이는 표 5 아래 설명 확인"]))
+        runs.append(Run("D23", "온습도-청정 (예비) DHT11", "센서", "S2", "B (센서 기둥)", "24",
+                        post + [(s2[0], s2[1], 3.1), s2], 3, 0.0, "핀 (점퍼선)", "digital", notes=["메인 센서 바로 옆"]))
+        runs.append(Run("D36", "온습도-HEPA 앞 (감시) DHT11", "센서", "S3", "A", "P-A",
+                        via_back("P-A") + [(8.0, s3[1], ZIN), (G["wb"] - 0.2, s3[1], ZIN), (G["wb"] - 0.2, s3[1], s3[2]),
+                                           (s3[0] + 0.8, s3[1], s3[2])], 3, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["팬 흡입구 위를 피해 뒷벽 → 오른쪽 → 앞"]))
+        runs.append(Run("D40", "온습도-외기 (비교) DHT11", "센서", "S4", "A 윗면 (밖)", "밖",
+                        [T0, (T0[0], YTOP, ZB), (s4[0], YTOP, ZB), (s4[0], YTOP, s4[2])], 3, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["뒷벽 → 윗면 · 외기 문이 도는 자리 왼쪽"]))
+    else:
+        s2 = c("S2")
+        runs.append(Run("D23", "DHT11 · 청정 작업 높이 (S2)", "센서", "S2", "B (받침대)", "24",
+                        to_stand + [(stand_x, pm[1] - 0.8, pm[2]), (stand_x, pm[1] - 0.8, 3.1),
+                                    (stand_x, s2[1], 3.1), (s2[0], s2[1], s2[2] + 0.3)], 3, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["받침대를 PM-G7 위로 연장한다고 가정"]))
+        s1 = c("S1")
+        runs.append(Run("D22", "DHT11 · 청정 위 (S1)", "센서", "S1", "B", "24",
+                        via_back("24") + [(0.7, yp, ZIN), (0.7, yp, s1[2]), (0.7, s1[1], s1[2])], 3, 0.0,
+                        "핀 (점퍼선)", "digital"))
+        s3 = c("S3")
+        runs.append(Run("D24", "DHT11 · 청정 아래 (S3)", "센서", "S3", "B", "24",
+                        via_back("24") + [(XPI, yp, ZIN), (XPI, yp, s3[2]), (XPI, s3[1], s3[2])], 3, 0.0,
+                        "핀 (점퍼선)", "digital", notes=[f"안쪽 문 위(y {m.f1(yp)})로 돌아감"]))
+        s6 = c("S6")
+        runs.append(Run("D36", "DHT11 · 공기 정화부 (S6)", "센서", "S6", "A", "P-A",
+                        via_back("P-A") + [(8.0, s6[1], ZIN), (G["wb"] - 0.2, s6[1], ZIN), (G["wb"] - 0.2, s6[1], s6[2]),
+                                           (s6[0] + 0.8, s6[1], s6[2])], 3, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["팬 흡입구 위를 피해 뒷벽 → 오른쪽 → 앞"]))
+        s4 = c("S4")
+        runs.append(Run("D37", "DHT11 · 에어샤워실 (S4)", "센서", "S4", "D", "P-D",
+                        via_back("P-D") + [(XRI, yp, ZIN), (XRI, yp, s4[2]), (XRI, s4[1], s4[2])], 3, 0.0,
+                        "핀 (점퍼선)", "digital"))
+        s5 = c("S5")
+        runs.append(Run("D40", "DHT11 · 외부 (S5)", "센서", "S5", "D 오른벽 밖", "밖",
+                        [T0, (XR, T0[1], ZB), (XR, s5[1], ZB), (XR, s5[1], s5[2]), s5], 3, 0.0, "핀 (점퍼선)", "digital"))
     us = c("S10")
     runs.append(Run("D34 · D35", "HC-SR04 (TRIG · ECHO)", "센서", "S10", "D (정면 쪽)", "P-D",
                     via_back("P-D") + [(XRI, yp - 1, ZIN), (XRI, yp - 1, us[2] + 0.1), (us[0], yp - 1, us[2] + 0.1),
                                        (us[0], us[1] + 1.0, us[2] + 0.1)], 4, 0.0, "핀 (점퍼선)", "digital",
                     notes=[f"바깥문 · D29 서보 위(y {m.f1(yp - 1)})로 돌아감"]))
     sdp = c("S9", "SDP810")
-    hole = m.has(objs, "20", "흡입구")   # v4부터 D 뒤판에 흡입구 Ø11 → 그 위(관통부 24 높이)로 돌아감
+    box41 = m.has(objs, "20", "상자 위판")   # v4.1부터 팬 상자(윗면 y 21.1) 위로 지나감
+    over = "에어샤워 팬 상자 위" if box41 else "에어샤워 흡입구 Ø11 위"
+    hole = box41 or m.has(objs, "20", "흡입구")   # v4부터 D 뒤판에 흡입구 Ø11 → 그 위(관통부 24 높이)로 돌아감
     runs.append(Run("D20 · D21", "SDP810 (I2C SDA · SCL)", "센서", "S9", "B 뒷벽 밖", "밖",
                     [T0, (T0[0], yp, ZB), (sdp[0], yp, ZB), sdp] if hole else [T0, (T0[0], sdp[1], ZB), (sdp[0], sdp[1], ZB), sdp],
-                    4, None, "확인 필요 (커넥터)", "i2c", notes=[f"에어샤워 흡입구 Ø11 위(y {m.f1(yp)})로 돌아감"] if hole else []))
-    bh = c("S16")
-    runs.append(Run("I2C (선택)", "BH1750 (SDP810과 같은 버스)", "센서", "S16", "D 천장", "P-D",
-                    via_back("P-D") + [(G["wt"] - 3, G["yb1"] - 0.6, ZIN), (G["wt"] - 3, G["yb1"] - 0.6, bh[2]), (bh[0], G["yb1"] - 0.4, bh[2])], 4, 0.0,
-                    "핀 (점퍼선)", "i2c"))
+                    4, None, "확인 필요 (커넥터)", "i2c", notes=[f"{over}(y {m.f1(yp)})로 돌아감"] if hole else []))
+    if not v41:
+        bh = c("S16")
+        runs.append(Run("I2C (선택)", "BH1750 (SDP810과 같은 버스)", "센서", "S16", "D 천장", "P-D",
+                        via_back("P-D") + [(G["wt"] - 3, G["yb1"] - 0.6, ZIN), (G["wt"] - 3, G["yb1"] - 0.6, bh[2]), (bh[0], G["yb1"] - 0.4, bh[2])], 4, 0.0,
+                        "핀 (점퍼선)", "i2c"))
     ppd = c("S8")
-    if ppd[2] < G["zb"]:   # v4: 급수병 기둥에 자리를 내주고 B 뒷벽 밖으로 → SDP810처럼 에어샤워 흡입구 위로 돌아감
+    if v41:
+        runs.append(Run("D25", "먼지-외기 (비교) PPD42NS (펄스)", "센서", "S8", "A 윗면 (밖)", "밖",
+                        [T0, (T0[0], YTOP, ZB), (ppd[0], YTOP, ZB), (ppd[0], YTOP, ppd[2])], 3, None,
+                        "확인 필요 (5핀 케이블)", "digital", notes=["뒷벽 → 윗면 · 5핀 케이블을 연장"]))
+    elif ppd[2] < G["zb"]:   # v4: 급수병 기둥에 자리를 내주고 B 뒷벽 밖으로 → SDP810처럼 에어샤워 흡입구 위로 돌아감
         runs.append(Run("D25", "PPD42NS (펄스)", "센서", "S8", "B 뒷벽 밖 (왼쪽)", "밖",
                         [T0, (T0[0], yp, ZB), (ppd[0], yp, ZB), (ppd[0], ppd[1], ZB)], 3, None,
                         "확인 필요 (5핀 케이블)", "digital", notes=[f"에어샤워 흡입구 Ø11 위(y {m.f1(yp)})로 돌아감"]))
@@ -238,22 +272,30 @@ def build_runs(objs: list[dict]) -> list[Run]:
                     [T0, (XR, T0[1], ZB), (XR, yk7, ZB), (XR, yk7, -6.0), (xw, yk7, -6.0), (xw, yk7 - 5.0, -6.0),
                      (xw, yk7 - 5.0, n2[2]), n2], 2, None, "확인 필요 (NTC MF5A-3 도착 전)", "analog",
                     notes=["10kΩ 분압은 제어부 (Mega 5V)"]))
-    q1 = c("S13")
-    runs.append(Run("A2", "MQ-135 ① 외기 흡입구 옆", "센서", "S13", "A 윗면 (밖)", "밖",
-                    [T0, (T0[0], YTOP, ZB), (q1[0], YTOP, ZB), (q1[0], YTOP, q1[2])], 3, 0.0, "핀 (점퍼선)", "analog"))
-    q2 = c("S14")
-    runs.append(Run("A3", "MQ-135 ② 바깥문 옆", "센서", "S14", "D 오른벽 밖", "밖",
-                    [T0, (XR, T0[1], ZB), (XR, q2[1], ZB), (XR, q2[1], q2[2]), q2], 3, 0.0, "핀 (점퍼선)", "analog",
-                    notes=["바깥문 위로 지나감"]))
-    q3 = c("S15")
-    if q3[1] > G["yb0"]:   # v4: 청정 구역 바닥 (리턴 플랩 3 옆)
-        runs.append(Run("A4", "MQ-135 ③ 청정 구역 (리턴 플랩 옆)", "센서", "S15", "B (바닥)", "24",
-                        via_back("24") + [(q3[0], yp, ZIN), (q3[0], floor_y, ZIN), (q3[0], floor_y, round(q3[2] - 1.0, 2))], 3, 0.0,
+    if v41:
+        q1, q2 = c("S5"), c("S6")
+        runs.append(Run("A2", "가스-외기 (기준) MQ-135", "센서", "S5", "A 윗면 (밖)", "밖",
+                        [T0, (T0[0], YTOP, ZB), (q1[0], YTOP, ZB), (q1[0], YTOP, q1[2])], 3, 0.0, "핀 (점퍼선)", "analog"))
+        runs.append(Run("A4", "가스-청정 (비교) MQ-135", "센서", "S6", "B (바닥)", "24",
+                        via_back("24") + [(q2[0], yp, ZIN), (q2[0], floor_y, ZIN), (q2[0], floor_y, round(q2[2] - 1.0, 2))], 3, 0.0,
                         "핀 (점퍼선)", "analog", notes=["뒷벽을 타고 바닥까지 내려와 플랩 3 왼쪽으로"]))
     else:
-        runs.append(Run("A4", "MQ-135 ③ 실내 기준", "센서", "S15", "책상 위 (상자 왼쪽 앞)", "밖",
-                    [E_TABLE, (q3[0], E_TABLE[1], ZB), (q3[0], E_TABLE[1], q3[2]), q3], 3, 0.0, "핀 (점퍼선)",
-                    "analog", notes=["책상 위로 상자 뒤 → 왼쪽 → 앞"]))
+        q1 = c("S13")
+        runs.append(Run("A2", "MQ-135 ① 외기 흡입구 옆", "센서", "S13", "A 윗면 (밖)", "밖",
+                        [T0, (T0[0], YTOP, ZB), (q1[0], YTOP, ZB), (q1[0], YTOP, q1[2])], 3, 0.0, "핀 (점퍼선)", "analog"))
+        q2 = c("S14")
+        runs.append(Run("A3", "MQ-135 ② 바깥문 옆", "센서", "S14", "D 오른벽 밖", "밖",
+                        [T0, (XR, T0[1], ZB), (XR, q2[1], ZB), (XR, q2[1], q2[2]), q2], 3, 0.0, "핀 (점퍼선)", "analog",
+                        notes=["바깥문 위로 지나감"]))
+        q3 = c("S15")
+        if q3[1] > G["yb0"]:   # v4: 청정 구역 바닥 (리턴 플랩 3 옆)
+            runs.append(Run("A4", "MQ-135 ③ 청정 구역 (리턴 플랩 옆)", "센서", "S15", "B (바닥)", "24",
+                            via_back("24") + [(q3[0], yp, ZIN), (q3[0], floor_y, ZIN), (q3[0], floor_y, round(q3[2] - 1.0, 2))], 3, 0.0,
+                            "핀 (점퍼선)", "analog", notes=["뒷벽을 타고 바닥까지 내려와 플랩 3 왼쪽으로"]))
+        else:
+            runs.append(Run("A4", "MQ-135 ③ 실내 기준", "센서", "S15", "책상 위 (상자 왼쪽 앞)", "밖",
+                        [E_TABLE, (q3[0], E_TABLE[1], ZB), (q3[0], E_TABLE[1], q3[2]), q3], 3, 0.0, "핀 (점퍼선)",
+                        "analog", notes=["책상 위로 상자 뒤 → 왼쪽 → 앞"]))
 
     if m.has(objs, "26", ""):   # v4: 문 안내 LED (공통 음극 · 색마다 220 ~ 330Ω은 제어부 쪽)
         l2, l3 = m.center(m.one(objs, "26", "RGB LED #2")), m.center(m.one(objs, "26", "RGB LED #3"))
@@ -330,6 +372,11 @@ def build_runs(objs: list[dict]) -> list[Run]:
         runs.append(Run("Pi GPIO7 (CE1)", "RFID RC522 #2 퇴실용 (SDA = CS만)", "파이", "18-2", "정면 바깥 (안쪽 문 옆)", "밖",
                         [T0, (XR, T0[1], ZB), (XR, yc, ZB), (XR, yc, zf), (r2[0], yc, zf), (r2[0], r2[1], zf)], 1, 0.0, "핀 (점퍼선)", "spi",
                         notes=["RC522 #1 선과 한 묶음"]))
+    if v41:   # 센서 이름을 도면과 같게 (종류-자리(역할))
+        name = {"D17": "먼지-청정 (메인) PM-G7 (TX → RX2)", "D34 · D35": "사람-에어샤워실 HC-SR04 (TRIG · ECHO)",
+                "D20 · D21": "차압-청정↔외기 SDP810 (I2C SDA · SCL)", "A0": "방열판-제습 NTC (작은 방열판)", "A1": "방열판-재가열 NTC (큰 방열판)"}
+        for r in runs:
+            r.conn = name.get(r.key, r.conn)
     return runs
 
 
@@ -378,7 +425,16 @@ def table(runs: list[Run], groups: tuple[str, ...]) -> str:
 
 def i2c_report(runs: list[Run]) -> str:
     sdp = next(r for r in runs if r.key == "D20 · D21")
-    bh = next(r for r in runs if r.key == "I2C (선택)")
+    bh = next((r for r in runs if r.key == "I2C (선택)"), None)
+    if bh is None:   # v4.1: 메가 버스에는 SDP810만 · 메인 센서는 파이의 다른 버스
+        pi = next(r for r in runs if r.key == "파이 GPIO2 · 3")
+        cap = PF_PER_M * pi.need / 100 + 30                      # 선 + 핀 · 기판 (추정)
+        rise = 0.8473 * PI_PULLUP_K * cap                        # ns (kΩ × pF) · I2C 규격 tr = 0.8473 RC
+        return m.md_table(["I2C 버스", "장치", "버스 전체 (cm)", "판단"], [
+            ["메가 D20 · D21 (5V 쪽)", "SDP810 1개", m.f1(sdp.need), "✅ 1m 이내" if sdp.need <= I2C_MAX_CM else "⚠️ 1m 넘음"],
+            ["파이 GPIO2 · 3 (3.3V)", "AHT20+BMP280 1개", m.f1(pi.need),
+             f"계산으로는 됨 — 선 {m.f1(PF_PER_M)}pF/m (추정) → 약 {cap:.0f}pF · 파이 풀업 1.8kΩ → 신호가 올라가는 시간 약 {rise:.0f}ns (100kHz 한계 1000ns) · 실물에서 확인"],
+        ])
     # 데이지 체인: SDP810 → BH1750 (SDP810 자리에서 P-D로)
     s = sdp.pts[-1]
     _, px, py, _ = PASS["P-D"]

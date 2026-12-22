@@ -315,14 +315,14 @@ function renderPlan() {
     g.push(`</g>`);
   };
   zoneRect("A", PLAN.A, [["A 상류 챔버", "zn"], [`제습 ${v("th.pel_dehum_pct")} · 재가열 ${v("th.pel_reheat_pct")}`],
-    [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`], [`외기 가스 ${v("air.gas_in")}`]]);
+    [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`], [`HEPA 앞 ${v("th.t_sup")} · ${v("th.rh_sup")}`]]);
   g.push(`<g><rect x="0" y="350" width="260" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
   g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 410, `출력 ${v("air.fan_ch_pct")} · ${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)}/${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
   g.push(`<rect x="260" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);
-  zoneRect("B", PLAN.B, [["B 청정 구역", "zn"], [`${v("air.dp_pa")}`, "zv"], [`${v("th.t_work")} · ${v("th.rh_work")}`], [`PM2.5 ${v("air.pm25")}`]]);
+  zoneRect("B", PLAN.B, [["B 청정 구역", "zn"], [`${v("air.dp_pa")}`, "zv"], [`${v("th.t_main")} · ${v("th.rh_main")}`], [`PM2.5 ${v("air.pm25")}`]]);
   const ph = (PHASE[val("sh.phase").v] || "—").split(" ");
-  zoneRect("D", PLAN.D, [["D 에어샤워", "zn"], [`${v("th.t_sh")}`], [`${v("th.rh_sh")}`], [ph.slice(0, 2).join(" ")], [ph.slice(2).join(" ")], [`${v("sh.occ")}`]]);
-  zoneRect("C", PLAN.C, [["C 하부 리턴  " + `${v("th.t_low")} · ${v("th.rh_low")}`]]);
+  zoneRect("D", PLAN.D, [["D 에어샤워", "zn"], [ph.slice(0, 2).join(" ")], [ph.slice(2).join(" ")], [`${v("sh.occ")}`]]);
+  zoneRect("C", PLAN.C, [["C 하부 리턴"]]);
   const door = (x, tag) => {
     const st = val(tag).v;
     const dash = st === "open" ? ` stroke-dasharray="3 7" stroke-width="3"` : st === "moving" ? ` stroke-dasharray="10 5" stroke-width="7"` : ` stroke-width="7"`;
