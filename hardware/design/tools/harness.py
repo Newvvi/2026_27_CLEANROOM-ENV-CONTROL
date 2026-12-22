@@ -2,9 +2,10 @@
 """배선 길이 표 — pinmap.md · power.md의 연결마다 3D 위치를 찾아 선 길이를 계산해요.
 
 목적: 전기 부품이 오기 전에 선 길이 · 연장 · 관통부를 미리 알기 → parts/integration/harness.md
-기준 (설계 v3.7 · 3D 좌표 계산값 · 모두 가정이며 우드락 실측 뒤 다시 계산)
+기준 (설계 v3.8 · 3D 좌표 계산값 · 모두 가정이며 우드락 실측 뒤 다시 계산)
   · v3.6 (12/21): 상자 치수 · 관통부 높이 · 키트 높이를 설계 JSON의 구역 · 부품에서 읽음 (v3.5 때는 숫자로 적혀 있었음)
   · v3.7 (12/22): 하부 리턴 높이 8 → 위쪽 길이 +2 · 가습실 팬 12V (팬 보드에서 전원)
+  · v3.8 (12/22): 펠티어 키트 JK-A-CH1 → 키트마다 팬 2개 (큰 팬 · 작은 팬) · 어댑터 − 쪽도 4구 레버 (PCT-214)
   R1 메가 · 파이 · 보드는 모두 제어부(23) 안 · 선은 제어부 윗면 T0 = (오른벽 + 7, 6, 뒷벽 − 1.2)에서 나감
      (25번 카메라 리본 경로의 끝점과 같은 자리) · 책상 위 장치만 제어부 옆면 아래 (오른벽 + 6, -1, 뒷벽 − 1.2)
   R2 상자 밖은 벽에서 1.2cm 떨어져 벽을 따라 감 (뒷벽 · 오른벽 · 왼벽 · 윗면에서 1.2cm)
@@ -26,7 +27,7 @@ import model as m
 from model import Vec
 
 # ---------- 기준값 (가정 · 실측 뒤 고침) ----------
-# 상자 치수는 setup()이 설계 JSON에서 읽어 채움 (아래 값은 v3.7 기본값)
+# 상자 치수는 setup()이 설계 JSON에서 읽어 채움 (아래 값은 v3.8 기본값 · v3.7과 같음)
 T0: Vec = (45.0, 6.0, -11.2)       # 제어부 윗면 출구 (오른벽 + 7 · 6 · 뒷벽 − 1.2)
 E_TABLE: Vec = (44.0, -1.0, -11.2)  # 책상 위 장치용 출구
 ZB, XR, XL, YTOP = -11.2, 39.2, -1.2, 73.7   # 상자 밖 선 자리
@@ -64,6 +65,7 @@ def setup(objs: list[dict]) -> None:
     ZIN, XRI, XPI = zb + 0.3, wt - 0.7, bx1 - 0.7
     G.update(wb=bx1, wt=wt, yb0=by0, yb1=by1, yd1=yd1, ya0=ya0, yc=(yc0 + yc1) / 2, yp=gp[1], zb=zb,
              yk4=k4[1], yk7=k7[1], ypa=ya0 + 14.5, ypm=yd1 + 1.3)
+    side4, side7 = ("큰 방열판 옆", "큰 방열판 옆") if m.has(objs, "4", "큰 팬") else ("제습 덧판 옆", "재가열 덧판 옆")
     PASS.clear()
     PASS.update({
         # id: (설명, x, y, 모델에 있음?)
@@ -72,8 +74,8 @@ def setup(objs: list[dict]) -> None:
         "P-A": ("A 뒷벽 · 가습실 뒤 · 💡 가정", 8.0, G["ypa"], False),
         "P-M": ("중단 뒷벽 · 팬 판 위 · 💡 가정", bx1 / 2, G["ypm"], False),
         "P-C": ("C 뒷벽 · 💡 가정", bx1 / 2, G["yc"], False),
-        "P-K4": (f"A 오른벽 · 제습 덧판 옆 (z -7 · y {m.f1(k4[1])}) · 💡 가정", float("nan"), k4[1], False),
-        "P-K7": (f"A 오른벽 · 재가열 덧판 옆 (z -6 · y {m.f1(k7[1])}) · 💡 가정", float("nan"), k7[1], False),
+        "P-K4": (f"A 오른벽 · {side4} (z -7 · y {m.f1(k4[1])}) · 💡 가정", float("nan"), k4[1], False),
+        "P-K7": (f"A 오른벽 · {side7} (z -6 · y {m.f1(k7[1])}) · 💡 가정", float("nan"), k7[1], False),
     })
 
 
@@ -210,13 +212,14 @@ def build_runs(objs: list[dict]) -> list[Run]:
                     "확인 필요 (5핀 케이블)", "digital",
                     notes=["재순환 주름관과 왼벽 사이 2cm 틈으로 지나감" if m.has(objs, "2", "벽 구멍 Ø7")
                            else "재순환 주름관(보류)이 생기면 바깥으로 돌아 약 +11cm"]))
+    kit2 = m.has(objs, "4", "큰 팬")   # v3.8: 키트 JK-A-CH1 (키트마다 팬 2개)
     n1 = c("S11")
-    runs.append(Run("A0", "NTC · 제습 냉각판 (S11)", "센서", "S11", "A (제습 통로 안)", "P-K4",
+    runs.append(Run("A0", "NTC · 제습 작은 방열판 (S11)" if kit2 else "NTC · 제습 냉각판 (S11)", "센서", "S11", "A (제습 통로 안)", "P-K4",
                     [T0, (XR, T0[1], ZB), (XR, yk4, ZB), (XR, yk4, -7.0), (xw, yk4, -7.0), (xw, yk4 - 2.5, -7.0),
                      (xw, yk4 - 2.5, n1[2]), n1], 2, None, "확인 필요 (NTC 미정 ⏸)", "analog",
-                    notes=["제습 통로 벽(아크릴 2T) 통과 또는 덧판 구멍으로", "10kΩ 분압은 제어부 (Mega 5V)"]))
+                    notes=["제습 통로 벽(아크릴 2T) 통과" if kit2 else "제습 통로 벽(아크릴 2T) 통과 또는 덧판 구멍으로", "10kΩ 분압은 제어부 (Mega 5V)"]))
     n2 = c("S12")
-    runs.append(Run("A1", "NTC · 재가열 방열판 (S12)", "센서", "S12", "A", "P-K7",
+    runs.append(Run("A1", "NTC · 재가열 큰 방열판 (S12)" if kit2 else "NTC · 재가열 방열판 (S12)", "센서", "S12", "A", "P-K7",
                     [T0, (XR, T0[1], ZB), (XR, yk7, ZB), (XR, yk7, -6.0), (xw, yk7, -6.0), (xw, yk7 - 5.0, -6.0),
                      (xw, yk7 - 5.0, n2[2]), n2], 2, None, "확인 필요 (NTC 미정 ⏸)", "analog",
                     notes=["10kΩ 분압은 제어부 (Mega 5V)"]))
@@ -236,20 +239,31 @@ def build_runs(objs: list[dict]) -> list[Run]:
     runs.append(Run("D3 → AOD4184 모듈 #1", "제습 펠티어 (모듈 부하 − · 4구 레버 + → 펠티어 소자 본체)", "구동", "4", "A 오른벽 (벽 안 TEC)", "밖",
                     [T0, (XR, T0[1], ZB), (XR, yk4, ZB), (XR, yk4, -5.2)], 2, None, "확인 필요 (TEC 리드)", "p12",
                     notes=["16AWG 실리콘 2심 · 4.5~6.2A", "TEC 선은 바깥 방열판 뒤쪽 끝에서 나온다고 가정"]))
-    kf = m.one(objs, "4", "방열팬")
+    kf = m.one(objs, "4", "큰 팬" if kit2 else "방열팬")
     corner = (kf["x"], kf["y"] - kf["sy"] / 2 + 0.2, kf["z"] - kf["sz"] / 2 + 0.2)
-    runs.append(Run("12V 10A #1", "제습 쿨링 키트 팬 (4구 레버 + · 3구 레버 − → 팬)", "구동", "4", "A 오른벽 밖", "밖",
+    runs.append(Run("12V 10A #1", "제습 키트 큰 팬 (3구 레버 + · 4구 레버 − → 큰 팬)" if kit2 else "제습 쿨링 키트 팬 (4구 레버 + · 3구 레버 − → 팬)", "구동", "4", "A 오른벽 밖", "밖",
                     [T0, (corner[0], T0[1], ZB), (corner[0], corner[1], ZB), corner], 2, None,
                     "확인 필요 (쿨링 키트 팬 선)", "p12", notes=["12V 10A 구간 → 점퍼선 금지 (power.md)"]))
     runs.append(Run("D5 → AOD4184 모듈 #2", "재가열 펠티어 (모듈 부하 − · 4구 레버 + → 펠티어 소자 본체)", "구동", "7", "A 오른벽 (벽 안 TEC)", "밖",
                     [T0, (XR, T0[1], ZB), (XR, yk7, ZB), (XR, yk7, -5.2)], 2, None, "확인 필요 (TEC 리드)", "p12",
                     notes=["16AWG 실리콘 2심 · 4.5~6.2A"]))
-    kf = m.one(objs, "7", "방열팬")
+    kf = m.one(objs, "7", "큰 팬" if kit2 else "방열팬")
     corner = (kf["x"] + kf["sx"] / 2, kf["y"], kf["z"] - kf["sz"] / 2)
-    runs.append(Run("12V 10A #2", "재가열 쿨링 키트 팬 (안쪽 · 4구 레버 + · 3구 레버 − → 팬)", "구동", "7", "A (벽 안쪽)", "P-K7",
+    runs.append(Run("12V 10A #2", "재가열 키트 큰 팬 (안쪽 · 3구 레버 + · 4구 레버 − → 큰 팬)" if kit2 else "재가열 쿨링 키트 팬 (안쪽 · 4구 레버 + · 3구 레버 − → 팬)", "구동", "7", "A (벽 안쪽)", "P-K7",
                     [T0, (XR, T0[1], ZB), (XR, yk7, ZB), (XR, yk7, -6.0), (xw, yk7, -6.0),
                      (corner[0], yk7, -6.0), corner], 2, None, "확인 필요 (쿨링 키트 팬 선)", "p12",
                     notes=["키트를 뒤집어 달아 팬이 A 안쪽 → 선이 벽을 지나야 함", "12V 10A 구간 → 점퍼선 금지"]))
+    if kit2:
+        sf = m.one(objs, "4", "작은 팬")
+        s = (sf["x"], sf["y"] - sf["sy"] / 2 + 0.2, sf["z"] - sf["sz"] / 2)
+        runs.append(Run("12V 10A #1 (작은 팬)", "제습 키트 작은 팬 (안쪽 · 3구 레버 + · 4구 레버 − → 작은 팬)", "구동", "4", "A (제습 통로 안)", "P-K4",
+                        [T0, (XR, T0[1], ZB), (XR, yk4, ZB), (XR, yk4, -7.0), (xw, yk4, -7.0), (xw, s[1], -7.0), (s[0], s[1], -7.0), s], 2, None,
+                        "확인 필요 (작은 팬 선)", "p12", notes=["작은 팬은 제습 통로 안 → 선이 벽과 통로 벽을 지남", "12V 10A 구간 → 점퍼선 금지"]))
+        sf = m.one(objs, "7", "작은 팬")
+        s = (sf["x"], sf["y"] - sf["sy"] / 2 + 0.2, sf["z"] - sf["sz"] / 2)
+        runs.append(Run("12V 10A #2 (작은 팬)", "재가열 키트 작은 팬 (밖 · 3구 레버 + · 4구 레버 − → 작은 팬)", "구동", "7", "A 오른벽 밖", "밖",
+                        [T0, (s[0], T0[1], ZB), (s[0], s[1], ZB), s], 2, None,
+                        "확인 필요 (작은 팬 선)", "p12", notes=["12V 10A 구간 → 점퍼선 금지"]))
     hf = m.one(objs, "10", "V 팬")
     v12 = m.has(objs, "10", "12V 팬")   # v3.7: 12V 0.2A · 전원은 팬 보드 (v3.6까지 5V 0.35A · SRM05020 #3)
     corner = (hf["x"] + hf["sx"] / 2, hf["y"] + hf["sy"] / 2, hf["z"] - hf["sz"] / 2)
@@ -343,6 +357,8 @@ def summary(runs: list[Run]) -> str:
     servo = [r for r in runs if r.kind == "servo"]
     longest = sorted(runs, key=lambda r: r.need, reverse=True)[:6]
     p12 = [r for r in runs if r.kind == "p12"]
+    fixed = 2 * (ADAPTER_TO_LEVER_CM + LEVER_LINKS_CM)
+    small = [r for r in p12 if "작은 팬" in r.key]   # v3.8: 키트마다 팬 2개
     lines = [
         f"- 연결 {len(runs)}개 · 긴 선(필요 {m.f1(LONG_CM)}cm 이상) {sum(1 for r in runs if r.need >= LONG_CM)}개",
         "- 가장 긴 선: " + " · ".join(f"{r.conn} {m.f1(r.need)}cm" for r in longest),
@@ -353,8 +369,11 @@ def summary(runs: list[Run]) -> str:
         "(연장 길이를 아는 연결만 · '장치 선 확인' 연결은 뺌)",
         f"- 12V 10A 구간(펠티어 · 쿨링 키트 팬) 필요 합 {m.f1(sum(r.need for r in p12))}cm (2심) + 어댑터 ~ 레버 "
         f"2 × {m.f1(ADAPTER_TO_LEVER_CM)} + 레버 ~ 퓨즈 ~ AOD4184 모듈 2 × {m.f1(LEVER_LINKS_CM)} (가정) = "
-        f"약 {m.f1(sum(r.need for r in p12) + 2 * (ADAPTER_TO_LEVER_CM + LEVER_LINKS_CM))}cm "
-        "(쿨링 키트 팬 연장도 16AWG로 할 때 · BOM 실리콘 2심 10m와 비교)",
+        f"약 {m.f1(sum(r.need for r in p12) + fixed)}cm "
+        + ("(팬 4개 선을 모두 따로 16AWG로 이을 때)" if small else "(쿨링 키트 팬 연장도 16AWG로 할 때 · BOM 실리콘 2심 10m와 비교)"),
+        *([f"- 16AWG를 색마다 5m씩 살 때: 팬 선을 모두 따로 이으면 한 색에 약 {m.f1(sum(r.need for r in p12) + fixed)}cm라 모자랄 수 있음 → "
+           f"💡 큰 팬 · 작은 팬 선을 키트 옆 3구 레버(+끼리 · −끼리)에서 묶어 한 쌍으로 가져오면 한 색에 "
+           f"약 {m.f1(sum(r.need for r in p12 if r not in small) + fixed)}cm (작은 팬 자체 선이 큰 팬 옆까지 닿는다고 가정)"] if small else []),
         f"- 관통부: 24 하나만 모델에 있음 · 💡 가정 {sum(1 for v in PASS.values() if not v[3])}곳",
     ]
     return "\n".join(lines)
@@ -363,22 +382,31 @@ def summary(runs: list[Run]) -> str:
 def power_table(runs: list[Run]) -> str:
     tec = {r.key: r for r in runs if r.kind == "p12"}
     v12 = any(r.kind == "p12fan" for r in runs)
+    kit2 = "12V 10A #1 (작은 팬)" in tec   # v3.8: 키트마다 팬 2개 · − 쪽도 4구 레버
+    neg = "4구 레버(−)" if kit2 else "3구 레버(−)"
+    fan1 = ([["1", "3구 레버(+) · 4구 레버(−) → 제습 키트 큰 팬", "점퍼선 금지 구간", "A 오른벽 밖", m.f1(tec["12V 10A #1"].need), "표 3"],
+             ["1", "3구 레버(+) · 4구 레버(−) → 제습 키트 작은 팬 (안쪽)", "점퍼선 금지 구간 · 벽 통과", "A 안 (제습 통로)", m.f1(tec["12V 10A #1 (작은 팬)"].need), "표 3 · P-K4 💡"]]
+            if kit2 else
+            [["1", "4구 · 3구 레버 → 제습 쿨링 키트 팬", "점퍼선 금지 구간", "A 오른벽 밖", m.f1(tec["12V 10A #1"].need), "표 3"]])
+    fan2 = ([["2", "3구 레버(+) · 4구 레버(−) → 재가열 키트 큰 팬 (안쪽)", "점퍼선 금지 구간 · 벽 통과", "A 안", m.f1(tec["12V 10A #2"].need), "표 3 · P-K7 💡"],
+             ["2", "3구 레버(+) · 4구 레버(−) → 재가열 키트 작은 팬", "점퍼선 금지 구간", "A 오른벽 밖", m.f1(tec["12V 10A #2 (작은 팬)"].need), "표 3"]]
+            if kit2 else
+            [["2", "4구 · 3구 레버 → 재가열 쿨링 키트 팬 (안쪽)", "점퍼선 금지 구간 · 벽 통과", "A 안", m.f1(tec["12V 10A #2"].need), "표 3 · P-K7 💡"]])
     hum_row = (["3", "팬 보드 12V + (ATO 2A 뒤) → 3구 레버 · 팬 보드 − → AOD4184 모듈 #3 전원 −", "점퍼선 또는 18AWG 2가닥", "제어부 안",
                 "약 10~20 (가정)", "가습실 팬 12V 0.2A는 표 3 · 구 6 비움"] if v12 else
                ["6", "SRM05020 #3 → 3구 레버 · AOD4184 모듈 #3 전원", "USB-A 탈피 케이블", "제어부 안", "30 또는 50 (BOM)",
                 "가습실 팬은 표 3"])
     rows = [
-        ["1", "12V 10A #1", "DC선 절단 (몸체 쪽 20cm) → 16AWG 2심 → 2구 레버 · 3구 레버(−)", "제어부 옆 (가정)",
+        ["1", "12V 10A #1", f"DC선 절단 (몸체 쪽 20cm) → 16AWG {'2가닥' if kit2 else '2심'} → 2구 레버 · {neg}", "제어부 옆 (가정)",
          "약 30 (가정)", "멀티탭 · 어댑터 자리 정한 뒤"],
         ["1", "2구 레버 → 퓨즈 7.5A → 4구 레버(+)", "퓨즈 홀더 선 (16AWG) · 4구 레버 → AOD4184 모듈 #1 전원 +", "제어부 안",
          "약 10~20 (가정)", "퓨즈 홀더 선 길이 확인"],
-        ["1", "AOD4184 모듈 #1 부하 − · 4구 레버 + → 제습 펠티어 소자 본체", "16AWG 실리콘 2심", "A 오른벽", m.f1(tec["D3 → AOD4184 모듈 #1"].need),
+        ["1", "AOD4184 모듈 #1 부하 − · 4구 레버 + → 제습 펠티어 소자 본체", "16AWG 실리콘 2가닥", "A 오른벽", m.f1(tec["D3 → AOD4184 모듈 #1"].need),
          "표 3 · 키트 TEC 리드와 잇는 자리 정하기"],
-        ["1", "4구 · 3구 레버 → 제습 쿨링 키트 팬", "점퍼선 금지 구간", "A 오른벽 밖", m.f1(tec["12V 10A #1"].need), "표 3"],
+        *fan1,
         ["2", "12V 10A #2 (같은 구성)", "〃", "제어부 옆 (가정)", "약 30 (가정)", ""],
-        ["2", "AOD4184 모듈 #2 부하 − · 4구 레버 + → 재가열 펠티어 소자 본체", "16AWG 실리콘 2심", "A 오른벽", m.f1(tec["D5 → AOD4184 모듈 #2"].need), "표 3"],
-        ["2", "4구 · 3구 레버 → 재가열 쿨링 키트 팬 (안쪽)", "점퍼선 금지 구간 · 벽 통과", "A 안", m.f1(tec["12V 10A #2"].need),
-         "표 3 · P-K7 💡"],
+        ["2", "AOD4184 모듈 #2 부하 − · 4구 레버 + → 재가열 펠티어 소자 본체", "16AWG 실리콘 2가닥", "A 오른벽", m.f1(tec["D5 → AOD4184 모듈 #2"].need), "표 3"],
+        *fan2,
         ["3", "12V 5A → 팬 보드", "전원선 일체형 + DC 암-탈피선", "제어부 안", "확인 필요 (선 길이)", "팬 3개는 표 3"],
         ["4", "SRM05020 #1 → 서보 보드", "USB-A 탈피 케이블 (30 · 50cm 중)", "제어부 안", "30 또는 50 (BOM)",
          "멀티탭 자리에서 닿는지"],

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """설계 3D 데이터 공통 도구 — JSON 읽기 · 좌표 · 꺾은선 길이 · 표 출력.
 
-좌표 (설계 v3.7 · 단위 cm · gen_design_v3.7.js와 같음 · 괄호는 v3.6)
+좌표 (설계 v3.8 · 단위 cm · gen_design_v3.8.js와 같음 · 구역 치수는 v3.7과 같음 · 괄호는 v3.6)
   x  왼쪽 → 오른쪽   0 = B 왼쪽 벽 · 24 = B | D 칸막이 · 38 = D 오른쪽 벽 (바깥문 벽)
   y  아래 → 위       0 = 상자 바닥 · -2 = 책상 면 (다리 2cm) · 8 (6) = B 바닥 · 28 (26) = 하단 모듈 위 · 37.5 (35.5) = 중단 위 · 72.5 (70.5) = A 천장
   z  뒤 → 앞         -10 = 뒷벽 · +10 = 정면 (아크릴 쪽)
@@ -18,9 +18,9 @@ from typing import Iterable, Sequence
 Vec = tuple[float, float, float]
 
 DESIGN: Path = Path(__file__).resolve().parent.parent / "design_v3.5.json"
-# v3.6 (12/21): cut_sheet.py · harness.py · camera_ribbon.py · overview.py 모두 치수를 JSON에서 읽어 DESIGN_LATEST(v3.7)를 기본으로 씀.
-# DESIGN(v3.5)은 옛 버전 비교 · 회귀 확인용 (--design ../design_v3.5.json · ../design_v3.6.json으로 돌리면 그때 문서 숫자가 그대로 나옴)
-DESIGN_LATEST: Path = Path(__file__).resolve().parent.parent / "design_v3.7.json"
+# v3.6 (12/21): cut_sheet.py · harness.py · camera_ribbon.py · overview.py 모두 치수를 JSON에서 읽어 DESIGN_LATEST(v3.8)를 기본으로 씀.
+# DESIGN(v3.5)은 옛 버전 비교 · 회귀 확인용 (--design ../design_v3.5.json · ../design_v3.6.json · ../design_v3.7.json으로 돌리면 그때 문서 숫자가 그대로 나옴)
+DESIGN_LATEST: Path = Path(__file__).resolve().parent.parent / "design_v3.8.json"
 
 
 def load(path: Path = DESIGN) -> list[dict]:
