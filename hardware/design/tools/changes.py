@@ -144,9 +144,9 @@ def main() -> int:
                 bad.append(f"{name} · {k}: " + ", ".join(p for p in pats if not ok(new_s, [p], date)))
         rows.append((g, name, before, after, who, cell, "✅" if all(main_cell) else "일부" if any(main_cell) else "❌"))
     done = sum(r[6] == "✅" for r in rows)
-    state = "아직 합치지 않음" if done < len(rows) else "합쳐짐"
+    state = "아직 합치지 않음" if done < len(rows) else f"**{ver}** · 합쳐짐"
     md = [f"# 📋 {'v4 → ' + ver} 바뀐 것", "",
-          f"> 🎯 처음 v4(12/22 17시, main에 있는 것) 뒤로 바뀐 것을 하나도 빼지 않고 적은 목록 · {date} 고침 · 👤 박지원 · 🌿 `part/integration`",
+          f"> 🎯 처음 v4(12/22 17시, `9b645f7`) 뒤로 바뀐 것을 하나도 빼지 않고 적은 목록 · {date} 고침 · 👤 박지원 · 🌿 `part/integration`",
           "> ✅ = 만든 파일을 열어 확인함 · — = 그 그림에는 나오지 않는 것 · 표는 [`tools/changes.py`](tools/changes.py)가 파일을 읽어 만들어요 (손으로 고치지 않아요)", "",
           "| 어디 | 지금 들어 있는 것 |", "|---|---|",
           f"| 🌿 `part/integration` · 노션 · 드라이브 04_도면_최신본 | **{ver}** (아래 {len(rows)}개 모두) |",
