@@ -36,7 +36,7 @@ python3 hardware/design/tools/exhibition.py --out docs/images
 
 | 스크립트 | 값 | 지금 (가정) |
 |---|---|---|
-| `harness.py` | `T0` · `E_TABLE` (제어부 출구 · 23에서 계산) | (45, 6, −11.2) · (44, −1, −11.2) (설계 v4) |
+| `harness.py` | `T0` · `E_TABLE` (제어부 출구 · 23에서 계산) | (45, 6, −11.2) · (44, −1, −11.2) (설계 v4 · `E_TABLE`은 책상 위 장치용이라 v4에서는 안 씀) |
 | 〃 | `PASS` (관통부) | 24 + 💡 6곳 (P-D · P-A · P-M · P-C · P-K4 · P-K7) |
 | 〃 | `IN_ZONE_CM` · `SLACK` · `JUMPER_CM` | 10cm · 20% · 20cm (추정) |
 | 〃 | 각 `Run`의 `lead_cm` (장치 자체 선) | 서보 약 25 (추정) · P12 Pro 40 (제조사 표기) · 나머지 확인 필요 |

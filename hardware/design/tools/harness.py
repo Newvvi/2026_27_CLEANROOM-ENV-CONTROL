@@ -6,6 +6,7 @@
   · v3.6 (12/21): 상자 치수 · 관통부 높이 · 키트 높이를 설계 JSON의 구역 · 부품에서 읽음 (v3.5 때는 숫자로 적혀 있었음)
   · v3.7 (12/22): 하부 리턴 높이 8 → 위쪽 길이 +2 · 가습실 팬 12V (팬 보드에서 전원)
   · v4 (12/22): 퇴실 RC522 #2 · 문 안내 RGB LED #2 · #3 추가 · SDP810 선은 에어샤워 흡입구 Ø11을 피해 위로 · 3D에는 선을 안 그림
+  · v4 (12/22 저녁): MQ-135 ③ 책상 위 → 청정 구역 바닥 · PPD42NS 왼벽 → B 뒷벽 밖
   · v3.8 (12/22): 펠티어 키트 JK-A-CH1 → 키트마다 팬 2개 (큰 팬 · 작은 팬) · 팬은 16AWG 한 쌍 → 키트 쪽 3구 레버 2개에서 모음 (전기 전체 도면 ①)
   R1 메가 · 파이 · 보드는 모두 제어부(23) 안 · 선은 제어부 윗면 T0 = (오른벽 + 7, 6, 뒷벽 − 1.2)에서 나감
      (카메라 리본 경로의 끝점과 같은 자리 · v4부터 제어부는 높이 11 · 2층이고 T0는 왼쪽 옆면의 선 구멍) · 책상 위 장치만 제어부 옆면 아래 (오른벽 + 6, -1, 뒷벽 − 1.2)
@@ -216,7 +217,12 @@ def build_runs(objs: list[dict]) -> list[Run]:
                     via_back("P-D") + [(G["wt"] - 3, G["yb1"] - 0.6, ZIN), (G["wt"] - 3, G["yb1"] - 0.6, bh[2]), (bh[0], G["yb1"] - 0.4, bh[2])], 4, 0.0,
                     "핀 (점퍼선)", "i2c"))
     ppd = c("S8")
-    runs.append(Run("D25", "PPD42NS (펄스)", "센서", "S8", "B 왼벽 밖", "밖",
+    if ppd[2] < G["zb"]:   # v4: 급수병 기둥에 자리를 내주고 B 뒷벽 밖으로 → SDP810처럼 에어샤워 흡입구 위로 돌아감
+        runs.append(Run("D25", "PPD42NS (펄스)", "센서", "S8", "B 뒷벽 밖 (왼쪽)", "밖",
+                        [T0, (T0[0], yp, ZB), (ppd[0], yp, ZB), (ppd[0], ppd[1], ZB)], 3, None,
+                        "확인 필요 (5핀 케이블)", "digital", notes=[f"에어샤워 흡입구 Ø11 위(y {m.f1(yp)})로 돌아감"]))
+    else:
+        runs.append(Run("D25", "PPD42NS (펄스)", "센서", "S8", "B 왼벽 밖", "밖",
                     [T0, (T0[0], ppd[1], ZB), (XL, ppd[1], ZB), (XL, ppd[1], ppd[2])], 3, None,
                     "확인 필요 (5핀 케이블)", "digital",
                     notes=["재순환 주름관과 왼벽 사이 2cm 틈으로 지나감" if m.has(objs, "2", "벽 구멍 Ø7")
@@ -240,7 +246,12 @@ def build_runs(objs: list[dict]) -> list[Run]:
                     [T0, (XR, T0[1], ZB), (XR, q2[1], ZB), (XR, q2[1], q2[2]), q2], 3, 0.0, "핀 (점퍼선)", "analog",
                     notes=["바깥문 위로 지나감"]))
     q3 = c("S15")
-    runs.append(Run("A4", "MQ-135 ③ 실내 기준", "센서", "S15", "책상 위 (상자 왼쪽 앞)", "밖",
+    if q3[1] > G["yb0"]:   # v4: 청정 구역 바닥 (리턴 플랩 3 옆)
+        runs.append(Run("A4", "MQ-135 ③ 청정 구역 (리턴 플랩 옆)", "센서", "S15", "B (바닥)", "24",
+                        via_back("24") + [(q3[0], yp, ZIN), (q3[0], floor_y, ZIN), (q3[0], floor_y, round(q3[2] - 1.0, 2))], 3, 0.0,
+                        "핀 (점퍼선)", "analog", notes=["뒷벽을 타고 바닥까지 내려와 플랩 3 왼쪽으로"]))
+    else:
+        runs.append(Run("A4", "MQ-135 ③ 실내 기준", "센서", "S15", "책상 위 (상자 왼쪽 앞)", "밖",
                     [E_TABLE, (q3[0], E_TABLE[1], ZB), (q3[0], E_TABLE[1], q3[2]), q3], 3, 0.0, "핀 (점퍼선)",
                     "analog", notes=["책상 위로 상자 뒤 → 왼쪽 → 앞"]))
 
@@ -422,7 +433,7 @@ def summary(runs: list[Run]) -> str:
 
 
 def power_table(runs: list[Run], strip: bool = False) -> str:
-    near = "제어부 뒤 (3D 27)" if strip else "제어부 옆 (가정)"   # v4부터 멀티탭 8구 · 어댑터 자리가 3D에 있음
+    near = "제어부 뒤 (3D 27)" if strip else "제어부 옆 (가정)"   # v4부터 6구 멀티탭 2개 · 어댑터 자리가 3D에 있음
     tec = {r.key: r for r in runs if r.kind == "p12"}
     v12 = any(r.kind == "p12fan" for r in runs)
     lead = {r.key: r for r in runs if r.kind == "fanlead"}
@@ -437,7 +448,7 @@ def power_table(runs: list[Run], strip: bool = False) -> str:
             if kit2 else
             [["2", "4구 · 3구 레버 → 재가열 쿨링 키트 팬 (안쪽)", "점퍼선 금지 구간 · 벽 통과", "A 안", m.f1(tec["12V 10A #2"].need), "표 3 · P-K7 💡"]])
     hum_row = (["3", "팬 보드 12V + (ATO 2A 뒤) → 3구 레버 · 팬 보드 − → AOD4184 모듈 #3 전원 −", "점퍼선 또는 18AWG 2가닥", "제어부 안",
-                "약 10~20 (가정)", "가습실 팬 12V 0.2A는 표 3 · 구 6 비움"] if v12 else
+                "약 10~20 (가정)", "가습실 팬 12V 0.2A는 표 3" + ("" if strip else " · 구 6 비움")] if v12 else
                ["6", "SRM05020 #3 → 3구 레버 · AOD4184 모듈 #3 전원", "USB-A 탈피 케이블", "제어부 안", "30 또는 50 (BOM)",
                 "가습실 팬은 표 3"])
     rows = [
@@ -458,9 +469,12 @@ def power_table(runs: list[Run], strip: bool = False) -> str:
         hum_row,
         ["7", "W&T 5V 3A → 파이 4", "USB-C (어댑터 선)", "제어부 안", "어댑터 선 그대로", ""],
         ["—", "파이 USB → 메가 USB", "USB A-B (BOM 6개 · 길이 확인 필요)", "제어부 안", "짧을수록 좋음", ""],
-        ["—", "공통 GND (PCT-1-5)", "Mega GND · 팬 보드 − · 서보 보드 − · 센서 레일 −", "제어부 안", "각 10~15 (가정)",
+        ["—", "공통 GND (PCT-214)" if strip else "공통 GND (PCT-1-5)", "Mega GND · 팬 보드 − · 서보 보드 − · 센서 레일 −", "제어부 안", "각 10~15 (가정)",
          "⛔ 12V 10A #1 · #2 − 는 묶지 않음" if v12 else "⛔ 12V 10A #1 · #2 − · 가습실 팬 충전기 − 는 묶지 않음"],
     ]
+    if strip:   # v4: 6구 멀티탭 2개 (A = 12V · B = 5V · 파이) → 예전 구 번호를 새 번호로 바꿈
+        new = {"1": "A1", "2": "A2", "3": "A3", "4": "B1", "5": "B2", "7": "B3"}
+        rows = [[new.get(r[0], r[0]), *r[1:]] for r in rows]
     return m.md_table(["멀티탭 구", "구간", "선", "자리", "길이 (cm)", "메모"], rows)
 
 

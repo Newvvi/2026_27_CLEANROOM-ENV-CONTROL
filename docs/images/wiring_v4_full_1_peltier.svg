@@ -8,8 +8,8 @@
 <text x="1002" y="98" text-anchor="start" dy=".35em" font-size="12" font-weight="600" fill="#6B6A65">키트 쪽 레버 · A 오른벽 밖 (벽 안쪽 팬: #1 작은 팬 · #2 큰 팬)</text>
 <rect x="30" y="130" width="130" height="480" rx="6" fill="#E6EFFB" stroke="#1E5BB8" stroke-width="1"/>
 <text x="95.0" y="271.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="600" fill="#1F1F1D">12V 10A</text>
-<text x="95.0" y="289.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8">#1 = 구 1</text>
-<text x="95.0" y="307.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8">#2 = 구 2</text>
+<text x="95.0" y="289.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8">#1 = 구 A1</text>
+<text x="95.0" y="307.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8">#2 = 구 A2</text>
 <text x="95.0" y="325.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8"></text>
 <text x="95.0" y="343.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8">3구 접지형</text>
 <text x="95.0" y="361.0" text-anchor="middle" dy=".35em" font-size="13" font-weight="400" fill="#1E5BB8"></text>
@@ -121,7 +121,7 @@
 <text x="1142.0" y="755.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">#2 재가열: 소자 본체 선 75 · 팬 한 쌍 75 · 안쪽 큰 팬 자체 선 30cm</text>
 <rect x="30" y="800" width="1380" height="120" rx="6" fill="#FFFFFF" stroke="#6B6A65" stroke-width="1"/>
 <text x="38" y="826.0" text-anchor="start" dy=".35em" font-size="13" font-weight="600" fill="#1F1F1D">읽는 법 · 안전</text>
-<text x="38" y="843.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• AOD4184 모듈은 − 쪽만 끊어요. 구 1 · 2를 켜면 소자 본체 + 선과 두 팬에는 늘 12V가 있어요 → 켠 채로 소자 본체 선을 만지지 않아요.</text>
+<text x="38" y="843.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• AOD4184 모듈은 − 쪽만 끊어요. 구 A1 · A2를 켜면 소자 본체 + 선과 두 팬에는 늘 12V가 있어요 → 켠 채로 소자 본체 선을 만지지 않아요.</text>
 <text x="38" y="860.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 두 팬은 AOD4184 모듈을 거치지 않아 어댑터를 켜면 늘 돌아요 → 팬 없이 소자 본체만 켜지는 일이 없어요. 끌 때는 소자 본체를 먼저 끄고 팬을 30초 이상 더 돌려요.</text>
 <text x="38" y="877.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 전류: 소자 본체 최대 약 6A + 두 팬 약 0.3A = 약 6.3A (계산값) → 7.5A 퓨즈 안. 레버는 모두 일체형 (구멍 전부가 안에서 이어짐) · 빈 구멍은 비워 둬도 돼요.</text>
 <text x="38" y="894.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 과열 · 결빙: NTC MF5A-3 10K를 방열판에 붙여 A0 · A1로 읽어요 (그림 ③ · ④) · 💡 바이메탈 KSD301 추가는 미정 → 시험 전엔 사람이 옆에 있을 때만 켜요.</text>

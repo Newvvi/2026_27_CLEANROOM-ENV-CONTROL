@@ -146,7 +146,7 @@ stateDiagram-v2
 | 수동 모드 시간 제한 (예: 10분) → 자동 복귀 | 메가 | 🧩 integration |
 | 파이와 연결이 끊기면 → 자동 복귀 | 메가 | 🧩 integration · [`interface.md`](interface.md) |
 | 관람 / 운영 권한 분리 (운영만 제어) | 파이 | 🧩 integration |
-| 💡 화면 버튼은 메가에 정지를 "요청" · 물리 전원 차단은 멀티탭 개별 스위치 (화면 버튼은 비상 정지 요건을 못 채움) | 메가 · 사람 | 🧩 integration · [`power.md`](../../hardware/power.md) |
+| 💡 화면 버튼은 메가에 정지를 "요청" · 물리 전원 차단은 멀티탭 A(12V) 끄기 💡 결정 50 (화면 버튼은 비상 정지 요건을 못 채움) | 메가 · 사람 | 🧩 integration · [`power.md`](../../hardware/power.md) |
 
 ## 7. 화면 구성
 

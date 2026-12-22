@@ -22,7 +22,7 @@
     {"tag": "air.ppd_pct", "label": "외부 먼지 (PPD42NS 저펄스 비율)", "kind": "number", "unit": "%", "owner": "air-clean", "status": "placeholder", "pin": "D25", "sim": {"base": 2.5, "noise": 0.4}},
     {"tag": "air.gas_in", "label": "가스 · 외기 흡입구 (MQ-135)", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A2", "sim": {"base": 210, "noise": 5}},
     {"tag": "air.gas_door", "label": "가스 · 바깥문", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A3", "sim": {"base": 190, "noise": 5}},
-    {"tag": "air.gas_room", "label": "가스 · 실내", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A4", "sim": {"base": 170, "noise": 5}},
+    {"tag": "air.gas_room", "label": "가스 · 청정 구역", "kind": "number", "unit": "adc", "owner": "air-clean", "status": "placeholder", "pin": "A4", "sim": {"base": 170, "noise": 5}},
 
     {"tag": "th.t_top", "label": "온도 · 청정 위", "kind": "number", "unit": "C", "owner": "temp-humid", "status": "placeholder", "pin": "D22", "sim": {"base": 23.0, "noise": 0.2}},
     {"tag": "th.rh_top", "label": "습도 · 청정 위", "kind": "number", "unit": "%", "owner": "temp-humid", "status": "placeholder", "pin": "D22", "sim": {"base": 45, "noise": 1}},
