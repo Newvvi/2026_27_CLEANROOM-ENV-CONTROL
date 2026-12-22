@@ -47,7 +47,7 @@ SP_SPEC: dict[str, tuple[float, float, float]] = {
     "sh.ilk_s": (0.5, 10, 1.5),
     "sh.purge_s": (0, 30, 3),
     "th.rh": (30, 70, 45),
-    "th.t": (18, 28, 23),
+    "th.t": (18, 28, 21),
     "air.dp_pa": (5, 25, 12),
 }
 SP_FLAGS: dict[str, tuple[int, ...]] = {"sh.dc": (0, 1), "th.kit_ok": (1,)}  # 정해진 값만 받는 키 (문 접점 보기 · 잠근 키트 풀기)

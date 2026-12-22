@@ -192,7 +192,8 @@ class AlarmEngine:
     def update(self, tag: str, value: Any, now: float | None = None) -> list[dict[str, Any]]:
         now = self._mono() if now is None else now
         self.values[tag] = value
-        self.seen_at[tag] = now
+        if value is not None:  # null(센서 오류)은 "값이 왔다"로 치지 않음 → stale 경보가 잡아요
+            self.seen_at[tag] = now
         if tag in self._door_tags:
             is_open = value != "closed"
             prev = self._door.get(tag)

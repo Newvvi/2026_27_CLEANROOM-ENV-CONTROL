@@ -35,6 +35,8 @@ void mock_air_tel(JsonObject v) {
   v["rpm_ch1"] = (long)(1150.0f + noise(15.0f));
   v["rpm_ch2"] = (long)(1140.0f + noise(15.0f));
   v["rpm_sh"] = blow ? (long)(1150.0f + noise(15.0f)) : 0L;
+  v["cnt03"] = (long)(40.0f + noise(5.0f));  // 개/0.1L · 0.3um 이상 (가정)
+  v["cnt05"] = (long)(10.0f + noise(2.0f));  // 개/0.1L · 0.5um 이상 → 먼지 경보 기준 (35 · 352)
   v["pm25"] = round2(3.0f + noise(1.0f));
   v["ppd_pct"] = round2(2.5f + noise(0.4f));
   v["gas_in"] = (long)(210.0f + noise(5.0f));

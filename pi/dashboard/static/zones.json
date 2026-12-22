@@ -18,7 +18,7 @@
      ]},
     {"id": "B", "name": "B 청정 구역", "short": "B 청정",
      "summary": {"dp": "air.dp_pa", "t": "th.t_main", "rh": "th.rh_main", "pm": "air.pm25"},
-     "tags": ["air.dp_pa", "air.pm25", "th.t_main", "th.rh_main", "th.p_main", "th.t_work", "th.rh_work", "air.gas_room"],
+     "tags": ["air.dp_pa", "air.cnt05", "air.pm25", "th.t_main", "th.rh_main", "th.p_main", "th.t_work", "th.rh_work", "air.gas_room"],
      "equip": ["air.rpm_ch1", "air.rpm_ch2"],
      "sp": []},
     {"id": "C", "name": "C 하부 리턴", "short": "C 리턴",

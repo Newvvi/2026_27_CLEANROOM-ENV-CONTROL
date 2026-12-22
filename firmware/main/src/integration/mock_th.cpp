@@ -24,12 +24,12 @@ void mock_th_begin() {}
 void mock_th_update(uint32_t now) { (void)now; }
 
 void mock_th_tel(JsonObject v) {
-  v["t_main"] = round2(23.0f + noise(0.1f));
+  v["t_main"] = round2(21.0f + noise(0.1f));
   v["rh_main"] = round2(45.0f + noise(0.5f));
   v["p_main"] = round2(1013.0f + noise(0.1f));
-  v["t_work"] = round2(23.2f + noise(0.2f));
+  v["t_work"] = round2(21.2f + noise(0.2f));
   v["rh_work"] = round2(46.0f + noise(1.0f));
-  v["t_sup"] = round2(23.4f + noise(0.2f));
+  v["t_sup"] = round2(21.4f + noise(0.2f));
   v["rh_sup"] = round2(46.0f + noise(1.0f));
   v["t_out"] = round2(24.0f + noise(0.3f));
   v["rh_out"] = round2(40.0f + noise(1.5f));
