@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1277" viewBox="0 0 1000 1277" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>② 팬 보드: P12 Pro 3개와 가습실 팬</title>
+<rect width="1000" height="1277" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">② 팬 보드: P12 Pro 3개와 가습실 팬</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-22 · 12V 5A 어댑터는 멀티탭 A3에</text>
+<text x="30" y="128.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">전원</text>
+<rect x="30" y="150" width="110" height="230" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="85" y="221.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">12V 5A</text>
+<text x="85" y="241.1" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">DC 암-탈피선</text>
+<text x="85" y="260.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="85" y="279.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">+ − 는</text>
+<text x="85" y="298.6" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">멀티미터로</text>
+<text x="85" y="317.8" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">확인</text>
+<text x="152" y="167.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="152" y="347.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M140 175L960 175" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M140 355L960 355" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="170" y="155" width="90" height="40" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="215" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">2A 퓨즈</text>
+<text x="300" y="165" text-anchor="start" font-size="14" font-weight="700" fill="#d02b2b">+12V 줄</text>
+<text x="300" y="377" text-anchor="start" font-size="14" font-weight="700" fill="#4a4a4a">− 줄</text>
+<path d="M320 175L320 246" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M320 256L320 355" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M305 246L335 246" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M305 256L335 256" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="320" cy="175" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="320" cy="355" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="281.9" y="267" width="76.2" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="320" y="281.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">470µF 35V</text>
+<text x="320" y="298.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">띠는 − 줄로</text>
+<path d="M472 175L472 205" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M472 325L472 355" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="472" cy="175" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="472" cy="355" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="400" y="205" width="144" height="120" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="472" y="240.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">F1 헤더</text>
+<text x="472" y="260.1" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">챔버 P12 Pro #1</text>
+<text x="472" y="280" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">3 회전수 → D18</text>
+<text x="472" y="299.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">4 속도 ← D11</text>
+<text x="480" y="201.7" text-anchor="start" font-size="13" font-weight="600" fill="#d02b2b">2번</text>
+<text x="480" y="340.7" text-anchor="start" font-size="13" font-weight="600" fill="#4a4a4a">1번</text>
+<path d="M632 175L632 205" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M632 325L632 355" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="632" cy="175" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="632" cy="355" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="560" y="205" width="144" height="120" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="632" y="240.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">F2 헤더</text>
+<text x="632" y="260.1" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">챔버 P12 Pro #2</text>
+<text x="632" y="280" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">3 회전수 → D19</text>
+<text x="632" y="299.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">4 속도 ← D11</text>
+<text x="640" y="201.7" text-anchor="start" font-size="13" font-weight="600" fill="#d02b2b">2번</text>
+<text x="640" y="340.7" text-anchor="start" font-size="13" font-weight="600" fill="#4a4a4a">1번</text>
+<path d="M792 175L792 205" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M792 325L792 355" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="792" cy="175" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="792" cy="355" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="720" y="205" width="144" height="120" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="792" y="240.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">F3 헤더</text>
+<text x="792" y="260.1" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">에어샤워 P12 Pro</text>
+<text x="792" y="280" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">3 회전수 → D2</text>
+<text x="792" y="299.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">4 속도 ← D12</text>
+<text x="800" y="201.7" text-anchor="start" font-size="13" font-weight="600" fill="#d02b2b">2번</text>
+<text x="800" y="340.7" text-anchor="start" font-size="13" font-weight="600" fill="#4a4a4a">1번</text>
+<path d="M925 355L925 400" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="925" cy="355" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="870" y="400" width="110" height="44" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
+<text x="925" y="417.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">공통 GND</text>
+<text x="925" y="436.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PCT-214</text>
+<path d="M30 456L970 456" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="490.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">회전수(TACH) 회로 (헤더 3개가 모두 같아요)</text>
+<rect x="30" y="514" width="110" height="220" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="85" y="619.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">P12 Pro</text>
+<text x="85" y="639" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">4핀 플러그</text>
+<path d="M140 540L260 540" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="200" y="532.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a4a4a">1 GND</text>
+<text x="268" y="545" text-anchor="start" font-size="14" font-weight="700" fill="#4a4a4a">− 줄</text>
+<path d="M140 596L260 596" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="200" y="588.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d02b2b">2 +12V</text>
+<text x="268" y="601" text-anchor="start" font-size="14" font-weight="700" fill="#d02b2b">+12V 줄</text>
+<path d="M140 652L800 652" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="212" y="644.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a4fd1">3 회전수</text>
+<path d="M440 652L440 552L800 552" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="440" cy="652" r="5" fill="#7a4fd1" stroke="none" stroke-width="1.2"/>
+<rect x="540" y="632" width="130" height="40" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="605" y="657" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">직렬 10kΩ</text>
+<rect x="540" y="532" width="130" height="40" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="605" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">풀업 10kΩ</text>
+<path d="M140 708L800 708" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="208" y="700.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a4fd1">4 속도(PWM)</text>
+<rect x="800" y="514" width="170" height="220" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="812" y="557" text-anchor="start" font-size="14" font-weight="700" fill="#212529">5V 핀</text>
+<text x="812" y="657" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18, D19, D2</text>
+<text x="812" y="713" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D11, D12</text>
+<text x="812" y="599" text-anchor="start" font-size="14" font-weight="700" fill="#5b47b8">Arduino Mega 2560</text>
+<text x="30" y="765.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">풀업 10kΩ이 있어야 회전수 신호가 0V와 5V 사이를 오가요. +12V에 이으면 Mega 핀이 망가져요.</text>
+<text x="30" y="787.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">직렬 10kΩ은 12V가 잘못 닿아도 Mega 핀에 약 0.65mA만 흐르게 막아요 (계산).</text>
+<path d="M30 816L970 816" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="850.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">가습실 팬 (12V 80×80×20, 0.2A)</text>
+<path d="M110 898L190 898" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="102" y="903" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">+12V 줄</text>
+<rect x="190" y="874" width="58" height="128" rx="5" fill="#f4f3ee" fill-opacity="1" stroke="#55544f" stroke-width="1.3"/>
+<circle cx="202" cy="898" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
+<rect x="214" y="891" width="27" height="14" rx="3" fill="#f28c28" fill-opacity="1" stroke="#a0560a" stroke-width="0.9"/>
+<circle cx="202" cy="938" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
+<rect x="214" y="931" width="27" height="14" rx="3" fill="#f28c28" fill-opacity="1" stroke="#a0560a" stroke-width="0.9"/>
+<circle cx="202" cy="978" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
+<rect x="214" y="971" width="27" height="14" rx="3" fill="#f28c28" fill-opacity="1" stroke="#a0560a" stroke-width="0.9"/>
+<text x="219" y="864.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529"></text>
+<text x="256" y="884.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">PCT-213</text>
+<path d="M248 938L770 938" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M248 978L290 978L290 1026L340 1026" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="340" y="998" width="190" height="150" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="435" y="1099" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">AOD4184 #3</text>
+<text x="350" y="1030.7" text-anchor="start" font-size="13" font-weight="700" fill="#5b47b8">① 전원 +</text>
+<text x="520" y="1060.7" text-anchor="end" font-size="13" font-weight="700" fill="#5b47b8">② 부하 −</text>
+<text x="350" y="1130.7" text-anchor="start" font-size="13" font-weight="700" fill="#5b47b8">③ 전원 −</text>
+<text x="520" y="1130.7" text-anchor="end" font-size="13" font-weight="700" fill="#5b47b8">PWM, GND</text>
+<path d="M530 1056L770 1056" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M340 1126L110 1126" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="102" y="1131" text-anchor="end" font-size="14" font-weight="700" fill="#4a4a4a">− 줄</text>
+<path d="M530 1126L770 1126" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<rect x="770" y="914" width="200" height="166" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
+<text x="870" y="1002" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬</text>
+<text x="780" y="942.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">빨간 선 (+)</text>
+<text x="780" y="1060.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#4a4a4a">검은 선 (−)</text>
+<rect x="770" y="1102" width="200" height="48" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="870" y="1131" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Mega D6, Mega GND</text>
+<path d="M640 938L640 974" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M640 1020L640 1056" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="640" cy="938" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="640" cy="1056" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="630" y="974" width="20" height="46" rx="0" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="630" y="979" width="20" height="7" rx="0" fill="#dee2e6" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="620" y="986.7" text-anchor="end" font-size="13" font-weight="400" fill="#212529">은색 띠</text>
+<text x="660" y="1003" text-anchor="start" font-size="14" font-weight="700" fill="#212529">1N4007</text>
+<circle cx="38" cy="1184" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1189.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">1N4007의 은색 띠는 팬의 빨간 선(+) 쪽이에요. 반대로 달면 합선돼요.</text>
+<circle cx="38" cy="1209.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1214.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">팬 4개를 합쳐 약 1.4A예요 (계산). 처음 돌 때 2A 퓨즈가 끊기면 3A까지만 써요.</text>
+<path d="M30 1249L64 1249" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="1254" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
+<path d="M134 1249L168 1249" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="176" y="1254" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+<path d="M238 1249L272 1249" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="280" y="1254" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
+</svg>

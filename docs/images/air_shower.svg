@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1336" viewBox="0 0 1000 1336" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>에어샤워: 들어가는 사람의 먼지를 바람으로 떼는 방</title>
+<rect width="1000" height="1336" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">에어샤워: 들어가는 사람의 먼지를 바람으로 떼는 방</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-22 · 단위 cm</text>
+<text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">위에서 본 모습 (들어가는 중: 바깥 LED만 초록)</text>
+<rect x="250" y="360" width="147" height="420" rx="0" fill="#e7f5ff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="397" y="360" width="294" height="420" rx="0" fill="#fff4e6" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M250 360L691 360L691 780L250 780" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M397 360L397 780" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="405.4" y="318" width="10.5" height="42" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="672.1" y="318" width="10.5" height="42" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="405.4" y="255" width="10.5" height="63" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="672.1" y="255" width="10.5" height="63" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="405.4" y="160.5" width="10.5" height="94.5" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="672.1" y="160.5" width="10.5" height="94.5" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="415.9" y="213" width="10.5" height="42" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="661.6" y="213" width="10.5" height="42" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="418" y="160.5" width="252" height="52.5" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<path d="M423.9 259.2L439.8 313.8L456 259.2L472 313.8L487.9 259.2L503.9 313.8L520.1 259.2L536 313.8L552 259.2L567.9 313.8L584.1 259.2L600.1 313.8L616 259.2L632 313.8L648.2 259.2L664.1 313.8" fill="none" stroke="#868e96" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M426.4 360L447.4 360" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M436.9 366.3L436.9 414.8" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="436.9,423 441.1,413.6 432.7,413.6" fill="#1864ab"/>
+<path d="M464.2 360L485.2 360" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M474.7 366.3L474.7 414.8" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="474.7,423 478.9,413.6 470.5,413.6" fill="#1864ab"/>
+<path d="M502 360L523 360" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M512.5 366.3L512.5 414.8" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="512.5,423 516.7,413.6 508.3,413.6" fill="#1864ab"/>
+<path d="M539.8 360L560.8 360" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M550.3 366.3L550.3 414.8" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="550.3,423 554.5,413.6 546.1,413.6" fill="#1864ab"/>
+<path d="M577.6 360L598.6 360" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M588.1 366.3L588.1 414.8" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="588.1,423 592.3,413.6 583.9,413.6" fill="#1864ab"/>
+<text x="394.9" y="191.8" text-anchor="end" font-size="14" font-weight="600" fill="#212529">P12 Pro (바깥 공기를 밀어 넣음)</text>
+<text x="394.9" y="291.5" text-anchor="end" font-size="14" font-weight="600" fill="#212529">필터 (갈아 끼움)</text>
+<text x="394.9" y="337.7" text-anchor="end" font-size="14" font-weight="600" fill="#212529">구멍 25개</text>
+<path d="M691 372.6L691 456.6" fill="none" stroke="#d9580a" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="707" y="419.6" text-anchor="start" font-size="14" font-weight="600" fill="#d9580a">배기 그릴 ×2 (벽 아래)</text>
+<path d="M691 696L691 767.4" fill="none" stroke="#d9580a" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M397.0 685.5A210.0 210.0 0 0 1 250.0 625.4" fill="none" stroke="#d02b2b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M397 475.5L397 685.5" fill="none" stroke="#d02b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M691.0 685.5A210.0 210.0 0 0 1 481.0 475.5" fill="none" stroke="#d02b2b" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M691 475.5L691 685.5" fill="none" stroke="#d02b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="386.5" y="458.2" text-anchor="end" font-size="16" font-weight="700" fill="#d02b2b">안쪽 문</text>
+<text x="707" y="504.4" text-anchor="start" font-size="16" font-weight="700" fill="#d02b2b">바깥문</text>
+<text x="321.4" y="735" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">B 청정 구역</text>
+<rect x="403.3" y="511.2" width="75.6" height="138.6" rx="0" fill="#ffd43b" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<text x="441.1" y="575.9" text-anchor="middle" font-size="15" font-weight="700" fill="#212529">서는</text>
+<text x="441.1" y="598.4" text-anchor="middle" font-size="15" font-weight="700" fill="#212529">자리</text>
+<rect x="404.4" y="747.4" width="94.5" height="31.5" rx="0" fill="#364fc7" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<text x="506.9" y="766.2" text-anchor="start" font-size="14" font-weight="600" fill="#364fc7">S10 초음파</text>
+<rect x="696.2" y="696" width="8.4" height="84" rx="0" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="719.4" y="755.6" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">RFID #1 (들어가기)</text>
+<rect x="260.5" y="783.1" width="126" height="8.4" rx="0" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="323.5" y="815.5" text-anchor="middle" font-size="14" font-weight="600" fill="#6741d9">RFID #2 (나가기)</text>
+<circle cx="382.8" cy="580.5" r="9" fill="#d02b2b" stroke="#fff" stroke-width="2.5"/>
+<text x="367.8" y="585.5" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">LED #2 빨강</text>
+<circle cx="706.2" cy="580.5" r="9" fill="#2b8a3e" stroke="#fff" stroke-width="2.5"/>
+<text x="721.2" y="585.5" text-anchor="start" font-size="14" font-weight="700" fill="#2b8a3e">LED #3 초록</text>
+<rect x="819" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<rect x="861" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<rect x="903" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<text x="882" y="453.2" text-anchor="middle" font-size="14" font-weight="600" fill="#8a6d1f">바깥 계단</text>
+<text x="882" y="700.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">(10단 중 3단만)</text>
+<path d="M30 846.6L970 846.6" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="885.4" text-anchor="start" font-size="19" font-weight="700" fill="#212529">바람이 지나가는 길 (옆에서 자른 모습)</text>
+<rect x="235" y="942.6" width="270" height="224.1" rx="0" fill="#fff4e6" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="106.8" y="1168.1" width="87.8" height="133.7" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="208" y="989.9" width="27" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="208" y="1161.3" width="27" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="167.5" y="989.9" width="40.5" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="167.5" y="1161.3" width="40.5" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="106.8" y="989.9" width="60.8" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="106.8" y="1161.3" width="60.8" height="6.8" rx="0" fill="#e9c46a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="140.5" y="996.6" width="27" height="6.8" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="140.5" y="1154.5" width="27" height="6.8" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="106.8" y="998" width="33.8" height="162" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="170.2" y="996.6" width="35.1" height="164.7" rx="0" fill="#ced4da" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="237.7" y="1166.7" width="264.6" height="6.8" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="237.7" y="1173.5" width="264.6" height="13.5" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="243.1" y="1053.3" width="54" height="108" rx="0" fill="none" fill-opacity="1" stroke="#d9580a" stroke-width="1.2"/>
+<rect x="451" y="1107.3" width="45.9" height="54" rx="0" fill="#ffd8a8" fill-opacity="1" stroke="#d9580a" stroke-width="1.2"/>
+<path d="M235 942.6L235 1274.7" fill="none" stroke="#212529" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M505 942.6L505 1274.7" fill="none" stroke="#212529" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M60 1301.7L518.5 1301.7" fill="none" stroke="#5c636a" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="526.5" y="1306.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">책상</text>
+<path d="M235 1139.7L235 1153.2" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.4 1146.5L321.3 1146.5" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="329.5,1146.5 320.1,1142.3 320.1,1150.6" fill="#1864ab"/>
+<path d="M235 1106L235 1119.5" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.4 1112.7L321.3 1112.7" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="329.5,1112.7 320.1,1108.5 320.1,1116.9" fill="#1864ab"/>
+<path d="M235 1072.2L235 1085.7" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.4 1079L321.3 1079" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="329.5,1079 320.1,1074.8 320.1,1083.1" fill="#1864ab"/>
+<path d="M235 1038.5L235 1052" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.4 1045.2L321.3 1045.2" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="329.5,1045.2 320.1,1041 320.1,1049.4" fill="#1864ab"/>
+<path d="M235 1004.7L235 1018.2" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M240.4 1011.5L321.3 1011.5" fill="none" stroke="#1864ab" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="329.5,1011.5 320.1,1007.3 320.1,1015.6" fill="#1864ab"/>
+<path d="M54 1079L86.3 1079" fill="none" stroke="#1864ab" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="98,1079 84.7,1073 84.7,1084.9" fill="#1864ab"/>
+<rect x="355.1" y="1004.7" width="43.2" height="162" rx="14" fill="#ffd43b" fill-opacity="0.6" stroke="#f08c00" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="376.8" y="1091.1" text-anchor="middle" font-size="15" font-weight="700" fill="#212529">사람</text>
+<path d="M413.2 1031.7L453.9 1031.7Q473.9 1031.7 473.9 1051.7L473.9 1095.3" fill="none" stroke="#d9580a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="473.9,1104.3 478.5,1094 469.4,1094" fill="#d9580a"/>
+<rect x="461.9" y="1122.3" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="473.9" y="1138.8" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">4</text>
+<text x="370" y="966.9" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">D 에어샤워실</text>
+<path d="M123.6 936.6L123.6 958.8" fill="none" stroke="#212529" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="111.6" y="912.6" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="123.6" y="929.1" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">1</text>
+<path d="M187.8 936.6L187.8 958.8" fill="none" stroke="#212529" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="175.8" y="912.6" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="187.8" y="929.1" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">2</text>
+<path d="M235 936.6L235 958.8" fill="none" stroke="#212529" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="223" y="912.6" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="235" y="929.1" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">3</text>
+<rect x="568" y="918.6" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="580" y="935.1" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">1</text>
+<text x="604" y="936.4" text-anchor="start" font-size="16" font-weight="700" fill="#212529">P12 Pro (메가 D12)</text>
+<text x="604" y="959.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">뒷벽 밖에서 바깥 공기를 밀어 넣어요.</text>
+<rect x="568" y="978.4" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="580" y="994.9" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">2</text>
+<text x="604" y="996.1" text-anchor="start" font-size="16" font-weight="700" fill="#212529">필터</text>
+<text x="604" y="1019.6" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">바깥 먼지를 걸러요. 남는 HEPA나 마스크</text>
+<text x="604" y="1041.3" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">필터를 써요. 틀 둘레는 글루건으로 막아요.</text>
+<rect x="568" y="1059.8" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="580" y="1076.4" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">3</text>
+<text x="604" y="1077.6" text-anchor="start" font-size="16" font-weight="700" fill="#212529">구멍 25개 (Ø1)</text>
+<text x="604" y="1101.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">바람이 고르게 나와 사람에게 닿아요.</text>
+<rect x="568" y="1119.6" width="24" height="24" rx="12" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="580" y="1136.1" text-anchor="middle" font-size="12.6" font-weight="700" fill="#212529">4</text>
+<text x="604" y="1137.4" text-anchor="start" font-size="16" font-weight="700" fill="#212529">배기 그릴 2개</text>
+<text x="604" y="1160.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">바깥문 양옆 벽 아래에서 밖으로 나가요.</text>
+<text x="570" y="1202.6" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro와 필터 사이, 필터와 구멍 벽 사이는</text>
+<text x="570" y="1224.3" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">2cm씩 비워요. 상자 깊이는 9.5cm예요.</text>
+</svg>
