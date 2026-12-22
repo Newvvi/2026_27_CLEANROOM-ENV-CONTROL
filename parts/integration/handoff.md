@@ -1,6 +1,6 @@
 # 🔁 이어서 하기 — integration 인계
 
-> 🎯 시험 기간(2026-12-16 ~ 12-18)에 AI가 진행한 integration 작업의 상태와, 나중에 사람 · AI가 이어서 할 순서 · 👤 박지원 · 🌿 `part/integration` · 상태 🔨 진행 중 (2026-12-19 갱신)
+> 🎯 시험 기간(2026-12-16 ~ 12-18)에 AI가 진행한 integration 작업의 상태와, 나중에 사람 · AI가 이어서 할 순서 · 👤 박지원 · 🌿 `part/integration` · 상태 🔨 진행 중 (2026-12-21까지 반영)
 
 > 🤖 AI가 이어서 할 때: [`AGENTS.md`](../../AGENTS.md) → 이 파일 → [`LOG.md`](LOG.md) 맨 위 3개를 읽어요. 검증은 [`verify.md`](verify.md) (`cd pi` → `python -m tools.verify`). 커밋은 단위마다 · PR은 열어만 두고 합치지 않아요 (사람이 merge commit으로). PR #4는 12/18에 합쳐짐 · 12/19 작업은 `integration/review-s1-v0` → `part/integration` 초안 PR. 지난 세션의 백그라운드 작업은 이어지지 않아요 → 이 파일과 코드에서 다시 시작해요.
 
@@ -58,12 +58,15 @@ python -m tools.verify                                      # 위 시험을 한 
 | 4 | 펌웨어: ✅ 컴파일 (12/19 다시 · 12/20 노트북 arduino-cli로도 같은 크기) → 남은 것: 실제 메가로 T5 (맨 메가 + 시험 벡터) · 워치독 자체 시험 · `lmax` · 실제 `ram` | `firmware/` · [`test-plan.md`](test-plan.md) |
 | 5 | ✅ 노션 작업 5개 상태 갱신 (12/18) · 나머지는 12/22 회의 뒤 | 노션 |
 
-## 5. 토 · 일에 정할 것
+## 5. 정할 것
+
+- 12/22 회의 정리 (12/21까지 바뀐 것 · 정할 것) → [`meeting-2026-12-22.md`](meeting-2026-12-22.md)
+- 12/21 AOD4184 배선 · 일체형 레버 변경부터는 `part/integration`에만 있어요 (`main`은 PR #9까지)
 
 - [`control-architecture.md`](control-architecture.md) 15장: 전원 복귀 뒤 자동 시작? · `reset` 뒤 바로 자동? · 비상 정지 때 서보 문 · 나갈 때 퍼지 · 물리 비상 정지 버튼 · 화면 버튼 이름 · 연결 끊김 3초/5초
-- ⛔ 팬 TACH 10kΩ 풀업은 **5V로** — 12V로 풀업하면 메가 핀이 망가져요 · 5V 출처를 G1 전에 정하기 ([`electrical-prep.md`](electrical-prep.md) · [`harness.md`](harness.md) 10장)
+- ⛔ 팬 TACH 10kΩ 풀업은 **5V로** — 12V로 풀업하면 메가 핀이 망가져요 · 5V 출처는 Mega 5V + 직렬 10kΩ 제안 (결정 40 💡) · 12/22 회의에서 정하기 ([`electrical-prep.md`](electrical-prep.md) · [`harness.md`](harness.md) 10장)
 - 3D와 문서가 다른 곳 (제어부 23 크기 · 관통부 · 플랩 서보 · BH1750 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
-- 12/22 회의 안건 (노션 12/22 회의 페이지 · 통합 · 관제 안건 8개)
+- 12/22 회의 안건 (노션 12/22 회의 페이지 · 통합 · 관제 안건)
 
 ## 6. AI로 이어서 할 때 드는 양 (2026-12-18 · 실측 + 추정)
 
