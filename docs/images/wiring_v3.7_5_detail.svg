@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1056" viewBox="0 0 680 528" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="528" fill="#FFFFFF"/>
+<text x="40" y="22" text-anchor="start" dy=".35em" font-size="14" font-weight="500" fill="#2C2C2A">⑤ 팬 TACH 보호 · 서보 콘덴서 v3.7 (v3.6과 같음)</text>
+<g>
+<text x="40" y="48" text-anchor="start" dy=".35em" font-size="13" font-weight="500" fill="#2C2C2A">팬 1개 (F1 · F2 · F3 모두 같음)</text>
+<rect x="40" y="64" width="110" height="150" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="95.0" y="94.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">P12 Pro</text>
+<text x="95.0" y="112.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">4핀</text>
+<text x="95.0" y="130.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">1 GND</text>
+<text x="95.0" y="148.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">2 +12V</text>
+<text x="95.0" y="166.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">3 TACH</text>
+<text x="95.0" y="184.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">4 PWM</text>
+<path d="M150 104 L190 104" fill="none" stroke="#888780" stroke-width="2"/>
+<text x="196" y="104" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">GND → 공통 GND</text>
+<path d="M150 126 L190 126" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<text x="196" y="126" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">+12V (퓨즈 2A 뒤 · 470µF 35V)</text>
+<path d="M150 170 L300 170" fill="none" stroke="#185FA5" stroke-width="2"/>
+<path d="M150 192 L190 192" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="196" y="192" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">PWM D11·D12</text>
+<rect x="300" y="154" width="70" height="32" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="335.0" y="170.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#854F0B">10kΩ 직렬</text>
+<path d="M370 170 L430 170" fill="none" stroke="#185FA5" stroke-width="2"/>
+<rect x="430" y="154" width="110" height="32" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="485.0" y="170.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">D18 · D19 · D2</text>
+<path d="M285 170 L285 236" fill="none" stroke="#185FA5" stroke-width="2"/>
+<rect x="250" y="236" width="70" height="32" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="285.0" y="252.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#854F0B">10kΩ 풀업</text>
+<path d="M285 268 L285 290" fill="none" stroke="#185FA5" stroke-width="2"/>
+<rect x="215" y="290" width="140" height="32" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="285.0" y="306.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">Mega 5V 핀</text>
+<text x="370" y="226" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">+12V가 TACH에 잘못 닿아도</text>
+<text x="370" y="244" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">직렬 10k가 메가 핀 전류를 약 0.65mA로 막음</text>
+<text x="370" y="262" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">풀업 3개 합 약 1.5mA → Mega 5V 예외 (안건 10)</text>
+<text x="40" y="350" text-anchor="start" dy=".35em" font-size="13" font-weight="500" fill="#2C2C2A">서보 보드 입력 (콘덴서 4개는 USB-A 탈피 케이블이 들어오는 자리에 모음)</text>
+<path d="M40 380 L620 380" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<text x="40" y="370" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">+5V (빨)</text>
+<path d="M40 470 L620 470" fill="none" stroke="#888780" stroke-width="2"/>
+<text x="40" y="484" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">GND (검) → PCT-1-5</text>
+<path d="M120 380 L120 404" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="90" y="404" width="60" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="120.0" y="417.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#085041">560µF</text>
+<text x="120.0" y="435.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">16V</text>
+<path d="M120 448 L120 470" fill="none" stroke="#888780" stroke-width="2"/>
+<path d="M200 380 L200 404" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="170" y="404" width="60" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="200.0" y="417.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#085041">560µF</text>
+<text x="200.0" y="435.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">16V</text>
+<path d="M200 448 L200 470" fill="none" stroke="#888780" stroke-width="2"/>
+<path d="M280 380 L280 404" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="250" y="404" width="60" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="280.0" y="417.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#085041">470µF</text>
+<text x="280.0" y="435.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">25V</text>
+<path d="M280 448 L280 470" fill="none" stroke="#888780" stroke-width="2"/>
+<path d="M360 380 L360 404" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="330" y="404" width="60" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="360.0" y="417.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#085041">470µF</text>
+<text x="360.0" y="435.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#0F6E56">25V</text>
+<path d="M360 448 L360 470" fill="none" stroke="#888780" stroke-width="2"/>
+<rect x="430" y="404" width="190" height="44" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="525.0" y="417.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#2C2C2A">H1 ~ H7 → SG90 ×7</text>
+<text x="525.0" y="435.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">갈 GND · 빨 5V · 주황 신호</text>
+<text x="40" y="506" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">− 띠는 모두 GND 줄 · 합 2,060µF (v3.5 설계 2,000µF 이상) · 16V짜리는 5V 줄에만</text>
+</g>
+</svg>

@@ -2,7 +2,7 @@
 """카메라 리본 근거 — 결정 34 💡의 (A) 파이 옮기기 · (B) 긴 리본 · (C) 카메라 옮기기를 숫자로 비교해요.
 
 목적: 우드락 실측 전에 세 안의 리본 길이 · 보이는 범위를 미리 계산 → parts/integration/camera-ribbon.md
-기준 (설계 v3.6 · 3D 좌표 계산값 · 모두 가정 · 치수는 setup()이 설계 JSON의 구역에서 읽음)
+기준 (설계 v3.7 · 3D 좌표 계산값 · 모두 가정 · 치수는 setup()이 설계 JSON의 구역에서 읽음)
   - 지금 경로 = 3D 25번 구간 5개 (gen_design_v3.x.js) 그대로
   - 리본은 15핀 1mm 피치 FFC · 폭 약 1.6cm (추정)
     · 리본 면 안에서 90° 꺾기 = 45° 접기 1번 = 폭만큼 (1.6cm) 더 듦 (추정)
@@ -32,11 +32,11 @@ SLACK_R = 0.10         # 리본 여유
 HFOV, VFOV = 53.5, 41.4  # OV5647 표준 렌즈 (추정 · 모듈 렌즈 확인 필요)
 PI_W, PI_H = 8.5, 5.6
 CSI_U, CSI_V = 4.65, 1.1   # 기판 모서리(USB-C · HDMI 쪽)에서 CSI 단자 가운데 (추정)
-# 아래 값은 설계 v3.6 기본값 · main()이 setup(objs)로 설계 JSON에서 다시 계산해요 (v3.5 → 같은 숫자)
+# 아래 값은 설계 v3.7 기본값 · main()이 setup(objs)로 설계 JSON에서 다시 계산해요 (v3.5 · v3.6 → 그때와 같은 숫자)
 ZH = 10.0                  # 상자 안 깊이의 반 (뒷벽 z = -ZH)
 WB, WT = 24.0, 38.0        # B · D 칸막이 x · D 오른벽 x
-YB0, YB1 = 6.0, 26.0       # B 바닥 y · 하단 모듈 위 y
-DOOR_TOP = 20.0            # 3D 15 · 17 문 열림구 위 끝 y
+YB0, YB1 = 8.0, 28.0       # B 바닥 y · 하단 모듈 위 y
+DOOR_TOP = 22.0            # 3D 15 · 17 문 열림구 위 끝 y
 DOOR_Z = 5.0               # 문 열림구 z 반폭
 DOOR_Z0 = -4.97            # 바깥문 문짝 뒤 끝 z (경첩 쪽)
 PI_Z_CONN = -12.2          # 뒷벽(-ZH)에 받침 1cm로 붙였을 때 단자 입구 z (추정)
@@ -45,7 +45,7 @@ ZB, ZIN = -11.2, -9.7
 XR = 39.2                  # 오른벽 밖 경로 x (harness.py R2와 같음)
 Q_B: Vec = (47.0, -0.5, -12.5)   # (B) 제어부 바닥에 눕힌 파이의 CSI 단자 (가정 · 23 왼쪽 뒤 +3 · +1.5 · 앞 −3.5)
 Q_C: Vec = (44.5, 5.0, -9.5)     # (C) 제어부 왼쪽 앞 모서리에 세운 파이의 CSI 단자 (가정 · 가장 가까운 경우)
-MODULE_TOP = 25.3                # 하단 모듈 위 (버클 · 패킹 아래 0.7)
+MODULE_TOP = 27.3                # 하단 모듈 위 (버클 · 패킹 아래 0.7)
 
 
 def setup(objs: list[dict]) -> None:
@@ -204,7 +204,7 @@ def a_other_cables(objs: list[dict], p: Placement) -> list[list[str]]:
     spi, rf = runs["Pi SPI"], runs["Pi SPI"].pts[-1]
     g: Vec = (p.x0 + GPIO_U, p.y0 + p.h - GPIO_V, ZB)
     alts = []
-    for y_pass, how in ((DOOR_TOP + 1.0, "바깥문 위"), (3.0, "바깥문 아래")):
+    for y_pass, how in ((DOOR_TOP + 1.0, "바깥문 위"), (YB0 / 2, "바깥문 아래")):
         pts = [g, (h.XR, g[1], ZB), (h.XR, y_pass, ZB), (h.XR, y_pass, rf[2]), (h.XR, rf[1], rf[2]), rf]
         alts.append((m.manhattan(pts), how))
     raw, how = min(alts)

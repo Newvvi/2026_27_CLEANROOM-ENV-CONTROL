@@ -24,7 +24,7 @@
 | `temp-humid/ntc/` | NTC 10k (결빙 · 과열) | 🌡 |
 | `temp-humid/peltier/` | 제습 · 재가열 키트 (MOSFET) | 🌡 |
 | `temp-humid/bh1750/` | BH1750 (선택) | 🌡 |
-| `temp-humid/humidifier-fan/` | 가습실 5V 팬 80mm (MOSFET 3 · D6) | 🌡 |
+| `temp-humid/humidifier-fan/` | 가습실 12V 팬 80mm 💡 (AOD4184 모듈 #3 · D6) | 🌡 |
 | `integration/servo/` | 서보 ×7 (문 · 플랩 · 댐퍼 · 가습실 문 각도) | 🧩 |
 | `integration/hc-sr04/` | 초음파 (에어샤워) | 🧩 |
 | `integration/rgb-led/` | RGB LED (상태 · 미니어처 조명) | 🧩 |
