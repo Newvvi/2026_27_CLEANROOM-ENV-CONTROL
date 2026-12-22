@@ -1,6 +1,6 @@
 {
   "proto": 2,
-  "doc": "parts/integration/interface.md (v0.2 · 💡 초안)",
+  "doc": "docs/interface.md (v0.2 · 💡 초안)",
   "max_line_bytes": 56,
   "rules": [
     "시험 벡터 하나로 가짜 메가(pi/sim)와 실제 메가(pi/tools/proto_check.py)를 같은 규칙으로 시험해요.",

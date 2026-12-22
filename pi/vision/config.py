@@ -27,7 +27,7 @@ class CameraConfig:
 @dataclass
 class MatConfig:
     k: float = 5.0                            # 매트 배율 (모형 평면 × k)
-    plan_cm: tuple[float, float] = (38.0, 20.0)  # 모형 평면 (B 24 + D 14) × 깊이 20 cm (설계 v3.7)
+    plan_cm: tuple[float, float] = (38.0, 20.0)  # 모형 평면 (B 24 + D 14) × 깊이 20 cm
     dictionary: str = "DICT_4X4_50"
     marker_ids: tuple[int, int, int, int] = (40, 41, 42, 43)  # 뒤-왼쪽 · 뒤-오른쪽 · 앞-오른쪽 · 앞-왼쪽
     marker_size_m: float = 0.15               # 마커 한 변 (인쇄 뒤 실측값으로)
@@ -121,7 +121,7 @@ class VisionConfig:
         ZoneConfig(name="D", rect_cm=(24.0, 0.0, 38.0, 20.0), max_persons=None),
     ])
     doors_cm: dict[str, list[tuple[float, float]]] = field(default_factory=lambda: {
-        "outer": [(38.0, 5.0), (38.0, 15.0)],   # 문 z -5 ~ 5 → y = z + 10 (설계 v3.7)
+        "outer": [(38.0, 5.0), (38.0, 15.0)],   # 문 z -5 ~ 5 → y = z + 10
         "inner": [(24.0, 5.0), (24.0, 15.0)],
     })
     detector: DetectorConfig = field(default_factory=DetectorConfig)

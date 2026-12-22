@@ -1,7 +1,7 @@
 """ArUco · ChArUco 공통 도구 — 마커 사전 · 감지기 · 보정판(ChArUco) 규격.
 
 - OpenCV ≥ 4.8 의 새 API(ArucoDetector · CharucoDetector)만 써요 (5.x에서도 확인).
-  apt의 python3-opencv 4.6은 옛 API라 안 돼요 → requirements.txt의 pip 버전을 쓰세요.
+  apt의 python3-opencv 4.6은 옛 API라 안 돼요 → requirements-vision.txt의 pip 버전을 쓰세요.
 - 보정판은 행 수가 홀수(5×7 · 7×9)라 OpenCV 4.6 이전의 "legacy" 무늬와도 같아요.
 """
 from __future__ import annotations

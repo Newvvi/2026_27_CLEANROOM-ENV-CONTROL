@@ -3,7 +3,7 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
-// 규칙은 parts/integration/interface.md v0.2 · 시험은 pi/common/protocol_vectors.json
+// 규칙은 docs/interface.md v0.2 · 시험은 pi/common/protocol_vectors.json
 // JSON: 받기는 ArduinoJson 6 (고정 크기 문서 · 받은 줄 버퍼 안에서 바로 해석 · 힙 없음)
 //       보내기는 tel만 ArduinoJson (모듈 약속이 JsonObject) · hb · evt · ack · hello는 직접 씀 (메모리 절약)
 #include "comm.h"

@@ -99,7 +99,7 @@ class Door:
 
 
 class ServoQueue:
-    """서보 줄 — 한 번에 하나 · 같은 서보는 마지막 요청만 (mega-framework.md 8장)."""
+    """서보 줄 — 한 번에 하나 · 같은 서보는 마지막 요청만 (firmware/main/README.md 8장)."""
 
     def __init__(self, settle_ms: int, size: int = SERVO_QUEUE_SIZE) -> None:
         self.settle_ms = settle_ms
@@ -213,7 +213,7 @@ class MegaModel:
         self.faults = faults or Faults()
         self._emit_fn = emit
         self.lock = threading.RLock()
-        self._empty_cm = (channels.get("sh.dist_cm").sim_base if channels.get("sh.dist_cm") else None) or 27.5
+        self._empty_cm = (channels.get("sh.dist_cm").sim_base if channels.get("sh.dist_cm") else None) or 18.4
         self.boots = 0
         self._reset(0.0)
 

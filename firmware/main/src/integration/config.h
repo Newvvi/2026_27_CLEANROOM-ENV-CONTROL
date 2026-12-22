@@ -1,5 +1,5 @@
 // 🎯 목적: 메가 본 코드 설정 한 곳 — 기능 스위치 · 핀 · 문 각도 · 시간 · 에어샤워 기본값
-// 📍 핀: hardware/pinmap.md (설계 v3.7 · 핀은 v3.5와 같음) · RGB #1은 parts/integration/mega-framework.md 10장 (제안)
+// 📍 핀: hardware/pinmap.md · RGB #1은 firmware/main/README.md 10장 (제안)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
@@ -37,7 +37,7 @@
 // ── 박자 ────────────────────────────────────────────────────
 #define TICK_MS 100UL              // 모듈 update · mode · safety · 보내기 박자
 
-// ── 서보 줄 (mega-framework.md 8장) ──────────────────────────
+// ── 서보 줄 (firmware/main/README.md 8장) ──────────────────────────
 #define SERVO_MAX 8                // 등록할 수 있는 서보 수 (12개 이하 → 모두 Timer5)
 #define SERVO_QUEUE 8              // 줄 칸 수
 
@@ -46,7 +46,7 @@
 #define PIN_DOOR_IN 28             // 서보 · 안쪽 자동문
 #define PIN_US_TRIG 34             // HC-SR04 TRIG
 #define PIN_US_ECHO 35             // HC-SR04 ECHO
-#define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · mega-framework.md 10장)
+#define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
 #define RGB_COMMON_ANODE 0         // (가정) 0: 공통 음극 (HIGH = 켜짐) · 1: 공통 양극 — rgb-led 시험으로 확인
@@ -56,13 +56,13 @@
 #define DOOR_OUT_OPEN_DEG 90       // (가정) 바깥문 열림 각도
 #define DOOR_IN_CLOSED_DEG 0       // (가정) 안쪽 문 닫힘 각도
 #define DOOR_IN_OPEN_DEG 90        // (가정) 안쪽 문 열림 각도
-#define DOOR_SETTLE_MS 800         // (가정) 움직임 시간 · mega-framework.md 8장 기본
+#define DOOR_SETTLE_MS 800         // (가정) 움직임 시간 · firmware/main/README.md 8장 기본
 
 // ── 초음파 · 감지 (가정 · hc-sr04 시험 뒤 고침) ────────────────
 #define US_TIMEOUT_US 10000UL      // pulseIn 시간 제한 (10ms ≈ 거리 171cm · 소리는 343m/s로 왕복 343cm)
 #define US_CM_PER_US 0.01715f      // 음속 343m/s ÷ 2 (20°C)
 #define US_MIN_CM 2.0f             // 이보다 가까우면 무효 (HC-SR04 최소 거리)
-#define US_MAX_CM 100.0f           // (가정) 이보다 멀면 무효 (에어샤워실 높이 30cm)
+#define US_MAX_CM 100.0f           // (가정) 이보다 멀면 무효 (에어샤워실 높이 20cm)
 #define US_STABLE_CM 1.0f          // (가정) 최근 5개 값의 폭이 이 안이면 "안정" → 빈 상태 기준 거리 갱신
 #define US_BASE_ALPHA 0.02f        // (가정) 기준 거리가 천천히 따라가는 비율 (0.1초마다)
 #define SH_LEFT_MS 1000UL          // 나감 = occ 아님이 1초 계속 (interface.md 6장) · 거리 null(NAN)이면 나감으로 치지 않음

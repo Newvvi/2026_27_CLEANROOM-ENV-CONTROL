@@ -1,10 +1,10 @@
 {
   "note": "채널 목록 — sh는 integration 값 (interface.md 5장 · 💡 초안). air · th는 각 파트가 이름 · 단위를 정하기 전 임시 이름이에요 (가짜 메가 · 관제 화면 개발용). 각 파트가 정하면 그 이름으로 바꿔요.",
-  "pins": "hardware/pinmap.md (설계 v4.1 · 센서 이름은 parts/integration/sensors.md와 같음)",
+  "pins": "hardware/pinmap.md (센서 이름은 docs/sensors.md와 같음)",
   "channels": [
     {"tag": "sh.door_out", "label": "바깥문", "kind": "enum", "values": ["closed", "open", "moving"], "owner": "integration", "status": "draft", "pin": "D29"},
     {"tag": "sh.door_in", "label": "안쪽 문", "kind": "enum", "values": ["closed", "open", "moving"], "owner": "integration", "status": "draft", "pin": "D28"},
-    {"tag": "sh.dist_cm", "label": "에어샤워 초음파 거리", "kind": "number", "unit": "cm", "owner": "integration", "status": "draft", "pin": "D34 · D35", "sim": {"base": 27.5, "noise": 0.3}},
+    {"tag": "sh.dist_cm", "label": "에어샤워 초음파 거리", "kind": "number", "unit": "cm", "owner": "integration", "status": "draft", "pin": "D34 · D35", "sim": {"base": 18.4, "noise": 0.3}},
     {"tag": "sh.occ", "label": "에어샤워실 사람", "kind": "bool", "owner": "integration", "status": "draft"},
     {"tag": "sh.blow", "label": "분사 요청", "kind": "bool", "owner": "integration", "status": "draft"},
     {"tag": "sh.phase", "label": "출입 단계", "kind": "enum", "values": ["idle", "in_open1", "in_close1", "in_blow", "in_open2", "in_close2", "out_open2", "out_close2", "out_open1", "out_close1"], "owner": "integration", "status": "draft"},

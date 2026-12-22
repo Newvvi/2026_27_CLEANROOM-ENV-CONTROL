@@ -1,4 +1,4 @@
-// 🎯 목적: 안전 감시 — 비상 정지 들어가기 · reset · 두 문 동시 열림 두 번째 확인 (mega-framework.md 7장)
+// 🎯 목적: 안전 감시 — 비상 정지 들어가기 · reset · 두 문 동시 열림 두 번째 확인 (firmware/main/README.md 7장)
 // 📍 핀: 없음 (문 서보 핀은 config.h)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17

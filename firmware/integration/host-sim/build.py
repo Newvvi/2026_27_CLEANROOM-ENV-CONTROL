@@ -44,7 +44,7 @@ def find_compiler(arg):
         import ziglang  # noqa: F401  (pip install ziglang)
         return [sys.executable, "-m", "ziglang", "c++"]
     except ImportError:
-        sys.exit("C++ 컴파일러가 없어요 → g++ · clang++ 또는 `pip install ziglang` (README)")
+        sys.exit("C++ 컴파일러가 없어요 → g++ · clang++ 또는 `pip install ziglang` (docs/verify.md 1장)")
 
 
 def main():

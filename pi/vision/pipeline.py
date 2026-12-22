@@ -1,4 +1,4 @@
-"""비전 파이프라인 — 프레임 → 사람 감지 → 발 위치 → 바닥(매트 m) → 구역 → 추적 → MQTT (vision.md 3장).
+"""비전 파이프라인 — 프레임 → 사람 감지 → 발 위치 → 바닥(매트 m) → 구역 → 추적 → MQTT.
 
 실행 예 (pi/ 폴더에서)
   python -m vision.pipeline --config vision/config.json                                  # 파이 카메라 → 브로커
@@ -6,7 +6,7 @@
   python -m vision.pipeline --config vision/config.json --source clip.mp4 --dry-run \\
       --log-csv out/track.csv --stats-out out/stats.json                                   # 녹화 영상 → 평가용 기록
 
-바닥 보정 (vision.md 4장)
+바닥 보정
   auto  — 켤 때 매트 마커로 풀고 redetect_s마다 다시 (사람이 마커를 가리면 이전 값 유지) · 실패하면 floor_file
           · floor_file이 없거나 깨져도 멈추지 않고 "바닥 없음"(vision_lost no_floor)으로 계속
   fixed — floor_file만 (고정 스탠드 · 마커 없음) · --save-floor로 auto에서 얻은 값을 저장해 두면 돼요
@@ -21,7 +21,7 @@
   · meas(걸러낸 뒤 감지 · 추적 전) · track(추적 결과)
 
 ⚠ picamera2 · MQTT 브로커 · 실제 매트로는 하드웨어 없이 작성 · 토요일 이후 확인 필요
-⚠ --save-debug 영상에는 사람이 나와요 → 저장소에 올리지 않음 (vision.md 10장 · 개인정보)
+⚠ --save-debug 영상에는 사람이 나와요 → 저장소에 올리지 않음 (docs/vision.md 7장 · 개인정보)
 """
 from __future__ import annotations
 

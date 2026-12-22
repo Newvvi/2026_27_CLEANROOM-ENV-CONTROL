@@ -1,5 +1,5 @@
 // 🎯 목적: RGB #1 상태 표시 — 보라 켜지는 중 · 초록 자동 대기 · 파랑 출입 순서 · 노랑 수동 · 빨강 깜빡 비상 정지 · 흰색 교대 연결 끊김
-// 📍 핀: D41 R · D42 G · D43 B (제안 · mega-framework.md 10장) · 디지털 7색 · 핀 하나 20mA 이하 (저항 확인 필요)
+// 📍 핀: D41 R · D42 G · D43 B (제안 · firmware/main/README.md 10장) · 디지털 7색 · 핀 하나 20mA 이하 (저항 확인 필요)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 #include "status_led.h"

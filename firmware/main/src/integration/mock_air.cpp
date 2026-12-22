@@ -1,4 +1,4 @@
-// 🎯 목적: 가짜 air 모듈 (G2 전 임시) — 값 이름 · 기준값 · 흔들림은 pi/common/channels_placeholder.json과 같음 (가정)
+// 🎯 목적: 가짜 air 모듈 (G2 전 임시) — 값 이름 · 기준값 · 흔들림은 pi/common/channels_placeholder.json과 같음 (가정 · cnt03 · cnt05는 안 보냄)
 // 📍 핀: 없음 (구동부를 건드리지 않아요 · 서보 D26 · D27 · D38 · D39도 등록하지 않음 → 각도는 air-clean이 정함)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17

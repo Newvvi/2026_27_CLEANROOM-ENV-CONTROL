@@ -1,4 +1,4 @@
-"""메가 ↔ 파이 메시지 형식 v0.2 — parts/integration/interface.md를 코드로.
+"""메가 ↔ 파이 메시지 형식 v0.2 — docs/interface.md를 코드로.
 
 - 파이 → 메가: `encode_cmd()` (한 줄 56바이트 이하 · 키 순서 id · op · k · v)
 - 메가 → 파이: `decode_mega_line()` (200바이트 이하 · 형식 검사)
@@ -18,10 +18,7 @@ BAUD = 115200
 MAX_PI_LINE = 56  # 파이 → 메가 · 줄 끝(\n) 포함
 MAX_PI_CONTENT = MAX_PI_LINE - 1  # \n 뺀 내용 (\r은 메가가 무시)
 MAX_MEGA_LINE = 200  # 메가 → 파이
-MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 64}  # 2장 · 줄 끝 포함
-# 받을 때 쓰는 한계 — 규칙대로 가장 긴 ack(id 9999 · 모듈 이유 12자 · "dup":true)가 65바이트라 2장의 64를 넘어요
-# → 맞는 ack를 버리지 않게 ack만 72까지 받아요 (interface.md 2장 숫자 고칠지 확인 필요)
-RX_MAX_LEN_BY_T = {**MAX_LEN_BY_T, "ack": 72}
+MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 72}  # interface.md 2장 · 줄 끝 포함 (가장 긴 ack는 65)
 MAX_K_LEN = 12
 MAX_V_LEN = 6
 MAX_WHY_LEN = 12
@@ -225,7 +222,7 @@ def decode_mega_line(raw: bytes | str) -> dict[str, Any]:
     if not isinstance(msg, dict):
         raise ProtocolError("parse", "JSON 객체가 아님")
     validate_mega_msg(msg)
-    limit = RX_MAX_LEN_BY_T[msg["t"]]
+    limit = MAX_LEN_BY_T[msg["t"]]
     if len(data) + 1 > limit:
         raise ProtocolError("too_long", f"{msg['t']} {len(data) + 1}바이트 > {limit}")
     return msg

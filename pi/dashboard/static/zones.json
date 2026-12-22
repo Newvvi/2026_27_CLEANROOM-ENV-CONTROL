@@ -1,5 +1,5 @@
 {
-  "note": "관제 화면 구역 배치 — 어느 값을 어느 구역 카드에 보일지 (화면 설정 · 비밀 없음). 값 이름 · 단위 · 이름표는 /api/channels(common/channels_placeholder.json)가 원본이에요. air · th 이름은 각 파트가 정하기 전 임시 이름이라, 정해지면 여기 tag도 같이 고쳐요. 센서 이름과 자리는 설계 v4.1 (parts/integration/sensors.md). C 하부 리턴과 D 에어샤워실에는 온습도 센서가 없어요.",
+  "note": "관제 화면 구역 배치 — 어느 값을 어느 구역 카드에 보일지 (화면 설정 · 비밀 없음). 값 이름 · 단위 · 이름표는 /api/channels(common/channels_placeholder.json)가 원본이에요. air · th 이름은 각 파트가 정하기 전 임시 이름이라, 정해지면 여기 tag도 같이 고쳐요. 센서 이름과 자리는 docs/sensors.md. C 하부 리턴과 D 에어샤워실에는 온습도 센서가 없어요.",
   "assumed": [],
   "summary_keys": [
     {"key": "dp", "label": "차압", "unit": "Pa"},

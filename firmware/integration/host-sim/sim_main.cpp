@@ -4,7 +4,7 @@
 // 📅 2026-12-17
 //
 // 진짜 메가처럼 "포트를 열면 리셋": 연결 하나 = 보드 한 번 켜짐. 연결이 끊기면 새 프로세스로 다시 켜져서 기다려요.
-//   host-sim [--port 7001] [--once] [--person] [--dist 27.5] [--noise 0.3] [--person-cm 15] [--boot-ms 800] [--verbose]
+//   host-sim [--port 7001] [--once] [--person] [--dist 18.4] [--noise 0.3] [--person-cm 12] [--boot-ms 800] [--verbose]
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -18,9 +18,9 @@ void loop();
 static uint16_t opt_port = 7001;
 static bool opt_once = false;
 static bool opt_person = false;
-static double opt_empty_cm = 27.5;   // pi/common/channels_placeholder.json sh.dist_cm sim base
+static double opt_empty_cm = 18.4;   // pi/common/channels_placeholder.json sh.dist_cm sim base
 static double opt_noise_cm = 0.3;
-static double opt_person_cm = 15.0;  // (가정) 사람 모형 머리까지 거리
+static double opt_person_cm = 12.0;  // (가정) 사람 모형 머리까지 거리 · 빈 거리보다 5cm(sh.occ_cm) 넘게 짧아야 함
 static int opt_boot_ms = 800;        // (가정) 부트로더 대기 · 실제 메가는 더 길 수 있음
 
 // ── 초음파 대역 · 사람 모형 ───────────────────────────────────
@@ -137,7 +137,7 @@ static int supervise(int argc, char** argv) {
 
 static void usage() {
   fprintf(stderr,
-          "host-sim [--port 7001] [--once] [--person] [--dist 27.5] [--noise 0.3] [--person-cm 15] [--boot-ms 800] "
+          "host-sim [--port 7001] [--once] [--person] [--dist 18.4] [--noise 0.3] [--person-cm 12] [--boot-ms 800] "
           "[--verbose]\n");
 }
 

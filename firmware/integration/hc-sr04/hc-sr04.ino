@@ -15,14 +15,14 @@
 //   1) 빈 상태 기준: 두 문 닫고 1분 → dist_cm 평균 · 표준편차 · ok=0 비율 (본 코드 기준 거리 · US_STABLE_CM)
 //   2) 사람 모형: 가운데 · 벽 쪽 · 각 문 쪽에 30초씩 → 빈 상태와의 차이(cm) → sh.occ_cm (기본 5 가정)
 //   3) 흔들림: 분사 팬을 켠 채 1분 · 문을 연 채 1분 (바람 · 열린 문이 값을 흔드는지)
-//   4) 격자 바닥: ok=0이 많으면 반사가 약한 것 (확인 필요) → 바닥에 판 · 센서 각도
+//   4) 바닥: ok=0이 많으면 반사가 약한 것 (확인 필요) → 센서 각도
 
 static const uint8_t PIN_TRIG = 34;
 static const uint8_t PIN_ECHO = 35;
 static const unsigned long TIMEOUT_US = 10000UL;  // ≤ 10ms
 static const float CM_PER_US = 0.01715f;          // 343m/s ÷ 2 (20°C)
 static const float MIN_CM = 2.0f;                 // 이보다 가까우면 무효 (본 코드 config.h US_MIN_CM과 같게)
-static const float MAX_CM = 100.0f;               // (가정) 이보다 멀면 무효 (본 코드 config.h US_MAX_CM과 같게 · 에어샤워실 높이 30cm)
+static const float MAX_CM = 100.0f;               // (가정) 이보다 멀면 무효 (본 코드 config.h US_MAX_CM과 같게 · 에어샤워실 높이 20cm)
 
 static uint16_t period_ms = 100;  // 10Hz
 static bool paused = false;

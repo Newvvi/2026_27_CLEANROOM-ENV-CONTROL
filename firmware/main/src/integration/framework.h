@@ -1,11 +1,11 @@
-// 🎯 목적: 메가 본 코드 틀 — 모듈 약속(6개 함수)과 틀이 주는 형 · 함수 (mega-framework.md 4장 💡)
+// 🎯 목적: 메가 본 코드 틀 — 모듈 약속(6개 함수)과 틀이 주는 형 · 함수 (firmware/main/README.md 4장)
 // 📍 핀: 없음 (핀은 config.h)
 // 👤 담당: integration · 박지원 (모듈 내용은 각 파트)
 // 📅 2026-12-17
 //
 // 파트 모듈은 이 파일 하나만 include 해요:   #include "../integration/framework.h"
 //
-// 모듈 규칙 (mega-framework.md 5장)
+// 모듈 규칙 (firmware/main/README.md 5장)
 //  - delay() 금지 · update 한 번 5ms 목표 · 30ms 이하 · pulseIn 시간 제한 10ms 이하
 //  - Serial 직접 쓰지 않기 → evt_send · String · new · malloc 금지 (고정 크기 버퍼)
 //  - 서보는 servo_request로만 (Servo.write 직접 금지) · 위험한 명령은 apply에서 거절 · 진행 중 위험은 safety_trip

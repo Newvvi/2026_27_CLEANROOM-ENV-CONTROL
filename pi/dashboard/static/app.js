@@ -288,9 +288,9 @@ function renderBanners() {
 }
 
 // ───────────────────────── L1 한눈에 ─────────────────────────
-const PLAN = {  // 정면 배치 (README 구역 표 · 1cm = 10 · 비율은 대략)
-  A: { x: 0, y: 0, w: 400, h: 350 }, F: { x: 0, y: 350, w: 260, h: 95 },
-  B: { x: 0, y: 445, w: 260, h: 300 }, D: { x: 260, y: 445, w: 140, h: 300 }, C: { x: 0, y: 745, w: 260, h: 60 },
+const PLAN = {  // 정면 배치 (hardware/README.md 치수 · 1cm = 10)
+  A: { x: 0, y: 0, w: 380, h: 350 }, F: { x: 0, y: 350, w: 240, h: 95 },
+  B: { x: 0, y: 445, w: 240, h: 200 }, D: { x: 240, y: 445, w: 140, h: 200 }, C: { x: 0, y: 645, w: 240, h: 80 },
 };
 function zoneById(id) { return Z ? Z.zones.find((z) => z.id === id) : null; }
 function zoneTags(z) { return [...new Set([...(z.tags || []), ...Object.values(z.summary || {}), ...(z.equip || [])])]; }
@@ -316,20 +316,20 @@ function renderPlan() {
   };
   zoneRect("A", PLAN.A, [["A 상류 챔버", "zn"], [`제습 ${v("th.pel_dehum_pct")} · 재가열 ${v("th.pel_reheat_pct")}`],
     [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`], [`HEPA 앞 ${v("th.t_sup")} · ${v("th.rh_sup")}`]]);
-  g.push(`<g><rect x="0" y="350" width="260" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
-  g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 410, `출력 ${v("air.fan_ch_pct")} · ${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)}/${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
-  g.push(`<rect x="260" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);
+  g.push(`<g><rect x="0" y="350" width="240" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
+  g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 406, `출력 ${v("air.fan_ch_pct")}`), planText(12, 434, `${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)} / ${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
+  g.push(`<rect x="240" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);
   zoneRect("B", PLAN.B, [["B 청정 구역", "zn"], [`${v("air.dp_pa")}`, "zv"], [`${v("th.t_main")} · ${v("th.rh_main")}`], [`PM2.5 ${v("air.pm25")}`]]);
   const ph = (PHASE[val("sh.phase").v] || "—").split(" ");
   zoneRect("D", PLAN.D, [["D 에어샤워", "zn"], [ph.slice(0, 2).join(" ")], [ph.slice(2).join(" ")], [`${v("sh.occ")}`]]);
-  zoneRect("C", PLAN.C, [["C 하부 리턴"]]);
+  zoneRect("C", PLAN.C, [["C 하부 리턴", "zn"]]);
   const door = (x, tag) => {
     const st = val(tag).v;
     const dash = st === "open" ? ` stroke-dasharray="3 7" stroke-width="3"` : st === "moving" ? ` stroke-dasharray="10 5" stroke-width="7"` : ` stroke-width="7"`;
-    g.push(`<line class="door ${esc(st || "")}" x1="${x}" y1="525" x2="${x}" y2="685" stroke="#222"${dash}><title>${esc(chan(tag).label)}: ${esc(fmtVal(tag, st))}</title></line>`);
+    g.push(`<line class="door ${esc(st || "")}" x1="${x}" y1="505" x2="${x}" y2="645" stroke="#222"${dash}><title>${esc(chan(tag).label)}: ${esc(fmtVal(tag, st))}</title></line>`);
   };
-  door(260, "sh.door_in");
-  door(400, "sh.door_out");
+  door(240, "sh.door_in");
+  door(380, "sh.door_out");
   $("planz").innerHTML = g.join("");
 }
 
@@ -874,7 +874,7 @@ function renderL4() {
     ["DB", db.path ? `${esc(db.path)} · ${fmtBytes(db.bytes)} · 값 약 ${db.samples_approx} · 태그 ${db.tags}` : "아직 없음"],
     ["시각 미동기 줄", db.unsynced_rows != null ? esc(db.unsynced_rows) : "—"],
     ["버스 · 화면", diag.bus ? `발행 ${diag.bus.published} · 전달 ${diag.bus.delivered} · 핸들러 오류 ${diag.bus.handler_errors} · WS ${diag.ws.clients}명 (버림 ${diag.ws.dropped})` : "—"],
-    ["카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a>` : "—"],
+    ["카메라", sys.camera_url ? `<a href="${esc(sys.camera_url)}" target="_blank" rel="noopener">영상 열기</a> <span class="muted">(카메라 프로그램은 준비 중)</span>` : "준비 중"],
   ])}</div>`);
   const ls = cs.last_sync;
   cards.push(`<div class="card"><h2>🕒 시각</h2>${kv([

@@ -1,4 +1,4 @@
-// 🎯 목적: 서보 줄 세우기 — 한 번에 1개 · attach → 각도 → settle_ms → detach (mega-framework.md 8장)
+// 🎯 목적: 서보 줄 세우기 — 한 번에 1개 · attach → 각도 → settle_ms → detach (firmware/main/README.md 8장)
 // 📍 핀: 등록한 서보 핀 (문 D29 · D28 · 다른 파트 서보는 각 모듈이 servo_add)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17

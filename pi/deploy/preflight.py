@@ -4,8 +4,8 @@
 🎯 목적: 메가 포트 · 디스크 · 시각 · 서비스 · 설정 · 비밀(.env)을 확인해 PASS / WARN / FAIL로 보여 줘요
 👤 integration · 박지원 · 📅 2026-12-19 · (파이에서 확인 필요 — 이 PC에서는 리눅스가 아닌 항목이 WARN으로 나와요)
 
-    cd pi && python3 deploy/preflight.py            # 끝 코드 0 = FAIL 없음
-    python3 deploy/preflight.py --no-services        # 서비스 없이 (노트북 · 개발)
+    cd pi && .venv/bin/python deploy/preflight.py   # 끝 코드 0 = FAIL 없음
+    python3 deploy/preflight.py --no-services       # 서비스 없이 (노트북 · 개발)
 """
 
 from __future__ import annotations

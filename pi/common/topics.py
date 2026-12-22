@@ -1,6 +1,6 @@
-"""버스 토픽 — 한 곳에서만 정해요 (UNS 방식 `cr/…` · 비전은 vision.md의 `vision/*` 그대로).
+"""버스 토픽 — 한 곳에서만 정해요 (UNS 방식 `cr/…` · 비전은 pi/vision/README.md "메시지"의 `vision/*` 그대로).
 
-모든 페이로드는 JSON 객체이고 `ts`(파이 벽시계 epoch 초)를 가져요. 모양은 보내는 쪽 코드(`collector/service.py` · `vision/publish.py`)와 `parts/integration/interface.md`.
+모든 페이로드는 JSON 객체이고 `ts`(파이 벽시계 epoch 초)를 가져요. 모양은 보내는 쪽 코드(`collector/service.py` · `vision/publish.py`)와 `docs/interface.md`.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ SYS_STATUS_ALL = "cr/sys/status/+"  # retained · 서비스 상태 (MQTT last wi
 # 🧪 개발용 (가짜 RFID 태그)
 DEV_TAP = "cr/dev/tap"
 
-# 👁 비전 (vision.md 3장 · 바꾸지 않음)
+# 👁 비전 (pi/vision/README.md "메시지" · 바꾸지 않음)
 VISION_PERSONS = "vision/persons"
 VISION_EVENTS = "vision/events"
 VISION_STATUS = "vision/status"

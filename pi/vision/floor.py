@@ -1,9 +1,9 @@
 """바닥 위치 — 매트 마커로 호모그래피 → 발 위치(px) → 매트 위 위치(m) → 모형 평면(cm) → 구역.
 
-좌표계 (README "📐 좌표" · vision.md 1장)
+좌표계 (README "좌표")
 - 프레임 px: u 오른쪽 · v 아래 (처리 프레임 크기 기준)
 - 매트 m: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → 오른쪽(D 쪽) · y → 앞(카메라 쪽) · z → 바닥 아래
-- 모형 평면 cm = 매트 m × 100 ÷ k · B는 x 0~24 · D는 x 24~38 (3D 설계 v3.7의 x와 같음 · y = z_3d + 10)
+- 모형 평면 cm = 매트 m × 100 ÷ k · B는 x 0~24 · D는 x 24~38 (3D 설계의 x와 같음 · y = z_3d + 10)
 - 마커 그림의 위쪽은 매트 뒤(y = 0 쪽)를 향해요 → 꼭짓점 순서: 뒤-왼 · 뒤-오 · 앞-오 · 앞-왼
 
 실행 예 (pi/ 폴더에서)
@@ -272,7 +272,7 @@ class FloorCalibration:
                 "loo_rms_m": None if self.loo_rms_m is None else round(self.loo_rms_m, 5),
                 "w_sign": self.w_sign, "k": self.k, "mat_size_m": list(self.mat_size_m), "created": self.created,
                 "pose": self.pose.to_dict() if self.pose else None, "lens": self.lens,
-                "note": "pi/vision/floor.py 바닥 보정 · 고정 스탠드 대비 (vision.md 4장 ③)"}
+                "note": "pi/vision/floor.py 바닥 보정 · 고정 스탠드 대비 (docs/vision.md 3장)"}
 
     def save(self, path: str | Path) -> Path:
         p = Path(path)

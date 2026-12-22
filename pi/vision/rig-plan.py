@@ -5,7 +5,7 @@
 모델: 핀홀 (렌즈 왜곡 무시) · 카메라는 매트 가운데 줄 뒤에 서서 매트를 정면으로 내려다봄
 조건: 키 tall(m)인 사람이 매트 앞 끝(발) ~ 뒤 끝(머리)까지 화면 세로 안에 들어옴
       여유 margin(도)은 세로 · 가로 각각의 합계 (가장자리마다 절반) · 매트 옆 끝에 선 사람의 몸 폭은 넣지 않음
-결과는 계산값(추정)이에요 · 필요한 바닥은 0.1 m 단위로 올림 · 실제 값은 V0 시험에서 확인 → parts/integration/vision.md
+결과는 계산값(추정)이에요 · 필요한 바닥은 0.1 m 단위로 올림 · 실제 값은 V0 시험에서 확인 → docs/vision.md
 담당: 박지원 (integration) · 2026-12-16 · 표준 라이브러리만 사용
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from dataclasses import dataclass
 # IMX477 유효 영역 (mm) = 4056 × 3040 px × 1.55 µm
 SENSOR_W_MM: float = 6.287
 SENSOR_H_MM: float = 4.712
-# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm (설계 v3.7 · v3.5는 40 × 26)
+# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm
 PLAN_W_M: float = 0.38
 PLAN_D_M: float = 0.20
 
