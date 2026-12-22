@@ -144,10 +144,12 @@ def main() -> None:
     ap.add_argument("--date", default="")
     a = ap.parse_args()
     doc = json.loads(a.design.read_text(encoding="utf-8"))
-    ver = f"v{doc['v'] // 10}.{doc['v'] % 10}"
+    ver = m.version(doc)
     hidden = set(doc.get("hidden", []))
-    objs = [o for o in doc["objects"] if o["id"] not in hidden and m.part_id(o) not in SKIP_PARTS]
+    # 편집기의 hidden은 부품 이름(part) 목록 · 예전 파일을 위해 id도 받음 (v4의 30 전시 배치는 실제 크기라 여기서 빠짐)
+    objs = [o for o in doc["objects"] if o["id"] not in hidden and o["part"] not in hidden and m.part_id(o) not in SKIP_PARTS]
 
+    decor = " · M은 미니어처 장식" if m.has(objs, "M1", "노광기") else ""   # v4부터 장식 없음
     zb, zd, za = m.zone(objs, "B 청정 구역"), m.zone(objs, "D 에어샤워실"), m.zone(objs, "A 상류 챔버")
     zc, zdist = m.zone(objs, "C 하부 리턴"), m.zone(objs, "분배 공간")
     (bx0, by0, bz0), (bx1, by1, bz1) = m.aabb(zb)
@@ -171,7 +173,7 @@ def main() -> None:
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" font-family="{FONT}">',
            f'<rect width="{W:.0f}" height="{H:.0f}" fill="#ffffff"/>',
            text(30, 34, f"클린룸 설계 {ver} · 정면도 / 측면도", 24, weight=700),
-           text(30, 62, f"{a.date + ' · ' if a.date else ''}3D 설계 도구 {ver} 처음 배치 기준 · overview.py로 생성 · M은 미니어처 장식 · 단위 cm · 안쪽 치수 (벽 두께 0)", 13, "#495057"),
+           text(30, 62, f"{a.date + ' · ' if a.date else ''}3D 설계 도구 {ver} 처음 배치 기준 · overview.py로 생성{decor} · 단위 cm · 안쪽 치수 (벽 두께 0)", 13, "#495057"),
            text(front.ox + fw / 2, top - 22, "정면도 (앞에서 본 모습)", 16, anchor="middle", weight=600),
            text(side.ox + sw / 2, top - 22, "측면도 (옆에서 본 모습 · 왼쪽이 뒤 · 오른쪽이 정면)", 16, anchor="middle", weight=600)]
     out += front.draw(objs)

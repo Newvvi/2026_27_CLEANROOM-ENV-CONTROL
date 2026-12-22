@@ -1,6 +1,6 @@
 # 🔌 메가 ↔ 파이 메시지 형식
 
-> 🎯 메가와 파이가 주고받는 말의 규칙 · 👤 박지원 (값 이름은 각 파트) · 🌿 `part/integration` · 상태 💡 **초안 v0.2 (2026-12-16) — 회의에서 확정 전**
+> 🎯 메가와 파이가 주고받는 말의 규칙 · 👤 박지원 (값 이름은 각 파트) · 🌿 `part/integration` · 상태 💡 **초안 v0.2 (2026-12-16) · 출입 순서 6장만 v0.3 (2026-12-22 · 결정 46) — 회의에서 확정 전**
 
 ## 0. v0.1 → v0.2 바뀐 점
 
@@ -14,6 +14,19 @@
 | 길이 · 간격 · 시간 제한 · `sh` 값 이름 · `evt` 이름 · 거절 이유 목록 | 메가 코드와 파이 코드를 같은 규칙으로 만들기 위해 |
 
 > 시험 벡터 52개(정상 · 깨진 줄 · 너무 긴 줄 · 같은 `id` · 연결 끊김 · 출입 순서 · 비상 정지)는 [`pi/common/protocol_vectors.json`](../../pi/common/protocol_vectors.json) 하나로 두고, 가짜 메가와 실제 메가를 같은 벡터로 시험해요.
+
+### 🆕 출입 순서 v0.3에서 바뀌는 점 💡 (12/22 · 결정 46)
+
+> ⚠️ 메가 코드(`sh.cpp`)와 시험 벡터 52개는 **아직 v0.2**예요. 회의에서 정하면 코드 · 벡터 · 이 문서를 함께 맞춰요. 줄 모양은 그대로라 `proto`는 2예요.
+
+| 바뀐 것 | 왜 |
+|---|---|
+| `phase`에 `drain` · `drain_close` · `fault` · `fault_close` 추가 | 안에 사람이 남거나 초음파가 고장 나도 가두지 않고 바깥문을 열어 둠 |
+| 문이 닫힌 뒤마다 `occ`를 다시 확인 | 문이 닫히는 동안 도로 나가거나 되돌아오는 경우 |
+| 순서 중 온 `exit` 한 건은 기억 (`ack`에 `"q":true`) | 안에 있는 사람의 요청이 사라지지 않게 |
+| `op` `clear` 추가 (운영자 "비었음 확인") | 초음파가 고장일 때 사람이 눈으로 확인 |
+| `sp` 키 `sh.ilk_s` · `sh.purge_s` 추가 | 문 사이 쉼 · 분사 뒤 쉼 |
+| 60초마다 빈 방 거리를 다시 재는 것 뺌 | 가만히 선 사람을 빈 방으로 배움 |
 
 ## 1. 한눈에
 
@@ -64,7 +77,8 @@ flowchart LR
 | `estop` | 비상 정지 | `{"id":15,"op":"estop"}` | 모두 |
 | `reset` | 비상 정지 뒤 다시 시작 → 자동 | `{"id":16,"op":"reset"}` | 비상 정지만 |
 | `enter` | 들어가는 순서 시작 (파이가 카드를 확인한 뒤) | `{"id":17,"op":"enter"}` | 자동만 |
-| `exit` | 나가는 순서 시작 (안에 있는 카드를 다시 찍음 · 화면 버튼) | `{"id":18,"op":"exit"}` | 자동만 |
+| `exit` | 나가는 순서 시작 (나가기 RFID #2 · #1에 안 카드를 다시 찍음 · 화면 버튼) | `{"id":18,"op":"exit"}` | 자동만 |
+| `clear` 💡 v0.3 | 운영자가 에어샤워실이 비었음을 눈으로 확인 | `{"id":19,"op":"clear"}` | `fault`일 때만 |
 
 - `k`는 `<묶음>.<이름>` · **12자 이하** (예: `th.rh` · `sh.door_in` · `air.fan_pct`)
 - `v`는 숫자(6자 이하 · 켜기/끄기는 1/0) 또는 짧은 글자(`mode`만)
@@ -81,7 +95,7 @@ flowchart LR
 | 같은 `id` | 메가는 최근 8개 `id`와 결과를 기억 → 같은 `id`가 오면 실행하지 않고 같은 `ack` + `"dup":true` · 단 `estop`은 안전을 위해 다시 실행하고 같은 `ack` + `"dup":true` |
 | 연결 확인 | 메가: 파이 줄(`ping` · 명령)이 3초 동안 없으면 `link_lost` → 수동이면 자동으로 · 파이: 메가 줄이 3초 동안 없으면 화면 "오프라인" |
 | 수동 시간 제한 | 마지막 수동 명령 뒤 10분 → 자동 복귀 (`to_auto` · `why: timeout`) |
-| 출입 순서 중 | 순서가 도는 동안 `mode manual` · 두 번째 `enter` · `exit`는 `busy`로 거절 |
+| 출입 순서 중 | 순서가 도는 동안 `mode manual` · 두 번째 `enter`는 `busy`로 거절 · `exit`는 한 건을 기억(`ack` `ok:true` · `"q":true`)했다가 다음 `enter`보다 먼저 · 두 번째 `exit`부터 `busy` (💡 v0.3 · v0.2는 `exit`도 `busy`) |
 | 모르는 · 깨진 줄 | 실행하지 않아요 · `id`가 있으면 `ack` `ok:false` (`unknown_op` 등) · `id`를 읽을 수 없으면 `evt` `comm` `bad_line` (+ `why`) · 빈 줄은 무시 · `ping`은 `id`가 있어도 `ack` 없음 |
 | 값 | 숫자는 소수 2자리까지 · 센서 오류는 `null` (JSON에는 NaN이 없음) · 참/거짓 필드(`ok` · `dup` · `occ` · `blow`)는 `true`/`false` · 출력 켜기/끄기 값은 1/0 |
 
@@ -92,7 +106,7 @@ flowchart LR
 | `door_out` | `closed` · `open` · `moving` | 바깥문 (D29 · 서보가 문을 직접 여닫음 · 12/16 확인) — 명령한 각도 + 움직이는 시간으로 판단 (결정 26) |
 | `door_in` | 〃 | 안쪽 문 (D28) |
 | `dist_cm` | 숫자 · `null` | 초음파 거리 (중앙값 · 에코가 없으면 `null`) |
-| `occ` | `true` · `false` | 에어샤워실 안에 사람(모형)이 있음 |
+| `occ` | `true` · `false` | 에어샤워실 안에 사람(모형)이 있음 · 거리가 `null`이면 `true` (모르면 있음 · 💡 v0.3) · 문이 움직이는 동안은 새로 판단하지 않음 |
 | `blow` | `true` · `false` | 분사 요청 중 (팬을 누가 돌릴지는 결정 13 · 26 → 신호로만 나눠 둠) |
 | `phase` | 6장 | 출입 순서 단계 |
 | `left_s` | 숫자 | 지금 단계의 남은 시간(초 · 없으면 0) |
@@ -103,60 +117,81 @@ flowchart LR
 |---|---|---|---|
 | `sh.blow_s` | 10 | 3~60 | 분사 시간(초) · 결정 26 조사 뒤 정함 (가정) |
 | `sh.wait_s` | 20 | 5~120 | 문을 연 뒤 들어오기를 기다리는 시간(초) (가정) |
+| `sh.purge_s` 💡 | 3 | 0~30 | 분사 뒤 쉬는 시간(초) · 제조사 자료 2 ~ 4초 |
+| `sh.ilk_s` 💡 | 1.5 | 0.5~10 | 한 문이 닫힌 뒤 다른 문까지(초) · 차압 회복을 보고 정함 |
 | `sh.leave_s` | 30 | 5~120 | 다음 문을 연 뒤 나가기를 기다리는 시간(초) (가정) |
 | `sh.occ_cm` | 5 | 2~20 | 빈 상태 거리보다 이만큼 가까우면 `occ` (가정 · 초음파 시험 뒤) |
 
 수동 모드 `set` 키: `sh.door_out` · `sh.door_in` (1 열기 · 0 닫기 · 두 문 동시 열림은 `interlock`) · `sh.blow` (1 · 0)
 
-## 6. 출입 순서 — `phase`
+## 6. 출입 순서 — `phase` 💡 v0.3
+
+> 사람이 보는 설명 · 그림 · LED 색 → [`air-shower.md`](air-shower.md) 3장 · 꼬임 검사 → [`pi/tools/airlock_check.py`](../../pi/tools/airlock_check.py) (v0.3 문제 0개 · 추상 모델)
 
 들어갈 때 (`enter`):
 
 ```mermaid
 stateDiagram-v2
-  state "idle · 두 문 닫힘" as IDLE
+  state "idle · 두 문 닫힘 · 빈 방" as IDLE
   state "in_open1 · 바깥문 열고 기다림" as O1
-  state "in_close1 · 바깥문 닫힘" as C1
-  state "in_blow · 분사" as BL
+  state "in_close1 · 바깥문 닫고 확인" as C1
+  state "in_blow · 분사 + 퍼지" as BL
   state "in_open2 · 안쪽 문 열고 기다림" as O2
-  state "in_close2 · 안쪽 문 닫힘" as C2
+  state "in_close2 · 안쪽 문 닫고 확인" as C2
+  state "drain · 바깥문만 열어 둠" as DR
+  state "drain_close · 바깥문 닫고 확인" as DC
 
   [*] --> IDLE
   IDLE --> O1: enter
-  O1 --> C1: 감지 (occ)
-  O1 --> IDLE: wait_s 초과 · 문 닫고 seq_timeout
-  C1 --> BL: 닫힘 확인
-  BL --> O2: blow_s 끝
-  O2 --> C2: 나감 (occ 아님 1초)
-  O2 --> C2: leave_s 초과 · seq_timeout
-  C2 --> IDLE: 닫힘 확인 · seq_done
+  O1 --> C1: occ · wait_s 초과
+  C1 --> BL: 닫힘 · occ
+  C1 --> O1: 닫힘 · 비었음
+  C1 --> IDLE: wait_s 초과였고 비었음 · seq_timeout
+  BL --> O2: blow_s + purge_s 끝
+  O2 --> C2: 비었음 1초 · leave_s 초과
+  C2 --> IDLE: 닫힘 · 비었음 · seq_done
+  C2 --> O2: 닫힘 · occ
+  C2 --> DR: leave_s 초과였고 occ · seq_abort
+  DR --> DC: 비었음 1초
+  DC --> DR: occ
+  DC --> IDLE: 닫힘 · 비었음
 ```
 
 나갈 때 (`exit` · 분사 없음 · 결정 26):
 
 ```mermaid
 stateDiagram-v2
-  state "idle · 두 문 닫힘" as IDLE
+  state "idle · 두 문 닫힘 · 빈 방" as IDLE
   state "out_open2 · 안쪽 문 열고 기다림" as O2
-  state "out_close2 · 안쪽 문 닫힘" as C2
+  state "out_close2 · 안쪽 문 닫고 확인" as C2
   state "out_open1 · 바깥문 열고 기다림" as O1
-  state "out_close1 · 바깥문 닫힘" as C1
+  state "out_close1 · 바깥문 닫고 확인" as C1
 
   [*] --> IDLE
-  IDLE --> O2: exit
-  O2 --> C2: 감지 (occ)
-  O2 --> IDLE: wait_s 초과 · 문 닫고 seq_timeout
-  C2 --> O1: 닫힘 확인
-  O1 --> C1: 나감 (occ 아님 1초)
-  O1 --> C1: leave_s 초과 · seq_timeout
-  C1 --> IDLE: 닫힘 확인 · seq_done
+  IDLE --> O2: exit · 기억해 둔 exit
+  O2 --> C2: occ · wait_s 초과
+  C2 --> O1: 닫힘 · occ
+  C2 --> O2: 닫힘 · 비었음
+  C2 --> IDLE: wait_s 초과였고 비었음 · seq_timeout
+  O1 --> C1: 비었음 1초
+  O1 --> O1: leave_s 초과 · 닫지 않음 · seq_timeout
+  C1 --> IDLE: 닫힘 · 비었음 · seq_done
+  C1 --> O1: 닫힘 · occ
 ```
+
+| 그 밖의 단계 | 언제 | 하는 일 |
+|---|---|---|
+| 켜질 때 · `reset` 뒤 | 항상 | 두 문을 하나씩 닫고 확인 → 비었으면 `idle` · 있으면 `drain` |
+| `fault` | `dist_cm`이 계속 `null` | 안쪽 문을 먼저 닫음 → 바깥문을 열어 둠 · 새 `enter` · `exit` 거절(`sensor`) · 운영자 `clear`를 받아야 `fault_close` |
+| `fault_close` | `clear` 뒤 | 바깥문을 닫고 다시 확인 → 초음파가 정상이고 비었으면 `idle` · 아니면 다시 `fault` · `drain` |
 
 | 규칙 | 뜻 |
 |---|---|
 | ⛔ 두 문은 동시에 열리지 않음 | 순서 코드와 안전 감시가 두 번 확인 (메가가 최종 판단) |
 | "닫힘"은 움직이는 시간이 끝난 뒤 | 서보는 실제 위치를 못 읽어요 → 각도 명령 + 시간 (결정 26) · 걸림은 시험으로 확인 |
-| 시간 초과 | 문을 닫고 `idle`로 (두 문 닫힘이 알려진 안전 상태) · 파이는 카드 안/밖 상태를 바꾸지 않음 |
+| 시간 초과 | 문을 닫고 **비었을 때만** `idle`로 · 사람이 있으면 바깥문을 열어 둠 (가두지 않음) · 파이는 카드 안/밖 상태를 바꾸지 않음 |
+| 문 사이 쉼 | "닫힘" 확인 뒤 `ilk_s`를 쉬고 다른 문 (각 `close` 단계에 포함) |
+| 새 `exit` | 순서 중이면 한 건 기억 → `idle`이 되면 먼저 실행 |
 | 비상 정지 | 분사 끔 · 순서 중단(`seq_abort`) · 서보 힘을 풀어 문을 손으로 움직일 수 있게 · `reset` 뒤 두 문을 하나씩 닫힘으로 |
 | 카드 안/밖 | 파이 `access`가 카드마다 기억 → 밖이면 `enter`, 안이면 `exit` · `seq_done`을 받아야 바꿈 (12/16 결정 · 화면 버튼은 예비) |
 
@@ -173,6 +208,7 @@ stateDiagram-v2
 | `sh` | `door_out_open` · `door_out_closed` · `door_in_open` · `door_in_closed` | 문 상태가 바뀜 (움직임이 끝난 뒤) |
 | `sh` | `blow_start` · `blow_end` | 분사 |
 | `sh` | `seq_done` · `seq_timeout` · `seq_abort` | 순서 끝 · 시간 초과 · 중단 |
+| `sh` | `drain_start` · `sensor_fault` · `sensor_ok` 💡 v0.3 | 바깥문만 열어 내보내기 시작 · 초음파 고장 · 다시 정상 |
 | `servo` | `queue_full` | 서보 줄이 넘침 (진단용) |
 
 ## 8. 거절 이유 — `ack`의 `why`
@@ -181,7 +217,8 @@ stateDiagram-v2
 |---|---|
 | `bad_mode` | 지금 모드에서 안 됨 (예: 자동에서 `set` · 수동에서 `enter`) |
 | `estop` | 비상 정지 중 (`reset`만 돼요) |
-| `busy` | 출입 순서가 도는 중 |
+| `busy` | 출입 순서가 도는 중 (기억한 `exit`가 이미 있을 때 포함) |
+| `sensor` 💡 v0.3 | 초음파 고장 → 비었는지 몰라서 새로 시작하지 않음 |
 | `interlock` | 두 문이 동시에 열리게 됨 |
 | `range` | 범위 밖 값 |
 | `unknown_k` | 모르는 키 |

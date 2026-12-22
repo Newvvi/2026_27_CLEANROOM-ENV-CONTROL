@@ -2,8 +2,8 @@
 """카메라 리본 근거 — 결정 34 💡의 (A) 파이 옮기기 · (B) 긴 리본 · (C) 카메라 옮기기를 숫자로 비교해요.
 
 목적: 우드락 실측 전에 세 안의 리본 길이 · 보이는 범위를 미리 계산 → parts/integration/camera-ribbon.md
-기준 (설계 v3.8 · 3D 좌표 계산값 · 모두 가정 · 치수는 setup()이 설계 JSON의 구역에서 읽음)
-  - 지금 경로 = 3D 25번 구간 5개 (gen_design_v3.x.js) 그대로
+기준 (설계 v4 · 3D 좌표 계산값 · 모두 가정 · 치수는 setup()이 설계 JSON의 구역에서 읽음)
+  - 지금 경로 = v3.8까지 3D 25번 구간 5개 (gen_design_v3.x.js) 그대로 · v4부터 3D에 선을 안 그려서 같은 규칙으로 여기서 계산
   - 리본은 15핀 1mm 피치 FFC · 폭 약 1.6cm (추정)
     · 리본 면 안에서 90° 꺾기 = 45° 접기 1번 = 폭만큼 (1.6cm) 더 듦 (추정)
     · 리본 면 밖으로 굽히기 = 1번에 0.5cm (추정 · 굽힘 반지름 여유)
@@ -32,7 +32,7 @@ SLACK_R = 0.10         # 리본 여유
 HFOV, VFOV = 53.5, 41.4  # OV5647 표준 렌즈 (추정 · 모듈 렌즈 확인 필요)
 PI_W, PI_H = 8.5, 5.6
 CSI_U, CSI_V = 4.65, 1.1   # 기판 모서리(USB-C · HDMI 쪽)에서 CSI 단자 가운데 (추정)
-# 아래 값은 설계 v3.8 기본값 (v3.7과 같음) · main()이 setup(objs)로 설계 JSON에서 다시 계산해요 (v3.5 · v3.6 → 그때와 같은 숫자)
+# 아래 값은 설계 v4 기본값 (v3.7과 같음) · main()이 setup(objs)로 설계 JSON에서 다시 계산해요 (v3.5 · v3.6 → 그때와 같은 숫자)
 ZH = 10.0                  # 상자 안 깊이의 반 (뒷벽 z = -ZH)
 WB, WT = 24.0, 38.0        # B · D 칸막이 x · D 오른벽 x
 YB0, YB1 = 8.0, 28.0       # B 바닥 y · 하단 모듈 위 y
@@ -42,6 +42,7 @@ DOOR_Z0 = -4.97            # 바깥문 문짝 뒤 끝 z (경첩 쪽)
 PI_Z_CONN = -12.2          # 뒷벽(-ZH)에 받침 1cm로 붙였을 때 단자 입구 z (추정)
 PI_Z_BACK = -12.6          # 기판 + 부품 뒤 끝 (추정)
 ZB, ZIN = -11.2, -9.7
+CAM_CONN_X = 1.3           # 카메라 보드의 리본 단자 x (25번 경로 시작점)
 XR = 39.2                  # 오른벽 밖 경로 x (harness.py R2와 같음)
 Q_B: Vec = (47.0, -0.5, -12.5)   # (B) 제어부 바닥에 눕힌 파이의 CSI 단자 (가정 · 23 왼쪽 뒤 +3 · +1.5 · 앞 −3.5)
 Q_C: Vec = (44.5, 5.0, -9.5)     # (C) 제어부 왼쪽 앞 모서리에 세운 파이의 CSI 단자 (가정 · 가장 가까운 경우)
@@ -63,7 +64,10 @@ def setup(objs: list[dict]) -> None:
     XR = WT + 1.2
     (cx0, cy0, _), (_, cy1, cz1) = m.aabb(m.one(objs, "23"))
     Q_B = (cx0 + 3.0, cy0 + 1.5, cz1 - 3.5)
-    Q_C = (cx0 + 0.5, cy1 - 1.0, cz1 - 0.5)
+    if m.has(objs, "23", "라즈베리파이 4 (관제)"):   # v4부터: 제어부 위층에 놓인 실제 자리 (HDMI 변이 앞 · USB-C 쪽 끝이 왼쪽)
+        lo, hi = m.aabb(m.one(objs, "23", "라즈베리파이 4 (관제)"))
+        Q_B = (round(lo[0] + CSI_U, 2), hi[1], round(hi[2] - CSI_V, 2))
+    Q_C = (cx0 + 0.5, cy0 + 7.0, cz1 - 0.5)
     MODULE_TOP = YB1 - 0.7
 
 
@@ -73,8 +77,14 @@ def need_len(raw: float, folds: int, bends: int, slack: float = SLACK_R) -> floa
 
 # ---------- 지금 경로 ----------
 def current_path(objs: list[dict]) -> tuple[list[Vec], list[dict]]:
-    segs = sorted(m.by_part(objs, "25"), key=lambda s: int(s["name"].split()[-1]))
-    return m.chain(segs), segs
+    segs = sorted(m.by_part(objs, "25"), key=lambda s: int(s["name"].split()[-1])) if m.has(objs, "25", "") else []
+    if segs:
+        return m.chain(segs), segs
+    # v4부터 3D에 선을 그리지 않음 (박지원 12/22) → 25번이 쓰던 꺾은점 그대로
+    cam, (px, py, _) = m.one(objs, "22", "카메라 보드"), m.center(m.one(objs, "24"))
+    pts: list[Vec] = [(CAM_CONN_X, round(cam["y"] - 1.3, 2), cam["z"]), (CAM_CONN_X, py, ZIN), (px, py, ZIN), (px, py, ZB),
+                      (WT + 7.0, py, ZB), (WT + 7.0, 6.0, ZB)]
+    return pts, []
 
 
 # ---------- (A) 파이를 B 뒷벽 밖에 ----------
@@ -304,7 +314,8 @@ GRAZE_DEG = 80.0           # 면과 80°보다 더 누운 시선은 '안 보임'
 
 
 def targets(objs: list[dict], step: float) -> dict[str, list[Target]]:
-    eq = [m.aabb(m.one(objs, k, n)) for k, n in (("M1", "노광기"), ("M2", "식각기"), ("M3", "증착기"))]
+    eq = [m.aabb(m.one(objs, k, n)) for k, n in (("M1", "노광기"), ("M2", "식각기"), ("M3", "증착기"))
+          if m.has(objs, k, n)]   # v4부터 장식 장비 없음 → 바닥만 봄
     covers = [m.aabb(o) for o in objs if m.part_id(o) in ("M1", "M2", "M3", "M5")
               or (m.part_id(o) == "S7" and o["name"] == "받침대")]
 
@@ -321,7 +332,8 @@ def targets(objs: list[dict], step: float) -> dict[str, list[Target]]:
         eq_pts += [((x, hi[1] + 0.05, z), up) for x in grid(lo[0], hi[0], step) for z in grid(lo[2], hi[2], step)]
         eq_pts += [((x, y, hi[2] + 0.05), (0.0, 0.0, 1.0)) for x in grid(lo[0], hi[0], step)
                    for y in grid(lo[1], hi[1], step)]
-    t["B 장비 (윗면 · 앞면)"] = eq_pts
+    if eq_pts:
+        t["B 장비 (윗면 · 앞면)"] = eq_pts
     dy, dz = grid(YB0, DOOR_TOP, step), grid(-DOOR_Z, DOOR_Z, step)
     t["안쪽 문 자리"] = [((WB, y, z), (0.0, 0.0, 0.0)) for y in dy for z in dz]
     t["바깥문 자리 (안에서)"] = [((WT - 0.05, y, z), (-1.0, 0.0, 0.0)) for y in dy for z in dz]
@@ -445,7 +457,7 @@ def main() -> None:
     print(f"<!-- camera_ribbon.py · {a.design.name} -->\n")
 
     # 1. 지금 경로
-    print("### 1 · 지금 경로 (3D 25번 구간 5개)\n")
+    print("### 1 · 지금 경로 (3D 25번 구간 5개)\n" if segs else "### 1 · 지금 경로 (구간 5개 · 3D에는 안 그림)\n")
     rows = []
     names = ["카메라 단자 → 뒷벽 안 모서리 (아래로 비스듬히)", "뒷벽 안을 따라 관통부 24까지", "24 통과 (벽 두께 자리)",
              "뒷벽 밖을 따라 제어부 위까지", "제어부(23) 윗면까지 내려감"]
@@ -454,17 +466,18 @@ def main() -> None:
     total = m.polyline(pts)
     rows.append(["합", "", "", "", f"**{m.f1(total)}**"])
     print(m.md_table(["구간", "설명", "시작", "끝", "길이 (cm)"], rows) + "\n")
-    print(f"- 구간 길이 합 {m.f1(total)}cm (3D 라벨 '직선 약 {round(total)}cm'와 같음) · 축 방향만 쓰면 "
+    print(f"- 구간 길이 합 {m.f1(total)}cm{f" (3D 라벨 '직선 약 {round(total)}cm'와 같음)" if segs else ""} · 축 방향만 쓰면 "
           f"{m.f1(m.manhattan(pts))}cm (첫 구간을 꺾으면)\n")
 
     # 2. (B) 긴 리본
     in_zone = m.manhattan([pts[-1], Q_B])
+    on_shelf = m.has(objs, "23", "라즈베리파이 4 (관제)")
     b10 = need_len(total + in_zone, 2, 4, 0.10)
     b20 = need_len(total + in_zone, 2, 4, 0.20)
     print("### 2 · (B) 긴 리본 — 필요한 길이\n")
     print(m.md_table(["항목", "cm", "근거"], [
         ["3D 경로", m.f1(total), "표 1"],
-        ["제어부 안 (윗면 → 바닥에 눕힌 파이 단자)", m.f1(in_zone), f"단자 {m.fv(Q_B)} (가정)"],
+        ["제어부 안 (윗면 → 위층 파이 4 단자)" if on_shelf else "제어부 안 (윗면 → 바닥에 눕힌 파이 단자)", m.f1(in_zone), f"단자 {m.fv(Q_B)} (가정)"],
         ["면 안 꺾기 2번", m.f1(2 * FOLD_CM), "뒷벽 안 모서리 · 제어부 위 모서리 (폭 1.6cm씩 · 추정)"],
         ["면 밖 굽힘 4번", m.f1(4 * BEND_CM), "벽 들어감 · 나옴 · 카메라 · 파이 단자 (0.5cm씩 · 추정)"],
         ["합 (여유 전)", m.f1(total + in_zone + 2 * FOLD_CM + 4 * BEND_CM), ""],
@@ -553,13 +566,16 @@ def main() -> None:
     best_a = found[0] if found else None
     cur = results[0]
 
+    def eq_txt(d: dict[str, float]) -> str:
+        return f" · 장비 {m.f1(d['B 장비 (윗면 · 앞면)'])}" if "B 장비 (윗면 · 앞면)" in d else ""
+
     def seen(r: tuple[str, dict[str, float], dict[str, float]], in_b: bool) -> str:
         _, c, o = r
         if in_b:
-            return (f"B 바닥 {m.f1(c['B 바닥'])} · 장비 {m.f1(c['B 장비 (윗면 · 앞면)'])} · 안쪽 문 {m.f1(c['안쪽 문 자리'])} · "
+            return (f"B 바닥 {m.f1(c['B 바닥'])}{eq_txt(c)} · 안쪽 문 {m.f1(c['안쪽 문 자리'])} · "
                     f"D 바닥 (문 열림) {m.f1(o['D 바닥'])}")
         return (f"D 바닥 {m.f1(c['D 바닥'])} · 안쪽 문 {m.f1(c['안쪽 문 자리'])} · 바깥문 {m.f1(c['바깥문 자리 (안에서)'])} · "
-                f"B 바닥 (문 열림) {m.f1(o['B 바닥'])} · 장비 {m.f1(o['B 장비 (윗면 · 앞면)'])}")
+                f"B 바닥 (문 열림) {m.f1(o['B 바닥'])}{eq_txt(o)}")
 
     print("### 6 · 비교 숫자\n")
     table6 = [

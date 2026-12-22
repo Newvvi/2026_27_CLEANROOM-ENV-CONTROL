@@ -1,4 +1,6 @@
-# 🔌 전원 (배선도 v3.8)
+# 🔌 전원 (배선도 v4)
+
+> 12/22 v4: **전원 구조와 Mega 배선은 v3.8과 똑같아요.** 바뀐 것은 그림 ④의 파이 RC522 #2와 RGB LED #2 · #3 쓰임뿐 💡 ([결정 46](../docs/decisions/README.md))
 
 > 12/22 v3.8: **쿨링 키트 JK-A-CH1 ×2 + 펠티어 소자 TEC1-12706 ×2** (박지원 확정) → 키트마다 팬 2개 (큰 팬 · 작은 팬) · 두 팬은 **키트 쪽 3구 레버 2개**에서 모음 · 16AWG는 **파랑 = + · 검정 = −** · 모든 부품을 + 쪽과 − 쪽으로 나눈 **전기 전체 도면 5장** 💡
 
@@ -7,22 +9,32 @@
 > 12/03 v3.5: LRS-200-12 + 퓨즈 박스 → **용도별 DC 어댑터** ([결정 27](../docs/decisions/README.md))
 > 220V는 완제품 어댑터 플러그만 꽂음 · 직접 배선하는 220V 없음
 
-## 🗺 전기 전체 도면 v3.8 (5장 · 모든 부품 · + 쪽 · − 쪽 · 핀 번호)
+## 🗺 전기 전체 도면 v4 (5장 · 모든 부품 · + 쪽 · − 쪽 · 핀 번호)
 
 | 장 | 무엇 | 그림 |
 |---|---|---|
-| ⓪ | 멀티탭 → 어댑터 → 퓨즈 → 보드 → 부하 · 안 묶는 −와 금지 8가지 | [PNG](../docs/images/wiring_v3.8_full_0_overview.png) |
-| ① | 펠티어 쿨링 키트 1벌 (JK-A-CH1 + TEC1-12706) · 레버 구멍마다 선 · AOD4184 모듈 단자 | [PNG](../docs/images/wiring_v3.8_full_1_peltier.png) |
-| ② | 팬 보드 12V 5A · P12 Pro ×3 4핀 · 가습실 팬 12V · 1N4007 | [PNG](../docs/images/wiring_v3.8_full_2_fanboard.png) |
-| ③ | 5V 서보 보드 (H1~H7) · 센서 레일 13곳 · Mega 5V 예외 | [PNG](../docs/images/wiring_v3.8_full_3_5v.png) |
-| ④ | Arduino Mega 2560 핀 전체 · 라즈베리파이 4 GPIO (RC522 · AHT20+BMP280) · RGB LED | [PNG](../docs/images/wiring_v3.8_full_4_signals_pi.png) |
+| ⓪ | 멀티탭 → 어댑터 → 퓨즈 → 보드 → 부하 · 안 묶는 −와 금지 8가지 | [PNG](../docs/images/wiring_v4_full_0_overview.png) |
+| ① | 펠티어 쿨링 키트 1벌 (JK-A-CH1 + TEC1-12706) · 레버 구멍마다 선 · AOD4184 모듈 단자 | [PNG](../docs/images/wiring_v4_full_1_peltier.png) |
+| ② | 팬 보드 12V 5A · P12 Pro ×3 4핀 · 가습실 팬 12V · 1N4007 | [PNG](../docs/images/wiring_v4_full_2_fanboard.png) |
+| ③ | 5V 서보 보드 (H1~H7) · 센서 레일 13곳 · Mega 5V 예외 | [PNG](../docs/images/wiring_v4_full_3_5v.png) |
+| ④ | Arduino Mega 2560 핀 전체 · 라즈베리파이 4 GPIO (RC522 ×2 · AHT20+BMP280) · RGB LED (상태 표시 · 문 안내등 ×2) | [PNG](../docs/images/wiring_v4_full_4_signals_pi.png) |
 
-- 한 파일로: [`wiring_v3.8_full.pdf`](../docs/images/wiring_v3.8_full.pdf) · 다시 만들기: `python3 hardware/design/gen_wiring_full_v3.8.py docs/images`
+- 한 파일로: [`wiring_v4_full.pdf`](../docs/images/wiring_v4_full.pdf) · 다시 만들기: `python3 hardware/design/gen_wiring_full_v4.py docs/images`
 - 그림의 숫자 중 (추정) · (계산값)은 실물 전 · 💡(그림에서는 ※)는 팀이 아직 정하지 않은 것
 
-![전기 전체 도면 ⓪ v3.8](../docs/images/wiring_v3.8_full_0_overview.png)
+![전기 전체 도면 ⓪ v4](../docs/images/wiring_v4_full_0_overview.png)
 
-## 🔄 v3.7 → v3.8 바뀐 곳
+## 🔄 v3.8 → v4 바뀐 곳
+
+| 어디 | v3.8 | v4 | + 쪽 | − 쪽 |
+|---|---|---|---|---|
+| 🪪 나가기 RFID RC522 #2 | 없음 | 1개 추가 💡 | 파이 3.3V (17번) → #1의 3.3V → #2의 3.3V | #2의 GND → #1의 GND → 파이 GND (20번) |
+| 💡 RGB LED #2 · #3 | 미니어처 조명 | 문 안내등 (안쪽 문 · 바깥문 위) | Mega D47 · D48 · D49 (#2) · D31 · D32 · D33 (#3) → 저항 → LED의 R · G · B | LED 공통 핀 → Mega GND (공통 음극일 때 · 시험 스케치로 확인) |
+| 🎛 제어부 23 | 12 × 12 × 8 | 20 × 12 × 11 2층 💡 | 배선은 그대로 | 배선은 그대로 |
+
+- 멀티탭 구 · 어댑터 · 퓨즈 · 레버 커넥터 개수는 바뀌지 않아요.
+
+## 🗄 v3.7 → v3.8 바뀐 곳 (기록)
 
 | 어디 | v3.7 | v3.8 | 이유 |
 |---|---|---|---|
@@ -59,7 +71,7 @@
 | 🏷 부품 이름 (12/21) | HW-532 · VIN · OUT · '펠티어' | **AOD4184 모듈** · 파란 단자 전원 + · 부하 − · 전원 − · **펠티어 소자 본체 / 쿨링 키트 팬**으로 나눠 씀 | 실제 구매 상품 이름 (알파마이크로 AOD4184) · 선이 어디로 가는지 헷갈리지 않게 (박지원 12/21) |
 | 🧩 헤더 방향 | — | 헤더 1번(GND) 옆 기판 · 플러그 GND 쪽에 **검정 점** | 핀헤더에 홈이 없어 거꾸로 꽂힘 |
 
-- 전원 계통 그림 → 위 [전기 전체 도면 ⓪](../docs/images/wiring_v3.8_full_0_overview.png) (v3.7 그림: [`wiring_v3.7_1_power.png`](../docs/images/wiring_v3.7_1_power.png))
+- 전원 계통 그림 → 위 [전기 전체 도면 ⓪](../docs/images/wiring_v4_full_0_overview.png) (v3.7 그림: [`wiring_v3.7_1_power.png`](../docs/images/wiring_v3.7_1_power.png))
 
 ## 🔌 멀티탭 → 어댑터
 
@@ -87,7 +99,7 @@
 
 ## ❄️🔥 펠티어 쿨링 키트 (키트마다 같은 배선 · v3.8)
 
-![펠티어 쿨링 키트 배선 v3.8](../docs/images/wiring_v3.8_full_1_peltier.png)
+![펠티어 쿨링 키트 배선 v4](../docs/images/wiring_v4_full_1_peltier.png)
 
 ```
 [제어부 안]
@@ -125,9 +137,9 @@ Mega D3 (제습) · D5 (재가열) ─ 모듈 초록 단자 PWM  ·  Mega GND �
 
 ## 🧩 보드 · 공통 GND
 
-![팬 보드 v3.8](../docs/images/wiring_v3.8_full_2_fanboard.png)
+![팬 보드 v4](../docs/images/wiring_v4_full_2_fanboard.png)
 
-![5V 서보 보드 · 센서 레일 v3.8](../docs/images/wiring_v3.8_full_3_5v.png)
+![5V 서보 보드 · 센서 레일 v4](../docs/images/wiring_v4_full_3_5v.png)
 
 | 보드 | 위치 | 부품 |
 |---|---|---|

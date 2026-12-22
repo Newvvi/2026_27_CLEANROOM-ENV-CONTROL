@@ -202,13 +202,13 @@ stateDiagram-v2
 | 현업 | 출처 | 우리 (v0.2) | 가져올 것 💡 |
 |---|---|---|---|
 | 두 문은 동시에 열리지 않음 | [Annex 1 §4.13](https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf) · [Clean Air Products](https://www.cleanairproducts.com/documents/Clean_Air_Products_Files/Air_Showers/CAP701KD-LH-7372/Air%20Showers%20technical%20paper.pdf) | ✅ 순서 + 안전 감시 두 번 확인 | — |
-| 한 문이 닫힌 뒤 다른 문까지 **시간 지연** | Annex 1 §4.13 | 닫힘 확인 뒤 바로 다음 | `sh.ilk_s` (제안 1.5초 · 차압 회복을 보고 정함) |
-| 분사 뒤 **퍼지** (오염 공기 빼기) | Clean Air Products: 분사 4~8초 + 퍼지 2~4초 | 분사 끝 → 안쪽 문 | `sh.purge_s` (제안 3초) |
+| 한 문이 닫힌 뒤 다른 문까지 **시간 지연** | Annex 1 §4.13 | 닫힘 확인 뒤 바로 다음 → 💡 v0.3에 넣음 | `sh.ilk_s` (제안 1.5초 · 차압 회복을 보고 정함) |
+| 분사 뒤 **퍼지** (오염 공기 빼기) | Clean Air Products: 분사 4~8초 + 퍼지 2~4초 | 분사 끝 → 안쪽 문 → 💡 v0.3에 넣음 | `sh.purge_s` (제안 3초) |
 | 사이클 시간은 자료가 엇갈림 | 4~8초 (제조사) · 30~45초 ([Wikipedia](https://en.wikipedia.org/wiki/Air_shower_(room))) · 약 30초 최적 ([SST](https://sst.semiconductor-digest.com/?p=40860)) | `sh.blow_s` 기본 10초 (가정) | 모형에서 D 구역 먼지 감소를 재서 정함 (결정 26) |
 | 에어샤워는 주로 **들어갈 때** | Clean Air Products · SST | ✅ 나갈 때 분사 없음 (결정 26) | 근거로 기록 |
 | 사이클 중 표시등 · 끝나면 짧은 부저 · 비상 버튼 안팎 | Clean Air Products · Annex 1 (시각 · 청각 경고) | 상태 LED #1 (출입 순서 중 파랑 · 비상 정지 빨강 깜빡임 · 결정 39) | LED #1을 바깥문 옆에서 보이게 · 끝 알림은 LED 깜빡임 (부저는 부품 목록에 없음) |
 | 비상 · 정전 때 **잠금 해제** | [Terra Universal](https://www.terrauniversal.com/cleanroom-airlocks.html) (검색 요약 · 원문 확인 필요) | 비상 정지 때 서보 힘 풀기 (문을 손으로) | 토 · 일에 확정 |
-| 닫히는 문 경로에 사람이 있으면 다시 열기 | Clean Air Products | 없음 (도어 센서 없음) | 닫는 중 초음파 감지가 바뀌면 다시 열기 검토 · 리밋 스위치는 나중에 (결정 23 · 26) |
+| 닫히는 문 경로에 사람이 있으면 다시 열기 | Clean Air Products | 없음 (도어 센서 없음) → 💡 v0.3은 닫힌 뒤 다시 확인해 감지가 바뀌었으면 다시 엶 | 닫는 중 초음파 감지가 바뀌면 다시 열기 검토 · 리밋 스위치는 나중에 (결정 23 · 26) |
 
 ## 7. 통신 · 데이터 모델
 
