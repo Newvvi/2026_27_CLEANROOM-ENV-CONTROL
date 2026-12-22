@@ -208,7 +208,7 @@ def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
         return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
 
     path = [((44.0, 10.0), 0.0), ((31.0, 10.0), 3.0), ((31.0, 10.0), 6.0), ((16.0, 10.0), 9.0), ((10.0, 6.0), 12.0),
-            ((10.0, 6.0), 26.0)]   # 설계 v3.6 평면 (38 × 20 · 문 가운데 y 10)
+            ((10.0, 6.0), 26.0)]   # 설계 v3.7 평면 (38 × 20 · 문 가운데 y 10)
     pts: list[tuple[float, float]] = []
     for (a, ta), (b, tb) in zip(path[:-1], path[1:]):
         if ta <= t <= tb:

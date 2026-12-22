@@ -72,7 +72,7 @@ python -m vision.evaluate --log vision/local/track.csv --gt ../../vision-print/g
 | `camera.intrinsics` | `""` | 렌즈 보정 JSON (`calibrate.py` 결과) · 파일이 아직 없으면 경고 뒤 렌즈 보정 없이 |
 | `camera.rotate_180` | false | 카메라를 거꾸로 달았을 때 |
 | `mat.k` | 5 (견본 3) | 매트 배율 (모형 평면 × k) · 인쇄한 매트와 같아야 해요 |
-| `mat.plan_cm` | 38 × 20 | 모형 평면 (B 24 + D 14) × 깊이 20 cm (설계 v3.6) |
+| `mat.plan_cm` | 38 × 20 | 모형 평면 (B 24 + D 14) × 깊이 20 cm (설계 v3.7) |
 | `mat.dictionary` · `marker_ids` | DICT_4X4_50 · 40 41 42 43 | 귀퉁이 마커 (뒤-왼 · 뒤-오 · 앞-오 · 앞-왼) |
 | `mat.marker_size_m` · `marker_inset_m` | 0.15 · 0.02 | 마커 한 변 (인쇄 뒤 **실측값**) · 매트 가장자리 → 마커 바깥 변 |
 | `mat.extra_markers` | [] | 더 붙인 마커 `[{"id":44,"center_m":[x,y],"size_m":0.15}]` |
@@ -103,7 +103,7 @@ python -m vision.evaluate --log vision/local/track.csv --gt ../../vision-print/g
 |---|---|---|
 | 프레임 px | 왼쪽 위 · u 오른쪽 · v 아래 (처리 프레임 크기 기준) | px |
 | 매트 | **뒤-왼쪽 귀퉁이 (ID 40 · B 쪽)** · x → 오른쪽(D 쪽) · y → 앞(카메라 쪽) · z → 바닥 아래 | m |
-| 모형 평면 | 매트 m × 100 ÷ k · B x 0~24 · D x 24~38 · 깊이 0~20 (3D 설계 v3.6의 x와 같음 · y = z_3d + 10) | cm |
+| 모형 평면 | 매트 m × 100 ÷ k · B x 0~24 · D x 24~38 · 깊이 0~20 (3D 설계 v3.7의 x와 같음 · y = z_3d + 10) | cm |
 
 - 카메라는 매트 **앞쪽**에 서서 뒤쪽을 봐요 → 화면 왼쪽 B · 오른쪽 D · 마커 그림의 위쪽은 매트 뒤를 향해요.
 - 발 위치 = 상자 아래 가운데 → 렌즈 왜곡 보정 → 호모그래피 → 매트 m → 구역 (매트 밖 margin 안은 `out`).

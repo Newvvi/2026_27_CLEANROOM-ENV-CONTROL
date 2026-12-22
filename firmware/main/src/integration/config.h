@@ -1,5 +1,5 @@
 // 🎯 목적: 메가 본 코드 설정 한 곳 — 기능 스위치 · 핀 · 문 각도 · 시간 · 에어샤워 기본값
-// 📍 핀: hardware/pinmap.md (설계 v3.6 · 핀은 v3.5와 같음) · RGB #1은 parts/integration/mega-framework.md 10장 (제안)
+// 📍 핀: hardware/pinmap.md (설계 v3.7 · 핀은 v3.5와 같음) · RGB #1은 parts/integration/mega-framework.md 10장 (제안)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //

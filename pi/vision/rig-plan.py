@@ -17,7 +17,7 @@ from dataclasses import dataclass
 # IMX477 유효 영역 (mm) = 4056 × 3040 px × 1.55 µm
 SENSOR_W_MM: float = 6.287
 SENSOR_H_MM: float = 4.712
-# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm (설계 v3.6 · v3.5는 40 × 26)
+# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm (설계 v3.7 · v3.5는 40 × 26)
 PLAN_W_M: float = 0.38
 PLAN_D_M: float = 0.20
 

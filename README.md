@@ -5,13 +5,13 @@
 
 | 📍 단계 | 📐 설계 | 🛠 하드웨어 | 💻 소프트웨어 |
 |---|---|---|---|
-| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v3.6 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-21) · 배선 v3.6 (2026-12-21) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
+| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v3.7 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-22) · 배선 v3.7 (2026-12-22) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
 
 ---
 
-## 🏗 구조 (설계 v3.6)
+## 🏗 구조 (설계 v3.7)
 
-![정면도 · 측면도 v3.6](docs/images/overview_v3.6.png)
+![정면도 · 측면도 v3.7](docs/images/overview_v3.7.png)
 
 🧊 **3D로 돌려 보고 편집하기** → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html) (컴퓨터 · 휴대폰) · [`docs/3d/`](docs/3d) (파일 내려받기) · 설계 데이터 → [`hardware/design/`](hardware/design) · Claude 계정 없이 사용 가능
 
@@ -20,12 +20,12 @@
 | 🏭 A 상류 챔버 | 38 × 20 × 35 | 외기 · 재순환 공기를 거르고 제습 · 재가열 · 가습 |
 | 🌀 팬 · 분배 · HEPA | 24 × 20 × 9.5 | P12 Pro ×2 → 분배 공간 → HEPA |
 | ✨ B 청정 구역 | **24 × 20 × 20** | 양압(+10~15Pa 목표) 유지 · 미니어처 반도체 라인 · 전체 설계의 기준 크기 (결정 41 💡) |
-| 💨 D 에어샤워실 | 14 × 20 × 20 | RFID 출입 · 분사 · 격자 바닥 |
-| 🔄 C 하부 리턴 | 24 × 20 × 6 | 리턴 플랩 ×3 · 재순환 · 타공판 배기 |
+| 💨 D 에어샤워실 | 14 × 20 × 20 | RFID 출입 · 분사 · 격자 바닥 (보여 주는 용도) · 배기구 10 × 2 💡 |
+| 🔄 C 하부 리턴 | 24 × 20 × **8** | 리턴 플랩 ×3 · 재순환 주름관 안지름 7 → 상류 챔버 (순환 팬 없음 · 결정 42 💡) |
 | ❄️ 제습 통로 (A 안) | 6.4 × 10 × 8.6 | 냉각 방열판(핀 세로)을 감싼 투명 통로 · 바람 일부만 천천히 통과 → 응결수는 아래 서랍으로 |
-| 🌫 가습실 (A 안) | 13.5 × 18 × 12 | 기화식 · 5V 팬 80mm · 위쪽 경첩 문이 열려 바람을 아래(청정 구역 쪽)로 꺾음 |
+| 🌫 가습실 (A 안) | 13.5 × 18 × 12 | 기화식 · 12V 팬 80mm 💡 · 위쪽 경첩 문이 열려 바람을 아래(청정 구역 쪽)로 꺾음 |
 
-<sub>크기는 가로 × 깊이 × 높이 · 안쪽 치수 (벽 두께 0) · 안쪽 전체 38 × 20 × 70.5 · 바깥 약 39.5 × 21 × 75 (5T · 다리 포함 · 결정 41) · 그림은 `hardware/design/tools/overview.py`로 설계 데이터에서 만들어요 · 치수는 통합 파트가 만든 임시 치수 (결정 25 · 각 파트가 직접 만들면서 정하면 그 값을 기준으로 해요) · 정면은 아크릴(전시), 나머지는 포맥스 · 3단 모듈로 분리</sub>
+<sub>크기는 가로 × 깊이 × 높이 · 안쪽 치수 (벽 두께 0) · 안쪽 전체 38 × 20 × 72.5 · 바깥 약 39.5 × 21 × 77 (5T · 다리 포함 · 결정 41 · 42) · 그림은 `hardware/design/tools/overview.py`로 설계 데이터에서 만들어요 · 치수는 통합 파트가 만든 임시 치수 (결정 25 · 각 파트가 직접 만들면서 정하면 그 값을 기준으로 해요) · 정면은 아크릴(전시), 나머지는 포맥스 · 3단 모듈로 분리</sub>
 
 ## 🧭 시스템 구성
 
@@ -40,7 +40,7 @@ flowchart LR
   SEN --> AR[🎛 Arduino Mega<br/>측정 · 구동]
   AR <-->|USB Serial| PI[🖥 Raspberry Pi 4<br/>기록 · 판단 · 웹 관제]
   AR -->|PWM| FAN[🌀 P12 Pro ×3]
-  AR -->|MOSFET 3| HFAN[🌫 가습실 5V 팬 ×1]
+  AR -->|MOSFET 3| HFAN[🌫 가습실 12V 팬 ×1 💡]
   AR -->|MOSFET| TEC[❄️ 제습 키트 · 🔥 재가열 키트]
   AR --> SRV[⚙️ 서보 ×7<br/>문 · 플랩 · 댐퍼]
   RFID[🪪 RFID] --> PI
@@ -50,13 +50,13 @@ flowchart LR
   PSU[🔌 어댑터<br/>12V 10A ×2 · 12V 5A · 5V ×3] -. 12V .-> FAN
   PSU -. 12V .-> TEC
   PSU -. 5V .-> SRV
-  PSU -. 5V .-> HFAN
+  PSU -. 12V .-> HFAN
 ```
 
 - 🔌 전원 · 배선 → [`hardware/power.md`](hardware/power.md) · 핀 → [`hardware/pinmap.md`](hardware/pinmap.md)
 - 📦 부품 목록 (보유 · 구매 · 학교 요청) → [`hardware/bom.md`](hardware/bom.md)
-- ⚡ 배선도 v3.6 → [① 전원](docs/images/wiring_v3.6_1_power.png) · [② 펠티어 키트](docs/images/wiring_v3.6_2_peltier.png) · [③ 보드 · GND](docs/images/wiring_v3.6_3_boards.png) · [④ 신호](docs/images/wiring_v3.6_4_signals.png) · [⑤ v3.6 바뀐 회로](docs/images/wiring_v3.6_5_detail.png)
-- 🔗 배선 길이 · 우드락 재단 · 카메라 리본 (설계 v3.6 계산) → [`harness.md`](parts/integration/harness.md) · [`cut-sheet.md`](parts/integration/cut-sheet.md) · [`camera-ribbon.md`](parts/integration/camera-ribbon.md)
+- ⚡ 배선도 v3.7 → [① 전원](docs/images/wiring_v3.7_1_power.png) · [② 펠티어 키트](docs/images/wiring_v3.7_2_peltier.png) · [③ 보드 · GND](docs/images/wiring_v3.7_3_boards.png) · [④ 신호](docs/images/wiring_v3.7_4_signals.png) · [⑤ 팬 TACH · 콘덴서 회로](docs/images/wiring_v3.7_5_detail.png)
+- 🔗 배선 길이 · 우드락 재단 · 카메라 리본 (설계 v3.7 계산) → [`harness.md`](parts/integration/harness.md) · [`cut-sheet.md`](parts/integration/cut-sheet.md) · [`camera-ribbon.md`](parts/integration/camera-ribbon.md)
 - 🧭 결정 로그 → [`docs/decisions/`](docs/decisions)
 
 ## 👥 역할
@@ -90,7 +90,7 @@ flowchart LR
 | 단계 | 내용 | 상태 |
 |---|---|---|
 | 📊 1차 측정 | 센서 값 받기 · 보정 · 차압 / 온습도 시험 · 1/15까지 1차 목표 (차압: 청정 구역 구성 · 측정 · 유지 / 온습도: 기화식 가습기 제작) | 🚀 12/21 시작 · 전기 부품이 오기 전까지 먼저 진행 |
-| ⚡ 0차 전기 | 어댑터 · 퓨즈 · MOSFET · 배선 (배선도 v3.6) | 12/21 학교 부품 확인 → 국내 구매 → 부품이 오면 박지원 주도로 3명 진행 |
+| ⚡ 0차 전기 | 어댑터 · 퓨즈 · MOSFET · 배선 (배선도 v3.7) | 12/21 학교 부품 확인 → 국내 구매 → 부품이 오면 박지원 주도로 3명 진행 |
 | 🎛 2차 | 차압 · 온습도 제어 · 통합 · 2월까지 우드락 구성 완료 | 예정 |
 | 📦 3차 | 본체 제작 · 전체 통합 · 시연 · 3월 이후 캡스톤 디자인 수업에서 진행 | 예정 |
 

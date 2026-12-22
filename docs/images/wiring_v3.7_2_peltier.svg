@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="948" viewBox="0 0 680 474" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="474" fill="#FFFFFF"/>
+<text x="40" y="22" text-anchor="start" dy=".35em" font-size="14" font-weight="500" fill="#2C2C2A">② 펠티어 키트 배선 v3.7 (v3.6과 같음 · 키트 1세트 · 12/21 모듈 배선도 반영)</text>
+<g>
+<text x="40" y="62" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">3핀 코드 → 멀티탭 1 · 2구</text>
+<rect x="40" y="80" width="80" height="240" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="80.0" y="182.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">12V 10A</text>
+<text x="80.0" y="200.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">DC선</text>
+<text x="80.0" y="218.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">20cm 남김</text>
+<text x="110" y="100" text-anchor="end" dy=".35em" font-size="14" font-weight="500" fill="#712B13">+</text>
+<text x="110" y="300" text-anchor="end" dy=".35em" font-size="14" font-weight="500" fill="#712B13">−</text>
+<path d="M120 100 L135 100" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="135" y="85" width="40" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="155.0" y="100.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">2구</text>
+<path d="M175 100 L190 100" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="190" y="85" width="80" height="30" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="230.0" y="100.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#854F0B">퓨즈 7.5A</text>
+<path d="M270 100 L285 100" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<rect x="285" y="85" width="40" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="305.0" y="100.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">4구</text>
+<path d="M325 100 L600 100 L600 150" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<path d="M455 100 L455 140" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<path d="M380 100 L380 160" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<path d="M120 300 L285 300" fill="none" stroke="#888780" stroke-width="2"/>
+<rect x="285" y="285" width="40" height="30" rx="4" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="305.0" y="300.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#5F5E5A">3구</text>
+<path d="M325 300 L455 300 L455 260" fill="none" stroke="#888780" stroke-width="2"/>
+<path d="M380 300 L380 240" fill="none" stroke="#888780" stroke-width="2"/>
+<rect x="333" y="160" width="92" height="80" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="379.0" y="182.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">쿨링 키트 팬</text>
+<text x="379.0" y="200.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">92mm 12V</text>
+<text x="379.0" y="218.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">상시 회전</text>
+<rect x="435" y="140" width="95" height="120" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="482.5" y="191.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">AOD4184</text>
+<text x="482.5" y="209.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">모듈 #1 / #2</text>
+<text x="440" y="156" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">① 전원 +</text>
+<text x="440" y="246" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">③ 전원 −</text>
+<text x="525" y="226" text-anchor="end" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">② 부하 −</text>
+<path d="M530 226 L560 226" fill="none" stroke="#888780" stroke-width="2"/>
+<rect x="560" y="150" width="80" height="100" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="600.0" y="182.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">펠티어 소자</text>
+<text x="600.0" y="200.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#712B13">본체</text>
+<text x="600.0" y="218.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#993C1D">TEC1-12706</text>
+<text x="596" y="124" text-anchor="end" dy=".35em" font-size="11" font-weight="400" fill="#993C1D">소자 + (빨강)</text>
+<text x="600" y="262" text-anchor="middle" dy=".35em" font-size="11" font-weight="400" fill="#993C1D">소자 − (검정)</text>
+<path d="M480 260 L480 350" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M515 260 L515 350" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="440" y="350" width="200" height="50" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="540.0" y="366.0" text-anchor="middle" dy=".35em" font-size="14" font-weight="500" fill="#3C3489">Mega 2560</text>
+<text x="540.0" y="384.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="400" fill="#534AB7">D3·D5 → 초록 PWM · GND → GND</text>
+<text x="250" y="62" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">레버는 모두 일체형 (2구 PCT-212 · 4구 PCT-214 · 3구 PCT-213)</text>
+<text x="190" y="130" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">퓨즈 홀더는 어댑터 쪽 30cm 안</text>
+<text x="130" y="330" text-anchor="start" dy=".35em" font-size="11" font-weight="500" fill="#185FA5">모듈은 − 쪽만 끊음 · 소자 본체 +는 늘 12V · PC817 광절연</text>
+<path d="M40 362 L70 362" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<text x="78" y="362" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">+12V · 16AWG 실리콘 적</text>
+<path d="M40 384 L70 384" fill="none" stroke="#888780" stroke-width="2"/>
+<text x="78" y="384" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">−(0V) · 16AWG 실리콘 흑</text>
+<path d="M40 406 L70 406" fill="none" stroke="#7F77DD" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="78" y="406" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">제어 신호 · 점퍼선</text>
+<text x="40" y="432" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">키트 2개 같은 배선 · #1 제습 = D3 · #2 재가열 = D5 · 이 어댑터의 −는 공통 GND에 묶지 않음</text>
+<text x="40" y="452" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#444441">제안: 과열 차단 바이메탈(KSD301 등)을 + 줄에 직렬로 넣을지는 온습도 팀과 · NTC 전까지는 사람이 있을 때만</text>
+</g>
+</svg>
