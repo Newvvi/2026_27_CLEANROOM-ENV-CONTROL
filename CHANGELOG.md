@@ -14,6 +14,9 @@
 ## 🔜 미출시
 
 ### 2026-12-22
+- 📐 설계 v4 💡 ([결정 45 ~ 49](docs/decisions/README.md)): 리턴 플랩을 치우친 축 + 아래 스토퍼로 ([`return-flap.md`](parts/integration/return-flap.md)) · 나가기 RC522 #2 · 문 안내 LED · 출입 순서 v0.3 ([`air-shower.md`](parts/integration/air-shower.md)) · 에어샤워 팬 흡입구 Ø11 · 외부 HQ 카메라 자리 · 장비 모형과 사람 뺌 · 제어부 20 × 12 × 11 2층 · `gen_design_v4.js` · `design_v4.json` · 3D 도구 · 그림 4장
+- 🔌 전기 전체 도면 v4 (`wiring_v4_full_*`): 그림 ④에 RC522 #2와 문 안내등 · ⓪ ~ ③ 배선은 v3.8과 같음 · 핀맵 · 전원 · 배선 길이 · 재단표 · 리본 v4로 다시 계산
+- 🔁 출입 순서 검사 도구 [`airlock_check.py`](pi/tools/airlock_check.py): v0.2는 사람이 갇히는 경우가 있고 v0.3은 문제 0 (모형 계산 · 실물 시험 아님)
 - 🧪 공정 기준표 💡 ([결정 44](docs/decisions/README.md) · [`process-basis.md`](parts/integration/process-basis.md)): 노광 공정 기준 · 먼지 개수 값 2개 추가 · 결과 숫자는 AHT20 · 습도 낮음 경보 30 → 40%
 - ⚡ 전기 전체 도면 v3.8: NTC 써미스터 MF5A-3 10K ×2 (+ 쪽 10kΩ · − 쪽 Mega GND) 반영 · DHT11 번호를 3D와 같게 (S6 공기 정화부 D36 · S4 에어샤워실 D37 · S5 외부 D40)
 

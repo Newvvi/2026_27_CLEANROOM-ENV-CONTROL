@@ -5,13 +5,13 @@
 
 | 📍 단계 | 📐 설계 | 🛠 하드웨어 | 💻 소프트웨어 |
 |---|---|---|---|
-| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v3.8 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-22) · 배선 v3.8 (2026-12-22) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
+| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v4 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-22) · 배선 v4 (2026-12-22) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
 
 ---
 
-## 🏗 구조 (설계 v3.8)
+## 🏗 구조 (설계 v4)
 
-![정면도 · 측면도 v3.8](docs/images/overview_v3.8.png)
+![정면도 · 측면도 v4](docs/images/overview_v4.png)
 
 🧊 **3D로 돌려 보고 편집하기** → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html) (컴퓨터 · 휴대폰) · [`docs/3d/`](docs/3d) (파일 내려받기) · 설계 데이터 → [`hardware/design/`](hardware/design) · Claude 계정 없이 사용 가능
 
@@ -19,9 +19,9 @@
 |---|---|---|
 | 🏭 A 상류 챔버 | 38 × 20 × 35 | 외기 · 재순환 공기를 거르고 제습 · 재가열 · 가습 |
 | 🌀 팬 · 분배 · HEPA | 24 × 20 × 9.5 | P12 Pro ×2 → 분배 공간 → HEPA |
-| ✨ B 청정 구역 | **24 × 20 × 20** | 양압(+10~15Pa 목표) 유지 · 미니어처 반도체 라인 · 전체 설계의 기준 크기 (결정 41 💡) |
-| 💨 D 에어샤워실 | 14 × 20 × 20 | RFID 출입 · 분사 · 격자 바닥 (보여 주는 용도) · 배기구 10 × 2 💡 |
-| 🔄 C 하부 리턴 | 24 × 20 × **8** | 리턴 플랩 ×3 · 재순환 주름관 안지름 7 → 상류 챔버 (순환 팬 없음 · 결정 42 💡) |
+| ✨ B 청정 구역 | **24 × 20 × 20** | 양압(+10~15Pa 목표) 유지 · 바닥에 리턴 플랩 3개 (6 × 5) · 전체 설계의 기준 크기 (결정 41 💡) |
+| 💨 D 에어샤워실 | 14 × 20 × 20 | RFID로 들어가고 나가기 · 문 안내 LED 💡 · 뒤쪽 흡입구 Ø11 · 분사 · 격자 바닥 (보여 주는 용도) · 배기구 10 × 2 💡 |
+| 🔄 C 하부 리턴 | 24 × 20 × **8** | 리턴 플랩 ×3 (축 3mm 비킴 + 아래 스토퍼 · 결정 45 💡) · 재순환 주름관 안지름 7 → 상류 챔버 (순환 팬 없음 · 결정 42 💡) |
 | ❄️ 제습 통로 (A 안) | 6.4 × 10 × 8.6 | 냉각 방열판(핀 세로)을 감싼 투명 통로 · 바람 일부만 천천히 통과 → 응결수는 아래 서랍으로 |
 | 🌫 가습실 (A 안) | 13.5 × 18 × 12 | 기화식 · 12V 팬 80mm 💡 · 위쪽 경첩 문이 열려 바람을 아래(청정 구역 쪽)로 꺾음 |
 
@@ -55,8 +55,9 @@ flowchart LR
 
 - 🔌 전원 · 배선 → [`hardware/power.md`](hardware/power.md) · 핀 → [`hardware/pinmap.md`](hardware/pinmap.md)
 - 📦 부품 목록 (보유 · 구매 · 학교 요청) → [`hardware/bom.md`](hardware/bom.md)
-- ⚡ 전기 전체 도면 v3.8 → [⓪ 전체](docs/images/wiring_v3.8_full_0_overview.png) · [① 펠티어 키트](docs/images/wiring_v3.8_full_1_peltier.png) · [② 팬 보드](docs/images/wiring_v3.8_full_2_fanboard.png) · [③ 5V 보드](docs/images/wiring_v3.8_full_3_5v.png) · [④ 신호 · 파이](docs/images/wiring_v3.8_full_4_signals_pi.png) · [PDF](docs/images/wiring_v3.8_full.pdf)
-- 🔗 배선 길이 · 우드락 재단 · 카메라 리본 (설계 v3.7 계산) → [`harness.md`](parts/integration/harness.md) · [`cut-sheet.md`](parts/integration/cut-sheet.md) · [`camera-ribbon.md`](parts/integration/camera-ribbon.md)
+- ⚡ 전기 전체 도면 v4 → [⓪ 전체](docs/images/wiring_v4_full_0_overview.png) · [① 펠티어 키트](docs/images/wiring_v4_full_1_peltier.png) · [② 팬 보드](docs/images/wiring_v4_full_2_fanboard.png) · [③ 5V 보드](docs/images/wiring_v4_full_3_5v.png) · [④ 신호 · 파이](docs/images/wiring_v4_full_4_signals_pi.png) · [PDF](docs/images/wiring_v4_full.pdf)
+- 🌬 리턴 플랩 그림 설명 → [`return-flap.md`](parts/integration/return-flap.md) · 💨 에어샤워 출입 순서 → [`air-shower.md`](parts/integration/air-shower.md) · 👁 외부 카메라 자리 → [`vision.md`](parts/integration/vision.md)
+- 🔗 배선 길이 · 우드락 재단 · 카메라 리본 (설계 v4 계산) → [`harness.md`](parts/integration/harness.md) · [`cut-sheet.md`](parts/integration/cut-sheet.md) · [`camera-ribbon.md`](parts/integration/camera-ribbon.md)
 - 🧭 결정 로그 → [`docs/decisions/`](docs/decisions)
 
 ## 👥 역할

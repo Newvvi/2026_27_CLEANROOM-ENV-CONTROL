@@ -8,15 +8,15 @@
 |---|---|---|
 | [`pinmap.md`](pinmap.md) | 아두이노 · 라즈베리파이 핀 | 배선도 v3.7 · 설계 v3.7 (구조 변경은 핀과 무관) |
 | [`power.md`](power.md) | 어댑터 · 12V · 5V · 퓨즈 · GND · 켜고 끄는 순서 | 배선도 v3.7 |
-| [`bom.md`](bom.md) | 부품 목록 · 보유 · 구매 · 학교 요청 | 설계 v3.8 |
+| [`bom.md`](bom.md) | 부품 목록 · 보유 · 구매 · 학교 요청 | 설계 v4 |
 | [`purchases.md`](purchases.md) | 구매 내역 · 개인별 → 합계 | 2026-12-22 |
-| [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 · 배선도 생성 스크립트(`gen_wiring_v3.7.py` · 이전 `gen_wiring_v3.6.py` · `gen_wiring_v3.5.py`) | 설계 v3.8 (청정 구역 24×20×20 · 결정 41 · 42 · 43) |
+| [`design/`](design) | 3D 설계 데이터(JSON) · 생성 스크립트 · 배선도 생성 스크립트(`gen_wiring_full_v4.py` · 이전 `gen_wiring_full_v3.8.py` · `gen_wiring_v3.7.py` · 이전 `gen_wiring_v3.6.py` · `gen_wiring_v3.5.py`) | 설계 v4 (청정 구역 24×20×20 · 결정 41 ~ 43 · 45 ~ 49) |
 
 ## ✍️ 규칙
 
 - 각 파트는 **자기 파트 줄만** 고치고 PR 설명에 적어요 (박지원이 확인)
 - ⚠️ 핀 번호는 **제안**이에요. 시험 뒤 바뀌면 `pinmap.md`와 배선도를 함께 고쳐요
-- 설계를 바꾸면 버전을 올려요 (v3.5 → v3.7 → v3.8 · 규격 확정은 v4)
+- 설계를 바꾸면 버전을 올려요 (v3.7 → v3.8 → v4 · 박지원 12/22: 바뀐 것이 커서 v4로 올림 · 규격 확정은 회의와 실측 뒤)
 - 🖼 배선도 다시 만들기: `python3 hardware/design/gen_wiring_v3.7.py docs/images` → SVG를 PNG로 변환 (`rsvg-convert`)
 
 ## 🔗 관련

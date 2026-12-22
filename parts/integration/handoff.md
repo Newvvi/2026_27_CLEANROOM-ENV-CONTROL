@@ -10,7 +10,7 @@
 |---|---|---|
 | [`interface.md`](interface.md) | 메가 ↔ 파이 메시지 형식 v0.2 | 💡 결정 35 · 12/22 회의 |
 | [`mega-framework.md`](mega-framework.md) | 메가 본 코드 틀 (모듈 6함수 · 서보 대기열 · 모드 · 자원 지도) | 💡 결정 38 · §12 컴파일 숫자 ✅ (12/18) |
-| [`air-shower.md`](air-shower.md) | 출입 순서 v0.2 · 카드 다시 찍기 + 화면 버튼으로 나가기 · D29 직접 여닫음 | 💡 결정 36 |
+| [`air-shower.md`](air-shower.md) | 출입 순서 **v0.3** (바깥 RC522 #2로 나가기 · 문 안내등 · 닫힌 뒤 다시 확인) · D29 직접 여닫음 · ⚠️ 메가 코드 `sh.cpp`와 시험 벡터는 아직 v0.2 | 💡 결정 36 · 46 |
 | [`test-plan.md`](test-plan.md) | 시험 T1~T9 · 토 T5 → T3 → T2 · 일 T1 → T9 · T6 → T4 → T7 | 🧭 |
 | [`control-architecture.md`](control-architecture.md) | 현업 관제(FMCS · ISA-101 · ISA-18.2 · ALCOA+ 등) → 우리 적용안 · 토 · 일에 정할 것 (15장) | 💡 |
 | [`roadmap.md`](roadmap.md) | 8개 트랙 × 5개 관문 · 정할 것 달력 · 위험 Top 10 | 🧭 |
@@ -65,7 +65,7 @@ python -m tools.verify                                      # 위 시험을 한 
 
 - [`control-architecture.md`](control-architecture.md) 15장: 전원 복귀 뒤 자동 시작? · `reset` 뒤 바로 자동? · 비상 정지 때 서보 문 · 나갈 때 퍼지 · 물리 비상 정지 버튼 · 화면 버튼 이름 · 연결 끊김 3초/5초
 - ⛔ 팬 TACH 10kΩ 풀업은 **5V로** — 12V로 풀업하면 메가 핀이 망가져요 · 5V 출처는 Mega 5V + 직렬 10kΩ 제안 (결정 40 💡) · 12/22 회의에서 정하기 ([`electrical-prep.md`](electrical-prep.md) · [`harness.md`](harness.md) 10장)
-- 3D와 문서가 다른 곳 (제어부 23 크기 · 관통부 · 플랩 서보 · BH1750 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
+- 3D와 문서가 다른 곳 (관통부 · BH1750 I2C 길이 · 어댑터 접지) → [`harness.md`](harness.md) 10장
 - 12/22 회의 안건 (노션 12/22 회의 페이지 · 통합 · 관제 안건)
 
 ## 6. AI로 이어서 할 때 드는 양 (2026-12-18 · 실측 + 추정)

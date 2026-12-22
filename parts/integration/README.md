@@ -127,6 +127,7 @@ flowchart LR
 
 | 날짜 | 상태 |
 |---|---|
+| 2026-12-22 | 📐 **설계 v4** (결정 45 ~ 49 💡): 리턴 플랩 축 3mm 비킴 + 아래 스토퍼 · 구멍 6 × 5 ×3 · 나가기 RC522 #2 · 문 안내 LED · 출입 순서 v0.3 (컴퓨터로 따라가 문제 0) · 에어샤워 팬 흡입구 Ø11 · 외부 HQ 카메라 자리 · 장비 모형 · 사람 · 3D 선 뺌 · 제어부 20 × 12 × 11 2층 · 배선도 v4 → [`return-flap.md`](return-flap.md) · [`air-shower.md`](air-shower.md) · ⏳ 임건우 플랩 확인 · RC522 1개 더 · 메가 코드는 아직 v0.2 순서 |
 | 2026-12-22 | 🧪 공정 기준표 💡 (결정 44): 노광 공정을 목표 숫자의 기준으로 · 먼지 개수 값 2개 · 습도 낮음 경보 40% → [`process-basis.md`](process-basis.md) |
 | 2026-12-22 | 📐 설계 v3.8 (결정 43): 펠티어 키트 JK-A-CH1 ×2 + TEC1-12706 ×2 확정 (박지원) · 키트를 다는 벽 아크릴 5T 💡 · 🛒 구매 진행 중 → [`bom.md`](../../hardware/bom.md) · ⏳ 키트 실측 뒤 벽 구멍 · 배선 문서는 v3.8로 맞추는 중 |
 | 2026-12-22 | 📐 설계 v3.7 · 🔌 배선도 v3.7 (결정 42 💡): 하부 리턴 8cm · 재순환 주름관 안지름 7cm · 순환 팬 없음 · 안쪽 전체 높이 72.5cm · 가습실 팬 12V 💡 · 재단표 · 배선 길이 다시 계산 · ⏳ 주름관 바깥지름 실측 · 가습실 팬 고르기 (🌡) · 🗓️ 회의 정리 → [`meeting-2026-12-22.md`](meeting-2026-12-22.md) (12/21까지 바뀐 것 · 정할 것) · 🔌 5V 3A 어댑터 (DC 단자) 3개 이상 있음 → 서보 보드 먼저 💡 |
@@ -142,7 +143,8 @@ flowchart LR
 |---|---|
 | [`control-system.md`](control-system.md) | 🖥 관제 프로그램 설계 (구조 · 양방향 제어 · 모드 · 화면 · 만드는 순서) |
 | [`air-shower.md`](air-shower.md) | 💨 에어샤워실 설계 (구성 · 출입 순서 · 시험 · 정할 것) |
-| [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 v0.2) |
+| [`interface.md`](interface.md) | 🔌 메가 ↔ 파이 메시지 형식 (💡 v0.2 · 출입 순서 v0.3 제안 포함) |
+| [`return-flap.md`](return-flap.md) | 🌬 리턴 플랩 · 청정 구역 바닥 구조 (💡 결정 45 · 임건우 확인 필요) |
 | [`vision.md`](vision.md) | 👁 비전 재실 관제 설계 (카메라 역할 · 보정 · 전시 키트 · 기준 · 관문) |
 | [`meeting-2026-12-22.md`](meeting-2026-12-22.md) | 🗓️ 12/22 회의 정리 (파트별 바뀐 것 · 정할 것) |
 | [`handoff.md`](handoff.md) | 🔁 이어서 하기 (상태 · 순서 · 돌려 보기) |
@@ -162,5 +164,5 @@ flowchart LR
 
 ## 🔗 관련
 
-- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~44](../../docs/decisions/README.md)
+- 결정 → [8 · 9 · 14 · 25 · 26 · 27 · 30~49](../../docs/decisions/README.md)
 - 핀 → [`hardware/pinmap.md`](../../hardware/pinmap.md) · 3D 설계 도구 → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html)

@@ -2,12 +2,13 @@
 """배선 길이 표 — pinmap.md · power.md의 연결마다 3D 위치를 찾아 선 길이를 계산해요.
 
 목적: 전기 부품이 오기 전에 선 길이 · 연장 · 관통부를 미리 알기 → parts/integration/harness.md
-기준 (설계 v3.8 · 3D 좌표 계산값 · 모두 가정이며 우드락 실측 뒤 다시 계산)
+기준 (설계 v4 · 3D 좌표 계산값 · 모두 가정이며 우드락 실측 뒤 다시 계산)
   · v3.6 (12/21): 상자 치수 · 관통부 높이 · 키트 높이를 설계 JSON의 구역 · 부품에서 읽음 (v3.5 때는 숫자로 적혀 있었음)
   · v3.7 (12/22): 하부 리턴 높이 8 → 위쪽 길이 +2 · 가습실 팬 12V (팬 보드에서 전원)
+  · v4 (12/22): 퇴실 RC522 #2 · 문 안내 RGB LED #2 · #3 추가 · SDP810 선은 에어샤워 흡입구 Ø11을 피해 위로 · 3D에는 선을 안 그림
   · v3.8 (12/22): 펠티어 키트 JK-A-CH1 → 키트마다 팬 2개 (큰 팬 · 작은 팬) · 팬은 16AWG 한 쌍 → 키트 쪽 3구 레버 2개에서 모음 (전기 전체 도면 ①)
   R1 메가 · 파이 · 보드는 모두 제어부(23) 안 · 선은 제어부 윗면 T0 = (오른벽 + 7, 6, 뒷벽 − 1.2)에서 나감
-     (25번 카메라 리본 경로의 끝점과 같은 자리) · 책상 위 장치만 제어부 옆면 아래 (오른벽 + 6, -1, 뒷벽 − 1.2)
+     (카메라 리본 경로의 끝점과 같은 자리 · v4부터 제어부는 높이 11 · 2층이고 T0는 왼쪽 옆면의 선 구멍) · 책상 위 장치만 제어부 옆면 아래 (오른벽 + 6, -1, 뒷벽 − 1.2)
   R2 상자 밖은 벽에서 1.2cm 떨어져 벽을 따라 감 (뒷벽 · 오른벽 · 왼벽 · 윗면에서 1.2cm)
   R3 구역 안에는 관통부로만 들어감 · 정해진 관통부는 24 (B 뒷벽) 하나 → 다른 구역은 💡 관통부를 가정
   R4 안에서는 벽 · 바닥 · 받침대를 따라 가고, 문 열림구 · 문이 도는 자리는 위나 아래로 돌아감
@@ -27,7 +28,7 @@ import model as m
 from model import Vec
 
 # ---------- 기준값 (가정 · 실측 뒤 고침) ----------
-# 상자 치수는 setup()이 설계 JSON에서 읽어 채움 (아래 값은 v3.8 기본값 · v3.7과 같음)
+# 상자 치수는 setup()이 설계 JSON에서 읽어 채움 (아래 값은 v4 기본값 · v3.7과 같음)
 T0: Vec = (45.0, 6.0, -11.2)       # 제어부 윗면 출구 (오른벽 + 7 · 6 · 뒷벽 − 1.2)
 E_TABLE: Vec = (44.0, -1.0, -11.2)  # 책상 위 장치용 출구
 ZB, XR, XL, YTOP = -11.2, 39.2, -1.2, 73.7   # 상자 밖 선 자리
@@ -130,9 +131,15 @@ def build_runs(objs: list[dict]) -> list[Run]:
     runs.append(Run("D26", "서보 · 외기 문", "서보", "1", "A 윗면 (밖)", "밖",
                     [T0, (T0[0], YTOP, ZB), (s[0], YTOP, ZB), s], 3, 25.0, "약 25 (추정)", "servo"))
     flaps = sorted((o for o in m.by_part(objs, "16") if o["name"].startswith("플랩")), key=lambda o: o["x"])
-    for i, (key, f) in enumerate(zip(("D27", "D38", "D39"), flaps)):
+    svs = [o for o in m.by_part(objs, "16") if o["name"].startswith("서보") and "SG90" in o["name"]]   # v4부터 모델에 있음 (번호 순 = D27 · D38 · D39)
+    for i, (key, o) in enumerate(zip(("D27", "D38", "D39"), svs)):
+        sv: Vec = (o["x"], o["y"], round(o["z"] - o["sz"] / 2, 2))
+        runs.append(Run(key, f"서보 · 리턴 플랩 {i + 1}", "서보", "16", "C (바닥 밑)", "P-C",
+                        via_back("P-C") + [(sv[0], yc, ZIN), (sv[0], yc, sv[2]), sv], 3, 25.0, "약 25 (추정)", "servo",
+                        notes=["SG90은 B 바닥 밑면 · 선은 C 안에서 뒷벽으로"]))
+    for i, (key, f) in enumerate(zip(("D27", "D38", "D39"), [] if svs else flaps)):
         hinge_x = f["x"] - (f["sx"] / 2) * math.cos(math.radians(f["rz"]))
-        sv: Vec = (round(hinge_x, 1), yc, f["z"] - f["sz"] / 2 - 1.0)  # 경첩 축 뒤쪽 끝 · C 안 (가정)
+        sv = (round(hinge_x, 1), yc, f["z"] - f["sz"] / 2 - 1.0)  # 경첩 축 뒤쪽 끝 · C 안 (가정)
         runs.append(Run(key, f"서보 · 리턴 플랩 {i + 1}", "서보", "16", "C (가정)", "P-C",
                         via_back("P-C") + [(sv[0], yc, ZIN), sv], 3, 25.0, "약 25 (추정)", "servo",
                         assumed=True, notes=["모델에 서보 없음 · 플랩 경첩 뒤 C 안으로 가정"]))
@@ -163,12 +170,12 @@ def build_runs(objs: list[dict]) -> list[Run]:
     pm = c("S7", "PM-G7")
     stand_x = pm[0] + 0.25
     floor_y = G["yb0"] + 0.2
-    xs = pm[0] + 4.5   # 장비 사이 바닥 (v3.5 17.5)
+    xs = pm[0] + 4.5   # 장비 사이 바닥 (v3.5 17.5) · v4는 장비가 없고 리턴 플랩 3(x 7 ~ 14) 오른쪽
     to_stand = via_back("24") + [(xs, yp, ZIN), (xs, floor_y, ZIN), (xs, floor_y, pm[2]),
                                  (stand_x, floor_y, pm[2])]
     runs.append(Run("D17", "PM-G7 (TX → RX2)", "센서", "S7", "B (받침대)", "24",
                     to_stand + [(stand_x, pm[1] - 0.6, pm[2])], 3, None, "확인 필요 (8핀 케이블)", "uart",
-                    notes=["M2 · M3 장비 사이 바닥으로 → 받침대"]))
+                    notes=["M2 · M3 장비 사이 바닥으로 → 받침대" if m.has(objs, "M2", "식각기") else f"리턴 플랩 3 오른쪽 바닥(x {m.f1(xs)})으로 → 받침대"]))
     s2 = c("S2")
     runs.append(Run("D23", "DHT11 · 청정 작업 높이 (S2)", "센서", "S2", "B (받침대)", "24",
                     to_stand + [(stand_x, pm[1] - 0.8, pm[2]), (stand_x, pm[1] - 0.8, 3.1),
@@ -200,8 +207,10 @@ def build_runs(objs: list[dict]) -> list[Run]:
                                        (us[0], us[1] + 1.0, us[2] + 0.1)], 4, 0.0, "핀 (점퍼선)", "digital",
                     notes=[f"바깥문 · D29 서보 위(y {m.f1(yp - 1)})로 돌아감"]))
     sdp = c("S9", "SDP810")
+    hole = m.has(objs, "20", "흡입구")   # v4부터 D 뒤판에 흡입구 Ø11 → 그 위(관통부 24 높이)로 돌아감
     runs.append(Run("D20 · D21", "SDP810 (I2C SDA · SCL)", "센서", "S9", "B 뒷벽 밖", "밖",
-                    [T0, (T0[0], sdp[1], ZB), (sdp[0], sdp[1], ZB), sdp], 4, None, "확인 필요 (커넥터)", "i2c"))
+                    [T0, (T0[0], yp, ZB), (sdp[0], yp, ZB), sdp] if hole else [T0, (T0[0], sdp[1], ZB), (sdp[0], sdp[1], ZB), sdp],
+                    4, None, "확인 필요 (커넥터)", "i2c", notes=[f"에어샤워 흡입구 Ø11 위(y {m.f1(yp)})로 돌아감"] if hole else []))
     bh = c("S16")
     runs.append(Run("I2C (선택)", "BH1750 (SDP810과 같은 버스)", "센서", "S16", "D 천장", "P-D",
                     via_back("P-D") + [(G["wt"] - 3, G["yb1"] - 0.6, ZIN), (G["wt"] - 3, G["yb1"] - 0.6, bh[2]), (bh[0], G["yb1"] - 0.4, bh[2])], 4, 0.0,
@@ -234,6 +243,15 @@ def build_runs(objs: list[dict]) -> list[Run]:
     runs.append(Run("A4", "MQ-135 ③ 실내 기준", "센서", "S15", "책상 위 (상자 왼쪽 앞)", "밖",
                     [E_TABLE, (q3[0], E_TABLE[1], ZB), (q3[0], E_TABLE[1], q3[2]), q3], 3, 0.0, "핀 (점퍼선)",
                     "analog", notes=["책상 위로 상자 뒤 → 왼쪽 → 앞"]))
+
+    if m.has(objs, "26", ""):   # v4: 문 안내 LED (공통 음극 · 색마다 220 ~ 330Ω은 제어부 쪽)
+        l2, l3 = m.center(m.one(objs, "26", "RGB LED #2")), m.center(m.one(objs, "26", "RGB LED #3"))
+        runs.append(Run("D47 · D48 · D49", "RGB LED #2 (안쪽 문 위 · B 쪽)", "센서", "26", "B", "24",
+                        via_back("24") + [(XPI, yp, ZIN), (XPI, yp, l2[2]), l2], 4, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["R · G · B · GND 4가닥 · 저항은 제어부 쪽"]))
+        runs.append(Run("D31 · D32 · D33", "RGB LED #3 (바깥문 위 · 바깥)", "센서", "26", "D 오른벽 밖", "밖",
+                        [T0, (XR, T0[1], ZB), (XR, l3[1], ZB), (XR, l3[1], l3[2]), l3], 4, 0.0, "핀 (점퍼선)", "digital",
+                        notes=["R · G · B · GND 4가닥 · 저항은 제어부 쪽"]))
 
     # ---------- ❄️🔥🌫 구동 (전원선) ----------
     runs.append(Run("D3 → AOD4184 모듈 #1", "제습 펠티어 (모듈 부하 − · 4구 레버 + → 펠티어 소자 본체)", "구동", "4", "A 오른벽 (벽 안 TEC)", "밖",
@@ -289,10 +307,18 @@ def build_runs(objs: list[dict]) -> list[Run]:
                     notes=["가습실 벽(아크릴 2T) 통과 · 물 트레이보다 위로", ("0.2A" if v12 else "0.35A") + " · 1N4007 팬 양 끝"]))
 
     # ---------- 🖥 파이 ----------
-    rf = c("18")
+    rf = m.center(m.one([o for o in objs if m.part_id(o) == "18"], "18"))
     runs.append(Run("Pi SPI", "RFID RC522 (SPI · 3.3V)", "파이", "18", "D 오른벽 밖 (바깥문 옆)", "밖",
                     [T0, (XR, T0[1], ZB), (XR, yc, ZB), (XR, yc, rf[2]), (XR, rf[1], rf[2]), (rf[0] + 0.2, rf[1], rf[2])],
                     7, 0.0, "핀 (점퍼선)", "spi", notes=[f"바깥문 아래(y {m.f1(yc)})로 돌아감"]))
+    if m.has(objs, "18-2", ""):   # v4 💡: 퇴실용 #2는 #1 선에서 6가닥을 이어 받고 CS(CE1)만 파이에서 따로
+        r2, zf = m.center(m.one(objs, "18-2")), -ZB
+        runs.append(Run("Pi SPI (#1에서 이어서)", "RFID RC522 #2 퇴실용 (SCK · MOSI · MISO · RST · 3.3V · GND)", "파이", "18-2", "정면 바깥 (안쪽 문 옆)", "밖",
+                        [(XR, yc, rf[2]), (XR, yc, zf), (r2[0], yc, zf), (r2[0], r2[1], zf)], 6, 0.0, "핀 (점퍼선)", "spi",
+                        notes=["RC522 #1로 가는 선의 모서리에서 갈라짐"]))
+        runs.append(Run("Pi GPIO7 (CE1)", "RFID RC522 #2 퇴실용 (SDA = CS만)", "파이", "18-2", "정면 바깥 (안쪽 문 옆)", "밖",
+                        [T0, (XR, T0[1], ZB), (XR, yc, ZB), (XR, yc, zf), (r2[0], yc, zf), (r2[0], r2[1], zf)], 1, 0.0, "핀 (점퍼선)", "spi",
+                        notes=["RC522 #1 선과 한 묶음"]))
     return runs
 
 
@@ -395,7 +421,8 @@ def summary(runs: list[Run]) -> str:
     return "\n".join(lines)
 
 
-def power_table(runs: list[Run]) -> str:
+def power_table(runs: list[Run], strip: bool = False) -> str:
+    near = "제어부 뒤 (3D 27)" if strip else "제어부 옆 (가정)"   # v4부터 멀티탭 8구 · 어댑터 자리가 3D에 있음
     tec = {r.key: r for r in runs if r.kind == "p12"}
     v12 = any(r.kind == "p12fan" for r in runs)
     lead = {r.key: r for r in runs if r.kind == "fanlead"}
@@ -414,14 +441,14 @@ def power_table(runs: list[Run]) -> str:
                ["6", "SRM05020 #3 → 3구 레버 · AOD4184 모듈 #3 전원", "USB-A 탈피 케이블", "제어부 안", "30 또는 50 (BOM)",
                 "가습실 팬은 표 3"])
     rows = [
-        ["1", "12V 10A #1", f"DC선 절단 (몸체 쪽 20cm) → 16AWG {'파랑 · 검정' if kit2 else '2심'} → 2구 레버 · {neg}", "제어부 옆 (가정)",
-         "약 30 (가정)", "멀티탭 · 어댑터 자리 정한 뒤"],
+        ["1", "12V 10A #1", f"DC선 절단 (몸체 쪽 20cm) → 16AWG {'파랑 · 검정' if kit2 else '2심'} → 2구 레버 · {neg}", near,
+         "약 30 (가정)", "멀티탭 · 어댑터 자리는 3D 27번" if strip else "멀티탭 · 어댑터 자리 정한 뒤"],
         ["1", "2구 레버 → 퓨즈 7.5A → 4구 레버(+)", "퓨즈 홀더 선 (16AWG) · 4구 레버 → AOD4184 모듈 #1 전원 +", "제어부 안",
          "약 10~20 (가정)", "퓨즈 홀더 선 길이 확인"],
         ["1", "AOD4184 모듈 #1 부하 − · 4구 레버 + → 제습 펠티어 소자 본체", "16AWG 실리콘 2가닥", "A 오른벽", m.f1(tec["D3 → AOD4184 모듈 #1"].need),
          "표 3 · 키트 TEC 리드와 잇는 자리 정하기"],
         *fan1,
-        ["2", "12V 10A #2 (같은 구성)", "〃", "제어부 옆 (가정)", "약 30 (가정)", ""],
+        ["2", "12V 10A #2 (같은 구성)", "〃", near, "약 30 (가정)", ""],
         ["2", "AOD4184 모듈 #2 부하 − · 4구 레버 + → 재가열 펠티어 소자 본체", "16AWG 실리콘 2가닥", "A 오른벽", m.f1(tec["D5 → AOD4184 모듈 #2"].need), "표 3"],
         *fan2,
         ["3", "12V 5A → 팬 보드", "전원선 일체형 + DC 암-탈피선", "제어부 안", "확인 필요 (선 길이)", "팬 3개는 표 3"],
@@ -457,7 +484,7 @@ def main() -> None:
     print("### 표 3 · ❄️🔥🌫 구동 (보드 → 부하)\n")
     print(table(runs, ("구동",)) + "\n")
     print("### 표 4 · 🔌 어댑터 → 보드\n")
-    print(power_table(runs) + "\n")
+    print(power_table(runs, m.has(objs, "27", "")) + "\n")
     print("### 표 5 · I2C 버스\n")
     print(i2c_report(runs) + "\n")
     print("### 표 6 · 관통부별 가닥 수\n")

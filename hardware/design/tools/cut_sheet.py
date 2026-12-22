@@ -111,10 +111,24 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
     duct_hi = m.one(objs, "2", "관 위") if m.has(objs, "2", "관 위") else duct_lo
     wi, hi_, zi, yi = _door(objs, "15")
     wo, ho, zo, yo = _door(objs, "17")
-    lips = [o for o in m.by_part(objs, "16") if o["name"].startswith("문틀 턱")]
-    flaps = " · ".join(_r(o["x"] - 4.6, o["x"] + 0.4) for o in lips)
-    fz = lips[0]["z"]
-    fs = m.one(objs, "16", "플랩 1")["sx"]
+    axis = [o for o in m.by_part(objs, "16") if o["name"].startswith("축 ")]
+    f1o = m.one(objs, "16", "플랩 1")
+    if axis:   # v4부터: 치우친 축 · 문틀을 바닥 밑에 매닮 · 구멍 = 문틀 왼 · 오른 안쪽 × 앞 · 뒤 안쪽
+        nfl = len(axis)
+        parts16 = []
+        for i in range(1, nfl + 1):
+            le, ri = m.one(objs, "16", f"문틀 {i} 왼쪽"), m.one(objs, "16", f"문틀 {i} 오른쪽")
+            hx0, hx1, hzc, hzl = le["x"] + le["sx"] / 2, ri["x"] - ri["sx"] / 2, le["z"], le["sz"]
+            parts16.append(f"{i}번 x {_r(hx0, hx1)} · z {_r(hzc - hzl / 2, hzc + hzl / 2)}")
+        flap_hole = f"리턴 플랩 구멍 {m.f1(hx1 - hx0)} × {m.f1(hzl)} ×{nfl} ({' / '.join(parts16)})"
+        flap_note = "💡 한 장으로 자르고 구멍 3개 · 밑면에 문틀 · 스토퍼 · SG90 (return-flap.md)"
+        flap_w, flap_h = f1o["sx"], f1o["sz"]
+    else:
+        lips = [o for o in m.by_part(objs, "16") if o["name"].startswith("문틀 턱")]
+        flaps = " · ".join(_r(o["x"] - 4.6, o["x"] + 0.4) for o in lips)
+        fz, fs, nfl = lips[0]["z"], f1o["sx"], len(lips)
+        flap_hole = f"리턴 플랩 구멍 {m.f1(fs)} × {m.f1(fs)} ×{nfl} (x {flaps} · z {_r(fz - fs / 2, fz + fs / 2)})"
+        flap_note, flap_w, flap_h = "", fs, fs
     holes = [o for o in m.by_part(objs, "21") if o["name"].startswith("구멍")]
     if holes:
         hx = sorted({o["x"] for o in holes}); hz = sorted({o["z"] for o in holes})
@@ -155,6 +169,10 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
         kit_note = "설계: 오른쪽 아크릴 · 키트 구멍 = 키트 스펀지 크기 (확인 필요)"
     il, ih = _box(objs, "1", "외기 필터")
     cas = m.one(objs, "1", "카세트 틀 앞")
+    intake = ""   # v4부터: 에어샤워 팬 바로 뒤 흡입구
+    if m.has(objs, "20", "흡입구"):
+        ho20 = m.one(objs, "20", "흡입구")
+        intake = f" · 에어샤워 팬 흡입구 Ø{m.f1(ho20['sx'])} (x {m.f1(ho20['x'])} · y {m.f1(ho20['y'])} · 바깥면에 부직포)"
     return [
         # ---------- 하단 (C · B · D · D 격자 아래) ----------
         P("L1", "하단 앞판", "하단", "B · D 정면", 1, W_out, H_low,
@@ -162,7 +180,7 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
           "설계: 정면 아크릴", front=True),
         P("L2", "하단 뒤판", "하단", "B · D 뒷벽", 1, W_out, H_low,
           f"관통부 24 · {m.f1(gh[0] - gl[0])} × {m.f1(gh[1] - gl[1])} (x {_r(gl[0], gh[0])} · y {_r(gl[1], gh[1])}) · "
-          f"SDP810 포트 Ø약 0.5 (x {m.f1(sdp[0])} · y {m.f1(sdp[1])}) · 💡 P-D · P-C (배선 계산에서 다시 정함)"),
+          f"SDP810 포트 Ø약 0.5 (x {m.f1(sdp[0])} · y {m.f1(sdp[1])}) · 💡 P-D · P-C (배선 계산에서 다시 정함){intake}"),
         P("L3", "하단 왼판", "하단", "B · C 왼벽", 1, dep, H_low,
           duct_l3),
         P("L4", "하단 오른판", "하단", "D 바깥벽", 1, dep, H_low,
@@ -170,7 +188,7 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
         P("L5", "칸막이 B · D 사이", "하단", "15 안쪽 자동문 벽", 1, dep, H_low,
           f"안쪽 자동문 {m.f1(wi)} × {m.f1(hi_)} (z {_r(zi, zi + wi)} · y {_r(yi, yi + hi_)})"),
         P("L6", "B 바닥 (B · C 사이)", "하단", "B · 16 리턴 플랩", 1, k(dm.wb), dep,
-          f"리턴 플랩 구멍 {m.f1(fs)} × {m.f1(fs)} ×{len(lips)} (x {flaps} · z {_r(fz - fs / 2, fz + fs / 2)})"),
+          flap_hole, flap_note),
         P("L7", "D 천장", "하단", "D 위", 1, k(dm.wd), dep, "—", "BH1750(선택) 아래에 붙음"),
         P("L8", "하단 바닥판", "하단", l8[0], 1, W_out, D_out, l8[1], l8[2]),
         # ---------- 중단 (HEPA · 분배 · 팬) ----------
@@ -202,7 +220,7 @@ def panels(dm: Dims, objs: list[dict]) -> list[Panel]:
         P("G2", "바깥문", "문", "17 · 서보 D29", 1, k(wo), k(ho), "서보 혼 자리 (실측)", "서보가 문을 직접 여닫음 (12/16)"),
         P("G3", "가습실 문", "문", "8 · 서보 D30", 1, k(12.0), k(10.0), "—", "🌡 온습도 파트 (참고)", ref=True),
         P("G4", "외기 문", "문", "1 · 서보 D26", 1, k(12.0), k(12.0), "—", "🌬 공기 파트 (참고)", ref=True),
-        P("G5", "리턴 플랩", "문", "16 · 서보 D27 · D38 · D39", len(lips), k(fs), k(fs), "—", "🌬 공기 파트 (참고)", ref=True),
+        P("G5", "리턴 플랩", "문", "16 · 서보 D27 · D38 · D39", nfl, k(flap_w), k(flap_h), "축 홈 Ø3mm (가운데에서 3mm)" if axis else "—", "🌬 공기 파트 (참고)", ref=True),
     ]
 
 
@@ -220,13 +238,25 @@ def strips(dm: Dims, objs: list[dict]) -> list[Strip]:
     wi, hi_, _, _ = _door(objs, "15")
     gx = [o for o in m.by_part(objs, "19") if o["name"].startswith("격자 가로")]
     gz = [o for o in m.by_part(objs, "19") if o["name"].startswith("격자 세로")]
+    ax = [o for o in m.by_part(objs, "16") if o["name"].startswith("축 ")]
+    if ax:   # v4부터: 바닥 밑 문틀 · 스토퍼 조각
+        g = lambda n: m.one(objs, "16", n)   # noqa: E731
+        n = len(ax)
+        flap_strips = [
+            Strip("리턴 플랩 문틀 · 왼 · 오른", "16", 2 * n, g("문틀 1 왼쪽")["sz"], g("문틀 1 왼쪽")["sy"], "💡 바닥 밑에 매닮 · 5T · 🌬 참고"),
+            Strip("리턴 플랩 문틀 · 앞 · 뒤", "16", 2 * n, g("문틀 1 앞")["sx"], g("문틀 1 앞")["sy"], "💡 축 구멍 Ø3mm (가운데에서 오른쪽 3mm) · 🌬 참고"),
+            Strip("리턴 플랩 스토퍼 · 끝", "16", n, g("스토퍼 1 끝")["sz"], g("스토퍼 1 끝")["sx"], "💡 넓은 쪽 아래 (C 쪽) · 🌬 참고"),
+            Strip("리턴 플랩 스토퍼 · 앞 · 뒤", "16", 2 * n, g("스토퍼 1 앞")["sx"], g("스토퍼 1 앞")["sz"], "💡 넓은 쪽 아래만 · 🌬 참고"),
+        ]
+    else:
+        flap_strips = [Strip("리턴 플랩 턱", "16", len([o for o in m.by_part(objs, "16") if o["name"].startswith("문틀 턱")]), 5.0, 0.8, "🌬 참고")]
     return [
         Strip("문틀 턱 · 자유단", "15 · 17", 2, 0.8, hi_, "3D 두께 0.4"),
         Strip("문틀 턱 · 위", "15 · 17", 2, wi, 0.6, "3D 두께 0.4"),
         Strip("가습실 문 턱 · 위 · 아래", "8", 2, 10.6, 0.6, "🌡 참고"),
         Strip("가습실 문 턱 · 옆", "8", 2, 8.0, 0.6, "🌡 참고"),
         Strip("외기 문 턱", "1", 1, 10.0, 0.8, "🌬 참고"),
-        Strip("리턴 플랩 턱", "16", len([o for o in m.by_part(objs, "16") if o["name"].startswith("문틀 턱")]), 5.0, 0.8, "🌬 참고"),
+        *flap_strips,
         Strip("HEPA 틀 · 가로 변", "14", 4, dm.wb, 1.0, "아래 틀 · 위 틀 각 2 · 3D 두께 0.5"),
         Strip("HEPA 틀 · 세로 변", "14", 4, dm.dep - 2, 1.0, ""),
         Strip("에어샤워 격자 · 가로", "19", len(gx), gx[0]["sx"], 0.5, "3D 각재 0.5 × 0.5"),
