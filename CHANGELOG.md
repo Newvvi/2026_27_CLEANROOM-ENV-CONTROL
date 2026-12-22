@@ -15,6 +15,8 @@
 
 ### 2026-12-22
 
+- 📐 설계 v3.8 ([결정 43](docs/decisions/README.md)): 펠티어 키트 SZH-CO001 → JK-A-CH1 ×2 + TEC1-12706 ×2 · 키트마다 팬 2개 · 상단 오른판 아크릴 5T 💡 · `gen_design_v3.8.js` · `design_v3.8.json` · 3D 도구 · `design_latest.json` · `overview_v3.8.png` · 재단표 T4
+- 📦 부품 목록에 12/22 구매 묶음 반영: 레버 · 16AWG 전선 · 퓨즈 · 어댑터 수량과 금액 · AHT20+BMP280 추가
 - 📐 설계 v3.7 ([결정 42](docs/decisions/README.md) 💡): 하부 리턴 높이 6 → 8cm · 재순환 주름관 안지름 7cm · 순환 팬 없음 · 바닥 바늘구멍 16개와 에어샤워 먼지 받이 뺌 · 안쪽 전체 높이 72.5cm · `gen_design_v3.7.js` · `design_v3.7.json` · 3D 도구 · `design_latest.json` · `overview_v3.7.png`
 - 🔌 배선도 v3.7 💡: 가습실 팬을 5V 충전기에서 팬 보드 12V로 옮김 (12V 80×80×20mm · 0.2A · 2선) · 멀티탭 6구 비움 · 그림 5장 (`wiring_v3.7_*` · v3.6 그림은 그대로 보관)
 - 🪚 우드락 재단표 · 배선 길이 · 카메라 리본을 v3.7 숫자로 다시 계산

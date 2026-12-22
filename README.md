@@ -5,13 +5,13 @@
 
 | 📍 단계 | 📐 설계 | 🛠 하드웨어 | 💻 소프트웨어 |
 |---|---|---|---|
-| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v3.7 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-22) · 배선 v3.7 (2026-12-22) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
+| 🚀 12/21(월) 시작 · 학교 부품 확인 → 1차 목표 · 전기 부품이 오면 전기 작업 | 설계 v3.8 (B 청정 구역 24 × 20 × 20 기준 · 2026-12-22) · 배선 v3.7 (2026-12-22) | Raspberry Pi 4 · Arduino Mega 2560 | C++ (Arduino) · Python |
 
 ---
 
-## 🏗 구조 (설계 v3.7)
+## 🏗 구조 (설계 v3.8)
 
-![정면도 · 측면도 v3.7](docs/images/overview_v3.7.png)
+![정면도 · 측면도 v3.8](docs/images/overview_v3.8.png)
 
 🧊 **3D로 돌려 보고 편집하기** → [웹으로 열기](https://newvvi.github.io/2026_27_CLEANROOM-ENV-CONTROL/3d/cleanroom_3d_editor.html) (컴퓨터 · 휴대폰) · [`docs/3d/`](docs/3d) (파일 내려받기) · 설계 데이터 → [`hardware/design/`](hardware/design) · Claude 계정 없이 사용 가능
 
