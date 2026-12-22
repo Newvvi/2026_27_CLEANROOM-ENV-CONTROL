@@ -216,12 +216,12 @@ def build_runs(objs: list[dict]) -> list[Run]:
     n1 = c("S11")
     runs.append(Run("A0", "NTC · 제습 작은 방열판 (S11)" if kit2 else "NTC · 제습 냉각판 (S11)", "센서", "S11", "A (제습 통로 안)", "P-K4",
                     [T0, (XR, T0[1], ZB), (XR, yk4, ZB), (XR, yk4, -7.0), (xw, yk4, -7.0), (xw, yk4 - 2.5, -7.0),
-                     (xw, yk4 - 2.5, n1[2]), n1], 2, None, "확인 필요 (NTC 미정 ⏸)", "analog",
+                     (xw, yk4 - 2.5, n1[2]), n1], 2, None, "확인 필요 (NTC MF5A-3 도착 전)", "analog",
                     notes=["제습 통로 벽(아크릴 2T) 통과" if kit2 else "제습 통로 벽(아크릴 2T) 통과 또는 덧판 구멍으로", "10kΩ 분압은 제어부 (Mega 5V)"]))
     n2 = c("S12")
     runs.append(Run("A1", "NTC · 재가열 큰 방열판 (S12)" if kit2 else "NTC · 재가열 방열판 (S12)", "센서", "S12", "A", "P-K7",
                     [T0, (XR, T0[1], ZB), (XR, yk7, ZB), (XR, yk7, -6.0), (xw, yk7, -6.0), (xw, yk7 - 5.0, -6.0),
-                     (xw, yk7 - 5.0, n2[2]), n2], 2, None, "확인 필요 (NTC 미정 ⏸)", "analog",
+                     (xw, yk7 - 5.0, n2[2]), n2], 2, None, "확인 필요 (NTC MF5A-3 도착 전)", "analog",
                     notes=["10kΩ 분압은 제어부 (Mega 5V)"]))
     q1 = c("S13")
     runs.append(Run("A2", "MQ-135 ① 외기 흡입구 옆", "센서", "S13", "A 윗면 (밖)", "밖",
