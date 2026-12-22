@@ -124,7 +124,7 @@
 <text x="38" y="843.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• AOD4184 모듈은 − 쪽만 끊어요. 구 1 · 2를 켜면 소자 본체 + 선과 두 팬에는 늘 12V가 있어요 → 켠 채로 소자 본체 선을 만지지 않아요.</text>
 <text x="38" y="860.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 두 팬은 AOD4184 모듈을 거치지 않아 어댑터를 켜면 늘 돌아요 → 팬 없이 소자 본체만 켜지는 일이 없어요. 끌 때는 소자 본체를 먼저 끄고 팬을 30초 이상 더 돌려요.</text>
 <text x="38" y="877.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 전류: 소자 본체 최대 약 6A + 두 팬 약 0.3A = 약 6.3A (계산값) → 7.5A 퓨즈 안. 레버는 모두 일체형 (구멍 전부가 안에서 이어짐) · 빈 구멍은 비워 둬도 돼요.</text>
-<text x="38" y="894.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 💡 과열 차단: NTC (A0 · A1, 미정) 또는 바이메탈 KSD301을 + 줄에 직렬 → 정하기 전에는 사람이 옆에 있을 때만 켜요.</text>
+<text x="38" y="894.0" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#6B6A65">• 과열 · 결빙: NTC MF5A-3 10K를 방열판에 붙여 A0 · A1로 읽어요 (그림 ③ · ④) · 💡 바이메탈 KSD301 추가는 미정 → 시험 전엔 사람이 옆에 있을 때만 켜요.</text>
 <path d="M40 945 L74 945" fill="none" stroke="#1E5BB8" stroke-width="3.2" stroke-linejoin="round"/>
 <text x="82" y="945" text-anchor="start" dy=".35em" font-size="12" font-weight="400" fill="#2C2C2A">+ · 16AWG 실리콘 파랑</text>
 <path d="M245 945 L279 945" fill="none" stroke="#1A1A1A" stroke-width="3.2" stroke-linejoin="round"/>

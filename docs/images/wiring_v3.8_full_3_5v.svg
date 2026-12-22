@@ -272,14 +272,15 @@
 <text x="135.0" y="1014.0" text-anchor="middle" dy=".35em" font-size="12" font-weight="600" fill="#1F1F1D">Mega 5V 핀</text>
 <text x="135.0" y="1030.0" text-anchor="middle" dy=".35em" font-size="11" font-weight="400" fill="#5B47B8">0.4A까지</text>
 <path d="M210 1022 L290 1022" fill="none" stroke="#D02B2B" stroke-width="2.0" stroke-linejoin="round"/>
-<rect x="290" y="1000" width="90" height="44" rx="6" fill="#FCF1DC" stroke="#A0660A" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="335.0" y="1014.5" text-anchor="middle" dy=".35em" font-size="11" font-weight="600" fill="#1F1F1D">10kΩ</text>
+<rect x="290" y="1000" width="90" height="44" rx="6" fill="#FCF1DC" stroke="#A0660A" stroke-width="1"/>
+<text x="335.0" y="1014.5" text-anchor="middle" dy=".35em" font-size="11" font-weight="600" fill="#1F1F1D">10kΩ ×2</text>
 <text x="335.0" y="1029.5" text-anchor="middle" dy=".35em" font-size="10" font-weight="400" fill="#A0660A">NTC 분압</text>
-<path d="M380 1022 L430 1022" fill="none" stroke="#9A9A9A" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="3 4"/>
-<rect x="430" y="994" width="300" height="56" rx="6" fill="#F7F7F7" stroke="#9A9A9A" stroke-width="1" stroke-dasharray="4 4"/>
-<text x="580.0" y="1007.0" text-anchor="middle" dy=".35em" font-size="11" font-weight="600" fill="#1F1F1D">💡 NTC ×2 (미정 · 결정 전)</text>
-<text x="580.0" y="1022.0" text-anchor="middle" dy=".35em" font-size="10" font-weight="400" fill="#9A9A9A">A0 제습 냉각판 · A1 재가열 방열판</text>
-<text x="580.0" y="1037.0" text-anchor="middle" dy=".35em" font-size="10" font-weight="400" fill="#9A9A9A">분압점 → A0 · A1 / NTC 다른 끝 → GND</text>
+<path d="M380 1022 L430 1022" fill="none" stroke="#7A4FD1" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="430" y="990" width="320" height="76" rx="6" fill="#E6EFFB" stroke="#1E5BB8" stroke-width="1"/>
+<text x="438" y="1005.5" text-anchor="start" dy=".35em" font-size="11" font-weight="600" fill="#1F1F1D">NTC 써미스터 MF5A-3 10K ×2 (극성 없음)</text>
+<text x="438" y="1020.5" text-anchor="start" dy=".35em" font-size="10" font-weight="400" fill="#1E5BB8">+ 쪽: 10kΩ 끝 → NTC 한 다리 · 만나는 곳 → A0 · A1</text>
+<text x="438" y="1035.5" text-anchor="start" dy=".35em" font-size="10" font-weight="400" fill="#1E5BB8">− 쪽: NTC 다른 다리 → Mega GND</text>
+<text x="438" y="1050.5" text-anchor="start" dy=".35em" font-size="10" font-weight="400" fill="#1E5BB8">A0 제습 작은 방열판 · A1 재가열 큰 방열판</text>
 <path d="M250 1022 L250 1100 L290 1100" fill="none" stroke="#D02B2B" stroke-width="2.0" stroke-linejoin="round"/>
 <rect x="290" y="1078" width="440" height="44" rx="6" fill="#FCF1DC" stroke="#A0660A" stroke-width="1"/>
 <text x="510.0" y="1092.5" text-anchor="middle" dy=".35em" font-size="11" font-weight="600" fill="#1F1F1D">TACH 풀업 10kΩ ×3 → 팬 보드 F1 · F2 · F3 3번 핀</text>
