@@ -56,6 +56,21 @@
     {"id": "door_out_open_long", "type": "eq", "tag": "sh.door_out", "value": "open", "on_delay_s": 60,
      "priority": 2, "group": "sh", "msg": "바깥문이 60초 넘게 열림 (가정)", "assumed": true},
     {"id": "door_in_open_long", "type": "eq", "tag": "sh.door_in", "value": "open", "on_delay_s": 60,
-     "priority": 2, "group": "sh", "msg": "안쪽 문이 60초 넘게 열림 (가정)", "assumed": true}
+     "priority": 2, "group": "sh", "msg": "안쪽 문이 60초 넘게 열림 (가정)", "assumed": true},
+
+    {"id": "leak", "type": "event", "match": {"src": "th", "name": "leak"}, "hold_s": 30, "priority": 1, "group": "th",
+     "msg": "누수 센서에 물이 닿음 — 급수병을 빼고 닦아요 · 가습실 12V 팬이 꺼졌는지 확인"},
+    {"id": "kit_dehum_off", "type": "event", "match": {"src": "th", "name": "kit_dehum_off"}, "hold_s": 30,
+     "priority": 1, "group": "th", "msg": "제습 TEC1-12706을 메가가 껐음 — 제습 쿨링 키트 팬이 도는지 확인"},
+    {"id": "kit_reheat_off", "type": "event", "match": {"src": "th", "name": "kit_reheat_off"}, "hold_s": 30,
+     "priority": 1, "group": "th", "msg": "재가열 TEC1-12706을 메가가 껐음 — 재가열 쿨링 키트 팬이 도는지 확인"},
+    {"id": "kit_stuck", "type": "event", "match": {"src": "th", "name": "kit_stuck"}, "hold_s": 30, "priority": 1,
+     "group": "th", "msg": "껐는데도 TEC1-12706이 계속 뜨거움 (AOD4184 붙음 의심) — 지금 멀티탭에서 12V 10A 어댑터 2개를 모두 꺼요"},
+    {"id": "fan_start_bad", "type": "event", "match": {"src": "ready", "name": "fan_bad"}, "hold_s": 30, "priority": 1,
+     "group": "air", "msg": "켠 뒤 30초에 청정 구역 P12 Pro 회전수가 이상함 — 온습도 제어를 켜지 않았어요"},
+    {"id": "door_jam", "type": "event", "match": {"src": "sh", "name": "door_jam"}, "hold_s": 30, "priority": 2,
+     "group": "sh", "msg": "문이 끝까지 닫히지 않음 — 문틈과 문 접점 확인"},
+    {"id": "sh_sensor", "type": "event", "match": {"src": "sh", "name": "sensor_fault"}, "hold_s": 30, "priority": 2,
+     "group": "sh", "msg": "에어샤워 거리 센서(HC-SR04) 값이 없음 — 새 출입을 멈췄어요"}
   ]
 }

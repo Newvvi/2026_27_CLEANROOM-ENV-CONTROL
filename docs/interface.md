@@ -2,7 +2,7 @@
 
 아두이노 메가 2560(아래 "메가", 제어와 안전)과 라즈베리파이 4(아래 "파이", 기록과 화면)가 USB 선 하나로 주고받는 말의 규칙이에요. 메가 코드, 파이 코드, 시험 도구를 고칠 때 이 문서를 기준으로 봐요. 관리는 박지원이 하고, 각 파트의 값 이름은 그 파트가 정해요.
 
-**메가 코드의 상태.** 이 문서와 다른 설계 문서는 정한 모습(v0.3)을 적어요. 저장소의 메가 코드(`FW_VERSION "0.1.0"`), 가짜 메가, 시험 벡터는 아직 v0.2예요. 무엇이 아직 없는지는 [12장](#12-코드에-아직-없는-것) 표에만 적어요.
+**메가 코드의 상태.** 이 문서와 다른 설계 문서는 정한 모습(v0.3)을 적어요. 저장소의 메가 코드(`FW_VERSION "0.3.0"`), 가짜 메가, 시험 벡터도 v0.3이에요. 컴퓨터에서만 돌려 봤고 실제 메가에서는 아직이에요 (확인 필요). 무엇이 아직 없는지는 [12장](#12-코드에-아직-없는-것) 표에만 적어요.
 
 ## 1. 한눈에
 
@@ -23,9 +23,9 @@ flowchart LR
 
 | `t` | 언제 | 예시 | 최대 |
 |---|---|---|---|
-| `hello` | 켜질 때 한 번 (`setup` 끝) | `{"t":"hello","fw":"0.1.0","proto":2}` | 64바이트 |
+| `hello` | 켜질 때 한 번 (`setup` 끝) | `{"t":"hello","fw":"0.3.0","proto":2}` | 64바이트 |
 | `hb` | 1초마다 | `{"t":"hb","ms":121000,"mode":"auto","loop":2,"lmax":31,"ram":2210}` | 96바이트 |
-| `tel` | 1초마다, 묶음마다 한 줄 | `{"t":"tel","ms":121500,"src":"sh","v":{"door_out":"closed","door_in":"closed","dist_cm":18.4,"occ":false,"blow":false,"phase":"idle","left_s":0}}` | 200바이트 |
+| `tel` | 1초마다, 묶음마다 한 줄 | `{"t":"tel","ms":121500,"src":"sh","v":{"door_out":"closed","door_in":"closed","dist_cm":18.4,"occ":false,"blow":false,"phase":"idle","left_s":0,"ready":true}}` | 200바이트 |
 | `evt` | 일이 생겼을 때 | `{"t":"evt","ms":121340,"src":"sh","name":"door_out_open"}` | 128바이트 |
 | `ack` | 명령을 받은 뒤 | `{"t":"ack","id":17,"ok":true}` 또는 `{"t":"ack","id":18,"ok":false,"why":"interlock"}` | 72바이트 (가장 긴 것이 65바이트) |
 
@@ -39,12 +39,12 @@ flowchart LR
 |---|---|---|---|
 | — | integration | `hb` | +0.0초 |
 | `air` | air-clean | 차압, P12 Pro 출력 %와 회전수, 먼지, 가스 | +0.1초 |
-| `th` | temp-humid | S2~S4(DHT11) 온도와 습도, 제습·재가열 TEC1-12706 출력 %, 가습실 12V 팬, S11·S12(NTC), S13 누수 | +0.3초 |
+| `th` | temp-humid | S2~S4(DHT11) 온도와 습도, 제습·재가열 TEC1-12706 출력 %, 가습실 12V 팬, S11·S12(NTC) | +0.3초 |
 | `sh` | integration | [5장](#5-sh-묶음) | +0.5초 |
 
 메인 온습도 센서 S1(AHT20+BMP280)은 파이에 꽂혀 있어서 `tel`에 없어요. 파이가 직접 읽어 같은 채널 목록에 `th.t_main`, `th.rh_main`으로 넣어요. 채널 이름의 원본은 [`channels_placeholder.json`](../pi/common/channels_placeholder.json)이에요.
 
-누수, TEC1-12706을 끈 이유([표](control-system.md#tec1-12706을-끄는-기준)), 지금 S1과 S2 가운데 어느 값을 쓰는지도 `th`로 보내요. 값 이름은 온습도 코드를 쓸 때 정해요.
+누수(S13), TEC1-12706을 끈 이유([표](control-system.md#tec1-12706을-끄는-기준)), 지금 S1과 S2 가운데 어느 값을 쓰는지는 바뀔 때만 `th` 이벤트로 보내요 ([7장](#7-이벤트-이름-evt)).
 
 ## 3. 파이 → 메가 (한 줄 56바이트 이하)
 
@@ -206,6 +206,8 @@ stateDiagram-v2
 | `comm` | `bad_line` | `ack`를 보낼 수 없는 줄 (`why`: `parse` 깨짐, `too_long` 너무 긺, `missing` `id`나 `op`가 없음) |
 | `comm` | `link_lost`, `link_ok` | 파이 줄이 3초 동안 없음, 다시 들어옴 |
 | `mode` | `to_auto`, `to_manual`, `to_estop` | 모드가 바뀜 (`why`: `cmd`, `timeout`, `link`, `trip`, `reset`) |
+| `ready` | `start_ok`, `fan_bad` | 켜진 지 30초 뒤 P12 Pro ×2의 회전수가 정상이라 나머지를 시작함, 정상이 아니라 시작하지 않음 (`v`: 느린 쪽 rpm) |
+| `ready` | `ready`, `not_ready` | 준비됨이 됨, 조건이 깨져 준비 중으로 돌아감 |
 | `safety` | `trip` | 위험을 알아채 비상 정지 (`why`: 파트가 정한 이유). TEC1-12706 과열과 누수는 비상 정지가 아님 |
 | `sh` | `enter_start`, `exit_start` | 출입 순서 시작 |
 | `sh` | `detected`, `left` | 에어샤워실 안 감지, 나감 |
@@ -213,7 +215,13 @@ stateDiagram-v2
 | `sh` | `blow_start`, `blow_end` | 분사 |
 | `sh` | `seq_done`, `seq_timeout`, `seq_abort` | 순서 끝, 시간 초과, 중단 |
 | `sh` | `drain_start`, `sensor_fault`, `sensor_ok` | 바깥문만 열어 내보내기 시작, 초음파 고장, 다시 정상 |
-| `sh` | `door_jam` | 2번 더 밀어도 문이 안 닫힘 (`why`: `out` 바깥문, `in` 안쪽 문) |
+| `sh` | `door_jam` | 2번 더 밀어도 문이 안 닫힘 (`why`: `out` 바깥문, `in` 안쪽 문). 열라고 했는데 접점이 그대로 이어져 있으면 알리기만 함 (`out_shut`, `in_shut`) |
+| `th` | `env_src` | 제어에 쓰는 온습도 값이 바뀜 (`why`: `main` S1, `backup` S2, `none` 없음) |
+| `th` | `kit_dehum_off`, `kit_reheat_off` | 메가가 제습, 재가열 TEC1-12706을 끔 (`why`: [끈 이유](control-system.md#tec1-12706을-끄는-기준), `v`: 온도) |
+| `th` | `kit_dehum_ok`, `kit_reheat_ok` | 사람이 `th.kit_ok`로 풂 |
+| `th` | `frost`, `frost_end` | S11이 0°C 아래라 제습을 쉼, 녹아서 다시 켬 |
+| `th` | `kit_stuck` | 껐는데도 온도가 돌아오지 않음 (`why`: `dehum`, `reheat`) |
+| `th` | `leak`, `leak_ok` | 누수 감지선 S13이 젖음, 마름 |
 | `servo` | `queue_full` | 서보 줄이 넘침 (진단용) |
 
 ## 8. 거절 이유 (`ack`의 `why`)
@@ -263,20 +271,14 @@ stateDiagram-v2
 
 ## 12. 코드에 아직 없는 것
 
-모두 정했고 코드는 아직이에요. 코드를 고치면 줄을 지워요.
+모두 정했고 코드는 아직이에요. 코드를 고치면 줄을 지워요. 표에 없는 것은 코드에 있고 컴퓨터에서 [시험](verify.md)했어요.
 
 | 설계 | 지금 코드 | 고칠 곳 |
 |---|---|---|
-| 출입 순서 v0.3: `drain`, `drain_close`, `fault`, `fault_close`, `clear`, `exit` 한 건 기억, `sh.purge_s`, `sh.ilk_s`, `occ` null이면 true | v0.2. 순서 중 `exit`는 `busy`, 초음파가 `null`이면 비었다고 봄, 60초 뒤 빈 방 거리를 다시 잡음 | `sh.cpp`, `comm.cpp`, `protocol.py`, 가짜 메가, 시험 벡터 |
-| 문 접점 S14, S15(D22, D24)로 닫힘 확인, `ajar`, `door_jam`, `door`, `sh.dc` | 서보에 보낸 각도와 움직임 시간 0.8초만 봄 | `config.h`, `sh.cpp`, `safety.cpp` |
-| `env` 줄 (2초마다, 10초 넘게 끊기면 S2) | 메시지 없음. S1을 읽는 파이 서비스도 없음 | `protocol.py`, collector, `comm.cpp`, 온습도 코드 |
-| 준비됨 `ready`, 준비 중 `enter`를 `not_ready`로 거절 | 자동 모드이고 순서가 안 돌면 바로 받음 | `mode.cpp`, `sh.cpp`, 관제 화면 |
-| 문 안내등 #2와 #3, 상태 LED #1의 준비 중 표시 | #1만 있고 준비 중 색이 없음 | `sh.cpp`, `status_led.cpp` |
-| 비상 정지에도 P12 Pro ×2 유지, 켜질 때와 `reset` 뒤 팬 먼저 30초와 회전수 확인 | 모든 파트의 `safe()`를 부르고 `reset` 뒤 바로 자동 (팬 코드는 아직 가짜 값) | 공기 코드의 `air_safe()`, `safety.cpp` |
-| TEC1-12706을 끄는 기준([`kit_guard`](control-system.md#tec1-12706을-끄는-기준)), `th.kit_ok`, 재가열 30% 제한, 누수 S13(A3), 가습실 문으로 습도 맞추기 | 없음 | 온습도 코드 |
-| 리턴 플랩으로 차압 맞추기([규칙](return-flap.md#1-하는-일)) | 없음 | 공기 코드 |
-| 워치독 켜기 | 있지만 꺼 둠 (`USE_WATCHDOG 0`). [시험](../firmware/main/README.md#11-워치독-시험) 뒤 켬 | `config.h` |
-| 메가의 센서 14개 가운데 S10(HC-SR04)을 뺀 13개, P12 Pro, TEC1-12706, 서보 7개 가운데 5개 | `air`와 `th`는 가짜 값(`mock_air.cpp`, `mock_th.cpp`) | 공기와 온습도 코드 |
+| 차압과 먼지 재기, P12 Pro ×2 돌리기(정지에도 정한 출력), 리턴 플랩으로 차압 맞추기([규칙](return-flap.md#1-하는-일)) | 켜는 순서와 준비됨 판단(`ready`)은 있음. 거기 들어오는 회전수, 차압, 먼지는 **가짜 값**(`mock_air.cpp`) | 공기 코드. 잰 값을 `ready_fans()`와 `ready_feed()`로 넘기고, `air_safe()`에서 P12 Pro ×2를 끄지 않음 |
+| 제습, 재가열 세기 정하기, 가습실 팬과 문(D30)으로 습도 맞추기, 누수일 때 그 팬을 끄고 문을 닫기 | 끄는 기준과 30% 제한(`kit_guard`), S1과 S2 바꿔 쓰기(`env_ref`), 누수 감지(`leak`)는 있음. 얼마나 켤지 정하는 부분이 없고 **가짜 값**(`mock_th.cpp`)을 보냄 | 온습도 코드. `env_get()`으로 읽고 `kit_request()`로 요청하고 `leak_wet()`을 봄 |
+| 메가 센서 S2~S9 읽기 | 가짜 값. S10, S13, S14, S15는 읽고, S11과 S12는 온습도 코드가 들어오면 `kit_guard`가 읽음 | 공기와 온습도 코드 |
+| 워치독 켜기 | 있지만 꺼 둠 (`USE_WATCHDOG 0`). `kit_guard`를 쓰려면 꼭 켜야 해서, 안 켜면 컴파일이 멈춤. [시험](../firmware/main/README.md#11-워치독-시험) 뒤 켬 | `config.h` |
 | RFID 카드 처리 서비스 | 없음. 화면 버튼으로만 `enter`, `exit` | 파이 `access` 서비스 (새로 만듦) |
 
 경보 설정 상태는 [`process-basis.md` 2장](process-basis.md#2-경보-두-단계)에 있어요.

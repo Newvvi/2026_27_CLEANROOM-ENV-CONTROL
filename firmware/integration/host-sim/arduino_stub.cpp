@@ -22,11 +22,21 @@ void delayMicroseconds(unsigned int us) { (void)us; }
 // ── 핀 ──────────────────────────────────────────────────────
 static const int N_PINS = 70;
 static uint8_t pin_level[N_PINS];
+static int pwm[N_PINS];
 void pinMode(uint8_t pin, uint8_t mode) { (void)pin; (void)mode; }
 void digitalWrite(uint8_t pin, uint8_t val) {
   if (pin < N_PINS) pin_level[pin] = val ? 1 : 0;
 }
-int digitalRead(uint8_t pin) { return pin < N_PINS ? pin_level[pin] : 0; }
+int digitalRead(uint8_t pin) {
+  const int in = sim_digital_in(pin, millis());
+  if (in >= 0) return in;
+  return pin < N_PINS ? pin_level[pin] : 0;
+}
+int analogRead(uint8_t pin) { return sim_analog_in(pin, millis()); }
+void analogWrite(uint8_t pin, int val) {
+  if (pin < N_PINS) pwm[pin] = val < 0 ? 0 : (val > 255 ? 255 : val);
+}
+int sim_pwm(uint8_t pin) { return pin < N_PINS ? pwm[pin] : 0; }
 unsigned long pulseIn(uint8_t pin, uint8_t state, unsigned long timeout_us) {
   (void)state;
   const unsigned long us = sim_echo_us(pin, millis());

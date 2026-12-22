@@ -13,7 +13,9 @@
      "tags": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "th.ntc_cold_c", "th.ntc_hot_c",
               "th.t_sup", "th.rh_sup", "air.fan_ch_pct", "air.rpm_ch1", "air.rpm_ch2"],
      "equip": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "air.fan_ch_pct"],
-     "sp": []},
+     "sp": [
+       {"k": "th.kit_ok", "label": "쿨링 키트 잠금 풀기 (팬을 고친 뒤 1)", "unit": "", "min": 1, "max": 1, "default": 1}
+     ]},
     {"id": "B", "name": "B 청정 구역", "short": "B 청정",
      "summary": {"dp": "air.dp_pa", "t": "th.t_main", "rh": "th.rh_main", "pm": "air.pm25"},
      "tags": ["air.dp_pa", "air.pm25", "th.t_main", "th.rh_main", "th.p_main", "th.t_work", "th.rh_work", "air.gas_room"],
@@ -26,14 +28,17 @@
      "sp": []},
     {"id": "D", "name": "D 에어샤워실", "short": "D 에어샤워",
      "summary": {},
-     "tags": ["sh.phase", "sh.left_s", "sh.door_out", "sh.door_in", "sh.occ", "sh.blow", "sh.dist_cm",
+     "tags": ["sh.ready", "sh.phase", "sh.left_s", "sh.door_out", "sh.door_in", "sh.occ", "sh.blow", "sh.dist_cm",
               "air.fan_sh_pct", "air.rpm_sh"],
-     "equip": ["sh.door_out", "sh.door_in", "sh.occ", "sh.blow"],
+     "equip": ["sh.ready", "sh.door_out", "sh.door_in", "sh.occ", "sh.blow"],
      "sp": [
        {"k": "sh.blow_s", "label": "분사 시간", "unit": "s", "min": 3, "max": 60, "default": 10},
        {"k": "sh.wait_s", "label": "들어오기 기다림", "unit": "s", "min": 5, "max": 120, "default": 20},
        {"k": "sh.leave_s", "label": "나가기 기다림", "unit": "s", "min": 5, "max": 120, "default": 30},
-       {"k": "sh.occ_cm", "label": "사람 감지 거리", "unit": "cm", "min": 2, "max": 20, "default": 5}
+       {"k": "sh.occ_cm", "label": "사람 감지 거리", "unit": "cm", "min": 2, "max": 20, "default": 5},
+       {"k": "sh.ilk_s", "label": "문 사이 기다림", "unit": "s", "min": 0.5, "max": 10, "step": 0.5, "default": 1.5},
+       {"k": "sh.purge_s", "label": "분사 뒤 먼지 빠지기", "unit": "s", "min": 0, "max": 30, "default": 3},
+       {"k": "sh.dc", "label": "문 접점 보기 (1 = 봄 · 0 = 안 봄)", "unit": "", "min": 0, "max": 1, "default": 1}
      ],
      "set": [
        {"k": "sh.door_out", "label": "바깥문", "on": "열기", "off": "닫기"},

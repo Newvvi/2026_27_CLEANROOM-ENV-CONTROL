@@ -8,6 +8,7 @@
 #include "config.h"
 #if USE_MOCK_AIR
 #include "mock_air.h"
+#include "ready.h"
 #include "sh.h"
 
 static uint32_t rng = 0x2545F491UL;
@@ -21,7 +22,10 @@ static float noise(float amp) {  // -amp ~ +amp (xorshift32 · 힙 없음)
 }
 
 void mock_air_begin() {}
-void mock_air_update(uint32_t now) { (void)now; }
+void mock_air_update(uint32_t now) {  // 진짜 air 모듈도 이렇게 넘겨요
+  ready_feed(now, 12.0f, 10.0f);
+  ready_fans(now, 1150.0f, 1140.0f);
+}
 
 void mock_air_tel(JsonObject v) {
   const bool blow = sh_blow();
@@ -43,6 +47,6 @@ bool mock_air_apply(const Cmd& c, Reply& r) {
   return false;
 }
 
-void mock_air_safe() {}
+void mock_air_safe() {}  // 진짜 air_safe(): 에어샤워 팬(D12)만 끄고 P12 Pro ×2(D11)는 정한 출력 그대로
 bool mock_air_can_reset() { return true; }
 #endif

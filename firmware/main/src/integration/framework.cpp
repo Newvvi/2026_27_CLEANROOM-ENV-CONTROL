@@ -13,6 +13,8 @@ const char WHY_RANGE[] = "range";
 const char WHY_UNKNOWN_K[] = "unknown_k";
 const char WHY_UNKNOWN_OP[] = "unknown_op";
 const char WHY_NOT_READY[] = "not_ready";
+const char WHY_SENSOR[] = "sensor";
+const char WHY_DOOR[] = "door";
 
 const char WHY_CMD[] = "cmd";
 const char WHY_TIMEOUT[] = "timeout";

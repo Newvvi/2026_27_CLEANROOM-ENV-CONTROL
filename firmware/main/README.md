@@ -5,7 +5,7 @@ Arduino Mega 2560 한 대에 세 파트의 코드를 함께 올리는 틀이에�
 | 위치 | 내용 | 담당 |
 |---|---|---|
 | [`main.ino`](main.ino) | 모듈 표와 0.1초 박자 | 박지원 |
-| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 에어샤워, 상태 LED, 가짜 모듈 | 박지원 |
+| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 켜는 순서와 준비됨, 온습도 기준값, TEC1-12706 보호, 누수 감지, 에어샤워, 상태 LED, 가짜 모듈 | 박지원 |
 | `src/air-clean/` | 공기·청정 모듈 `air` (폴더는 넣을 때 만듦) | 임건우 |
 | `src/temp-humid/` | 온습도 모듈 `th` (폴더는 넣을 때 만듦) | 허남현 |
 
@@ -20,7 +20,7 @@ Arduino IDE는 스케치 폴더 안의 파일만 함께 컴파일해요. 그래�
 | 설정 | [`config.h`](src/integration/config.h) 한 곳 (기능 스위치, 핀, 시간, 문 각도) |
 | 메가 없이 돌려 보기 | [`host-sim`](../integration/host-sim)이 이 코드를 PC용으로 빌드해요. 명령은 [`verify.md`](../../docs/verify.md) |
 
-컴파일 크기는 플래시 25,746바이트(약 10%), 전역 변수 2,013바이트(약 24.6%)예요. 조건은 arduino-cli 1.6.0, `arduino:avr` 1.8.8, 공기와 온습도는 가짜 모듈, 2026-12-20 노트북에서 컴파일만 한 값이에요. 실제 메가에서 남는 SRAM과 가장 긴 루프 시간은 `hb`의 `ram`, `lmax`로 확인해요 (확인 필요).
+컴파일 크기는 플래시 29,676바이트(약 12%), 전역 변수 2,413바이트(약 29%)예요. 공기와 온습도는 가짜 모듈로 두고 2026-12-23에 리눅스 PC에서 avr-gcc로 컴파일만 한 값이라, arduino-cli로 하면 조금 다를 수 있어요. 실제 메가에서 남는 SRAM과 가장 긴 루프 시간은 `hb`의 `ram`, `lmax`로 확인해요 (확인 필요).
 
 ## 2. 구조
 
@@ -33,6 +33,10 @@ flowchart TB
     MODE["mode<br/>자동, 수동, 비상 정지"]
     SAFE["safety<br/>안전 감시, reset"]
     SERVO["servos<br/>서보 줄, 한 번에 1개"]
+    READY["ready<br/>팬 먼저, 준비됨"]
+    ENV["env_ref<br/>S1, 끊기면 S2"]
+    KIT["kit_guard<br/>TEC1-12706 보호"]
+    LEAK["leak<br/>누수 감지"]
     SH["sh<br/>에어샤워 출입 순서"]
     LED["status_led<br/>상태 색"]
     MOCK["mock_air, mock_th<br/>가짜 모듈"]
@@ -43,7 +47,8 @@ flowchart TB
     TH["src/temp-humid<br/>th"]
   end
 
-  MAIN --> COMM & MODE & SAFE & SERVO & SH & LED
+  MAIN --> COMM & MODE & SAFE & SERVO & READY & ENV & LEAK & SH & LED
+  MAIN -.->|"진짜 th가 오면"| KIT
   MAIN -.->|"파트 코드가 오기 전"| MOCK
   MAIN -.->|"온 뒤"| AIR & TH
 ```
@@ -55,7 +60,9 @@ flowchart TB
 | 하는 일 | 언제 |
 |---|---|
 | `comm_poll()`: 받은 글자를 줄로 모아 명령 처리 | `loop`마다 |
+| `env_tick`: 제어에 쓸 온습도 값 고르기 (S1, S2, 없음) | 0.1초마다 |
 | 각 모듈의 `update(now)` | 0.1초마다 |
+| `ready_tick`: 팬 먼저 30초, 준비됨 판단 | 0.1초마다 |
 | `mode`, `safety` 검사 (시간 제한, 연결 끊김, 위험) | 0.1초마다 |
 | `servo_step(now)`: 서보 줄 한 단계 | `loop`마다 |
 | 보내기: `hb` +0.0초, `air` +0.1초, `th` +0.3초, `sh` +0.5초, `evt`와 `ack`는 바로 | 1초를 나눠서 |
@@ -82,11 +89,31 @@ bool air_can_reset();                     // 위험 원인이 사라졌는지 (r
 |---|---|
 | `struct Cmd { uint16_t id; Op op; char k[13]; float v; char vs[8]; }` | 받은 명령. `vs`는 글자 값이고 `mode`에만 있음 |
 | `struct Reply { bool ok; const char* why; }` | 결과. 거절이면 `why`에 12자 이하 상수 문자열 |
-| `evt_send(src, name, why)` | 이벤트 보내기 (`why`는 없어도 됨) |
+| `evt_send(src, name, why)`, `evt_send_v(src, name, why, v)` | 이벤트 보내기 (`why`는 없어도 됨), 숫자 값도 함께 |
 | `safety_trip(why)` | 위험해서 비상 정지 요청 |
 | `servo_add(pin, safe_deg, settle_ms)` → `id` | 서보 등록. 켜질 때 안전 각도로 감 |
 | `servo_request(id, deg)`, `servo_moving(id)` | 서보 움직임 요청, 움직이는 중인지 |
 | `mode_get()` | 지금 모드 (`MODE_AUTO`, `MODE_MANUAL`, `MODE_ESTOP`) |
+| `ready_start_ok()` | 팬 먼저 30초가 끝남. 거짓이면 리턴 플랩, TEC1-12706, 가습실 12V 팬을 움직이지 않기 |
+| `sh_in_open()` | 안쪽 문이 열려 있거나 움직이는 중. 참이면 플랩 조절을 멈추고 기다리기 |
+
+공기 모듈이 넘겨 줄 것 (0.1~1초마다, 못 읽었으면 `NAN`):
+
+| 함수 | 뜻 |
+|---|---|
+| `ready_fans(now, rpm1, rpm2)` | P12 Pro ×2 회전수. 켠 지 30초 뒤 이 값으로 시작해도 되는지 봄 |
+| `ready_feed(now, dp_pa, dust_n05)` | S9 차압과 S7의 0.5µm 이상 먼지 수. 준비됨을 판단 |
+| `sh_blow()` | 참이면 P12 Pro #3(D12)을 돌리기 |
+
+온습도 모듈이 쓸 것:
+
+| 함수 | 뜻 |
+|---|---|
+| `env_get(now, &t, &rh)` | 제어에 쓸 온습도. `ENV_NONE`이면 제습, 재가열, 가습실 팬을 끔 |
+| `env_set_backup(now, t, rh)` | S2 DHT11을 읽을 때마다 넘기기. S1과의 차이를 배워 둠 |
+| `kit_request(KIT_DEHUM, pct)`, `kit_request(KIT_REHEAT, pct)` | 원하는 세기 %. 제습은 80, 재가열은 30에서 자름. D3와 D5에 직접 쓰지 않기 |
+| `kit_out_pct(k)`, `kit_ntc_c(k)`, `kit_lock_why(k)` | 지금 나가는 세기, S11과 S12 온도, 꺼진 이유 |
+| `leak_wet()` | 참이면 가습실 12V 팬을 끄고 가습실 문을 닫기 |
 
 `main.ino`의 모듈 표:
 
@@ -95,9 +122,13 @@ const Module MODULES[] = {
   // src    begin       update       tel       apply       safe       can_reset
   { "air", air_begin, air_update, air_tel, air_apply, air_safe, air_can_reset },
   { "th",  th_begin,  th_update,  th_tel,  th_apply,  th_safe,  th_can_reset  },
+  { "kit", kit_begin, kit_tick,   nullptr, kit_apply, kit_safe, nullptr       },  // 진짜 th가 오면 저절로 들어감
+  { "leak", leak_begin, leak_update, nullptr, nullptr, nullptr, nullptr       },
   { "sh",  sh_begin,  sh_update,  sh_tel,  sh_apply,  sh_safe,  sh_can_reset  },
 };
 ```
+
+`kit`과 `leak`은 값을 따로 보내지 않아요. 온도와 세기는 `th` 묶음에 넣고, 꺼짐과 누수는 `th` 이벤트로 나가요.
 
 ## 5. 모듈 규칙
 
@@ -142,9 +173,9 @@ stateDiagram-v2
 | 비상 정지면 모든 모듈의 `safe()`, 서보 힘 풀기. P12 Pro ×2와 쿨링 키트 팬은 계속 | 틀 | 통합 |
 | 수동 10분 뒤 자동, 파이 연결 3초 끊기면 수동에서 자동 | `mode` | 통합 |
 | 워치독 2초 | 틀 | 통합 |
-| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../docs/control-system.md#tec1-12706을-끄는-기준)) | `th` 모듈의 `kit_guard`, `apply` 거절 | 온습도 |
-| 재가열 TEC1-12706은 최대 30% | `th` 모듈 | 온습도 |
-| 누수 감지선 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | `th` 모듈 | 통합 |
+| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../docs/control-system.md#tec1-12706을-끄는-기준)) | [`kit_guard`](src/integration/kit_guard.h) | 온습도 |
+| 재가열 TEC1-12706은 최대 30% | `kit_guard` | 온습도 |
+| 누수 감지선 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | 감지는 `leak`, 팬과 문은 `th` 모듈 | 통합 |
 
 쿨링 키트 JK-A-CH1의 팬은 전원이 들어오면 늘 돌아요. 메가가 켜고 끄지 않으니 "팬이 도는지"는 방열판 온도(S11, S12)로 알아봐요.
 
@@ -195,7 +226,8 @@ RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 안내
 | 켜지는 중 (`hello` 전) | 보라 (R+B) | 켜짐 |
 | 자동, 준비 중 | 초록 | 1초에 1번 |
 | 자동, 준비됨 | 초록 | 켜짐 |
-| 출입 순서 중 | 파랑 | 켜짐 |
+| 출입 순서 중, 안의 사람을 내보내는 중 | 파랑 | 켜짐 |
+| 출입 이상 (`fault`: 초음파 고장, 문이 안 닫힘) | 빨강 | 켜짐 |
 | 수동 | 노랑 (R+G) | 켜짐 |
 | 비상 정지 | 빨강 | 1초에 2번 |
 | 파이 연결 끊김 | 지금 색과 흰색 번갈아 | 1초에 1번 |
@@ -204,7 +236,7 @@ LED가 공통 음극(HIGH = 켜짐)인지 공통 양극인지는 시험 스케�
 
 ## 11. 워치독 시험
 
-워치독은 메가가 2초 넘게 멈추면 스스로 다시 켜는 기능이에요. 일부 메가(옛 stk500v2 부트로더, 호환 보드)는 워치독 재시작 뒤 부트로더 안에서 다시 리셋돼 끝없이 재시작해요 (확인 필요). 그래서 `config.h`의 `USE_WATCHDOG`은 0이고, 그 메가에서 한 번 시험한 뒤에 켜요.
+워치독은 메가가 2초 넘게 멈추면 스스로 다시 켜는 기능이에요. 일부 메가(옛 stk500v2 부트로더, 호환 보드)는 워치독 재시작 뒤 부트로더 안에서 다시 리셋돼 끝없이 재시작해요 (확인 필요). 그래서 `config.h`의 `USE_WATCHDOG`은 0이고, 그 메가에서 한 번 시험한 뒤에 켜요. 진짜 온습도 모듈을 넣을 때는 꼭 켜야 해요. 메가가 멈추면 TEC1-12706이 켜진 채 남기 때문이고, 안 켜면 컴파일이 멈춰요.
 
 | 순서 | 할 일 | 확인 |
 |---|---|---|

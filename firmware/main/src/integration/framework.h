@@ -1,7 +1,7 @@
 // 🎯 목적: 메가 본 코드 틀 — 모듈 약속(6개 함수)과 틀이 주는 형 · 함수 (firmware/main/README.md 4장)
 // 📍 핀: 없음 (핀은 config.h)
 // 👤 담당: integration · 박지원 (모듈 내용은 각 파트)
-// 📅 2026-12-17
+// 📅 2026-12-23
 //
 // 파트 모듈은 이 파일 하나만 include 해요:   #include "../integration/framework.h"
 //
@@ -23,7 +23,7 @@
 #endif
 
 // ── 받은 명령 ───────────────────────────────────────────────
-enum Op : uint8_t { OP_PING, OP_MODE, OP_SP, OP_SET, OP_ESTOP, OP_RESET, OP_ENTER, OP_EXIT, OP_UNKNOWN };
+enum Op : uint8_t { OP_PING, OP_MODE, OP_SP, OP_SET, OP_ESTOP, OP_RESET, OP_ENTER, OP_EXIT, OP_CLEAR, OP_ENV, OP_UNKNOWN };
 
 struct Cmd {
   uint16_t id;   // 1~9999
@@ -37,6 +37,7 @@ struct Cmd {
 struct Reply {
   bool ok;
   const char* why;
+  bool queued;  // ok인데 지금은 못 하고 기억해 둠 → ack에 "q":true (exit만)
 };
 
 enum Mode : uint8_t { MODE_AUTO, MODE_MANUAL, MODE_ESTOP };
@@ -48,7 +49,7 @@ struct Module {
   void (*update)(uint32_t now);             // 0.1초마다 · 막지 않기
   void (*tel)(JsonObject v);                // 1초마다 · 내 묶음 값 채우기
   bool (*apply)(const Cmd& c, Reply& r);    // 내 키면 처리하고 true · 아니면 false
-  void (*safe)();                           // 비상 정지 → 내 구동부 안전 상태
+  void (*safe)();                           // 정지 요청 → 내 구동부 안전 상태 (air: P12 Pro ×2는 정한 출력으로 계속 돌려요 · 멈추면 양압이 사라짐)
   bool (*can_reset)();                      // 위험 원인이 사라졌는지 (reset 허락)
 };
 
@@ -60,10 +61,13 @@ extern const char WHY_INTERLOCK[];  // "interlock"
 extern const char WHY_RANGE[];      // "range"
 extern const char WHY_UNKNOWN_K[];  // "unknown_k"
 extern const char WHY_UNKNOWN_OP[]; // "unknown_op"
-extern const char WHY_NOT_READY[];  // "not_ready"
+extern const char WHY_NOT_READY[];  // "not_ready" (reset: 위험 원인이 남음 · enter: 준비됨이 아님)
+extern const char WHY_SENSOR[];     // "sensor" (초음파 값이 없음)
+extern const char WHY_DOOR[];       // "door" (문이 안 닫힘)
 
-inline bool reply_ok(Reply& r) { r.ok = true; r.why = nullptr; return true; }
-inline bool reply_no(Reply& r, const char* why) { r.ok = false; r.why = why; return true; }
+inline bool reply_ok(Reply& r) { r.ok = true; r.why = nullptr; r.queued = false; return true; }
+inline bool reply_queued(Reply& r) { r.ok = true; r.why = nullptr; r.queued = true; return true; }
+inline bool reply_no(Reply& r, const char* why) { r.ok = false; r.why = why; r.queued = false; return true; }
 
 // ── 틀이 주는 함수 ─────────────────────────────────────────
 void evt_send(const char* src, const char* name, const char* why = nullptr);   // {"t":"evt",...}

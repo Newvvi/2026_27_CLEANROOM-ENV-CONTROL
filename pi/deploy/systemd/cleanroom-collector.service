@@ -9,6 +9,8 @@ Wants=network-online.target mosquitto.service
 Type=simple
 User=pi
 Group=dialout
+# 메인 온습도 센서 S1 (AHT20 · /dev/i2c-1)
+SupplementaryGroups=i2c
 WorkingDirectory=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi
 ExecStart=/home/pi/2026_27_CLEANROOM-ENV-CONTROL/pi/.venv/bin/python -m collector
 Restart=on-failure

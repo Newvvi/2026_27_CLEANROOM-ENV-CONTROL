@@ -7,7 +7,7 @@
 #include "mode.h"
 #include "sh.h"
 
-static Mode cur = MODE_AUTO;  // 켜지면 자동 (안전 상태에서)
+static Mode cur = MODE_AUTO;  // 켜지면 자동 (안전 상태에서 · 팬 먼저는 ready.cpp)
 static uint32_t manual_t0 = 0;
 
 static const char* const MODE_NAME[] = {"auto", "manual", "estop"};
