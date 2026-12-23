@@ -180,7 +180,7 @@ stateDiagram-v2
 
 고성능 화면 표준([ISA-101](https://www.isa.org/web/acom/article/the-high-performance-hmi))을 따라 정상은 회색, 색은 이상일 때만 써요. 색만으로 구분하지 않고 모양과 글자를 같이 넣어요.
 
-화면 그림은 [통합·관제](../parts/integration/README.md#지켜보기) 페이지에 있어요.
+화면 그림은 [통합·관제](../parts/integration/README.md#관제-화면) 페이지에 있어요.
 
 | 화면 | 보이는 것 |
 |---|---|

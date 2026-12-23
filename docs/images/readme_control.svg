@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="582" viewBox="0 0 1200 582" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
-<title>온도, 습도, 기압을 지키는 방법</title>
-<rect width="1200" height="582" fill="#ffffff"/>
-<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">온도, 습도, 기압을 지키는 방법</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="550" viewBox="0 0 1200 550" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>벗어난 값을 목표로 되돌리기</title>
+<rect width="1200" height="550" fill="#ffffff"/>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">벗어난 값을 목표로 되돌리기</text>
 <rect x="30" y="86" width="255" height="76" rx="10" fill="#f1f3f5" fill-opacity="1" stroke="#ced4da" stroke-width="1.5"/>
 <rect x="47" y="109" width="30" height="30" rx="15" fill="#212529" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
 <text x="62" y="130.1" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text>
@@ -55,5 +55,4 @@
 <text x="967" y="469.8" text-anchor="middle" font-size="19" font-weight="400" fill="#212529">바닥의 작은 문을 열어</text>
 <text x="967" y="497.4" text-anchor="middle" font-size="19" font-weight="400" fill="#212529">공기를 내보내요</text>
 <text x="665" y="482.8" text-anchor="middle" font-size="19" font-weight="700" fill="#1c6fb8">그대로 둬요</text>
-<text x="600" y="558.5" text-anchor="middle" font-size="18" font-weight="400" fill="#5c636a">지금 잡은 방향이에요. 실제로 재 보면서 고쳐 나가요.</text>
 </svg>

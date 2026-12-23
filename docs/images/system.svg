@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="498" viewBox="0 0 1200 498" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
-<title>한눈에 보는 시스템</title>
+<title>센서에서 화면까지</title>
 <rect width="1200" height="498" fill="#ffffff"/>
-<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">한눈에 보는 시스템</text>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">센서에서 화면까지</text>
 <rect x="30" y="96" width="220" height="300" rx="12" fill="#f1f8f4" fill-opacity="1" stroke="#2b8a3e" stroke-width="2"/>
 <text x="140" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">센서 15개</text>
 <text x="140" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">재기</text>

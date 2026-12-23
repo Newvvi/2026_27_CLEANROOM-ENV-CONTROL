@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""처음 보는 사람이 읽는 쉬운 그림 6장 → docs/images/
+"""저장소 첫 화면과 파트 페이지의 그림 6장 → docs/images/
 
   README.md              readme_section.svg (공기가 도는 길 · 누가 어디를 맡나) · readme_control.svg (온도 · 습도 · 기압 지키기)
   parts/air-clean        part_air_clean.svg
@@ -127,7 +127,7 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
 
 def control(doc: dict) -> tuple[d.Sheet, float]:
     """온도, 습도, 기압을 지키는 방법: 재고, 비교하고, 벗어난 만큼 움직이기."""
-    sh = d.Sheet("readme_control", W, "온도, 습도, 기압을 지키는 방법", "", 30)
+    sh = d.Sheet("readme_control", W, "벗어난 값을 목표로 되돌리기", "", 30)
     # 되풀이하는 네 걸음
     y, w, gap = 86.0, 255.0, 40.0
     for i, (t, sub) in enumerate((("재요", "센서가 쉬지 않고"), ("비교해요", "목표와 얼마나 다른지"), ("움직여요", "벗어난 만큼만"), ("다시 재요", "맞을 때까지 되풀이"))):
@@ -155,8 +155,7 @@ def control(doc: dict) -> tuple[d.Sheet, float]:
         sh.para(hx + ww / 2, y + 31, high, 19, anchor="middle", gap=1.45)
         sh.text((mx + hx) / 2, y + 44, "그대로 둬요", 19, line, "middle", 700)
         y += 104
-    sh.text(W / 2, y + 16, "지금 잡은 방향이에요. 실제로 재 보면서 고쳐 나가요.", 18, d.GRAY, "middle")
-    return sh, y + 46
+    return sh, y + 14
 
 
 def part_air_clean(doc: dict) -> tuple[d.Sheet, float]:
@@ -224,7 +223,7 @@ def part_temp_humid(doc: dict) -> tuple[d.Sheet, float]:
 
 def system(doc: dict) -> tuple[d.Sheet, float]:
     """센서 → 메가 → 파이 → 브라우저."""
-    sh = d.Sheet("system", W, "한눈에 보는 시스템", "", 30)
+    sh = d.Sheet("system", W, "센서에서 화면까지", "", 30)
     top, h = 96.0, 300.0
 
     def col(x: float, w: float, title: str, sub: str, lines: tuple[str, ...], fill: str, line: str) -> None:
@@ -302,7 +301,7 @@ FIGS = (section, control, part_air_clean, part_temp_humid, system, airlock)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="처음 보는 사람이 읽는 그림")
+    ap = argparse.ArgumentParser(description="저장소 첫 화면과 파트 페이지의 그림")
     ap.add_argument("--out", type=Path, default=d.OUT)
     a = ap.parse_args()
     doc = m.load_doc()
