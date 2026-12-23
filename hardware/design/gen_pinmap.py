@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""보드 핀맵 2장 → docs/images/pinmap_mega.svg (Arduino Mega 2560), pinmap_pi.svg (Raspberry Pi 4)
+"""보드 핀맵 2장 → docs/images/pinmap_mega.svg (Arduino Mega 2560 + Mega Sensor Shield V2.0), pinmap_pi.svg (Raspberry Pi 4)
 
-핀은 보드에 있는 자리 그대로 그려요. 구멍 자리는 Arduino와 Raspberry Pi의 공식 핀 그림을 따랐어요.
+메가는 선을 꽂는 쉴드를 위에서 본 모습으로 그려요 (묶음은 번호 순서). 파이는 공식 핀 그림의 자리를 따랐어요.
 핀 번호의 기준은 hardware/pinmap.md예요. 거기가 바뀌면 gen_wiring.py와 이 파일을 함께 고쳐요.
 실행하면 여기 적은 핀을 pinmap.md, 어댑터 도면 ①~⑥과 하나씩 견줘요.
 실행: python3 hardware/design/gen_pinmap.py [docs/images]   (PNG와 PDF는 make_all.py가 만들어요)
@@ -67,12 +67,31 @@ MEGA: dict[str, Pin] = {
     "A3": ("S13 누수, 구리선 1", "S13 누수-가습실", "구리선 1", 5, "젖으면 내려감"),
     "A4": ("S6 MQ-135 AO (청정)", "S6 가스-청정, MQ-135", "AO (아날로그)", 5, ""),
 }
-# 보드에서 위에서 아래로 (USB가 위). ""는 헤더 사이의 틈
-LEFT = ["NC", "IOREF", "RESET", "3.3V", "5V", "GND", "GND", "VIN", "", *(f"A{i}" for i in range(8)), "", *(f"A{i}" for i in range(8, 16))]
-RIGHT = ["SCL", "SDA", "AREF", "GND", *(f"D{i}" for i in range(13, 7, -1)), "", *(f"D{i}" for i in range(7, -1, -1)), "", *(f"D{i}" for i in range(14, 22))]
-EVEN = ["5V", *(f"D{i}" for i in range(22, 53, 2)), "GND"]      # 보드 안쪽 줄, D21 쪽부터
-ODD = ["5V", *(f"D{i}" for i in range(23, 54, 2)), "GND"]       # 보드 바깥쪽 줄
-NOTE = {"SCL": "비움 (D21과 같은 핀)", "SDA": "비움 (D20과 같은 핀)", "D0": "비움 (USB 통신이 씀)", "D1": "비움 (USB 통신이 씀)"}
+# 쉴드에서 S 말고 V(5V)와 G(GND)도 쓰는 핀: (이어지는 부품, 부품 쪽, 비고, 어댑터 도면)
+Leg = tuple[str, str, str, int]
+VOLT: dict[str, Leg] = {
+    "A0": ("S11 NTC의 10kΩ 저항", "NTC에 안 닿은 쪽", "", 1),
+    "A1": ("S12 NTC의 10kΩ 저항", "NTC에 안 닿은 쪽", "", 2),
+    "D18": ("TACH 풀업 10kΩ 저항 3개", "끝을 이은 줄", "+12V에 잇지 않음", 3),
+}
+GROUND: dict[str, Leg] = {
+    "D3": ("AOD4184 #1", "초록 단자 GND", "", 1),
+    "D5": ("AOD4184 #2", "초록 단자 GND", "", 2),
+    "D6": ("AOD4184 #3", "초록 단자 GND", "", 3),
+    "D13": ("공통 GND PCT-214", "구멍 1개", "S와 V는 비움", 6),
+    "D22": ("S14 바깥문", "문틀 은박지 조각 2", "", 5),
+    "D24": ("S15 안쪽 문", "문틀 은박지 조각 2", "", 5),
+    "D31": ("RGB LED #3", "공통 핀", "공통 음극일 때", 6),
+    "D41": ("RGB LED #1", "공통 핀", "공통 음극일 때", 6),
+    "D47": ("RGB LED #2", "공통 핀", "공통 음극일 때", 6),
+    "A0": ("S11 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", 1),
+    "A1": ("S12 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", 2),
+    "A3": ("S13 누수", "구리선 2", "", 5),
+}
+# 쉴드 그림: 4핀 묶음 18개를 3줄로. 제품 사진에서 A 묶음은 아날로그 쪽 줄에 있어요. 나머지는 번호 순서로 놓았어요
+ALL = [f"D{i}" for i in range(54)] + [f"A{i}" for i in range(16)]
+LINES = [[*ALL[48:54], "", "", *ALL[54:70]], ALL[24:48], ALL[0:24]]
+NOTE = {"D0": "비움 (USB 통신이 씀)", "D1": "비움 (USB 통신이 씀)", "D13": "G만: 공통 GND PCT-214"}
 
 # 물리 핀: (이름, 그림에 쓰는 짧은 이름, 부품, 부품 쪽 핀, 비고)
 RC = "RC522 #1과 #2"
@@ -127,8 +146,8 @@ def count_mega() -> list[Count]:
         ("시리얼 받기", n["시리얼 받기"], "4", "1", "PM-G7. 남는 것 Serial3 (D14, D15)"),
         ("아날로그 입력", n["아날로그 입력"], "16", str(len(ana)), f"남는 것 {runs(ana)}"),
         ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 7, LED 9, DHT11 3, HC-SR04 2, 문 접점 2, PPD42NS 1"),
-        ("5V 구멍", "5곳", "3", "0", "TACH 풀업 3개는 팬 보드에서 한 줄로 묶어 3줄"),
-        ("GND 구멍", "9곳", "5", "0", "AOD4184 3개와 LED 3개를 하나씩 묶어 5줄"),
+        ("쉴드 V (5V)", str(len(VOLT)), "핀마다 1", "넉넉함", "S11, S12의 10kΩ과 팬 보드의 TACH 풀업 줄"),
+        ("쉴드 G (GND)", str(len(GROUND)), "핀마다 1", "넉넉함", "AOD4184 3, LED 3, NTC 2, 문 접점 2, 누수 1, 공통 GND 1"),
     ]
 
 
@@ -152,7 +171,7 @@ def count_pi() -> list[Count]:
 
 
 BOARDS = [      # 어디에, 몇 대, 하는 일, 헤더 핀, 전원
-    ("제어부", "1대", "관제 화면, 기록, 경보, 카드 읽기, S1, 메가 연결", str(len(PI)), "W&T 5V 3A (멀티탭 B 6번)"),
+    ("제어부", "1대", "관제 화면, 기록, 경보, 카드 읽기, S1, 메가 연결", str(len(PI)), "W&T 5V 3A (멀티탭 6번)"),
     ("비전 (전시할 때)", "1대", "외부 HQ 카메라 IMX477. 제어부와는 와이파이", "0", "5V 3A 1개 더, 자리 미정"),
     ("안쪽 카메라용", "0대", "OV5647은 지금은 모형. 켤 때 1대 더", "0", "켤 때 5V 3A 1개 더"),
 ]
@@ -177,26 +196,6 @@ class Board(g.Wires):
             y += 26
         return y + 20
 
-    def tag(self, x: float, y: float, pin: str, side: int) -> None:
-        """구멍 옆 이름표 · side 1 = 오른쪽으로, -1 = 왼쪽으로."""
-        a = "start" if side > 0 else "end"
-        if pin in MEGA:
-            t, _, _, n, _ = MEGA[pin]
-            self.path([(x, y), (x + side * 22, y)], COL[n], 2)
-            self.circle(x + side * 32, y, 9.5, COL[n])
-            self.text(x + side * 32, y, str(n), 13, "#fff", "middle", 700)
-            self.text(x + side * 47, y, t, 13.5, d.INK, a, 600)
-        elif pin in ("5V", "GND"):
-            c = V5 if pin == "5V" else GND
-            self.path([(x, y), (x + side * 22, y)], c, 2)
-            self.text(x + side * 28, y, pin, 13.5, c, a, 700)
-        else:
-            self.text(x + side * 12, y, NOTE.get(pin, "비움"), 12.5, "#868e96", a)
-
-
-def fill(pin: str) -> str:
-    return COL[MEGA[pin][3]] if pin in MEGA else {"5V": V5, "GND": GND}.get(pin, FREE)
-
 
 def key(p: str) -> tuple[int, int]:
     return (p[0] == "A", int(p[1:]))
@@ -213,8 +212,17 @@ def runs(pins: list[str]) -> str:
     return ", ".join(r[0] if len(r) == 1 else f"{r[0]}, {r[1]}" if len(r) == 2 else f"{r[0]}~{r[-1]}" for r in out)
 
 
+def label(p: str, room: float, size: float) -> str:
+    """쉴드 그림의 부품 이름. 자리가 모자라면 괄호와 쉼표 뒤를 빼요 (표에 모두 있어요)."""
+    t = MEGA[p][0]
+    for cut in (t, re.sub(r" \([^)]*\)$", "", t), t.split(", 은박지")[0], t.replace("RGB ", "")):
+        if d.tw(cut, size) * 1.04 <= room:
+            return cut
+    return t
+
+
 def mega(rev: dict) -> tuple[Board, float]:
-    s = Board("pinmap_mega", 1000, "Arduino Mega 2560 핀맵", d.caption(rev, "USB 단자를 위로 두고 부품 면에서 본 자리"))
+    s = Board("pinmap_mega", 1000, "Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)", d.caption(rev, "USB 단자를 위로 두고 쉴드를 위에서 본 모습"))
     x = 30.0
     for n in range(1, 7):       # 색 = 어댑터 도면 번호
         s.circle(x + 10, 104, 9.5, COL[n])
@@ -222,116 +230,79 @@ def mega(rev: dict) -> tuple[Board, float]:
         s.text(x + 25, 104, WHAT[n], 13.5)
         x += 44 + d.tw(WHAT[n], 13.5)
     s.text(x, 104, "번호와 색 = 어댑터 도면", 13, d.GRAY)
+    x = 30.0
+    for c, t, w in ((GND, "G", "G = GND (−)"), (V5, "V", "V = Mega의 5V (+)"), (COL[5], "5", "S = 신호, 안의 숫자는 도면 번호"), (FREE, "", "흰 칸 = 비움")):
+        s.rect(x, 126, 20, 20, c, "#adb5bd", 1.2, 2)
+        if t:
+            s.text(x + 10, 136, t, 13, "#fff", "middle", 700)
+        s.text(x + 27, 136, w, 13.5)
+        x += 52 + d.tw(w, 13.5)
 
-    # 보드: 공식 핀 그림의 자리에 배율만 곱함
-    def px(v: float) -> float:
-        return 296 + (v - 584) * 1.58
+    # 쉴드 위쪽: 단자
+    top = 200.0
+    s.rect(20, top, 960, 834, "#e3f1f2", "#0b7285", 1.6, 8)
+    s.rect(96, top - 28, 110, 58, "#343a40", "none", rx=3)
+    s.text(151, top - 8, "DC 잭", 13, "#fff", "middle", 700)
+    s.text(151, top + 11, "비움", 13, "#fff", "middle")
+    s.rect(760, top - 38, 140, 68, "#dee2e6", "#495057", 1.3, 3)
+    s.text(830, top - 22, "Mega USB-B", 13.5, d.INK, "middle", 700)
+    s.text(830, top - 4, "파이 USB-A에서", 13, d.INK, "middle")
+    s.text(830, top + 14, "전원, 통신", 13, d.INK, "middle")
+    s.part(300, top + 12, 190, 42, g.BLUE, ("*파란 2구 단자: 비움",), 13.5)
+    s.part(510, top + 12, 190, 42, g.AMBER, ("*점퍼: 꽂힌 채로 둠",), 13.5)
+    s.text(500, top + 74, "Bluetooth, LCD, SD, COM, IIC 자리는 모두 비워요. 단자 자리는 제품 사진 기준이에요.", 13.5, d.INK, "middle")
 
-    def py(v: float) -> float:
-        return 190 + (v - 148) * 1.803
-    s.poly([(px(584), py(148)), (px(842), py(148)), (px(842), py(626)), (px(780), py(626)), (px(768), py(638)), (px(604), py(638)), (px(592), py(626)), (px(584), py(626))], "#e3f1f2", "#0b7285", 1.6)
-    s.rect(px(595), py(128), px(648) - px(595), py(203) - py(128), "#343a40", "none", rx=3)
-    s.text(px(621.5), py(158), "DC 잭", 13, "#fff", "middle", 700)
-    s.text(px(621.5), py(168), "비움", 13, "#fff", "middle")
-    s.rect(px(740), py(116), px(797) - px(740), py(193) - py(116), "#dee2e6", "#495057", 1.3, 3)
-    s.text(px(768.5), py(150), "USB-B", 13.5, d.INK, "middle", 700)
-    s.text(px(768.5), py(161), "파이 USB-A", 13, d.INK, "middle")
-    s.text(px(768.5), py(171), "전원, 통신", 13, d.INK, "middle")
-    s.circle(px(822), py(172), 13, "#fff", "#495057")
-    s.text(px(822), py(187), "리셋", 12.5, d.GRAY, "middle")
-    s.rect(px(687), py(356), px(757) - px(687), py(428) - py(356), "#343a40", "none", rx=3)
-    s.text(px(722), py(388), "ATmega", 13.5, "#fff", "middle", 700)
-    s.text(px(722), py(398), "2560", 13.5, "#fff", "middle", 700)
-    s.text(px(713), py(315), "Arduino Mega 2560", 17, "#0b7285", "middle", 700)
-    for hx, pins, y0, side in ((597, LEFT, 282.4, -1), (829.5, RIGHT, 238.4, 1)):
-        n, ys = 0.0, []
-        for p in pins:
-            if p:
-                ys.append((p, y0 + n * 12.27))
-                n += 1
-            else:
-                n += 0.65 if side > 0 and len(ys) == 10 else 1.0       # D8과 D7 사이만 좁음
-        group: list[tuple[str, float]] = []
-        for i, (p, v) in enumerate(ys):     # 헤더 몸통
-            group.append((p, v))
-            if i + 1 == len(ys) or ys[i + 1][1] - v > 13:
-                s.rect(px(hx) - 11, py(group[0][1]) - 11, 22, py(v) - py(group[0][1]) + 22, "#212529", "none", rx=2)
-                group = []
-        for p, v in ys:
-            X, Y = px(hx), py(v)
-            s.rect(X - 7, Y - 7, 14, 14, fill(p), "#adb5bd", 1.2, 2)
-            s.text(X - side * 17, Y, p, 13, d.INK if p in MEGA or p in ("5V", "GND") else "#868e96", "end" if side > 0 else "start", 700 if p in MEGA or p in ("5V", "GND") else 400)
-            s.tag(X + side * 11, Y, p, side)
-    # 두 줄 헤더 (제자리)
-    pit = 12.3 * 1.58
-    x1 = px(829.5)
-    s.rect(x1 - 17 * pit - 11, py(601.5) - 11, 17 * pit + 22, py(614) - py(601.5) + 22, "#212529", "none", rx=2)
-    for r, (row, v) in enumerate(((EVEN, 601.5), (ODD, 614))):
-        for i, p in enumerate(row):
-            X, Y = x1 - i * pit, py(v)
-            f = fill(p)
-            s.rect(X - 9, Y - 9, 18, 18, f, "#adb5bd", 1, 2)
-            if p[0] == "D":
-                s.text(X, Y, p[1:], 12, "#fff" if p in MEGA else "#868e96", "middle", 700 if p in MEGA else 400)
-    yb = py(607.7)
-    s.path([(x1 + 11, yb), (x1 + 33, yb)], V5, 2)
-    s.text(x1 + 39, yb, "5V 2개", 13.5, V5, "start", 700)
-    s.path([(x1 - 17 * pit - 11, yb), (px(584) - 10, yb)], GND, 2)
-    s.text(px(584) - 16, yb, "GND 2개", 13.5, GND, "end", 700)
-    s.text(px(713), py(586), "22~53번 두 줄 (아래에 크게)", 13, d.GRAY, "middle")
-
-    # 두 줄 헤더 크게
-    y = py(638) + 34
-    s.rule(y)
-    s.head(30, y + 26, "22~53번 두 줄 헤더")
-    s.text(30, y + 50, "보드를 돌려 USB를 왼쪽에 두고 본 모습이에요. 헤더는 오른쪽 끝에 있고, 맨 위가 5V예요.", 14, d.GRAY)
-    tx, ty = 850.0, y + 8        # 작은 보드: 어느 헤더인지
-    s.rect(tx, ty, 100, 50, "#e3f1f2", "#0b7285", 1.3, 3)
-    s.rect(tx - 10, ty + 9, 24, 12, "#dee2e6", "#495057", 1)
-    s.rect(tx - 6, ty + 36, 20, 10, "#343a40", "none")
-    s.rect(tx + 86, ty + 4, 10, 40, COL[5], "none")
-    s.text(tx - 14, ty + 15, "USB", 12, d.GRAY, "end")
-    y += 86
-    cx = 500.0
-    s.rect(cx - 34, y - 15, 68, 17 * 26 + 30, "#212529", "none", rx=4)
-    for i, (a, b) in enumerate(zip(EVEN, ODD)):
-        Y = y + i * 26
-        for p, X, side in ((a, cx - 16, -1), (b, cx + 16, 1)):
-            s.rect(X - 14, Y - 11, 28, 22, fill(p), "#adb5bd", 1, 2)
-            t = p[1:] if p[0] == "D" else p
-            s.text(X, Y, t, 12 if p == "GND" else 13, "#868e96" if fill(p) == FREE else "#fff", "middle", 700)
-            s.tag(cx + side * 34, Y, p, side)
-    y += 17 * 26 + 44
+    # 핀 묶음: 한 줄 = 핀 하나 (번호, G, V, S)
+    y0, st, gap, cw = top + 118, 24.0, 20.0, 312.0
+    for ci, line in enumerate(LINES):
+        x0 = 32 + ci * cw
+        for bi in range(6):
+            pins = [p for p in line[bi * 4:bi * 4 + 4] if p]
+            yb = y0 + bi * (4 * st + gap + 6)
+            s.rect(x0 + 34, yb - 12, 72, len(pins) * st + 2, "#212529", "none", rx=3)
+            for j, t in enumerate("GVS"):
+                s.text(x0 + 47 + j * 23, yb - 20, t, 12.5, d.GRAY, "middle", 700)
+            for i, p in enumerate(pins):
+                Y = yb + i * st
+                used = p in MEGA or p in GROUND
+                for j, on in enumerate((p in GROUND, p in VOLT, p in MEGA)):
+                    X = x0 + 47 + j * 23
+                    s.rect(X - 9.5, Y - 9.5, 19, 19, (GND, V5, COL[MEGA[p][3]] if p in MEGA else FREE)[j] if on else FREE, "#adb5bd", 1.2, 2)
+                    if on:
+                        s.text(X, Y, ("G", "V", str(MEGA[p][3]) if p in MEGA else "")[j], 13, "#fff", "middle", 700)
+                s.text(x0 + 29, Y, p, 13.5, d.INK if used else "#868e96", "end", 700 if used else 400)
+                if p in MEGA:
+                    s.text(x0 + 112, Y, label(p, cw - 116, 13), 13, d.INK, "start", 600)
+                else:
+                    s.text(x0 + 112, Y, NOTE.get(p, "비움"), 13 if p in GROUND else 12.5, d.INK if p in GROUND else "#868e96", "start", 600 if p in GROUND else 400)
+    y = top + 834 + 26
+    s.text(30, y, "묶음은 번호 순서로 그렸어요. 실제 자리와 G, V, S 줄의 순서는 쉴드에 적힌 글자로 찾아요 (확인 필요).", 14.5, d.RED, "start", 700)
+    y += 24
 
     # 표
     y = s.rows(y, f"핀이 몇 개 필요한가: {len(MEGA)}개, 메가 1대로 충분", "#0b7285", ("무엇", "필요", "보드에", "남음", "비고"), (42, 190, 260, 335, 410), count_mega())
-    pins = sorted(MEGA, key=key)
-    y = s.rows(y, "핀 표 (번호 순서)", "#6741d9", ("핀", "부품", "부품 쪽 핀, 선 색", "비고", "도면"), (42, 100, 410, 590, 800),
-               [(p, MEGA[p][1], MEGA[p][2], MEGA[p][4], f"{NUM[MEGA[p][3]]} {WHAT[MEGA[p][3]]}") for p in pins], [COL[MEGA[p][3]] for p in pins])
-    y = s.rows(y, "+ 배선: Mega 5V에서 나가는 선", "#c0392b", ("핀", "부품", "부품 쪽 핀", "비고", "도면"), (42, 100, 410, 590, 800), [
-        ("5V", "S11 NTC의 10kΩ 저항", "NTC에 안 닿은 쪽", "", "① 제습 키트"),
-        ("5V", "S12 NTC의 10kΩ 저항", "NTC에 안 닿은 쪽", "", "② 재가열 키트"),
-        ("5V", "TACH 풀업 10kΩ 저항 3개", "팬 3번 핀에 안 닿은 쪽", "+12V에 잇지 않음", "③ 팬 보드")])
-    y = s.rows(y, "− 배선: Mega GND로 들어오는 선", "#343a40", ("핀", "부품", "부품 쪽 핀", "비고", "도면"), (42, 100, 410, 590, 800), [
-        ("GND", "공통 GND PCT-214", "구멍 1개", "18AWG", "⑥ 파이와 메가"),
-        ("GND", "AOD4184 #1", "초록 단자 GND", "", "① 제습 키트"),
-        ("GND", "AOD4184 #2", "초록 단자 GND", "", "② 재가열 키트"),
-        ("GND", "AOD4184 #3", "초록 단자 GND", "", "③ 팬 보드"),
-        ("GND", "S11 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", "① 제습 키트"),
-        ("GND", "S12 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", "② 재가열 키트"),
-        ("GND", "RGB LED #1, #2, #3", "공통 핀", "공통 음극일 때", "⑥ 파이와 메가")])
+    head, xs = ("핀", "부품", "부품 쪽 핀, 선 색", "비고", "도면"), (42, 112, 420, 600, 800)
+
+    def legs(y: float, title: str, col: str, leg: str, src: dict) -> float:
+        pins = sorted(src, key=key)
+        return s.rows(y, title, col, head, xs, [(f"{p} {leg}", src[p][0], src[p][1], src[p][2], f"{NUM[src[p][3]]} {WHAT[src[p][3]]}") for p in pins], [COL[src[p][3]] for p in pins])
+    y = legs(y, f"+ 배선: 쉴드 V(5V)에서 나가는 선 {len(VOLT)}개", "#c0392b", "V", VOLT)
+    y = legs(y, f"− 배선: 쉴드 G(GND)로 들어오는 선 {len(GROUND)}개", "#343a40", "G", GROUND)
+    y = legs(y, f"신호 배선: 쉴드 S에 꽂는 선 {len(MEGA)}개", "#6741d9", "S", {p: v[1:3] + (v[4], v[3]) for p, v in MEGA.items()})
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
-        "빈 핀: " + runs(free_pins()) + ".",
+        "쉴드 핀은 튀어나온 핀이에요. 쉴드에 꽂는 선 끝은 모두 암 커넥터예요.",
+        "G, V, S 글자는 켜기 전에 도통으로 봐요. V는 Mega의 5V 핀, G는 Mega의 GND 핀과 소리가 나야 해요.",
+        "서보, 팬, 센서의 전원은 쉴드에서 뽑지 않아요. + 와 − 는 서보 보드, 팬 보드, 센서 레일로 가고 S만 꽂아요.",
+        "서보나 센서의 3핀 플러그를 쉴드에 통째로 꽂으면 전원 두 개가 부딪쳐요. 신호 선만 뽑아 꽂아요.",
+        "V에 이은 것은 10kΩ 저항뿐이라 모두 합쳐 약 2.5mA예요 (계산). Mega의 5V는 약 0.4A까지예요.",
+        "쉴드를 메가에 끼울 때는 핀을 모두 맞춘 다음 끝까지 누르지 않고 조금 띄워요. 꽉 누르면 합선될 수 있다고 판매처가 알려요.",
+        "쉴드 밑면의 단자 납땜이 메가의 USB 쇠껍데기에 닿지 않게 그 사이에 절연 테이프를 붙여요.",
+        "D20, D21 묶음이 없으면 IIC 자리의 SDA(D20), SCL(D21)에 꽂아요. 글자를 보고 한 가닥씩 꽂아요.",
+        "빈 핀: " + runs([p for p in free_pins() if p != "D13"]) + ". D13은 G만 써요.",
         "D0과 D1은 USB 통신이 써서 비워 둬요. D16은 PM-G7에 명령을 보낼 때 쓰려고 남겨 둬요.",
-        "5V 구멍 3개는 서로 이어져 있고, GND 구멍 5개도 서로 이어져 있어요. 어느 구멍에 꽂아도 같아요.",
-        "GND 5줄: 공통 GND PCT-214, AOD4184 3개를 묶은 줄, S11 NTC, S12 NTC, RGB LED 3개를 묶은 줄.",
-        "AOD4184 3개의 GND는 남는 PCT-214 1개로 묶으면 돼요.",
-        "5V 3줄: S11의 10kΩ, S12의 10kΩ, 팬 보드의 TACH 풀업 줄.",
-        "5V 핀은 약 0.4A까지예요. 저항 말고 센서, 서보, 팬의 전원은 여기서 뽑지 않아요.",
-        "RGB LED가 공통 양극이면 공통 핀을 GND 대신 5V에 이어요. 그때는 5V가 4줄이라 S11과 S12의 10kΩ 끝을 한 줄로 묶어요.",
-        "팬을 하나 더 달면 회전수를 읽을 외부 인터럽트 핀이 없어요. 팬 PWM은 D11, D12를 나눠 쓰면 돼요.",
-        "전원은 파이의 USB로 들어와요. DC 잭, VIN, 3.3V, RESET, IOREF는 비워 둬요."), 14.5)
+        "RGB LED가 공통 양극이면 공통 핀을 G 대신 같은 핀의 V에 이어요.",
+        "팬을 하나 더 달면 회전수를 읽을 외부 인터럽트 핀이 없어요. 팬 PWM은 D11, D12를 나눠 쓰면 돼요."), 14.5)
     s.small += check_mega() + check_count(count_mega())
     kinds = [p for v in KIND.values() for p in v]
     if sorted(kinds) != sorted(MEGA):
@@ -458,12 +429,11 @@ def check_mega() -> list[str]:
         if len(c) > 3 and re.match(r"\s*[DA]\d", c[1]) and "비움" not in c[2]:
             want.update({p: c[2] for p in re.findall(r"[DA]\d+", c[1])})
     out = [f"pinmap.md의 {p}이 메가 핀맵에 없음" for p in want if p not in MEGA] + [f"{p}은 pinmap.md에 없음" for p in MEGA if p not in want]
-    place = [p for p in (*LEFT, *RIGHT, *EVEN, *ODD) if re.fullmatch(r"[DA]\d+", p)]
-    if sorted(place, key=key) != sorted([f"D{i}" for i in range(54)] + [f"A{i}" for i in range(16)], key=key):
-        out.append("메가 헤더의 핀이 빠지거나 겹쳤음")
+    if sorted((p for ln in LINES for p in ln if p), key=key) != sorted(ALL, key=key):
+        out.append("쉴드 그림의 핀이 빠지거나 겹쳤음")
     pages = adapter_rows()
     for p, (short, part, side, n, _) in MEGA.items():
-        hit = [r for r in pages[n] if any(c.lstrip("*").startswith("Mega ") and p in re.findall(r"\b[DA]\d+", c) for c in r[:3])]
+        hit = [r for r in pages[n] if any(p in g.shield(c) for c in r[:3])]
         if not hit:
             out.append(f"{p}이 도면 {NUM[n]}에 없음")
             continue
@@ -473,12 +443,16 @@ def check_mega() -> list[str]:
             if w[0] != "H" and p in want and w not in want[p] and w in ("AOD4184", "P12 Pro", "RGB LED") + tuple(f"S{i}" for i in range(1, 16)):
                 out.append(f"{p}: pinmap.md에는 {w}가 아님")
         for r in hit:       # 부품 쪽 핀, LED는 색 순서
-            pins = re.findall(r"\b[DA]\d+", r[2])
+            pins = g.shield(r[2])
             end = r[1].split(" (")[0].split(", ")[pins.index(p)] if len(pins) > 1 else r[1]
             if side not in (end, "초록 단자 " + end) and side not in end:
                 out.append(f"{p}: 도면 {NUM[n]}에는 부품 쪽이 {end}")
         if not words(short) <= words(part + " " + side) or (part.startswith("RGB") and short[-1] != side):
             out.append(f"{p}: 그림과 표의 부품이 다름")
+    for leg, src in (("V", VOLT), ("G", GROUND)):       # V와 G도 어댑터 도면과 견줌
+        have = {(p, n) for n, rows in pages.items() for r in rows for c in r[:3] for p in g.shield(c, leg)}
+        need = {(p, v[3]) for p, v in src.items()}
+        out += [f"{p} {leg}: 핀맵과 도면 {NUM[n]}이 다름" for p, n in sorted(have ^ need)]
     return out
 
 

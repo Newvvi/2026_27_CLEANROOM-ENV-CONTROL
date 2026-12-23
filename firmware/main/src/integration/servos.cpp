@@ -3,7 +3,7 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
-// 서보 전원 5V 2A는 "한 번에 1개" 기준 (hardware/power.md 4번) → 움직이는 서보는 늘 1개 이하.
+// 서보 전원은 5V 3A (hardware/power.md 4번) · 이 줄은 한 번에 1개만 → 움직이는 서보는 늘 1개 이하.
 // 위치를 읽을 수 없어서 "멈춤"은 각도 명령 + settle_ms 시간으로 판단해요 (결정 26).
 // Servo 객체는 SERVO_MAX(≤12)개 → 모두 Timer5 (D44 · D45 · D46 analogWrite 못 씀 · firmware/main/README.md 9장)
 #include "servos.h"

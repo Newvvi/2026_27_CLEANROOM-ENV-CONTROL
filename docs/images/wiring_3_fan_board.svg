@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2363" viewBox="0 0 1000 2363" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2417" viewBox="0 0 1000 2417" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>③ 12V 5A: 팬 보드</title>
-<rect width="1000" height="2363" fill="#ffffff"/>
+<rect width="1000" height="2417" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">③ 12V 5A: 팬 보드</text>
 <text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-23 · P12 Pro 3개와 가습실 팬, 만능기판 #2</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
-<text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 A 2번 구</text>
+<text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 3번 구</text>
 <rect x="210" y="92" width="202" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="220" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">퓨즈 (+ 선)</text>
 <text x="220" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">ATO 2A 1개</text>
@@ -99,10 +99,10 @@
 <path d="M140 768L800 768" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
 <text x="208" y="760.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a4fd1">4 속도(PWM)</text>
 <rect x="800" y="574" width="170" height="220" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
-<text x="812" y="617" text-anchor="start" font-size="14" font-weight="700" fill="#212529">5V 핀</text>
-<text x="812" y="717" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18, D19, D2</text>
-<text x="812" y="773" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D11, D12</text>
-<text x="812" y="659" text-anchor="start" font-size="14" font-weight="700" fill="#5b47b8">Arduino Mega 2560</text>
+<text x="812" y="617" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18의 V</text>
+<text x="812" y="717" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18, D19, D2의 S</text>
+<text x="812" y="773" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D11, D12의 S</text>
+<text x="812" y="659" text-anchor="start" font-size="14" font-weight="700" fill="#5b47b8">Mega Sensor Shield</text>
 <path d="M30 814L970 814" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="30" y="848.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">가습실 팬 (12V 80×80×20mm, 0.2A)</text>
 <path d="M110 896L190 896" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -133,7 +133,7 @@
 <text x="780" y="940.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">빨간 선 (+)</text>
 <text x="780" y="1058.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#4a4a4a">검은 선 (−)</text>
 <rect x="770" y="1100" width="200" height="48" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
-<text x="870" y="1129" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Mega D6, Mega GND</text>
+<text x="870" y="1129" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">쉴드 D6의 S와 G</text>
 <path d="M640 936L640 972" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M640 1018L640 1054" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <circle cx="640" cy="936" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
@@ -194,110 +194,114 @@
 <text x="88" y="1515.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1N4007 은색 띠 쪽 다리</text>
 <text x="400" y="1515.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 빨간 선</text>
 <text x="740" y="1515.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">다이오드 다리</text>
-<rect x="30" y="1545" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1565.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
-<text x="88" y="1593.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
-<text x="400" y="1593.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
-<text x="740" y="1593.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
-<rect x="30" y="1603" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1622.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
-<text x="88" y="1622.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">DC 암-탈피선 − 선</text>
-<text x="400" y="1622.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드 − 줄</text>
-<text x="740" y="1622.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">탈피선</text>
-<text x="42" y="1651.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
-<text x="88" y="1651.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 35V 콘덴서의 − 띠 쪽 다리</text>
-<text x="400" y="1651.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
-<text x="740" y="1651.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="1544.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+10</text>
+<text x="88" y="1544.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D18 V (5V)</text>
+<text x="400" y="1544.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 10kΩ 3개의 끝을 이은 줄</text>
+<text x="740" y="1544.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">암 점퍼선</text>
+<rect x="30" y="1554" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1573.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+11</text>
+<text x="88" y="1573.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 10kΩ 3개의 다른 끝</text>
+<text x="400" y="1573.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1, F2, F3 헤더의 3번 핀</text>
+<text x="740" y="1573.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<rect x="30" y="1603" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1623.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
+<text x="88" y="1651.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="1651.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="1651.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
 <rect x="30" y="1661" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1680.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
-<text x="88" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1, F2, F3 헤더의 1번 핀</text>
-<text x="400" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
-<text x="740" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
-<text x="42" y="1709.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
-<text x="88" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1N4007 띠 없는 쪽 다리</text>
-<text x="400" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
-<text x="740" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">다이오드 다리</text>
+<text x="42" y="1680.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
+<text x="88" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">DC 암-탈피선 − 선</text>
+<text x="400" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드 − 줄</text>
+<text x="740" y="1680.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">탈피선</text>
+<text x="42" y="1709.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
+<text x="88" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 35V 콘덴서의 − 띠 쪽 다리</text>
+<text x="400" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
+<text x="740" y="1709.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
 <rect x="30" y="1719" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1738.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
-<text x="88" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
-<text x="400" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ② 부하 −</text>
-<text x="740" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 135cm</text>
-<text x="42" y="1767.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
-<text x="88" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ③ 전원 −</text>
-<text x="400" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
-<text x="740" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="42" y="1738.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
+<text x="88" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1, F2, F3 헤더의 1번 핀</text>
+<text x="400" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
+<text x="740" y="1738.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="1767.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
+<text x="88" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1N4007 띠 없는 쪽 다리</text>
+<text x="400" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
+<text x="740" y="1767.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">다이오드 다리</text>
 <rect x="30" y="1777" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1796.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
-<text x="88" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드 − 줄</text>
-<text x="400" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
-<text x="740" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
-<rect x="30" y="1826" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1846.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
-<text x="88" y="1874.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
-<text x="340" y="1874.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품 쪽 핀, 선 색</text>
-<text x="566" y="1874.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">보드 핀</text>
-<text x="740" y="1874.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">비고</text>
-<rect x="30" y="1884" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1903.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
-<text x="88" y="1903.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #1 (F1)</text>
-<text x="340" y="1903.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
-<text x="566" y="1903.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D11</text>
-<text x="740" y="1903.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">25kHz</text>
-<text x="42" y="1932.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
-<text x="88" y="1932.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #2 (F2)</text>
-<text x="340" y="1932.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
-<text x="566" y="1932.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D11</text>
-<text x="740" y="1932.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 핀</text>
-<rect x="30" y="1942" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1961.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
-<text x="88" y="1961.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">에어샤워 P12 Pro #3 (F3)</text>
-<text x="340" y="1961.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
-<text x="566" y="1961.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D12</text>
-<text x="740" y="1961.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">25kHz</text>
-<text x="42" y="1990.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="42" y="1796.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
+<text x="88" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
+<text x="400" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ② 부하 −</text>
+<text x="740" y="1796.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 135cm</text>
+<text x="42" y="1825.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
+<text x="88" y="1825.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ③ 전원 −</text>
+<text x="400" y="1825.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
+<text x="740" y="1825.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<rect x="30" y="1835" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1854.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
+<text x="88" y="1854.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드 − 줄</text>
+<text x="400" y="1854.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
+<text x="740" y="1854.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="42" y="1883.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−8</text>
+<text x="88" y="1883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 초록 단자 GND</text>
+<text x="400" y="1883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D6 G</text>
+<text x="740" y="1883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">암 점퍼선</text>
+<rect x="30" y="1913" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1933.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
+<text x="88" y="1961.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
+<text x="340" y="1961.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품 쪽 핀, 선 색</text>
+<text x="566" y="1961.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">보드 핀</text>
+<text x="740" y="1961.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">비고</text>
+<rect x="30" y="1971" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1990.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
 <text x="88" y="1990.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #1 (F1)</text>
-<text x="340" y="1990.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
-<text x="566" y="1990.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D18</text>
-<text x="740" y="1990.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
-<rect x="30" y="2000" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2019.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="340" y="1990.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
+<text x="566" y="1990.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D11 S</text>
+<text x="740" y="1990.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">25kHz</text>
+<text x="42" y="2019.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
 <text x="88" y="2019.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #2 (F2)</text>
-<text x="340" y="2019.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
-<text x="566" y="2019.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D19</text>
-<text x="740" y="2019.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
-<text x="42" y="2048.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="340" y="2019.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
+<text x="566" y="2019.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D11 S</text>
+<text x="740" y="2019.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 핀</text>
+<rect x="30" y="2029" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2048.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
 <text x="88" y="2048.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">에어샤워 P12 Pro #3 (F3)</text>
-<text x="340" y="2048.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
-<text x="566" y="2048.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D2</text>
-<text x="740" y="2048.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
-<rect x="30" y="2058" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2077.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
-<text x="88" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 10kΩ 3개</text>
-<text x="340" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">한쪽은 F1, F2, F3의 3번 핀</text>
-<text x="566" y="2077.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega 5V</text>
-<text x="740" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">+12V에 잇지 않음</text>
-<text x="42" y="2106.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">8</text>
-<text x="88" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 초록 단자</text>
-<text x="340" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PWM</text>
-<text x="566" y="2106.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D6</text>
-<text x="740" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬</text>
-<rect x="30" y="2116" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2135.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
-<text x="88" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 초록 단자</text>
-<text x="340" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">GND</text>
-<text x="566" y="2135.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega GND</text>
-<text x="740" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
-<text x="30" y="2183.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
-<circle cx="38" cy="2207" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2212.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro 플러그의 가이드(튀어나온 줄)는 1~3번 쪽이고, 4번(PWM)은 가이드 바깥이에요. 헤더 1번 옆에 검정 점을 찍어요.</text>
-<circle cx="38" cy="2231.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2236.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판의 구멍은 서로 떨어져 있어서 +12V 줄과 − 줄은 뒷면에서 납으로 이어 만들어요.</text>
-<circle cx="38" cy="2256.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2261.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">풀업 10kΩ은 직렬 10kΩ보다 팬 쪽(3번 핀)에 붙여요. +12V에 이으면 Mega 핀이 망가져요.</text>
-<circle cx="38" cy="2281" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2286.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">직렬 10kΩ은 12V가 잘못 닿아도 Mega 핀에 약 0.65mA만 흐르게 막아요 (계산).</text>
-<circle cx="38" cy="2305.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2310.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">1N4007의 은색 띠는 가습실 팬의 빨간 선 쪽이에요. 반대로 달면 합선돼요.</text>
-<circle cx="38" cy="2330.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2335.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">팬이 돌기 시작할 때 2A 퓨즈가 끊기면 3A까지만 써요.</text>
+<text x="340" y="2048.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">4번 PWM</text>
+<text x="566" y="2048.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D12 S</text>
+<text x="740" y="2048.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">25kHz</text>
+<text x="42" y="2077.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="88" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #1 (F1)</text>
+<text x="340" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
+<text x="566" y="2077.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D18 S</text>
+<text x="740" y="2077.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
+<rect x="30" y="2087" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2106.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="88" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">챔버 P12 Pro #2 (F2)</text>
+<text x="340" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
+<text x="566" y="2106.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D19 S</text>
+<text x="740" y="2106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
+<text x="42" y="2135.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="88" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">에어샤워 P12 Pro #3 (F3)</text>
+<text x="340" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 TACH</text>
+<text x="566" y="2135.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D2 S</text>
+<text x="740" y="2135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">직렬 10kΩ을 지남</text>
+<rect x="30" y="2145" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2164.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
+<text x="88" y="2164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 초록 단자</text>
+<text x="340" y="2164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PWM</text>
+<text x="566" y="2164.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D6 S</text>
+<text x="740" y="2164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬</text>
+<text x="30" y="2212.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="2236" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2241.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro 플러그의 가이드(튀어나온 줄)는 1~3번 쪽이고, 4번(PWM)은 가이드 바깥이에요. 헤더 1번 옆에 검정 점을 찍어요.</text>
+<circle cx="38" cy="2260.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2265.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판의 구멍은 서로 떨어져 있어서 +12V 줄과 − 줄은 뒷면에서 납으로 이어 만들어요.</text>
+<circle cx="38" cy="2285.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2290.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드 핀은 튀어나온 핀이라 선 끝은 암 커넥터예요. 보드에 적힌 번호와 G(GND), V(5V), S(신호)를 보고 꽂아요.</text>
+<circle cx="38" cy="2310" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2315.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">풀업 10kΩ은 직렬 10kΩ보다 팬 쪽(3번 핀)에 붙여요. +12V에 이으면 Mega 핀이 망가져요.</text>
+<circle cx="38" cy="2334.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2339.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">직렬 10kΩ은 12V가 잘못 닿아도 Mega 핀에 약 0.65mA만 흐르게 막아요 (계산).</text>
+<circle cx="38" cy="2359.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2364.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">1N4007의 은색 띠는 가습실 팬의 빨간 선 쪽이에요. 반대로 달면 합선돼요.</text>
+<circle cx="38" cy="2383.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2389.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">팬이 돌기 시작할 때 2A 퓨즈가 끊기면 3A까지만 써요.</text>
 </svg>

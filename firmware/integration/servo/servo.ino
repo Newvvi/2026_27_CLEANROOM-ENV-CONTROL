@@ -14,7 +14,7 @@
 //   ?            도움말
 // 출력: CSV time_ms,pin,angle_deg,event (# 줄은 설명) → data/integration/YYYYMMDD_servo_<조건>.csv
 // 기록할 것: 핀별 닫힘 · 열림 각도 · 걸림(소리 · 떨림) · 움직임 시간(ms) · 한계 각도 → 각 파트 LOG · config.h (가정 값 고치기)
-// ⚠️ 서보 전원은 서보 보드 5V 2A (Mega 5V 핀 금지 · hardware/power.md) · GND 공통 · 서보 객체 1개라 동시에 2개가 움직일 수 없음
+// ⚠️ 서보 전원은 서보 보드 5V 3A (Mega 5V 핀 금지 · hardware/power.md) · GND 공통 · 서보 객체 1개라 동시에 2개가 움직일 수 없음
 
 #include <Servo.h>
 
