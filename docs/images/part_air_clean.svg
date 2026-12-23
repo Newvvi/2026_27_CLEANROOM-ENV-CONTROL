@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="444" viewBox="0 0 1200 444" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>공기를 거르고, 기압을 높게 두기</title>
+<rect width="1200" height="444" fill="#ffffff"/>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">공기를 거르고, 기압을 높게 두기</text>
+<rect x="60" y="150" width="210" height="190" rx="6" fill="#eef3f8" fill-opacity="1" stroke="#212529" stroke-width="2.5"/>
+<text x="165" y="225.9" text-anchor="middle" font-size="22" font-weight="700" fill="#212529">팬</text>
+<text x="165" y="263.9" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">공기를 필터로</text>
+<text x="165" y="288.7" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">밀어 넣어요</text>
+<rect x="310" y="150" width="210" height="190" rx="6" fill="#d0e6fa" fill-opacity="1" stroke="#212529" stroke-width="2.5"/>
+<text x="415" y="225.9" text-anchor="middle" font-size="22" font-weight="700" fill="#212529">HEPA 필터</text>
+<text x="415" y="263.9" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">아주 작은 먼지까지</text>
+<text x="415" y="288.7" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">걸러요</text>
+<rect x="560" y="150" width="330" height="190" rx="6" fill="#e3f2fd" fill-opacity="1" stroke="#212529" stroke-width="2.5"/>
+<text x="725" y="225.9" text-anchor="middle" font-size="22" font-weight="700" fill="#212529">청정 구역</text>
+<text x="725" y="263.9" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">바깥보다 기압이 높아서</text>
+<text x="725" y="288.7" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">틈으로 공기가 나가기만 해요</text>
+<rect x="930" y="150" width="210" height="190" rx="6" fill="#eef3f8" fill-opacity="1" stroke="#212529" stroke-width="2.5"/>
+<text x="1035" y="225.9" text-anchor="middle" font-size="22" font-weight="700" fill="#212529">리턴 플랩</text>
+<text x="1035" y="263.9" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">바닥의 작은 문.</text>
+<text x="1035" y="288.7" text-anchor="middle" font-size="16.5" font-weight="400" fill="#212529">열고 닫아 기압을 맞춰요</text>
+<path d="M272 245L290.5 245" fill="none" stroke="#1c6fb8" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="306,245 288.3,237.1 288.3,252.9" fill="#1c6fb8"/>
+<path d="M522 245L540.5 245" fill="none" stroke="#1c6fb8" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="556,245 538.3,237.1 538.3,252.9" fill="#1c6fb8"/>
+<path d="M892 245L910.5 245" fill="none" stroke="#1c6fb8" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="926,245 908.3,237.1 908.3,252.9" fill="#1c6fb8"/>
+<path d="M640 146L640 119.7" fill="none" stroke="#1c6fb8" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="640,108 634,121.3 646,121.3" fill="#1c6fb8"/>
+<path d="M810 146L810 119.7" fill="none" stroke="#1c6fb8" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="810,108 804,121.3 816,121.3" fill="#1c6fb8"/>
+<text x="725" y="95.9" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1c6fb8">깨끗한 공기는 새어 나가고, 먼지는 못 들어와요</text>
+<path d="M1035 344L1035 378Q1035 400 1013 400L187 400Q165 400 165 379.8L165 359.6" fill="none" stroke="#1c6fb8" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="165,346 158.1,361.5 171.9,361.5" fill="#1c6fb8"/>
+<rect x="410" y="382" width="380" height="36" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="600" y="406.3" text-anchor="middle" font-size="17.5" font-weight="700" fill="#1c6fb8">쓴 공기는 관을 타고 올라가 다시 걸러요</text>
+</svg>

@@ -3,7 +3,7 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-23
 //
-// 순서 v0.3 (docs/interface.md 6장 · docs/air-shower.md 3장 · 검사 pi/tools/airlock_check.py)
+// 순서 v0.3 (docs/interface.md 6장 · parts/integration/air-shower.md 3장 · 검사 pi/tools/airlock_check.py)
 //   enter: idle → in_open1(바깥문 열고 감지 기다림 · wait_s) → in_close1 → in_blow(blow_s + purge_s)
 //          → in_open2(안쪽 문 열고 1초 비면 · leave_s) → in_close2 → idle (seq_done)
 //   exit : idle → out_open2(안쪽 문 · wait_s) → out_close2 → out_open1(바깥문 · 나갈 때까지) → out_close1 → idle (seq_done)
@@ -640,7 +640,7 @@ bool sh_doors_shut() { return door_closed(d_out) && door_closed(d_in); }
 bool sh_in_open() { return d_in.tgt != 0 || !door_rest(d_in); }
 bool sh_blow() { return blow; }
 
-// 문 위 안내등 (docs/air-shower.md 3장 표) — 초록은 그 문으로 에어샤워실에 들어가는 사람에게만
+// 문 위 안내등 (parts/integration/air-shower.md 3장 표) — 초록은 그 문으로 에어샤워실에 들어가는 사람에게만
 static Light light(bool inner) {
   if (mode_get() == MODE_ESTOP || sh_fault()) return LT_RED_BLINK;
   if (mode_get() == MODE_MANUAL) return LT_RED;

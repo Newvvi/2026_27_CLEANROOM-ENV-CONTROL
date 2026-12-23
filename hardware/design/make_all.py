@@ -86,7 +86,7 @@ def texts(raw: str) -> dict[Path, str]:
     doc = json.loads(raw)
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
     draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition)]
-    draws += [f(doc) for f in (readme_figs.section, readme_figs.system, readme_figs.airlock)]
+    draws += [f(doc) for f in readme_figs.FIGS]
     draws += gen_wiring.sheets(doc)
     for sh, h in draws:
         notes.extend(f"{sh.name}: {p}" for p in sh.problems(h))

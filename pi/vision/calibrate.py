@@ -1,4 +1,4 @@
-"""렌즈 보정 (내부 값) — ChArUco 보정판 사진 · 영상 → camera_matrix · dist_coeffs JSON (docs/vision.md 3장).
+"""렌즈 보정 (내부 값) — ChArUco 보정판 사진 · 영상 → camera_matrix · dist_coeffs JSON (parts/integration/vision.md 3장).
 
 보정판은 markers.py가 인쇄 파일로 만든 것과 같은 규격 (aruco.BOARD_PRESETS: a4 5×7 · a3 7×9 · DICT_4X4_50).
 결과 JSON은 floor.py `Intrinsics.load`가 읽어요: camera_matrix [3×3] · dist_coeffs [k1 k2 p1 p2 k3] · image_size [w, h]
@@ -275,7 +275,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"⚠ {w}")
 
     extra = {
-        "note": "pi/vision/calibrate.py 렌즈 보정 (docs/vision.md 3장) · 링이 움직이면 다시",
+        "note": "pi/vision/calibrate.py 렌즈 보정 (parts/integration/vision.md 3장) · 링이 움직이면 다시",
         "created": time.strftime("%Y-%m-%dT%H:%M:%S"), "opencv": cv2.__version__,
         "board": spec.to_dict(), "views": len(views), "points": n_pts,
         "per_view_rms_px": {v.name: round(v.err_px, 4) for v in views},

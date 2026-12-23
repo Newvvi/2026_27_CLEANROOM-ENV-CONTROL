@@ -272,7 +272,7 @@ class FloorCalibration:
                 "loo_rms_m": None if self.loo_rms_m is None else round(self.loo_rms_m, 5),
                 "w_sign": self.w_sign, "k": self.k, "mat_size_m": list(self.mat_size_m), "created": self.created,
                 "pose": self.pose.to_dict() if self.pose else None, "lens": self.lens,
-                "note": "pi/vision/floor.py 바닥 보정 · 고정 스탠드 대비 (docs/vision.md 3장)"}
+                "note": "pi/vision/floor.py 바닥 보정 · 고정 스탠드 대비 (parts/integration/vision.md 3장)"}
 
     def save(self, path: str | Path) -> Path:
         p = Path(path)

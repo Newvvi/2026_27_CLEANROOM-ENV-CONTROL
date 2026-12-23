@@ -37,7 +37,7 @@ CHANNELS = "pi/common/channels_placeholder.json"
 LATEST = "docs/3d/design_latest.json"
 MAKE_ALL = "hardware/design/make_all.py"
 CLASH = "hardware/design/tools/clash.py"
-FLAP, FLAP_DOC = "hardware/design/tools/return_flap.py", "docs/return-flap.md"
+FLAP, FLAP_DOC = "hardware/design/tools/return_flap.py", "parts/air-clean/return-flap.md"
 # 코드의 핀 이름에 이 글자가 있으면 pinmap 줄에 뒤의 말이 있어야 해요 (다른 부품 핀과 바뀐 것 찾기)
 PIN_WORDS = {"DOOR_OUT": "바깥문", "DOOR_IN": "안쪽", "US_": "HC-SR04", "TRIG": "HC-SR04", "ECHO": "HC-SR04",
              "LED": "RGB LED"}

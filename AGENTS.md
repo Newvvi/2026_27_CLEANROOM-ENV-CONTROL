@@ -32,11 +32,12 @@ AI(Claude, Codex, Cursor, Copilot, Gemini)가 작업 전에 읽는 파일이에�
 |---|---|
 | 목표 숫자, 경보 기준과 까닭 | [`docs/process-basis.md`](docs/process-basis.md) |
 | 제어 규칙, 정지, 고장 때 동작, 화면, 권한 | [`docs/control-system.md`](docs/control-system.md) |
-| 에어샤워실과 문 순서 | [`docs/air-shower.md`](docs/air-shower.md) |
-| 리턴 플랩 | [`docs/return-flap.md`](docs/return-flap.md) |
+| 리턴 플랩 (차압 맞추기) | [`parts/air-clean/return-flap.md`](parts/air-clean/return-flap.md) |
+| 가습, 재가열, TEC1-12706을 끄는 기준 | [`parts/temp-humid/temp-humid-control.md`](parts/temp-humid/temp-humid-control.md) |
+| 에어샤워실과 문 순서 | [`parts/integration/air-shower.md`](parts/integration/air-shower.md) |
 | 센서 이름(S1~S15), 자리, 보정 | [`docs/sensors.md`](docs/sensors.md) |
 | 메가와 파이가 주고받는 메시지 | [`docs/interface.md`](docs/interface.md) |
-| 카메라로 사람 위치 찾기 | [`docs/vision.md`](docs/vision.md) |
+| 카메라로 사람 위치 찾기 | [`parts/integration/vision.md`](parts/integration/vision.md) |
 | 시험하는 법, 통과 기준 | [`docs/verify.md`](docs/verify.md) |
 | 핀 번호 | [`hardware/pinmap.md`](hardware/pinmap.md) |
 | 전원과 배선, 켜고 끄는 순서 | [`hardware/power.md`](hardware/power.md) |
@@ -120,7 +121,7 @@ git fetch origin && git merge origin/main
 
 **결정 기록**
 
-- 새 결정은 다음 번호로 추가하고 상태는 **제안**으로 적어요. **확정은 사람이** 정한 뒤에만 써요.
+- 새 결정은 다음 번호로 추가하고 상태는 **제안**으로 적어요. **확정은 사람이** 정한 뒤에만 써요. 확정도 "지금 이 방향으로 간다"는 뜻이라, 재 보고 바뀔 수 있어요.
 - 옛 결정은 지우거나 고쳐 쓰지 않아요. 바뀌면 새 번호를 달고 옛 줄에 `→ 새 번호`를 적어요.
 
 **설계 버전:** 구조나 배선이 바뀌면 `gen_design.js`의 `REV`를 올리고, `CHANGELOG.md`에 바뀐 것과 결정 번호를 적어요. "바뀐 것 목록" 문서를 따로 만들지 않아요.
@@ -134,6 +135,8 @@ git fetch origin && git merge origin/main
 - 전기 이야기는 **정확한 부품 이름**으로 적어요. "모듈", "펠티어 쪽" 같은 말은 쓰지 않아요 (TEC1-12706 소자인지, 쿨링 키트 JK-A-CH1의 팬인지). 배선은 + 쪽과 − 쪽을 나눠 적고, 다이오드 같은 부품은 어느 선의 어디에 붙는지 적어요.
 - 부품은 지금 쓰는 것과 고른 까닭 한 줄만 적어요. 탈락한 후보 비교는 남기지 않아요.
 - 동아리 이름은 **벤처창업동아리(1210)** 로 적어요. "1210"만 쓰지 않아요.
+- **첫 화면(`README.md`)에는 세 가지만** 둬요: 프로젝트의 큰 틀, 파트와 문서를 찾아가는 길, 온도·습도·기압을 지키는 방법의 쉬운 설명. 처음 보는 일반인이 읽어도 알 수 있는 말로 써요. 부품 이름, 출입 순서, 관제 화면 캡처, 진행 상황처럼 바뀌는 것은 넣지 않아요.
+- **한 파트의 로직과 그림은 `parts/<파트>/`에** 둬요. 파트 `README.md`는 쉬운 그림과 "쉽게 말하면"으로 시작하고, 부품과 숫자는 그 아래 "자세히"에 적어요.
 - 새 폴더에는 무엇이 들었는지 적은 `README.md`를 둬요 (스케치 폴더는 `.ino`의 맨 위 주석으로 대신).
 - 새 문서를 만들기 전에 3장의 원본에 넣을 수 있는지 먼저 봐요. GitHub 쓰는 법이나 회의록은 저장소에 두지 않아요.
 - `docs/images/`와 `docs/3d/`의 그림과 3D, `harness.md`와 `cut-sheet.md`의 자동 표는 손으로 고치지 않아요. 만드는 스크립트를 고쳐요.

@@ -41,7 +41,7 @@ def iso(ts: float) -> str:
 
 
 def day_stamp(ts: float) -> str:
-    """`YYYYMMDD` (지역 시각) — 데이터 파일 이름용 (AGENTS.md 5장)."""
+    """`YYYYMMDD` (지역 시각) — 데이터 파일 이름용 (AGENTS.md 6장)."""
     return dt.datetime.fromtimestamp(ts).strftime("%Y%m%d")
 
 
