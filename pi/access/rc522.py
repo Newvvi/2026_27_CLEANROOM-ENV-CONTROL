@@ -1,6 +1,7 @@
 """RC522(MFRC522) 카드 번호 읽기 — SPI, 3.3V.
 
-핀은 `hardware/pinmap.md`의 RC522 #1: SPI 0·0, RST GPIO25, IRQ 연결 안 함.
+핀은 `hardware/pinmap.md`의 RC522 #1(SPI 0·0)과 #2(SPI 0·1). RST(GPIO25)는 둘이 함께 쓰고 IRQ는 연결 안 함.
+RST를 내리면 둘 다 초기화돼서 `ResetLine`은 프로그램 하나에서 한 번만 열어요.
 카드 번호는 돌려주기만 해요. 출력, 기록, 오류 문구에 넣지 않아요.
 """
 
@@ -10,6 +11,7 @@ import time
 
 RST_GPIO = 25
 SPI_HZ = 1_000_000  # 선이 길어서 1MHz로 시작 (pinmap.md)
+READ_TRIES = 3
 
 # 레지스터
 COMMAND, COM_IRQ, ERROR, FIFO_DATA, FIFO_LEVEL = 0x01, 0x04, 0x06, 0x09, 0x0A
@@ -35,29 +37,40 @@ def crc_a(data: bytes) -> bytes:
     return bytes((crc & 0xFF, crc >> 8))
 
 
-class RC522:
-    def __init__(self, bus: int = 0, device: int = 0) -> None:
+class ResetLine:
+    """두 리더가 함께 쓰는 RST. 열 때 한 번 내렸다 올리고, 닫을 때까지 올려 둬요."""
+
+    def __init__(self) -> None:
         import lgpio  # 파이에만 있어서 여기서 불러요
-        import spidev
 
         self._lgpio = lgpio
         self._gpio = lgpio.gpiochip_open(0)
-        self._spi = spidev.SpiDev()
         try:
             lgpio.gpio_claim_output(self._gpio, RST_GPIO, 0)
             time.sleep(0.01)
             lgpio.gpio_write(self._gpio, RST_GPIO, 1)
             time.sleep(0.05)
-            self._spi.open(bus, device)
-            self._spi.max_speed_hz = SPI_HZ
-            self._spi.mode = 0
         except BaseException:
             self.close()
             raise
 
     def close(self) -> None:
-        self._spi.close()
         self._lgpio.gpiochip_close(self._gpio)
+
+
+class RC522:
+    """리더 하나. `ResetLine`을 먼저 열어야 해요."""
+
+    def __init__(self, bus: int, device: int) -> None:
+        import spidev  # 파이에만 있어서 여기서 불러요
+
+        self._spi = spidev.SpiDev()
+        self._spi.open(bus, device)
+        self._spi.max_speed_hz = SPI_HZ
+        self._spi.mode = 0
+
+    def close(self) -> None:
+        self._spi.close()
 
     def _read(self, reg: int) -> int:
         return self._spi.xfer2([0x80 | (reg << 1), 0])[1]
@@ -70,7 +83,7 @@ class RC522:
         return self._read(VERSION)
 
     def start(self) -> None:
-        """초기화하고 안테나를 켜요."""
+        """초기화해요. 안테나는 꺼 둬요."""
         self._write(COMMAND, SOFT_RESET)
         time.sleep(0.05)
         self._write(T_MODE, 0x80)  # 보낸 뒤 타이머 자동 시작
@@ -79,12 +92,25 @@ class RC522:
         self._write(T_RELOAD_L, 0xE8)  # 25ms 동안 답이 없으면 끝
         self._write(TX_ASK, 0x40)
         self._write(MODE, 0x3D)
-        self._write(TX_CONTROL, self._read(TX_CONTROL) | 0x03)
-        time.sleep(0.005)
+        self.antenna(False)
 
-    def stop(self) -> None:
-        """안테나를 꺼요."""
-        self._write(TX_CONTROL, self._read(TX_CONTROL) & ~0x03 & 0xFF)
+    def antenna(self, on: bool) -> None:
+        value = self._read(TX_CONTROL)
+        self._write(TX_CONTROL, value | 0x03 if on else value & 0xFC)
+
+    def poll(self) -> bytes | None:
+        """안테나를 읽는 동안만 켜고 한 번 읽어요. 다른 리더와 전파가 겹치지 않게 해요."""
+        self.antenna(True)
+        try:
+            time.sleep(0.005)  # 카드가 켜지는 시간
+            for _ in range(READ_TRIES - 1):
+                try:
+                    return self.read_uid()
+                except CardError:
+                    pass  # 답이 깨지면 바로 다시 읽음
+            return self.read_uid()
+        finally:
+            self.antenna(False)
 
     def _transceive(self, data: bytes, last_bits: int = 0) -> bytes | None:
         """카드로 보내고 답을 받아요. 답이 없으면 None."""
