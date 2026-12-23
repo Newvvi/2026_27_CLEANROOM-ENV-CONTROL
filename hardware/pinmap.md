@@ -1,8 +1,17 @@
 # 📍 핀맵
 
-Arduino Mega 2560과 라즈베리파이 4의 핀 번호예요. 설계 v4.2 기준이고, 시험하고 바뀌면 이 표와 [어댑터별 전기 도면 ①~⑥](power.md#전기-전체-도면-7장)을 함께 고쳐요. 전원 쪽 배선은 [power.md](power.md), 센서 자리는 [sensors.md](../docs/sensors.md)에 있어요.
+Arduino Mega 2560과 라즈베리파이 4의 핀 번호예요. 설계 v4.2 기준이고, 시험하고 바뀌면 이 표와 [어댑터별 전기 도면 ①~⑥](power.md#전기-전체-도면-7장)과 아래 보드 그림을 함께 고쳐요. 전원 쪽 배선은 [power.md](power.md), 센서 자리는 [sensors.md](../docs/sensors.md)에 있어요.
+
+| 보드 그림 | 놓는 방향 |
+|---|---|
+| [Arduino Mega 2560](../docs/images/pinmap_mega.png) | USB 단자를 위로 |
+| [Raspberry Pi 4](../docs/images/pinmap_pi.png) | USB-A 단자를 아래로 |
+
+핀을 보드에 있는 자리 그대로 그렸어요. 인쇄는 두 장이 든 [pinmap.pdf](../docs/images/pinmap.pdf)로 해요.
 
 ## 🎛 Arduino Mega 2560
+
+![Arduino Mega 2560 핀맵](../docs/images/pinmap_mega.png)
 
 파트: 공기 = 공기·청정(임건우), 온습도 = 온습도(허남현), 통합 = 통합·관제(박지원)
 
@@ -52,6 +61,8 @@ Arduino Mega 2560과 라즈베리파이 4의 핀 번호예요. 설계 v4.2 기�
 - 문 접점의 선이 빠지면 "안 닫힘"으로 읽혀요. 고장 나도 안전한 쪽이에요.
 
 ## 🖥 Raspberry Pi 4
+
+![Raspberry Pi 4 핀맵](../docs/images/pinmap_pi.png)
 
 메가와는 USB 한 줄로 이어요 (메가 전원과 시리얼 통신). 파이 GND와 메가 GND는 이 USB로 이미 이어져 있어요.
 

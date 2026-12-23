@@ -31,6 +31,7 @@ sys.dont_write_bytecode = True
 import air_shower  # noqa: E402
 import cut_sheet  # noqa: E402
 import exhibition  # noqa: E402
+import gen_pinmap  # noqa: E402
 import gen_wiring  # noqa: E402
 import harness  # noqa: E402
 import overview  # noqa: E402
@@ -42,7 +43,7 @@ DESIGN = HERE / "design.json"
 LATEST = ROOT / "docs/3d/design_latest.json"
 PAGE = ROOT / "docs/3d/cleanroom_3d_editor.html"
 IMAGES = ROOT / "docs/images"
-PDF = IMAGES / "wiring.pdf"
+PDFS = {"wiring_": (IMAGES / "wiring.pdf", "클린룸 전기 도면"), "pinmap_": (IMAGES / "pinmap.pdf", "클린룸 핀맵")}    # 그림 이름의 앞부분 → PDF, 제목
 PNG_W = 1600                                    # PNG 폭 (px)
 BOARD, THICK = (90, 60), 0.5                    # 우드락 판 크기와 두께 (cm)
 PICS = {"sensor": "sensor_table", "flap": "return_flap", "door": "air_shower", "exh": "exhibition_camera"}    # 3D 페이지 버튼 → 그림
@@ -87,7 +88,7 @@ def texts(raw: str) -> dict[Path, str]:
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
     draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition)]
     draws += [f(doc) for f in readme_figs.FIGS]
-    draws += gen_wiring.sheets(doc)
+    draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc)
     for sh, h in draws:
         notes.extend(f"{sh.name}: {p}" for p in sh.problems(h))
         out[IMAGES / f"{sh.name}.svg"] = sh.svg(h)
@@ -145,14 +146,14 @@ def make_png(svg: str, path: Path, name: str) -> None:
     path.write_bytes(data[:33] + chunk + data[33:])      # 8(서명) + 25(IHDR) 바로 뒤
 
 
-def make_pdf(svgs: list[str], date: str, mark: str, path: Path, name: str) -> None:
+def make_pdf(svgs: list[str], date: str, mark: str, path: Path, name: str, title: str) -> None:
     """SVG 여러 장을 한 PDF로 (한 장 = 한 쪽)."""
     import cairocffi
     from cairosvg.parser import Tree
     from cairosvg.surface import PDFSurface
 
     pdf = cairocffi.PDFSurface(str(path), 10, 10)
-    pdf.set_metadata(cairocffi.PDF_METADATA_TITLE, "클린룸 전기 도면")
+    pdf.set_metadata(cairocffi.PDF_METADATA_TITLE, title)
     pdf.set_metadata(cairocffi.PDF_METADATA_CREATE_DATE, date + "T00:00:00Z")
 
     class Page(PDFSurface):
@@ -176,25 +177,24 @@ def main() -> int:
 
     new = texts(design_text())
     svgs = {p: t for p, t in new.items() if p.suffix == ".svg"}
-    wiring = [t for p, t in sorted(svgs.items()) if p.name.startswith("wiring_")]
-    pdf_sha = sha("".join(wiring))
+    pdfs = {path: ([t for p, t in sorted(svgs.items()) if p.name.startswith(pre)], title) for pre, (path, title) in PDFS.items()}
     stale = [p for p, t in new.items() if not p.exists() or p.read_text("utf-8") != t]
     pngs = [p.with_suffix(".png") for p, t in svgs.items() if a.png or png_mark(p.with_suffix(".png")) != sha(t)]
-    old_pdf = a.png or pdf_mark(PDF) != pdf_sha
+    old_pdfs = [p for p, (pages, _) in pdfs.items() if a.png or pdf_mark(p) != sha("".join(pages))]
 
     for t in dict.fromkeys(notes):
         print("[확인]", t)
     if a.check:
-        bad = [*stale, *pngs, *([PDF] if old_pdf else [])]
+        bad = [*stale, *pngs, *old_pdfs]
         for p in bad:
             print("다름:", p.relative_to(ROOT))
-        print("make_all.py를 돌려 다시 만들어 주세요." if bad else f"모두 같아요 (파일 {len(new) + len(svgs) + 1}개)")
+        print("make_all.py를 돌려 다시 만들어 주세요." if bad else f"모두 같아요 (파일 {len(new) + len(svgs) + len(pdfs)}개)")
         return 1 if bad else 0
 
     for p in stale:
         p.write_text(new[p], encoding="utf-8", newline="\n")
         print("바꿈:", p.relative_to(ROOT))
-    if pngs or old_pdf:
+    if pngs or old_pdfs:
         try:
             import cairosvg  # noqa: F401
         except ImportError:
@@ -204,10 +204,11 @@ def main() -> int:
         for p in pngs:
             make_png(svgs[p.with_suffix(".svg")], p, name)
             print("바꿈:", p.relative_to(ROOT))
-        if old_pdf:
-            make_pdf(wiring, json.loads(new[DESIGN])["rev"]["date"], pdf_sha, PDF, name)
-            print("바꿈:", PDF.relative_to(ROOT))
-    print("끝났어요." if stale or pngs or old_pdf else "바뀐 것이 없어요.")
+        for p in old_pdfs:
+            pages, title = pdfs[p]
+            make_pdf(pages, json.loads(new[DESIGN])["rev"]["date"], sha("".join(pages)), p, name, title)
+            print("바꿈:", p.relative_to(ROOT))
+    print("끝났어요." if stale or pngs or old_pdfs else "바뀐 것이 없어요.")
     return 0
 
 

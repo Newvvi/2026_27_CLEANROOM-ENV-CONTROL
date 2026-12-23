@@ -71,7 +71,7 @@ git fetch origin && git merge origin/main
 
 | 바꾼 것 | 함께 고칠 것 |
 |---|---|
-| 핀 | `hardware/pinmap.md`, `firmware/main/src/integration/config.h`, `hardware/design/gen_wiring.py`. 박지원에게 확인 |
+| 핀 | `hardware/pinmap.md`, `firmware/main/src/integration/config.h`, `hardware/design/gen_wiring.py`, `hardware/design/gen_pinmap.py`. 박지원에게 확인 |
 | 치수, 부품 자리 | `hardware/design/gen_design.js`를 고친 뒤 `python3 hardware/design/make_all.py` |
 | 메시지 형식 | `docs/interface.md`, `pi/common/protocol.py`, `pi/common/protocol_vectors.json`, 메가의 통신 코드 |
 | 센서 추가, 삭제 | `docs/sensors.md`, `hardware/pinmap.md`, `hardware/bom.md` |
