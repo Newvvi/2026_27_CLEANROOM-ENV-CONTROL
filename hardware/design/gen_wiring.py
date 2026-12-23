@@ -711,7 +711,8 @@ def check_pins(pages: list[Page]) -> list[str]:
     for ln in pi.splitlines():
         c = ln.split("|")
         if len(c) > 5 and re.match(r"\s*\d+", c[3]):
-            want[f"파이 {int(re.match(r'\s*(\d+)', c[3])[1])}번"] = c[1]
+            pin = int(re.match(r"\s*(\d+)", c[3])[1])
+            want[f"파이 {pin}번"] = c[1]
     have: dict[str, set[str]] = {}
     for s in pages:
         for r in s.allrows:
