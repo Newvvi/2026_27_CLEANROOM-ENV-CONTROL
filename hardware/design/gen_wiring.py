@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""전기 도면 5장 → docs/images/wiring_0_overview … wiring_4_signals_pi.svg
+"""전기 도면 7장 → docs/images/wiring_0_overview.svg (전체), wiring_1 … wiring_6 (어댑터마다 한 장)
 
 배선 내용은 hardware/power.md와 hardware/pinmap.md가 기준이에요. 거기가 바뀌면 이 파일을 고쳐요.
-모든 부품을 + 쪽과 − 쪽으로 나눠 그려요. 선 색은 실제 선 색이에요.
+어댑터 한 장은 그림, + 배선 표, − 배선 표, 신호 핀맵 순서예요. 선 색은 실제 선 색이에요.
+멀티탭 자리는 TAP 한 곳에서 고쳐요. 자리는 "A 2번"처럼 써요 (Mega의 A2 핀과 헷갈리지 않게).
+실행하면 pinmap.md의 핀이 어댑터 그림 6장에 한 번씩 들어 있는지도 봐요.
 실행: python3 hardware/design/gen_wiring.py [docs/images]   (PNG와 PDF는 make_all.py가 만들어요)
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +30,13 @@ STY = {     # 선 종류: 색, 굵기, 점선
 NAMES = {"P": "+ 16AWG 파랑", "N": "− 16AWG 검정", "p": "+ 빨강", "n": "− 검정", "s": "신호", "v": "+3.3V", "a": "220V 플러그"}
 RED, BLUE, GRAY, PURPLE, AMBER, TEAL, GREEN = ("#fdecea", "#b33a2e"), ("#e6effb", "#1e5bb8"), ("#f3f2ee", "#6b6a65"), ("#f0ecfd", "#5b47b8"), ("#fcf1dc", "#a0660a"), ("#e3f4ef", "#0f6e56"), ("#e9f6e5", "#2f7a23")
 WHITE = ("#ffffff", "#6b6a65")
+TAP = {     # 어댑터 → 멀티탭 자리 (구 번호는 위에서 볼 때 왼쪽부터) · 3D는 gen_design.js, 글은 power.md
+    "12V 10A #1": "A 6번", "12V 10A #2": "A 4번", "12V 5A": "A 2번",
+    "SRM05020 #1": "B 4번", "SRM05020 #2": "B 1번", "W&T 5V 3A": "B 6번",
+}
+DATE = "2026-12-23"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
+PINMAP = Path(__file__).resolve().parents[1] / "pinmap.md"
+Row = tuple[str, ...]
 
 
 class Wires(d.Sheet):
@@ -64,13 +74,49 @@ class Wires(d.Sheet):
             self.text(x + 42, y, NAMES[k], 14)
             x += 62 + d.tw(NAMES[k], 14)
 
-    def cap(self, x: float, y0: float, y1: float, t: tuple[str, str]) -> None:
-        """전해 콘덴서 (위 +, 아래 − 띠)."""
+    def table(self, y: float, title: str, col: str, heads: Row, xs: tuple[float, ...], rows: list[Row], pre: str) -> float:
+        """배선 표 · 한 줄 = 선 하나. 글이 길면 |로 줄을 나눠요. 끝난 y를 돌려줘요."""
+        self.allrows = [*getattr(self, "allrows", []), *rows]
+        self.rect(30, y, 940, 30, col, "none", rx=4)
+        self.text(42, y + 15, title, 16, "#fff", "start", 700)
+        y += 44
+        for x, t in zip((42.0, *xs), ("", *heads)):
+            if t:
+                self.text(x, y, t, 13, d.GRAY, "start", 700)
+        y += 14
+        for i, r in enumerate(rows):
+            n = max(len(c.split("|")) for c in r)
+            h = 11 + 18 * n
+            if i % 2 == 0:
+                self.rect(30, y, 940, h, "#f6f7f8", "none")
+            self.text(42, y + h / 2, f"{pre}{i + 1}", 13.5, col, "start", 700)
+            for j, (x, c) in enumerate(zip(xs, r)):
+                ls = c.split("|")
+                for k, t in enumerate(ls):
+                    self.text(x, y + h / 2 + (k - (len(ls) - 1) / 2) * 18, t.lstrip("*"), 13.5, d.INK, "start", 700 if t.startswith("*") else 400)
+                    end = x + d.tw(t, 13.5)
+                    if end > (xs[j + 1] - 6 if j + 1 < len(xs) else 968):
+                        self.small.append("칸보다 긴 글: " + t)
+            y += h
+        return y + 20
+
+    def plus(self, y: float, rows: list[Row]) -> float:
+        return self.table(y, "+ 배선", "#c0392b", ("어디에서", "어디로", "선"), (88, 400, 740), rows, "+")
+
+    def minus(self, y: float, rows: list[Row]) -> float:
+        return self.table(y, "− 배선", "#343a40", ("어디에서", "어디로", "선"), (88, 400, 740), rows, "−")
+
+    def pins(self, y: float, rows: list[Row]) -> float:
+        """신호 핀맵 · (부품, 부품 쪽 핀이나 선 색, 보드 핀, 비고)"""
+        return self.table(y, "신호 핀맵", "#6741d9", ("부품", "부품 쪽 핀, 선 색", "보드 핀", "비고"), (88, 340, 566, 740), rows, "")
+
+    def cap(self, x: float, y0: float, y1: float, t: tuple[str, str], polar: bool = True) -> None:
+        """콘덴서 · 전해면 위가 +, 아래 회색 줄이 − 띠. polar=False면 앞뒤가 없는 104."""
         c = (y0 + y1) / 2 - 14
         self.wire([(x, y0), (x, c - 5)], "p")
         self.wire([(x, c + 5), (x, y1)], "n")
         self.path([(x - 15, c - 5), (x + 15, c - 5)], d.INK, 3)
-        self.path([(x - 15, c + 5), (x + 15, c + 5)], "#8d949b", 5)
+        self.path([(x - 15, c + 5), (x + 15, c + 5)], "#8d949b" if polar else d.INK, 5 if polar else 3)
         self.dot(x, y0, "p")
         self.dot(x, y1, "n")
         w = max(d.tw(s, 13) for s in t) + 6
@@ -84,15 +130,15 @@ def overview(rev: dict) -> tuple[Wires, float]:
     gx = 900
     for x, w, t in ((30, 80, "멀티탭"), (140, 160, "어댑터"), (345, 90, "퓨즈"), (470, 130, "나누는 곳"), (690, 170, "부하"), (gx, 80, "공통 GND")):
         s.text(x + w / 2, 122, t, 15, d.GRAY, "middle", 700)
-    s.part(30, 145, 80, 392, GRAY, ("*멀티탭 A", "12V만", "", "A1", "A2", "A3", "", "접지형", "(확인", "필요)"))
-    s.part(30, 555, 80, 330, GRAY, ("*멀티탭 B", "5V, 파이", "", "B1", "B2", "B3"))
+    s.part(30, 145, 80, 392, GRAY, ("*멀티탭 A", "12V만", "", "2번", "4번", "6번", "", "접지형", "(확인", "필요)"))
+    s.part(30, 555, 80, 330, GRAY, ("*멀티탭 B", "5V, 파이", "", "1번", "4번", "6번"))
     s.part(gx, 400, 80, 485, GREEN, ("*PCT-214", "4구", "", "팬 보드 −", "서보 보드 −", "센서 레일 −", "Mega GND"), 13)
     y = 145.0
     # 쿨링 키트 2벌
     for i, (n, what, pin) in enumerate((("1", "제습 쿨링 키트", "D3"), ("2", "재가열 쿨링 키트", "D5"))):
         yp, yn = y + 24, y + 86
         s.wire([(110, y + 55), (140, y + 55)], "a")
-        s.part(140, y, 160, 110, BLUE, (f"*A{n}: 12V 10A #{n}", "DC선을 잘라 씀"))
+        s.part(140, y, 160, 110, BLUE, (f"*{'①②'[i]} 12V 10A #{n}", f"멀티탭 {TAP[f'12V 10A #{n}']}", "DC선을 잘라 씀"))
         s.sign(312, yp - 14, "P", yn - 14, "N")
         s.wire([(300, yp), (690, yp)], "P")
         s.wire([(300, yn), (690, yn)], "N")
@@ -106,7 +152,7 @@ def overview(rev: dict) -> tuple[Wires, float]:
     # 팬 보드
     yp, yn = y + 24, y + 96
     s.wire([(110, y + 60), (140, y + 60)], "a")
-    s.part(140, y, 160, 120, RED, ("*A3: 12V 5A", "DC 암-탈피선"))
+    s.part(140, y, 160, 120, RED, ("*③ 12V 5A", f"멀티탭 {TAP['12V 5A']}", "DC 암-탈피선"))
     s.sign(312, yp - 14, "p", yn - 14)
     s.wire([(300, yp), (690, yp)], "p")
     s.part(345, yp - 17, 90, 34, AMBER, ("*2A",))
@@ -119,12 +165,12 @@ def overview(rev: dict) -> tuple[Wires, float]:
     s.dot(gx, yn, "n")
     y += 154
     # 5V
-    for n, ad, bd, ld in (("B1", ("SRM05020 #1", "5V 2A"), ("*서보 보드", "만능기판", "2,060µF"), ("*서보 SG90 ×7", "한 번에 1개만 움직임")),
-                          ("B2", ("SRM05020 #2", "5V 2A"), ("*센서 레일", "MB-102", "100µF"), ("*5V 센서 9개", "S2 ~ S10")),
-                          ("B3", ("W&T 5V 3A", "USB-C"), ("*Raspberry", "*Pi 4"), ("*Arduino Mega 2560", "파이 USB로 전원과 통신"))):
+    for n, ad, bd, ld in (("④", ("SRM05020 #1", "5V 2A"), ("*서보 보드", "만능기판", "2,060µF"), ("*서보 SG90 ×7", "한 번에 1개만 움직임")),
+                          ("⑤", ("SRM05020 #2", "5V 2A"), ("*센서 레일", "MB-102", "100µF"), ("*5V 센서 9개", "S2 ~ S10")),
+                          ("⑥", ("W&T 5V 3A", "USB-C"), ("*Raspberry", "*Pi 4"), ("*Arduino Mega 2560", "파이 USB로 전원과 통신"))):
         yp, yn = y + 24, y + 66
         s.wire([(110, y + 45), (140, y + 45)], "a")
-        s.part(140, y, 160, 90, TEAL, (f"*{n}: {ad[0]}", ad[1]))
+        s.part(140, y, 160, 90, TEAL, (f"*{n} {ad[0]}", f"멀티탭 {TAP[ad[0]]}", ad[1]))
         s.sign(312, yp - 12, "p", yn - 12)
         s.wire([(300, yp), (690, yp)], "p")
         s.wire([(300, yn), (gx, yn)], "n")
@@ -141,13 +187,64 @@ def overview(rev: dict) -> tuple[Wires, float]:
     return s, y + 44
 
 
-def peltier(rev: dict) -> tuple[Wires, float]:
-    s = Wires("wiring_1_peltier", 1000, "① 쿨링 키트 배선: JK-A-CH1과 TEC1-12706 한 벌", d.caption(rev, "제습과 재가열 두 벌이 같아요"))
+class Page(Wires):
+    """어댑터 한 장. dy만큼 아래로 밀어 그려요 (그림은 위쪽 요약 줄 밑에서 시작)."""
+    dy = 0.0
+
+    def text(self, x, y, *a, **k):  # type: ignore[no-untyped-def]
+        super().text(x, y + self.dy, *a, **k)
+
+    def rect(self, x, y, *a, **k):  # type: ignore[no-untyped-def]
+        super().rect(x, y + self.dy, *a, **k)
+
+    def circle(self, x, y, *a, **k):  # type: ignore[no-untyped-def]
+        super().circle(x, y + self.dy, *a, **k)
+
+    def path(self, pts, *a, **k):  # type: ignore[no-untyped-def]
+        super().path([(x, y + self.dy) for x, y in pts], *a, **k)
+
+    def arrow(self, pts, *a, **k):  # type: ignore[no-untyped-def]
+        dy, self.dy = self.dy, 0.0
+        super().arrow([(x, y + dy) for x, y in pts], *a, **k)
+        self.dy = dy
+
+    def facts(self, ad: str, fuse: str, amp: str, gnd: str, tied: bool) -> None:
+        """위쪽 요약 줄: 멀티탭 자리, 퓨즈, 전류, 공통 GND."""
+        x = 30.0
+        for w, t, v, c in ((180, "멀티탭 자리", f"멀티탭 {TAP[ad]} 구", d.INK), (210, "퓨즈 (+ 선)", fuse, d.INK), (230, "전류", amp, d.INK), (320, "− 와 공통 GND", gnd, GREEN[1] if tied else d.RED)):
+            self.rect(x, 92, w - 8, 50, "#f6f7f8", "none", rx=5)
+            self.text(x + 10, 106, t, 12.5, d.GRAY)
+            self.text(x + 10, 128, v, 14.5, c, "start", 700)
+            x += w
+        self.dy = 60.0
+
+
+def ntc(s: Page, y: float, sid: str, where: str, pin: str) -> None:
+    s.text(30, y, f"온도 센서 {sid}: NTC MF5A-3 10K ({where})", 15.5, d.INK, "start", 700)
+    y += 48
+    s.part(30, y - 20, 110, 40, PURPLE, ("*Mega 5V",))
+    s.wire([(140, y), (220, y)], "p")
+    s.part(220, y - 18, 100, 36, AMBER, ("*10kΩ",))
+    s.wire([(320, y), (480, y)], "s")
+    s.circle(400, y, 5, STY["s"][0])
+    s.part(480, y - 18, 100, 36, BLUE, ("*NTC",))
+    s.wire([(580, y), (660, y)], "n")
+    s.part(660, y - 20, 110, 40, PURPLE, ("*Mega GND",))
+    s.wire([(400, y), (400, y + 36)], "s")
+    s.part(345, y + 36, 110, 34, PURPLE, (f"*Mega {pin}",))
+    s.para(790, y - 12, ("10kΩ과 NTC는", "앞뒤 구분이 없어요."), 13.5)
+
+
+def kit(rev: dict, n: int) -> tuple[Page, float]:
+    ad = f"12V 10A #{n}"
+    name, pin, file = ("제습", "D3", "dehumid") if n == 1 else ("재가열", "D5", "reheat")
+    s = Page(f"wiring_{n}_{file}", 1000, f"{'①②'[n - 1]} {ad}: {name} 쿨링 키트", d.caption(rev, "JK-A-CH1 1벌과 TEC1-12706 1개"))
+    s.facts(ad, "ATO 7.5A 1개", "4.5~6.2A", "안 이어요 (따로 둠)", False)
     s.rect(168, 104, 570, 486, "none", "#b8b6ae", 1.3, 10, "8 5")
     s.text(182, 120, "제어부 안", 14, d.GRAY, "start", 700)
     s.rect(750, 104, 240, 574, "none", "#b8b6ae", 1.3, 10, "8 5")
     s.text(762, 120, "키트 쪽 (오른쪽 벽 밖)", 14, d.GRAY, "start", 700)
-    s.part(30, 150, 120, 380, BLUE, ("*12V 10A", "*어댑터", "", "제습은 #1", "재가열은 #2"))
+    s.part(30, 150, 120, 380, BLUE, ("*12V 10A", f"*어댑터 #{n}", "", "플러그를 잘라", "선 두 가닥을", "바로 씀"))
     yp, yn = 200.0, 465.0
     s.sign(158, yp - 14, "P", yn - 14, "N")
     # + 쪽
@@ -170,17 +267,17 @@ def peltier(rev: dict) -> tuple[Wires, float]:
     s.wire([(488, hn[2]), (780, hn[2])], "N")
     # AOD4184
     s.rect(520, 336, 148, 136, PURPLE[0], PURPLE[1], 1.3, 6)
-    s.text(530, 356, "AOD4184", 14, d.INK, "start", 700)
+    s.text(530, 356, f"AOD4184 #{n}", 14, d.INK, "start", 700)
     s.text(530, 378, "− 쪽만", 13, PURPLE[1])
     s.text(530, 396, "켜고 끔", 13, PURPLE[1])
-    for y, t in ((350, "① 전원 +"), (404, "② 부하 −"), (450, "③ 전원 −")):
+    for y, t in ((374, "① 전원 +"), (404, "② 부하 −"), (450, "③ 전원 −")):
         s.text(662, y, t, 13, PURPLE[1], "end", 700)
     s.wire([(668, 404), (800, 404)], "N")
     # Mega 신호
     for x, t in ((548, "PWM"), (612, "GND")):
         s.wire([(x, 472), (x, 612)], "s" if t == "PWM" else "n")
         s.text(x + 6, 486, t, 13, PURPLE[1], "start", 700, halo=True)
-    s.part(500, 612, 176, 50, PURPLE, ("*Arduino Mega 2560", "제습 D3, 재가열 D5"), 13.5)
+    s.part(500, 612, 176, 50, PURPLE, ("*Arduino Mega 2560", f"{pin}, GND"), 13.5)
     # 키트 쪽
     kp = s.lever(780, 170, 3, "", False)
     s.text(790, 288, "PCT-213 (팬 +)", 13.5, d.INK, "start", 700)
@@ -194,22 +291,53 @@ def peltier(rev: dict) -> tuple[Wires, float]:
     s.part(800, 306, 148, 126, BLUE, ("*TEC1-12706", "최대 약 6A"))
     s.text(794, 322, "빨간 선", 13, STY["P"][0], "end", 600, halo=True)
     s.text(794, 392, "검은 선", 13, STY["N"][0], "end", 600, halo=True)
-    s.head(30, 716, "알아 둘 것", 18)
-    y = s.dots(34, 748, ("어댑터를 켜면 두 팬은 바로 돌아요. 팬은 AOD4184를 거치지 않아요.",
-                         "TEC1-12706의 빨간 선에는 꺼져 있을 때도 12V가 있어요. 켠 채 만지지 않아요.",
-                         "끌 때는 TEC1-12706을 먼저 끄고, 팬을 30초 넘게 더 돌린 뒤 어댑터를 꺼요.",
-                         "너무 뜨겁거나 얼면 Mega가 TEC1-12706을 꺼요. 방열판의 온도 센서 S11, S12를 봐요.",
-                         "재가열은 최대 30%로만 켜요. 더 세면 벽 밖 방열판에 물이 맺혀요 (계산).",
-                         "TEC1-12706과 두 팬을 합쳐 약 6.3A라 7.5A 퓨즈 안이에요 (계산)."), 15.5)
-    s.legend(y + 16, "PNpns")
-    return s, y + 44
+    ntc(s, 708, *(("S11", "제습 작은 방열판", "A0") if n == 1 else ("S12", "재가열 큰 방열판", "A1")))
+    s.legend(848, "PNpns")
+    s.dy = 0
+    tec, fan = ("95cm", "85cm") if n == 1 else ("75cm", "75cm")
+    sid, sink, ap = ("S11", "제습 작은 방열판", "A0") if n == 1 else ("S12", "재가열 큰 방열판", "A1")
+    y = s.plus(938, [
+        (f"12V 10A 어댑터 #{n}의 + 선", "PCT-212 구멍 1", "어댑터 선 (20cm 남김)"),
+        ("PCT-212 구멍 2", "7.5A 퓨즈 홀더 한쪽", "퓨즈 홀더 선"),
+        ("7.5A 퓨즈 홀더 다른 쪽", "PCT-214 (+) 구멍 1", "퓨즈 홀더 선"),
+        ("PCT-214 (+) 구멍 2", "키트 쪽 PCT-213 (팬 +) 구멍 1", f"16AWG 파랑, {fan}"),
+        ("PCT-214 (+) 구멍 3", "TEC1-12706 빨간 선", f"16AWG 파랑, {tec}"),
+        ("PCT-214 (+) 구멍 4", f"AOD4184 #{n} 파란 단자 ① 전원 +", "16AWG 파랑"),
+        ("키트 쪽 PCT-213 (팬 +) 구멍 2", "큰 팬 빨간 선", "팬 선"),
+        ("키트 쪽 PCT-213 (팬 +) 구멍 3", "작은 팬 빨간 선", "팬 선")])
+    y = s.minus(y, [
+        (f"12V 10A 어댑터 #{n}의 − 선", "PCT-213 (−) 구멍 1", "어댑터 선 (20cm 남김)"),
+        ("PCT-213 (−) 구멍 2", f"AOD4184 #{n} 파란 단자 ③ 전원 −", "16AWG 검정"),
+        ("PCT-213 (−) 구멍 3", "키트 쪽 PCT-213 (팬 −) 구멍 1", f"16AWG 검정, {fan}"),
+        ("TEC1-12706 검은 선", f"AOD4184 #{n} 파란 단자 ② 부하 −", f"16AWG 검정, {tec}"),
+        ("작은 팬 검은 선", "키트 쪽 PCT-213 (팬 −) 구멍 2", "팬 선"),
+        ("큰 팬 검은 선", "키트 쪽 PCT-213 (팬 −) 구멍 3", "팬 선")])
+    y = s.pins(y, [
+        (f"AOD4184 #{n} 초록 단자", "PWM", f"*Mega {pin}", "약 490Hz" + (", 최대 30%" if n == 2 else "")),
+        (f"AOD4184 #{n} 초록 단자", "GND", "*Mega GND", ""),
+        (f"{sid} NTC ({sink})", "NTC와 10kΩ이 만나는 곳", f"*Mega {ap}", "선 110cm" if n == 1 else "선 100cm"),
+        (f"{sid}의 10kΩ 저항", "NTC에 안 닿은 쪽", "*Mega 5V", ""),
+        (f"{sid} NTC ({sink})", "10kΩ에 안 닿은 쪽", "*Mega GND", "")])
+    s.head(30, y + 12, "알아 둘 것", 18)
+    other = 3 - n
+    y = s.dots(34, y + 42, (
+        f"이 어댑터의 −는 공통 GND에도, 12V 10A #{other}의 −에도 잇지 않아요. Mega GND는 AOD4184의 초록 단자에만 가요.",
+        "플러그를 자르기 전에 가운데가 +인지 멀티미터로 재고, 자른 두 선에 +와 −를 표시해요.",
+        "7.5A 퓨즈는 어댑터에서 30cm 안에 달아요. 레버 커넥터의 구멍은 안에서 모두 이어져 있어요.",
+        "두 팬은 AOD4184를 거치지 않아 어댑터를 켜면 바로 돌아요. TEC1-12706만 Mega가 켜고 꺼요.",
+        "TEC1-12706의 빨간 선에는 꺼져 있을 때도 12V가 있어요. 켠 채 만지지 않아요.",
+        "끌 때는 TEC1-12706을 먼저 끄고, 팬을 30초 넘게 더 돌린 뒤 어댑터를 꺼요.",
+        *(("재가열은 최대 30%로만 켜요. 더 세면 벽 밖 방열판에 물이 맺혀요 (계산).",) if n == 2 else ())), 14.5)
+    return s, y + 8
 
 
-def fanboard(rev: dict) -> tuple[Wires, float]:
-    s = Wires("wiring_2_fanboard", 1000, "② 팬 보드: P12 Pro 3개와 가습실 팬", d.caption(rev, "12V 5A 어댑터는 멀티탭 A3에"))
-    s.head(30, 122, "전원")
+def fanboard(rev: dict) -> tuple[Page, float]:
+    ad = "12V 5A"
+    s = Page("wiring_3_fan_board", 1000, "③ 12V 5A: 팬 보드", d.caption(rev, "P12 Pro 3개와 가습실 팬, 만능기판 #2"))
+    s.facts(ad, "ATO 2A 1개", "약 1.4A (계산)", "− 줄을 이어요 (PCT-214)", True)
+    s.head(30, 122, "전원과 P12 Pro")
     yp, yn = 175.0, 355.0
-    s.part(30, 150, 110, 230, RED, ("*12V 5A", "DC 암-탈피선", "", "+ − 는", "멀티미터로", "확인"), 13.5)
+    s.part(30, 150, 110, 230, RED, ("*12V 5A", "*어댑터", "", "DC 암-탈피선", "의 두 선"), 13.5)
     s.sign(152, yp - 14, "p", yn - 14)
     s.wire([(140, yp), (960, yp)], "p")
     s.wire([(140, yn), (960, yn)], "n")
@@ -229,10 +357,10 @@ def fanboard(rev: dict) -> tuple[Wires, float]:
     s.wire([(925, yn), (925, 400)], "n")
     s.dot(925, yn, "n")
     s.part(870, 400, 110, 44, GREEN, ("*공통 GND", "PCT-214"), 13.5)
-    # 회전수 회로
+    # 헤더 하나
     y0 = 470.0
     s.rule(y0 - 14)
-    s.head(30, y0 + 14, "회전수(TACH) 회로 (헤더 3개가 모두 같아요)")
+    s.head(30, y0 + 14, "4핀 헤더와 회전수(TACH) 저항 (F1, F2, F3이 모두 같아요)")
     s.part(30, y0 + 44, 110, 220, GRAY, ("*P12 Pro", "*4핀 플러그"))
     py = [y0 + 70 + i * 56 for i in range(4)]
     for y, t, k, to in ((py[0], "1 GND", "n", "− 줄"), (py[1], "2 +12V", "p", "+12V 줄")):
@@ -251,12 +379,10 @@ def fanboard(rev: dict) -> tuple[Wires, float]:
     for y, t in ((py[0] + 12, "5V 핀"), (py[2], "D18, D19, D2"), (py[3], "D11, D12")):
         s.text(812, y, t, 14, d.INK, "start", 700)
     s.text(812, y0 + 124, "Arduino Mega 2560", 14, PURPLE[1], "start", 700)
-    s.para(30, y0 + 290, ("풀업 10kΩ이 있어야 회전수 신호가 0V와 5V 사이를 오가요. +12V에 이으면 Mega 핀이 망가져요.",
-                          "직렬 10kΩ은 12V가 잘못 닿아도 Mega 핀에 약 0.65mA만 흐르게 막아요 (계산)."), 15)
     # 가습실 팬
-    y0 = 830.0
+    y0 = 768.0
     s.rule(y0 - 14)
-    s.head(30, y0 + 14, "가습실 팬 (12V 80×80×20, 0.2A)")
+    s.head(30, y0 + 14, "가습실 팬 (12V 80×80×20mm, 0.2A)")
     a = y0 + 108
     s.wire([(110, a - 40), (190, a - 40)], "p")
     s.text(102, a - 40, "+12V 줄", 14, STY["p"][0], "end", 700)
@@ -287,155 +413,325 @@ def fanboard(rev: dict) -> tuple[Wires, float]:
     s.rect(630, a + 41, 20, 7, "#dee2e6", "none")
     s.text(620, a + 44, "은색 띠", 13, d.INK, "end")
     s.text(660, a + 60, "1N4007", 14, d.INK, "start", 700)
-    y = a + 246
-    y = s.dots(34, y, ("1N4007의 은색 띠는 팬의 빨간 선(+) 쪽이에요. 반대로 달면 합선돼요.",
-                       "팬 4개를 합쳐 약 1.4A예요 (계산). 처음 돌 때 2A 퓨즈가 끊기면 3A까지만 써요."), 15)
-    s.legend(y + 14, "pns")
-    return s, y + 42
+    s.legend(a + 240, "pns")
+    s.dy = 0
+    y = s.plus(a + 330, [
+        ("12V 5A 어댑터 플러그", "DC 암-탈피선의 구멍", "그대로 꽂음"),
+        ("DC 암-탈피선 + 선", "2A 퓨즈 홀더 한쪽", "탈피선"),
+        ("2A 퓨즈 홀더 다른 쪽", "팬 보드 +12V 줄", "퓨즈 홀더 선"),
+        ("+12V 줄", "470µF 35V 콘덴서의 긴 다리 (+)", "기판 뒷면 납땜"),
+        ("+12V 줄", "F1, F2, F3 헤더의 2번 핀", "기판 뒷면 납땜"),
+        ("+12V 줄", "PCT-213 구멍 1", "18AWG"),
+        ("PCT-213 구멍 2", "가습실 팬 빨간 선", "18AWG, 135cm"),
+        ("PCT-213 구멍 3", "AOD4184 #3 파란 단자 ① 전원 +", "18AWG"),
+        ("1N4007 은색 띠 쪽 다리", "가습실 팬 빨간 선", "다이오드 다리")])
+    y = s.minus(y, [
+        ("DC 암-탈피선 − 선", "팬 보드 − 줄", "탈피선"),
+        ("470µF 35V 콘덴서의 − 띠 쪽 다리", "− 줄", "기판 뒷면 납땜"),
+        ("F1, F2, F3 헤더의 1번 핀", "− 줄", "기판 뒷면 납땜"),
+        ("1N4007 띠 없는 쪽 다리", "가습실 팬 검은 선", "다이오드 다리"),
+        ("가습실 팬 검은 선", "AOD4184 #3 파란 단자 ② 부하 −", "18AWG, 135cm"),
+        ("AOD4184 #3 파란 단자 ③ 전원 −", "− 줄", "18AWG"),
+        ("팬 보드 − 줄", "공통 GND PCT-214", "18AWG")])
+    y = s.pins(y, [
+        ("챔버 P12 Pro #1 (F1)", "4번 PWM", "*Mega D11", "25kHz"),
+        ("챔버 P12 Pro #2 (F2)", "4번 PWM", "*Mega D11", "F1과 같은 핀"),
+        ("에어샤워 P12 Pro #3 (F3)", "4번 PWM", "*Mega D12", "25kHz"),
+        ("챔버 P12 Pro #1 (F1)", "3번 TACH", "*Mega D18", "직렬 10kΩ을 지남"),
+        ("챔버 P12 Pro #2 (F2)", "3번 TACH", "*Mega D19", "직렬 10kΩ을 지남"),
+        ("에어샤워 P12 Pro #3 (F3)", "3번 TACH", "*Mega D2", "직렬 10kΩ을 지남"),
+        ("풀업 10kΩ 3개", "한쪽은 F1, F2, F3의 3번 핀", "*Mega 5V", "+12V에 잇지 않음"),
+        ("AOD4184 #3 초록 단자", "PWM", "*Mega D6", "가습실 팬"),
+        ("AOD4184 #3 초록 단자", "GND", "*Mega GND", "")])
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "P12 Pro 플러그의 가이드(튀어나온 줄)는 1~3번 쪽이고, 4번(PWM)은 가이드 바깥이에요. 헤더 1번 옆에 검정 점을 찍어요.",
+        "기판의 구멍은 서로 떨어져 있어서 +12V 줄과 − 줄은 뒷면에서 납으로 이어 만들어요.",
+        "풀업 10kΩ은 직렬 10kΩ보다 팬 쪽(3번 핀)에 붙여요. +12V에 이으면 Mega 핀이 망가져요.",
+        "직렬 10kΩ은 12V가 잘못 닿아도 Mega 핀에 약 0.65mA만 흐르게 막아요 (계산).",
+        "1N4007의 은색 띠는 가습실 팬의 빨간 선 쪽이에요. 반대로 달면 합선돼요.",
+        "팬이 돌기 시작할 때 2A 퓨즈가 끊기면 3A까지만 써요."), 14.5)
+    return s, y + 8
 
 
-def five(rev: dict, sensors: dict[str, dict]) -> tuple[Wires, float]:
-    s = Wires("wiring_3_5v", 1000, "③ 5V: 서보 보드, 센서 레일, Mega에 바로 잇는 센서", d.caption(rev, "센서 자리는 센서 그림에 있어요"))
-    s.head(30, 122, "서보 보드 (SG90 ×7)")
-    yp, yn = 170.0, 330.0
-    s.part(30, 146, 108, 208, TEAL, ("*SRM05020 #1", "멀티탭 B1", "", "USB-A", "탈피 케이블"), 13.5)
+def usb_rows(n: int, line: str, rail: str) -> tuple[Row, Row, Row]:
+    return ((f"SRM05020 #{n}의 USB-A 구멍", "USB-A 탈피 케이블 플러그", "그대로 꽂음"),
+            ("USB-A 탈피 케이블 빨강", line, "케이블 선"), ("USB-A 탈피 케이블 검정", rail, "케이블 선"))
+
+
+def servo(rev: dict) -> tuple[Page, float]:
+    s = Page("wiring_4_servo_board", 1000, "④ SRM05020 #1: 서보 보드", d.caption(rev, "SG90 서보 7개, 만능기판 #1"))
+    s.facts("SRM05020 #1", "없음 (충전기가 막음)", "0.2A, 걸리면 0.65A", "GND 줄을 이어요 (PCT-214)", True)
+    yp, yn = 150.0, 330.0
+    s.part(30, 124, 108, 232, TEAL, ("*SRM05020 #1", "5V 2A", "", "USB-A", "탈피 케이블", "빨강, 검정"), 13.5)
     s.sign(150, yp - 14, "p", yn - 14)
     s.wire([(138, yp), (975, yp)], "p")
     s.wire([(138, yn), (975, yn)], "n")
+    s.text(700, yp - 15, "5V 줄", 14, STY["p"][0], "middle", 700)
+    s.text(700, yn + 17, "GND 줄", 14, STY["n"][0], "middle", 700)
     for i, t in enumerate((("560µF", "16V"), ("560µF", "16V"), ("470µF", "25V"), ("470µF", "25V"))):
         s.cap(188 + i * 58, yp, yn, t)
-    for i, (h, pin, lab) in enumerate((("H1", "D26", ("외기 문",)), ("H2", "D27", ("리턴", "플랩 1")), ("H3", "D38", ("리턴", "플랩 2")), ("H4", "D39", ("리턴", "플랩 3")), ("H5", "D28", ("안쪽 문",)),
-                                       ("H6", "D29", ("바깥문",)), ("H7", "D30", ("가습실", "문")))):
+    for i, (h, pin, lab) in enumerate(SERVOS):
         x = 412 + i * 82
-        s.wire([(x + 36, yp), (x + 36, 198)], "p")
-        s.wire([(x + 36, 302), (x + 36, yn)], "n")
+        s.wire([(x + 36, yp), (x + 36, 184)], "p")
+        s.wire([(x + 36, 296), (x + 36, yn)], "n")
         s.dot(x + 36, yp, "p")
         s.dot(x + 36, yn, "n")
-        s.part(x, 198, 73, 104, GRAY, (f"*{h}", *lab, f"*{pin}"), 13.5)
-    s.para(30, 384, ("콘덴서 4개는 케이블이 들어오는 자리에 나란히 달아요 (합 2,060µF). 회색 − 띠는 모두 − 줄 쪽이에요.",
-                     "서보 선: 갈색 − 줄, 빨강 +5V 줄, 주황 신호 (Mega D번호). 서보는 한 번에 1개만 움직여요."), 14.5)
-    # 센서 레일
-    y0 = 446.0
-    s.rule(y0 - 12)
-    s.head(30, y0 + 16, "센서 레일 (5V 센서 9개)")
-    yp, yn = y0 + 64, y0 + 214
-    s.part(30, yp - 24, 108, 198, TEAL, ("*SRM05020 #2", "멀티탭 B2", "", "USB-A", "탈피 케이블"), 13.5)
+        s.part(x, 184, 73, 112, GRAY, (f"*{h}", *lab.split("|"), f"*{pin}"), 13.5)
+    s.wire([(925, yn), (925, 366)], "n")
+    s.dot(925, yn, "n")
+    s.part(870, 366, 110, 44, GREEN, ("*공통 GND", "PCT-214"), 13.5)
+    # 3핀 헤더 하나
+    y0 = 436.0
+    s.rule(y0 - 10)
+    s.head(30, y0 + 16, "3핀 헤더 (H1~H7이 모두 같아요)")
+    s.part(30, y0 + 42, 130, 136, GRAY, ("*SG90 서보", "*3핀 플러그"))
+    for i, (t, k, to) in enumerate((("갈색", "n", "GND 줄 (검정 점을 찍는 쪽)"), ("빨강", "p", "5V 줄 (가운데)"), ("주황", "s", "Mega 신호 핀 (D26 ~ D30, D38, D39)"))):
+        y = y0 + 68 + i * 42
+        s.wire([(160, y), (330, y)], k)
+        s.text(245, y - 12, t, 13.5, STY[k][0], "middle", 700)
+        s.text(340, y, to, 14, STY[k][0], "start", 700)
+    s.legend(y0 + 204, "pns")
+    s.dy = 0
+    a, b, c = usb_rows(1, "서보 보드 5V 줄", "서보 보드 GND 줄")
+    y = s.plus(y0 + 286, [
+        a, b,
+        ("5V 줄", "560µF 16V 콘덴서 2개의 긴 다리 (+)", "기판 뒷면 납땜"),
+        ("5V 줄", "470µF 25V 콘덴서 2개의 긴 다리 (+)", "기판 뒷면 납땜"),
+        ("5V 줄", "H1~H7 헤더의 가운데 핀", "기판 뒷면 납땜"),
+        ("H1~H7 헤더의 가운데 핀", "SG90 빨간 선", "서보 선을 이음")])
+    y = s.minus(y, [
+        c,
+        ("560µF 16V 콘덴서 2개의 − 띠 쪽 다리", "GND 줄", "기판 뒷면 납땜"),
+        ("470µF 25V 콘덴서 2개의 − 띠 쪽 다리", "GND 줄", "기판 뒷면 납땜"),
+        ("H1~H7 헤더의 GND 핀", "GND 줄", "기판 뒷면 납땜"),
+        ("SG90 갈색 선", "H1~H7 헤더의 GND 핀", "서보 선을 이음"),
+        ("서보 보드 GND 줄", "공통 GND PCT-214", "18AWG")])
+    y = s.pins(y, [(f"{h} {lab.replace('|', ' ')} SG90", "주황 선", f"*Mega {pin}", f"선 {cm}cm") for (h, pin, lab), cm in zip(SERVOS, (115, 80, 80, 65, 100, 60, 135))])
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "콘덴서 4개는 케이블이 들어오는 자리에 나란히 달아요 (합 2,060µF). 회색 − 띠는 모두 GND 줄 쪽이에요.",
+        "16V 콘덴서는 이 보드에만 써요. 12V가 오는 팬 보드에는 쓰지 않아요.",
+        "기판의 구멍은 서로 떨어져 있어서 5V 줄과 GND 줄은 뒷면에서 납으로 이어 만들어요.",
+        "USB-A 케이블은 50cm 이상으로 써요. 자른 뒤 빨강이 +, 검정이 −인지 재고, 남는 선은 하나씩 감싸요.",
+        "서보는 한 번에 1개만 움직여요. SRM05020 #2나 Mega의 5V와는 잇지 않아요."), 14.5)
+    return s, y + 8
+
+
+SERVOS = (("H1", "D26", "외기 문"), ("H2", "D27", "리턴|플랩 1"), ("H3", "D38", "리턴|플랩 2"), ("H4", "D39", "리턴|플랩 3"), ("H5", "D28", "안쪽 문"), ("H6", "D29", "바깥문"), ("H7", "D30", "가습실|문"))
+RAIL = {"S2": ("DHT11", "D23"), "S3": ("DHT11", "D36"), "S4": ("DHT11", "D40"), "S5": ("MQ-135", "A2"), "S6": ("MQ-135", "A4"), "S7": ("PM-G7", "D17"), "S8": ("PPD42NS", "D25"), "S9": ("SDP810", "D20, D21"), "S10": ("HC-SR04", "D34, D35")}
+
+
+def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
+    s = Page("wiring_5_sensor_rail", 1000, "⑤ SRM05020 #2: 센서 레일", d.caption(rev, "5V 센서 9개와 접점 3개, MB-102 한쪽"))
+    s.facts("SRM05020 #2", "없음 (충전기가 막음)", "약 0.55A (계산)", "레일 −를 이어요 (PCT-214)", True)
+    yp, yn = 150.0, 310.0
+    s.part(30, 124, 108, 212, TEAL, ("*SRM05020 #2", "5V 2A", "", "USB-A", "탈피 케이블", "빨강, 검정"), 13.5)
     s.sign(150, yp - 14, "p", yn - 14)
     s.wire([(138, yp), (985, yp)], "p")
     s.wire([(138, yn), (985, yn)], "n")
+    s.text(560, yp - 15, "레일 +", 14, STY["p"][0], "middle", 700)
+    s.text(560, yn + 17, "레일 −", 14, STY["n"][0], "middle", 700)
     s.cap(184, yp, yn, ("100µF", "50V"))
-    s.cap(238, yp, yn, ("0.1µF", "(104)"))
-    parts = {"S2": ("DHT11", "D23"), "S3": ("DHT11", "D36"), "S4": ("DHT11", "D40"), "S5": ("MQ-135", "A2"), "S6": ("MQ-135", "A4"), "S7": ("PM-G7", "D17"), "S8": ("PPD42NS", "D25"), "S9": ("SDP810", "D20, D21"), "S10": ("HC-SR04", "D34, D35")}
-    for i, (sid, (part, pin)) in enumerate(parts.items()):
+    s.cap(238, yp, yn, ("0.1µF", "(104)"), False)
+    for i, (sid, (part, pin)) in enumerate(RAIL.items()):
         x = 272 + i * 79
-        s.wire([(x + 36, yp), (x + 36, yp + 26)], "p")
-        s.wire([(x + 36, yn - 26), (x + 36, yn)], "n")
+        s.wire([(x + 36, yp), (x + 36, yp + 28)], "p")
+        s.wire([(x + 36, yn - 28), (x + 36, yn)], "n")
         s.dot(x + 36, yp, "p")
         s.dot(x + 36, yn, "n")
-        s.part(x, yp + 26, 73, 98, WHITE, (f"*{sid}", part, f"*{pin}"), 13.5)
-        s.rect(x, yp + 26, 73, 7, sensors[sid]["color"], "none")
-    s.para(30, yn + 44, ("서보 보드 − 줄과 센서 레일 − 줄은 공통 GND(PCT-214)에 이어요. S7은 TX 선만 이어요 (RX에 5V를 넣지 않아요).",
-                         "S1(AHT20+BMP280)은 3.3V 센서라 여기에 꽂지 않아요. 라즈베리파이 4에 이어요 (그림 ④)."), 14.5)
-    # Mega에 바로 잇는 것
-    y0 = yn + 100
-    s.rule(y0 - 12)
-    s.head(30, y0 + 16, "Mega에 바로 잇는 센서")
-    s.text(30, y0 + 48, "온도 센서 NTC MF5A-3 10K (S11, S12)", 15.5, d.INK, "start", 700)
-    y = y0 + 104
-    s.part(30, y - 20, 90, 40, PURPLE, ("*Mega 5V",))
-    s.wire([(120, y), (160, y)], "p")
-    s.part(160, y - 18, 80, 36, AMBER, ("*10kΩ",))
-    s.wire([(240, y), (340, y)], "s")
-    s.circle(290, y, 5, STY["s"][0])
-    s.part(340, y - 18, 80, 36, BLUE, ("*NTC",))
-    s.wire([(420, y), (460, y)], "n")
-    s.text(466, y, "Mega GND", 14, STY["n"][0], "start", 700)
-    s.wire([(290, y), (290, y + 40)], "s")
-    s.text(290, y + 54, "S11은 A0, S12는 A1", 14, STY["s"][0], "middle", 700)
-    s.text(570, y0 + 48, "문 접점과 누수 감지선 (S13 ~ S15)", 15.5, d.INK, "start", 700)
-    s.part(570, y - 34, 104, 68, PURPLE, ("*S13은 A3", "*S14는 D22", "*S15는 D24"), 13.5)
-    s.wire([(674, y), (724, y)], "s")
-    s.rect(724, y - 13, 44, 26, "#ced4da", "#6b6a65")
-    s.rect(782, y - 13, 44, 26, "#ced4da", "#6b6a65")
-    s.wire([(826, y), (866, y)], "n")
-    s.text(872, y - 9, "센서 레일", 14, STY["n"][0], "start", 700)
-    s.text(872, y + 9, "− 줄", 14, STY["n"][0], "start", 700)
-    s.text(775, y + 28, "떨어진 두 조각", 13.5, d.GRAY, "middle")
-    s.para(570, y + 54, ("문: 문틀의 은박지 두 조각. 문이 닫히면 이어져요.", "누수: 물받이 바닥의 구리선 2가닥. 물이 닿으면", "이어져요. 저항은 달지 않아요 (Mega 안쪽 풀업)."), 14)
-    s.text(30, y + 88, "Mega 5V 핀은 NTC와 회전수 풀업에만 써요.", 14.5)
-    end = y + 124
-    s.legend(end, "pns")
-    return s, end + 28
+        s.part(x, yp + 28, 73, 104, WHITE, (f"*{sid}", part, f"*{pin}"), 13.5)
+        s.rect(x, yp + 28, 73, 7, sensors[sid]["color"], "none")
+    s.wire([(925, yn), (925, 346)], "n")
+    s.dot(925, yn, "n")
+    s.part(870, 346, 110, 44, GREEN, ("*공통 GND", "PCT-214"), 13.5)
+    # 접점
+    y0 = 414.0
+    s.rule(y0 - 10)
+    s.head(30, y0 + 16, "문 접점 S14, S15와 누수 감지선 S13 (저항 없음)")
+    y = y0 + 78
+    s.part(30, y - 34, 130, 68, PURPLE, ("*S13은 Mega A3", "*S14는 Mega D22", "*S15는 Mega D24"), 13.5)
+    s.wire([(160, y), (250, y)], "s")
+    s.rect(250, y - 15, 60, 30, "#ced4da", "#6b6a65")
+    s.rect(326, y - 15, 60, 30, "#ced4da", "#6b6a65")
+    s.text(280, y, "조각 1", 13, d.INK, "middle")
+    s.text(356, y, "조각 2", 13, d.INK, "middle")
+    s.wire([(386, y), (470, y)], "n")
+    s.text(478, y, "레일 −", 14, STY["n"][0], "start", 700)
+    s.para(570, y - 24, ("문: 문틀의 은박지 두 조각. 문이 닫히면 이어져요.", "누수: 물받이 바닥의 구리선 2가닥. 물이 닿으면", "이어져요. 저항은 Mega 안쪽 풀업을 써요."), 14)
+    s.legend(y + 62, "pns")
+    s.dy = 0
+    a, b, c = usb_rows(2, "센서 레일 +", "센서 레일 −")
+    v = "점퍼선 빨강"
+    y = s.plus(y + 144, [
+        a, b,
+        ("레일 + (케이블이 들어오는 자리)", "100µF 50V 콘덴서의 긴 다리 (+)", "콘덴서 다리"),
+        ("레일 + (케이블이 들어오는 자리)", "0.1µF(104) 콘덴서 한쪽 다리", "앞뒤 구분 없음"),
+        ("레일 +", "S2, S3, S4 DHT11의 VCC", v),
+        ("레일 +", "S5, S6 MQ-135의 VCC", v),
+        ("레일 +", "S7 PM-G7의 VCC", v),
+        ("레일 +", "S8 PPD42NS의 +5V (3번)", v),
+        ("레일 +", "S9 SDP810의 VDD (2번)", v),
+        ("레일 +", "S10 HC-SR04의 VCC", v)])
+    g = "점퍼선 검정"
+    y = s.minus(y, [
+        c,
+        ("100µF 50V 콘덴서의 − 띠 쪽 다리", "레일 −", "콘덴서 다리"),
+        ("0.1µF(104) 콘덴서 다른 쪽 다리", "레일 −", "앞뒤 구분 없음"),
+        ("S2, S3, S4 DHT11의 GND", "레일 −", g),
+        ("S5, S6 MQ-135의 GND", "레일 −", g),
+        ("S7 PM-G7의 GND", "레일 −", g),
+        ("S8 PPD42NS의 GND (1번)", "레일 −", g),
+        ("S9 SDP810의 GND (3번)", "레일 −", g),
+        ("S10 HC-SR04의 GND", "레일 −", g),
+        ("S13 구리선 2", "레일 −", g),
+        ("S14, S15 문틀 은박지 조각 2", "레일 −", g),
+        ("센서 레일 −", "공통 GND PCT-214", "18AWG")])
+    y = s.pins(y, [
+        ("S2 온습도-청정 예비, DHT11", "신호", "*Mega D23", "선 90cm"),
+        ("S3 온습도-HEPA 앞, DHT11", "신호", "*Mega D36", "선 175cm"),
+        ("S4 온습도-외기, DHT11", "신호", "*Mega D40", "선 145cm"),
+        ("S5 가스-외기, MQ-135", "AO (아날로그)", "*Mega A2", "선 130cm"),
+        ("S6 가스-청정, MQ-135", "AO (아날로그)", "*Mega A4", "선 105cm"),
+        ("S7 먼지-청정, PM-G7", "TX", "*Mega D17 (RX2)", "선 125cm, RX는 비움"),
+        ("S8 먼지-외기, PPD42NS", "P1 (4번)", "*Mega D25", "선 145cm"),
+        ("S9 차압, SDP810", "SDA (4번)", "*Mega D20", "선 70cm"),
+        ("S9 차압, SDP810", "SCL (1번)", "*Mega D21", "선 70cm"),
+        ("S10 사람-에어샤워실, HC-SR04", "TRIG", "*Mega D34", "선 95cm"),
+        ("S10 사람-에어샤워실, HC-SR04", "ECHO", "*Mega D35", "선 95cm"),
+        ("S13 누수-가습실", "구리선 1", "*Mega A3", "선 130cm, 젖으면 내려감"),
+        ("S14 문 닫힘-바깥문", "문틀 은박지 조각 1", "*Mega D22", "선 75cm, LOW = 닫힘"),
+        ("S15 문 닫힘-안쪽 문", "문틀 은박지 조각 1", "*Mega D24", "선 90cm, LOW = 닫힘")])
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "PM-G7은 신호가 3.3V예요. PM-G7의 RX에는 5V를 넣지 않아요.",
+        "SDP810과 PPD42NS의 핀 번호는 제조사 문서의 번호예요. DHT11, MQ-135, HC-SR04는 기판에 적힌 글자를 보고 꽂아요.",
+        "SDP810 값이 끊기면 4.7kΩ이나 10kΩ을 SDA와 5V 사이, SCL과 5V 사이에 하나씩 더 달아요.",
+        "S1 AHT20+BMP280은 3.3V 센서라 이 레일에 꽂지 않아요. Raspberry Pi 4에 이어요 (그림 ⑥).",
+        "MB-102의 레일이 가운데에서 끊겨 있으면 +끼리, −끼리 점퍼선으로 이어요."), 14.5)
+    return s, y + 8
 
 
-def signals(rev: dict) -> tuple[Wires, float]:
-    s = Wires("wiring_4_signals_pi", 1000, "④ 신호: Mega 2560의 모든 핀과 Raspberry Pi 4", d.caption(rev, "핀 번호의 기준은 pinmap.md"))
-    left = (("S2 온습도-청정 (DHT11)", "D23"), ("S3 온습도-HEPA 앞 (DHT11)", "D36"), ("S4 온습도-외기 (DHT11)", "D40"), ("S5 가스-외기 (MQ-135)", "A2"), ("S6 가스-청정 (MQ-135)", "A4"),
-            ("S7 먼지-청정 (PM-G7)", "D17"), ("S8 먼지-외기 (PPD42NS)", "D25"), ("S9 차압 (SDP810) SDA, SCL", "D20, D21"), ("S10 사람 (HC-SR04) TRIG, ECHO", "D34, D35"), ("S11 방열판-제습 (NTC)", "A0"),
-            ("S12 방열판-재가열 (NTC)", "A1"), ("S13 누수-가습실 (구리선)", "A3"), ("S14 문 닫힘-바깥문 (은박지)", "D22"), ("S15 문 닫힘-안쪽 문 (은박지)", "D24"), ("P12 Pro 회전수 F1, F2, F3", "D18, D19, D2"))
-    right = (("D3", "AOD4184 #1: 제습 TEC1-12706"), ("D5", "AOD4184 #2: 재가열 TEC1-12706 (최대 30%)"), ("D6", "AOD4184 #3: 가습실 팬"), ("D11", "챔버 P12 Pro ×2 속도"), ("D12", "에어샤워 P12 Pro 속도"),
-             ("D26", "서보: 외기 문"), ("D27", "서보: 리턴 플랩 1"), ("D38", "서보: 리턴 플랩 2"), ("D39", "서보: 리턴 플랩 3"), ("D28", "서보: 안쪽 문"), ("D29", "서보: 바깥문"), ("D30", "서보: 가습실 문"),
-             ("D41, 42, 43", "RGB LED #1: 상태"), ("D47, 48, 49", "RGB LED #2: 안쪽 문 안내"), ("D31, 32, 33", "RGB LED #3: 바깥문 안내"))
-    top, step = 138.0, 29.0
-    s.text(30, top - 20, "들어오는 신호", 16, d.TEAL, "start", 700)
-    s.text(970, top - 20, "나가는 신호", 16, d.ORANGE, "end", 700)
-    h = 15 * step + 10
-    s.rect(392, top - 6, 216, h, PURPLE[0], PURPLE[1], 1.5, 8)
-    for i, ((a, p), (q, b)) in enumerate(zip(left, right)):
-        y = top + 14 + i * step
-        s.text(30, y, a, 14.5)
-        s.arrow([(290, y), (388, y)], STY["s"][0], 1.6)
-        s.text(400, y, p, 13.5, d.TEAL, "start", 700)
-        s.arrow([(612, y), (642, y)], STY["s"][0], 1.6)
-        s.text(600, y, q, 13.5, d.ORANGE, "end", 700)
-        s.text(650, y, b, 14.5)
-    end = top + h
-    s.text(500, end + 14, "Arduino Mega 2560 (빈 핀은 D37)", 15, PURPLE[1], "middle", 700)
-    s.arrow([(500, end + 30), (500, end + 78)], d.INK, 3, both=True)
-    s.text(514, end + 54, "USB 한 줄: 전원과 시리얼 통신", 14.5, d.INK, "start", 700)
-    # 파이
-    y0 = end + 84
-    s.rect(330, y0, 340, 250, "#fff4e6", "#c25e00", 1.5, 8)
-    s.text(500, y0 + 22, "Raspberry Pi 4 (물리 핀 번호)", 15, "#c25e00", "middle", 700)
-    s.part(30, y0 + 40, 190, 138, ("#e3f4f7", d.TEAL), ("*S1 메인 센서", "AHT20+BMP280", "온도, 습도, 기압", "5V 금지"))
+LEDS = (("RGB LED #1 상태 표시", "D41, D42, D43", ""), ("RGB LED #2 안쪽 문 안내등", "D47, D48, D49", "선 105cm"), ("RGB LED #3 바깥문 안내등", "D31, D32, D33", "선 60cm"))
+
+
+def pi_mega(rev: dict) -> tuple[Page, float]:
+    s = Page("wiring_6_pi_mega", 1000, "⑥ W&T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560", d.caption(rev, "S1, RC522 2개, RGB LED 3개"))
+    s.facts("W&T 5V 3A", "없음", "최대 3A", "Mega GND를 이어요 (PCT-214)", True)
+    y0 = 108.0
+    s.part(30, y0 + 12, 150, 76, TEAL, ("*W&T 5V 3A", "USB-C 충전기"))
+    s.arrow([(180, y0 + 50), (330, y0 + 50)], STY["p"][0], 4)
+    s.text(252, y0 + 32, "USB-C", 14, d.INK, "middle", 700)
+    s.text(252, y0 + 70, "+와 −가 한 줄", 13, d.GRAY, "middle")
+    s.rect(330, y0, 340, 296, "#fff4e6", "#c25e00", 1.5, 8)
+    s.text(500, y0 + 20, "Raspberry Pi 4 (물리 핀 번호)", 15, "#c25e00", "middle", 700)
+    s.part(30, y0 + 130, 190, 138, ("#e3f4f7", d.TEAL), ("*S1 메인 센서", "AHT20+BMP280", "5V 금지"))
     for i, (t, p, k) in enumerate((("VIN", "1 (3.3V)", "v"), ("GND", "9", "n"), ("SDA", "3 (GPIO2)", "s"), ("SCL", "5 (GPIO3)", "s"))):
-        y = y0 + 58 + i * 34
+        y = y0 + 150 + i * 32
         s.wire([(220, y), (330, y)], k)
         s.text(275, y - 11, t, 13, STY[k][0], "middle", 700)
         s.text(340, y, p, 13.5)
-    s.part(790, y0 + 40, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (바깥문 옆)", "", "5V 금지", "IRQ는 안 이음"), 13.5)
-    for i, (t, p, k) in enumerate((("3.3V", "17", "v"), ("GND", "20", "n"), ("SDA (CS)", "24 (GPIO8)", "s"), ("SCK", "23 (GPIO11)", "s"), ("MOSI", "19 (GPIO10)", "s"), ("MISO", "21 (GPIO9)", "s"), ("RST", "22 (GPIO25)", "s"))):
-        y = y0 + 54 + i * 28
+    s.part(790, y0 + 30, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (바깥문 옆)", "", "5V 금지"), 13.5)
+    for i, (t, p, k) in enumerate((("3.3V", "17", "v"), ("GND", "20", "n"), ("SDA", "24 (GPIO8)", "s"), ("SCK", "23 (GPIO11)", "s"), ("MOSI", "19 (GPIO10)", "s"), ("MISO", "21 (GPIO9)", "s"), ("RST", "22 (GPIO25)", "s"))):
+        y = y0 + 48 + i * 27
         s.wire([(670, y), (790, y)], k)
         s.text(730, y - 10, t, 13, STY[k][0], "middle", 700)
         s.text(660, y, p, 13.5, d.INK, "end")
-    s.para(30, y0 + 200, ("안쪽 카메라 OV5647은", "모형이라 안 이어요."), 14)
-    s.para(30, y0 + 278, ("RC522 #2 (나가기, 정면 안쪽 문 옆): SDA만 26번(GPIO7)에, 나머지 6선은 #1에서 이어 와요. 없으면 #1 하나로 안과 밖을 기억해요.",), 14.5)
-    # RGB LED
-    y1 = y0 + 306
-    s.rule(y1)
-    s.head(30, y1 + 26, "RGB LED 한 개 (3개가 모두 같아요)", 17)
-    y = y1 + 96
-    s.part(30, y - 46, 120, 92, PURPLE, ("*Mega 핀 3개", "R, G, B"))
-    for i, c in enumerate(("#d02b2b", "#2b8a3e", "#1864ab")):
-        yy = y - 30 + i * 30
-        s.path([(150, yy), (400, yy)], c, 2)
-        s.rect(220, yy - 11, 90, 22, AMBER[0], AMBER[1], 1.2, 4)
-        s.text(265, yy, "330Ω", 13.5, d.INK, "middle", 700)
-    s.circle(440, y, 40, "#fff", d.INK, 2)
-    s.text(440, y, "LED", 14.5, d.INK, "middle", 700)
-    s.wire([(480, y), (560, y)], "n")
-    s.para(568, y - 12, ("공통 핀: 공통 음극이면 Mega GND,", "공통 양극이면 Mega 5V"), 14.5)
-    end = y + 74
-    s.text(30, end, "문 안내 LED #2, #3: 흰색 카드를 대세요 · 초록 들어가세요 · 빨강 기다리세요 · 빨강 깜빡임 사람이 확인", 14.5)
-    s.legend(end + 32, "snv")
-    return s, end + 58
+    s.part(790, y0 + 268, 180, 62, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #2", "나가기 (안쪽 문 옆)"), 13.5)
+    s.wire([(880, y0 + 230), (880, y0 + 268)], "s")
+    s.text(872, y0 + 249, "SDA 뺀 6선", 13, d.INK, "end", 600)
+    s.wire([(670, y0 + 284), (790, y0 + 284)], "s")
+    s.text(730, y0 + 273, "SDA", 13, STY["s"][0], "middle", 700)
+    s.text(660, y0 + 284, "26 (GPIO7)", 13.5, d.INK, "end")
+    # Mega
+    y1 = y0 + 356
+    s.arrow([(500, y0 + 296), (500, y1)], d.INK, 4)
+    s.text(514, y0 + 324, "USB A-B: 전원과 통신", 14, d.INK, "start", 700)
+    s.part(330, y1, 340, 216, PURPLE, ())
+    s.text(500, y1 + 20, "Arduino Mega 2560", 15, PURPLE[1], "middle", 700)
+    for i, (n, pins, _) in enumerate(LEDS):
+        y = y1 + 62 + i * 56
+        for j, c in enumerate(("#d02b2b", "#2b8a3e", "#1864ab")):
+            yy = y - 13 + j * 13
+            s.path([(670, yy), (790, yy)], c, 2)
+        s.text(660, y, pins, 13.5, d.INK, "end", 700)
+        s.part(702, y - 19, 56, 38, AMBER, ("*330Ω", "×3"), 12.5)
+        s.part(790, y - 22, 180, 44, WHITE, (f"*{n.split()[0]} {n.split()[1]} {n.split()[2]}", " ".join(n.split()[3:])), 13.5)
+    s.part(30, y1 + 40, 190, 52, GREEN, ("*공통 GND PCT-214",))
+    s.wire([(220, y1 + 66), (330, y1 + 66)], "n")
+    s.text(340, y1 + 66, "GND", 13.5, d.INK, "start", 700)
+    s.para(30, y1 + 118, ("구멍 4개: Mega GND, 팬 보드 −,", "서보 보드 GND, 센서 레일 −"), 13.5)
+    s.wire([(330, y1 + 190), (300, y1 + 190), (300, y1 + 240), (880, y1 + 240), (880, y1 + 196)], "n")
+    s.text(340, y1 + 190, "GND", 13.5, d.INK, "start", 700)
+    s.text(590, y1 + 228, "LED 3개의 공통 핀 (−)", 13.5, STY["n"][0], "middle", 700)
+    s.legend(y1 + 272, "nsv")
+    s.dy = 0
+    y = s.plus(y1 + 354, [
+        ("W&T 5V 3A의 USB-C 플러그", "Raspberry Pi 4의 USB-C 전원 단자", "+와 −가 한 줄"),
+        ("Raspberry Pi 4의 USB-A 단자", "Mega 2560의 USB-B 단자", "USB A-B, 통신도 함께"),
+        ("파이 1번 (3.3V)", "S1 AHT20+BMP280의 VIN", "3.3V, 85cm"),
+        ("파이 17번 (3.3V)", "RC522 #1의 3.3V", "3.3V, 60cm"),
+        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 40cm")])
+    y = s.minus(y, [
+        ("S1 AHT20+BMP280의 GND", "파이 9번 (GND)", "85cm"),
+        ("RC522 #1의 GND", "파이 20번 (GND)", "60cm"),
+        ("RC522 #2의 GND", "RC522 #1의 GND", "40cm"),
+        ("RGB LED 3개의 공통 핀 (공통 음극)", "Mega GND", "신호선"),
+        ("Mega GND", "공통 GND PCT-214", "18AWG")])
+    y = s.pins(y, [
+        ("S1 AHT20+BMP280", "SDA", "*파이 3번 (GPIO2)", ""),
+        ("S1 AHT20+BMP280", "SCL", "*파이 5번 (GPIO3)", ""),
+        ("RC522 #1", "SDA (CS)", "*파이 24번 (GPIO8)", ""),
+        ("RC522 #1", "SCK", "*파이 23번 (GPIO11)", ""),
+        ("RC522 #1", "MOSI", "*파이 19번 (GPIO10)", ""),
+        ("RC522 #1", "MISO", "*파이 21번 (GPIO9)", ""),
+        ("RC522 #1", "RST", "*파이 22번 (GPIO25)", "IRQ는 비움"),
+        ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 75cm"),
+        ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 40cm"),
+        *((n, "R, G, B (330Ω을 하나씩 지남)", f"*Mega {p}", c) for n, p, c in LEDS)])
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
+        "Mega는 파이의 USB로 켜져요. 파이 GND와 Mega GND는 이 USB로 이미 이어져 있어요.",
+        "Mega 5V 핀은 NTC의 10kΩ 2개(그림 ①, ②)와 회전수 풀업 10kΩ 3개(그림 ③)에만 써요.",
+        "공통 양극 RGB LED라면 공통 핀을 Mega GND 대신 Mega 5V에 이어요.",
+        "Mega D37은 비어 있어요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
+    return s, y + 8
+
+
+def check_pins(pages: list[Page]) -> list[str]:
+    """pinmap.md의 핀이 어댑터 그림 6장 가운데 딱 한 장에 있는지."""
+    text = PINMAP.read_text("utf-8")
+    mega, pi = text.split("## 🖥")
+    want: dict[str, str] = {}
+    for ln in mega.splitlines():
+        c = ln.split("|")
+        if len(c) > 3 and re.match(r"\s*[DA]\d", c[1]) and "비움" not in c[2]:
+            want.update({f"Mega {p}": c[2] for p in re.findall(r"[DA]\d+", c[1])})
+    for ln in pi.splitlines():
+        c = ln.split("|")
+        if len(c) > 5 and re.match(r"\s*\d+", c[3]):
+            want[f"파이 {int(re.match(r'\s*(\d+)', c[3])[1])}번"] = c[1]
+    have: dict[str, set[str]] = {}
+    for s in pages:
+        for r in s.allrows:
+            for cell in r[:3]:
+                if cell.lstrip("*").startswith("Mega "):
+                    for p in re.findall(r"\b[DA]\d+", cell):
+                        have.setdefault(f"Mega {p}", set()).add(s.name)
+                for p in re.findall(r"파이 \d+번", cell):
+                    have.setdefault(p, set()).add(s.name)
+    out = [f"pinmap.md의 {p}이 어댑터 그림에 없음" for p in want if p not in have]
+    out += [f"{p}은 pinmap.md에 없음 ({', '.join(have[p])})" for p in have if p not in want]
+    return out + [f"{p}이 두 장에 있음: {', '.join(sorted(n))}" for p, n in have.items() if len(n) > 1]
 
 
 def sheets(doc: dict) -> list[tuple[Wires, float]]:
-    rev = doc["rev"]
+    rev = {**doc["rev"], "date": DATE}
     sensors = {m.part_id(o): o for o in doc["objects"] if o.get("badge") and m.part_id(o).startswith("S")}
-    return [overview(rev), peltier(rev), fanboard(rev), five(rev, sensors), signals(rev)]
+    pages = [kit(rev, 1), kit(rev, 2), fanboard(rev), servo(rev), sensor_rail(rev, sensors), pi_mega(rev)]
+    pages[0][0].small += check_pins([p for p, _ in pages])
+    return [overview(rev), *pages]
 
 
 def main() -> None:

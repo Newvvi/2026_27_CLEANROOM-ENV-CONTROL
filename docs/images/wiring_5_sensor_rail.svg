@@ -1,0 +1,360 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2087" viewBox="0 0 1000 2087" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>⑤ SRM05020 #2: 센서 레일</title>
+<rect width="1000" height="2087" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑤ SRM05020 #2: 센서 레일</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-23 · 5V 센서 9개와 접점 3개, MB-102 한쪽</text>
+<rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
+<text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 B 1번 구</text>
+<rect x="210" y="92" width="202" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="220" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">퓨즈 (+ 선)</text>
+<text x="220" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">없음 (충전기가 막음)</text>
+<rect x="420" y="92" width="222" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="430" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">전류</text>
+<text x="430" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">약 0.55A (계산)</text>
+<rect x="650" y="92" width="312" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="660" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">− 와 공통 GND</text>
+<text x="660" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#2f7a23">레일 −를 이어요 (PCT-214)</text>
+<rect x="30" y="184" width="108" height="212" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="84" y="246.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">SRM05020 #2</text>
+<text x="84" y="266.1" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">5V 2A</text>
+<text x="84" y="285.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="84" y="304.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">USB-A</text>
+<text x="84" y="323.6" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">탈피 케이블</text>
+<text x="84" y="342.8" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">빨강, 검정</text>
+<text x="150" y="202.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="150" y="362.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M138 210L985 210" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M138 370L985 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="560" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#d02b2b">레일 +</text>
+<text x="560" y="392" text-anchor="middle" font-size="14" font-weight="700" fill="#4a4a4a">레일 −</text>
+<path d="M184 210L184 271" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M184 281L184 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M169 271L199 271" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M169 281L199 281" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="184" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="184" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="161.5" y="292" width="45" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="184" y="306.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">100µF</text>
+<text x="184" y="323.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">50V</text>
+<path d="M238 210L238 271" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M238 281L238 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M223 271L253 271" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M223 281L253 281" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="238" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="238" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="216.8" y="292" width="42.4" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="238" y="306.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">0.1µF</text>
+<text x="238" y="323.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">(104)</text>
+<path d="M308 210L308 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M308 342L308 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="308" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="308" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="272" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="308.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S2</text>
+<text x="308.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">DHT11</text>
+<text x="308.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D23</text>
+<rect x="272" y="238" width="73" height="7" rx="0" fill="#3bc9db" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M387 210L387 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M387 342L387 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="387" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="387" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="351" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="387.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S3</text>
+<text x="387.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">DHT11</text>
+<text x="387.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D36</text>
+<rect x="351" y="238" width="73" height="7" rx="0" fill="#3bc9db" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M466 210L466 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M466 342L466 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="466" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="466" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="430" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="466.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S4</text>
+<text x="466.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">DHT11</text>
+<text x="466.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D40</text>
+<rect x="430" y="238" width="73" height="7" rx="0" fill="#3bc9db" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M545 210L545 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M545 342L545 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="545" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="545" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="509" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="545.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S5</text>
+<text x="545.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">MQ-135</text>
+<text x="545.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">A2</text>
+<rect x="509" y="238" width="73" height="7" rx="0" fill="#e67700" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M624 210L624 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M624 342L624 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="624" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="624" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="588" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="624.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S6</text>
+<text x="624.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">MQ-135</text>
+<text x="624.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">A4</text>
+<rect x="588" y="238" width="73" height="7" rx="0" fill="#e67700" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M703 210L703 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M703 342L703 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="703" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="703" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="667" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="703.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S7</text>
+<text x="703.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PM-G7</text>
+<text x="703.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D17</text>
+<rect x="667" y="238" width="73" height="7" rx="0" fill="#7a4fc4" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M782 210L782 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M782 342L782 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="782" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="782" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="746" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="782.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S8</text>
+<text x="782.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PPD42NS</text>
+<text x="782.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D25</text>
+<rect x="746" y="238" width="73" height="7" rx="0" fill="#7a4fc4" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M861 210L861 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M861 342L861 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="861" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="861" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="825" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="861.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S9</text>
+<text x="861.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">SDP810</text>
+<text x="861.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D20, D21</text>
+<rect x="825" y="238" width="73" height="7" rx="0" fill="#d6336c" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M940 210L940 238" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M940 342L940 370" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="940" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="940" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="904" y="238" width="73" height="104" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="940.5" y="275.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S10</text>
+<text x="940.5" y="294.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">HC-SR04</text>
+<text x="940.5" y="314" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D34, D35</text>
+<rect x="904" y="238" width="73" height="7" rx="0" fill="#364fc7" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M925 370L925 406" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="925" cy="370" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="870" y="406" width="110" height="44" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
+<text x="925" y="423.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">공통 GND</text>
+<text x="925" y="442.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PCT-214</text>
+<path d="M30 464L970 464" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="496.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">문 접점 S14, S15와 누수 감지선 S13 (저항 없음)</text>
+<rect x="30" y="518" width="130" height="68" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="95" y="537.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S13은 Mega A3</text>
+<text x="95" y="556.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S14는 Mega D22</text>
+<text x="95" y="576" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">S15는 Mega D24</text>
+<path d="M160 552L250 552" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<rect x="250" y="537" width="60" height="30" rx="0" fill="#ced4da" fill-opacity="1" stroke="#6b6a65" stroke-width="1.2"/>
+<rect x="326" y="537" width="60" height="30" rx="0" fill="#ced4da" fill-opacity="1" stroke="#6b6a65" stroke-width="1.2"/>
+<text x="280" y="556.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">조각 1</text>
+<text x="356" y="556.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">조각 2</text>
+<path d="M386 552L470 552" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="478" y="557" text-anchor="start" font-size="14" font-weight="700" fill="#4a4a4a">레일 −</text>
+<text x="570" y="533" text-anchor="start" font-size="14" font-weight="400" fill="#212529">문: 문틀의 은박지 두 조각. 문이 닫히면 이어져요.</text>
+<text x="570" y="554" text-anchor="start" font-size="14" font-weight="400" fill="#212529">누수: 물받이 바닥의 구리선 2가닥. 물이 닿으면</text>
+<text x="570" y="575" text-anchor="start" font-size="14" font-weight="400" fill="#212529">이어져요. 저항은 Mega 안쪽 풀업을 써요.</text>
+<path d="M30 614L64 614" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="619" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
+<path d="M134 614L168 614" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="176" y="619" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+<path d="M238 614L272 614" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="280" y="619" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
+<rect x="30" y="636" width="940" height="30" rx="4" fill="#c0392b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="656.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">+ 배선</text>
+<text x="88" y="684.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="684.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="684.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="694" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="713.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+1</text>
+<text x="88" y="713.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SRM05020 #2의 USB-A 구멍</text>
+<text x="400" y="713.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">USB-A 탈피 케이블 플러그</text>
+<text x="740" y="713.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">그대로 꽂음</text>
+<text x="42" y="742.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+2</text>
+<text x="88" y="742.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">USB-A 탈피 케이블 빨강</text>
+<text x="400" y="742.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">센서 레일 +</text>
+<text x="740" y="742.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">케이블 선</text>
+<rect x="30" y="752" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="771.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+3</text>
+<text x="88" y="771.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 + (케이블이 들어오는 자리)</text>
+<text x="400" y="771.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">100µF 50V 콘덴서의 긴 다리 (+)</text>
+<text x="740" y="771.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">콘덴서 다리</text>
+<text x="42" y="800.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+4</text>
+<text x="88" y="800.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 + (케이블이 들어오는 자리)</text>
+<text x="400" y="800.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">0.1µF(104) 콘덴서 한쪽 다리</text>
+<text x="740" y="800.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞뒤 구분 없음</text>
+<rect x="30" y="810" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="829.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
+<text x="88" y="829.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="829.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S2, S3, S4 DHT11의 VCC</text>
+<text x="740" y="829.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<text x="42" y="858.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+6</text>
+<text x="88" y="858.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="858.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S5, S6 MQ-135의 VCC</text>
+<text x="740" y="858.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<rect x="30" y="868" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="887.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+7</text>
+<text x="88" y="887.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="887.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S7 PM-G7의 VCC</text>
+<text x="740" y="887.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<text x="42" y="916.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+8</text>
+<text x="88" y="916.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="916.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S8 PPD42NS의 +5V (3번)</text>
+<text x="740" y="916.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<rect x="30" y="926" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="945.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+9</text>
+<text x="88" y="945.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="945.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 SDP810의 VDD (2번)</text>
+<text x="740" y="945.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<text x="42" y="974.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+10</text>
+<text x="88" y="974.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 +</text>
+<text x="400" y="974.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S10 HC-SR04의 VCC</text>
+<text x="740" y="974.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 빨강</text>
+<rect x="30" y="1004" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1024.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
+<text x="88" y="1052.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="1052.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="1052.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="1062" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1081.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
+<text x="88" y="1081.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">USB-A 탈피 케이블 검정</text>
+<text x="400" y="1081.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">센서 레일 −</text>
+<text x="740" y="1081.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">케이블 선</text>
+<text x="42" y="1110.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
+<text x="88" y="1110.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">100µF 50V 콘덴서의 − 띠 쪽 다리</text>
+<text x="400" y="1110.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1110.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">콘덴서 다리</text>
+<rect x="30" y="1120" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1139.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
+<text x="88" y="1139.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">0.1µF(104) 콘덴서 다른 쪽 다리</text>
+<text x="400" y="1139.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1139.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞뒤 구분 없음</text>
+<text x="42" y="1168.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
+<text x="88" y="1168.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S2, S3, S4 DHT11의 GND</text>
+<text x="400" y="1168.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1168.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<rect x="30" y="1178" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1197.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
+<text x="88" y="1197.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S5, S6 MQ-135의 GND</text>
+<text x="400" y="1197.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1197.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<text x="42" y="1226.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
+<text x="88" y="1226.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S7 PM-G7의 GND</text>
+<text x="400" y="1226.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1226.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<rect x="30" y="1236" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1255.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
+<text x="88" y="1255.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S8 PPD42NS의 GND (1번)</text>
+<text x="400" y="1255.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1255.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<text x="42" y="1284.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−8</text>
+<text x="88" y="1284.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 SDP810의 GND (3번)</text>
+<text x="400" y="1284.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1284.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<rect x="30" y="1294" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1313.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−9</text>
+<text x="88" y="1313.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S10 HC-SR04의 GND</text>
+<text x="400" y="1313.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1313.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<text x="42" y="1342.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−10</text>
+<text x="88" y="1342.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S13 구리선 2</text>
+<text x="400" y="1342.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1342.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<rect x="30" y="1352" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1371.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−11</text>
+<text x="88" y="1371.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S14, S15 문틀 은박지 조각 2</text>
+<text x="400" y="1371.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">레일 −</text>
+<text x="740" y="1371.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">점퍼선 검정</text>
+<text x="42" y="1400.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−12</text>
+<text x="88" y="1400.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">센서 레일 −</text>
+<text x="400" y="1400.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
+<text x="740" y="1400.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<rect x="30" y="1430" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1450.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
+<text x="88" y="1478.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
+<text x="340" y="1478.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품 쪽 핀, 선 색</text>
+<text x="566" y="1478.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">보드 핀</text>
+<text x="740" y="1478.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">비고</text>
+<rect x="30" y="1488" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1507.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
+<text x="88" y="1507.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S2 온습도-청정 예비, DHT11</text>
+<text x="340" y="1507.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">신호</text>
+<text x="566" y="1507.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D23</text>
+<text x="740" y="1507.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 90cm</text>
+<text x="42" y="1536.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
+<text x="88" y="1536.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S3 온습도-HEPA 앞, DHT11</text>
+<text x="340" y="1536.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">신호</text>
+<text x="566" y="1536.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D36</text>
+<text x="740" y="1536.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 175cm</text>
+<rect x="30" y="1546" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1565.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
+<text x="88" y="1565.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S4 온습도-외기, DHT11</text>
+<text x="340" y="1565.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">신호</text>
+<text x="566" y="1565.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D40</text>
+<text x="740" y="1565.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 145cm</text>
+<text x="42" y="1594.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="88" y="1594.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S5 가스-외기, MQ-135</text>
+<text x="340" y="1594.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AO (아날로그)</text>
+<text x="566" y="1594.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega A2</text>
+<text x="740" y="1594.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 130cm</text>
+<rect x="30" y="1604" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1623.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="88" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S6 가스-청정, MQ-135</text>
+<text x="340" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AO (아날로그)</text>
+<text x="566" y="1623.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega A4</text>
+<text x="740" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 105cm</text>
+<text x="42" y="1652.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="88" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S7 먼지-청정, PM-G7</text>
+<text x="340" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">TX</text>
+<text x="566" y="1652.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D17 (RX2)</text>
+<text x="740" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 125cm, RX는 비움</text>
+<rect x="30" y="1662" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1681.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
+<text x="88" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S8 먼지-외기, PPD42NS</text>
+<text x="340" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">P1 (4번)</text>
+<text x="566" y="1681.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D25</text>
+<text x="740" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 145cm</text>
+<text x="42" y="1710.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">8</text>
+<text x="88" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 차압, SDP810</text>
+<text x="340" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA (4번)</text>
+<text x="566" y="1710.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D20</text>
+<text x="740" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 70cm</text>
+<rect x="30" y="1720" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1739.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
+<text x="88" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 차압, SDP810</text>
+<text x="340" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCL (1번)</text>
+<text x="566" y="1739.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D21</text>
+<text x="740" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 70cm</text>
+<text x="42" y="1768.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">10</text>
+<text x="88" y="1768.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S10 사람-에어샤워실, HC-SR04</text>
+<text x="340" y="1768.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">TRIG</text>
+<text x="566" y="1768.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D34</text>
+<text x="740" y="1768.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 95cm</text>
+<rect x="30" y="1778" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1797.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">11</text>
+<text x="88" y="1797.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S10 사람-에어샤워실, HC-SR04</text>
+<text x="340" y="1797.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">ECHO</text>
+<text x="566" y="1797.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D35</text>
+<text x="740" y="1797.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 95cm</text>
+<text x="42" y="1826.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">12</text>
+<text x="88" y="1826.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S13 누수-가습실</text>
+<text x="340" y="1826.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">구리선 1</text>
+<text x="566" y="1826.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega A3</text>
+<text x="740" y="1826.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 130cm, 젖으면 내려감</text>
+<rect x="30" y="1836" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1855.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">13</text>
+<text x="88" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S14 문 닫힘-바깥문</text>
+<text x="340" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">문틀 은박지 조각 1</text>
+<text x="566" y="1855.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D22</text>
+<text x="740" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm, LOW = 닫힘</text>
+<text x="42" y="1884.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">14</text>
+<text x="88" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S15 문 닫힘-안쪽 문</text>
+<text x="340" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">문틀 은박지 조각 1</text>
+<text x="566" y="1884.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">Mega D24</text>
+<text x="740" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 90cm, LOW = 닫힘</text>
+<text x="30" y="1932.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="1956" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1961.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">PM-G7은 신호가 3.3V예요. PM-G7의 RX에는 5V를 넣지 않아요.</text>
+<circle cx="38" cy="1980.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1985.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">SDP810과 PPD42NS의 핀 번호는 제조사 문서의 번호예요. DHT11, MQ-135, HC-SR04는 기판에 적힌 글자를 보고 꽂아요.</text>
+<circle cx="38" cy="2005.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2010.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">SDP810 값이 끊기면 4.7kΩ이나 10kΩ을 SDA와 5V 사이, SCL과 5V 사이에 하나씩 더 달아요.</text>
+<circle cx="38" cy="2030" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2035.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S1 AHT20+BMP280은 3.3V 센서라 이 레일에 꽂지 않아요. Raspberry Pi 4에 이어요 (그림 ⑥).</text>
+<circle cx="38" cy="2054.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2059.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">MB-102의 레일이 가운데에서 끊겨 있으면 +끼리, −끼리 점퍼선으로 이어요.</text>
+</svg>

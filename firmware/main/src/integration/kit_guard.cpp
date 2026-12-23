@@ -163,7 +163,7 @@ static void watch_stuck(KitState& k, Kit id, uint32_t now, float room) {
     k.stuck_told = false;
   } else if (!k.stuck_told && ms_passed(now, k.off_t, KIT_STUCK_MS)) {  // 껐는데 계속 돎 (AOD4184 모듈이 붙었을 수 있음)
     k.stuck_told = true;
-    evt_send_v(SRC, "kit_stuck", id == KIT_REHEAT ? "reheat" : "dehum", k.temp);  // 멀티탭 A1 · A2를 꺼야 해요
+    evt_send_v(SRC, "kit_stuck", id == KIT_REHEAT ? "reheat" : "dehum", k.temp);  // 멀티탭 A의 4번 · 6번 구를 꺼야 해요
   }
 }
 

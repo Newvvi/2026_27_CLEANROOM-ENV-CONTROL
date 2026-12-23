@@ -1,6 +1,6 @@
 # 📍 핀맵
 
-Arduino Mega 2560과 라즈베리파이 4의 핀 번호예요. 설계 v4.2 기준이고, 시험하고 바뀌면 이 표와 [전기 도면 ④](../docs/images/wiring_4_signals_pi.png)를 함께 고쳐요. 전원 쪽 배선은 [power.md](power.md), 센서 자리는 [sensors.md](../docs/sensors.md)에 있어요.
+Arduino Mega 2560과 라즈베리파이 4의 핀 번호예요. 설계 v4.2 기준이고, 시험하고 바뀌면 이 표와 [어댑터별 전기 도면 ①~⑥](power.md#전기-전체-도면-7장)을 함께 고쳐요. 전원 쪽 배선은 [power.md](power.md), 센서 자리는 [sensors.md](../docs/sensors.md)에 있어요.
 
 ## 🎛 Arduino Mega 2560
 
