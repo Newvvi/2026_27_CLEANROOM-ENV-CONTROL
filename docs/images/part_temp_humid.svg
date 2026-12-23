@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="468" viewBox="0 0 1200 468" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>온도와 습도를 맞추는 세 가지</title>
+<rect width="1200" height="468" fill="#ffffff"/>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">온도와 습도를 맞추는 세 가지</text>
+<rect x="30" y="84" width="366" height="318" rx="10" fill="#fff" fill-opacity="1" stroke="#ced4da" stroke-width="1.5"/>
+<text x="52" y="123.9" text-anchor="start" font-size="22" font-weight="700" fill="#1c6fb8">습기 빼기</text>
+<text x="52" y="151.8" text-anchor="start" font-size="16" font-weight="400" fill="#5c636a">제습 · 너무 습할 때</text>
+<text x="52" y="348.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">찬 컵에 물방울이 맺히듯, 차가운 판에</text>
+<text x="52" y="375.3" text-anchor="start" font-size="17" font-weight="400" fill="#212529">공기를 스치게 해서 물을 빼요</text>
+<path d="M60 210L352.4 210" fill="none" stroke="#1c6fb8" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="366,210 350.5,203.1 350.5,216.9" fill="#1c6fb8"/>
+<rect x="135" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="160" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="185" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="210" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="235" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="260" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="285" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="127" y="274" width="172" height="12" rx="2" fill="#1c6fb8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M151 238C158 246 157 253 151 253C145 253 144 246 151 238Z" fill="#4dabf7"/>
+<path d="M176 247C183 255 182 262 176 262C170 262 169 255 176 247Z" fill="#4dabf7"/>
+<path d="M201 256C208 264 207 271 201 271C195 271 194 264 201 256Z" fill="#4dabf7"/>
+<path d="M226 238C233 246 232 253 226 253C220 253 219 246 226 238Z" fill="#4dabf7"/>
+<path d="M251 247C258 255 257 262 251 262C245 262 244 255 251 247Z" fill="#4dabf7"/>
+<path d="M276 256C283 264 282 271 276 271C270 271 269 264 276 256Z" fill="#4dabf7"/>
+<rect x="417" y="84" width="366" height="318" rx="10" fill="#fff" fill-opacity="1" stroke="#ced4da" stroke-width="1.5"/>
+<text x="439" y="123.9" text-anchor="start" font-size="22" font-weight="700" fill="#d9480f">다시 데우기</text>
+<text x="439" y="151.8" text-anchor="start" font-size="16" font-weight="400" fill="#5c636a">재가열 · 식은 공기를 되돌릴 때</text>
+<text x="439" y="348.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">물을 빼느라 차가워진 공기를</text>
+<text x="439" y="375.3" text-anchor="start" font-size="17" font-weight="400" fill="#212529">따뜻한 판으로 데워요</text>
+<path d="M447 210L739.4 210" fill="none" stroke="#1c6fb8" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="753,210 737.5,203.1 737.5,216.9" fill="#1c6fb8"/>
+<rect x="522" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="547" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="572" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="597" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="622" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="647" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="672" y="228" width="7" height="46" rx="0" fill="#ced4da" fill-opacity="1" stroke="#868e96" stroke-width="1"/>
+<rect x="514" y="274" width="172" height="12" rx="2" fill="#d9480f" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M550 198q-8 -8 0 -16t0 -16" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+<path d="M600 198q-8 -8 0 -16t0 -16" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+<path d="M650 198q-8 -8 0 -16t0 -16" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+<rect x="804" y="84" width="366" height="318" rx="10" fill="#fff" fill-opacity="1" stroke="#ced4da" stroke-width="1.5"/>
+<text x="826" y="123.9" text-anchor="start" font-size="22" font-weight="700" fill="#2b8a3e">습기 더하기</text>
+<text x="826" y="151.8" text-anchor="start" font-size="16" font-weight="400" fill="#5c636a">가습 · 너무 건조할 때</text>
+<text x="826" y="348.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">젖은 천에 바람을 보내 촉촉하게 만들고,</text>
+<text x="826" y="375.3" text-anchor="start" font-size="17" font-weight="400" fill="#212529">필요할 때만 문을 열어 내보내요</text>
+<path d="M834 210L1126.4 210" fill="none" stroke="#1c6fb8" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="1140,210 1124.5,203.1 1124.5,216.9" fill="#1c6fb8"/>
+<rect x="917" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="944" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="971" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="998" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="1025" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="1052" y="228" width="8" height="50" rx="0" fill="#96d6a4" fill-opacity="1" stroke="#2b8a3e" stroke-width="1"/>
+<rect x="901" y="268" width="172" height="20" rx="3" fill="#a5d8ff" fill-opacity="0.75" stroke="#1c6fb8" stroke-width="1"/>
+<text x="600" y="442.8" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">너무 뜨겁거나 얼면 제어 보드(아두이노 메가)가 스스로 꺼요.</text>
+</svg>

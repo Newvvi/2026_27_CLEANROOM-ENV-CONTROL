@@ -46,7 +46,7 @@ class Channel:
         return {k: v for k, v in d.items() if v is not None}
 
     def csv_column(self) -> str:
-        """CSV 열 이름 — 단위를 붙여요 (AGENTS.md 5장 · `th_t_main_c` · `air_dp_pa`)."""
+        """CSV 열 이름 — 단위를 붙여요 (AGENTS.md 6장 · `th_t_main_c` · `air_dp_pa`)."""
         name = self.tag.replace(".", "_").lower()
         unit = re.sub(r"[^a-z0-9]", "", (self.unit or "").lower())
         if unit and not name.endswith("_" + unit):

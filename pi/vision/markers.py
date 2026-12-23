@@ -479,7 +479,7 @@ def write_guide(out: Path, cfg: VisionConfig, ks: Sequence[float]) -> Path:
    - 집 시험(작은 매트)은 k = 3 (1.14 × 0.60 m) 도면대로 바닥에 테이프 + A4 마커 4장
 
 좌표: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → D 쪽 · y → 앞(카메라 쪽) · 모형 cm = 매트 m × 100 ÷ k
-모두 계산값이에요 · 인쇄 · 설치 뒤 실측으로 확인 (docs/vision.md 6장 V0)
+모두 계산값이에요 · 인쇄 · 설치 뒤 실측으로 확인 (parts/integration/vision.md 6장 V0)
 """
     p = out / "PRINT_GUIDE.txt"
     p.write_text(txt, encoding="utf-8")

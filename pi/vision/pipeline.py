@@ -21,7 +21,7 @@
   · meas(걸러낸 뒤 감지 · 추적 전) · track(추적 결과)
 
 ⚠ picamera2 · MQTT 브로커 · 실제 매트로는 하드웨어 없이 작성 · 토요일 이후 확인 필요
-⚠ --save-debug 영상에는 사람이 나와요 → 저장소에 올리지 않음 (docs/vision.md 7장 · 개인정보)
+⚠ --save-debug 영상에는 사람이 나와요 → 저장소에 올리지 않음 (parts/integration/vision.md 7장 · 개인정보)
 """
 from __future__ import annotations
 

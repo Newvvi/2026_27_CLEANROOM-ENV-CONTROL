@@ -44,7 +44,7 @@ flowchart LR
 
 메인 온습도 센서 S1(AHT20+BMP280)은 파이에 꽂혀 있어서 `tel`에 없어요. 파이가 직접 읽어 같은 채널 목록에 `th.t_main`, `th.rh_main`으로 넣어요. 채널 이름의 원본은 [`channels_placeholder.json`](../pi/common/channels_placeholder.json)이에요.
 
-누수(S13), TEC1-12706을 끈 이유([표](control-system.md#tec1-12706을-끄는-기준)), 지금 S1과 S2 가운데 어느 값을 쓰는지는 바뀔 때만 `th` 이벤트로 보내요 ([7장](#7-이벤트-이름-evt)).
+누수(S13), TEC1-12706을 끈 이유([표](../parts/temp-humid/temp-humid-control.md#tec1-12706을-끄는-기준)), 지금 S1과 S2 가운데 어느 값을 쓰는지는 바뀔 때만 `th` 이벤트로 보내요 ([7장](#7-이벤트-이름-evt)).
 
 ## 3. 파이 → 메가 (한 줄 56바이트 이하)
 
@@ -128,7 +128,7 @@ flowchart LR
 
 ## 6. 출입 순서 (`phase`)
 
-사람이 보는 설명과 안내등 색은 [`air-shower.md`](air-shower.md#3-출입-순서)에 있어요. 여기는 코드가 따르는 단계 이름과 넘어가는 조건이에요. 순서가 꼬이지 않는지는 [`airlock_check.py`](../pi/tools/airlock_check.py)로 검사해요.
+사람이 보는 설명과 안내등 색은 [`air-shower.md`](../parts/integration/air-shower.md#3-출입-순서)에 있어요. 여기는 코드가 따르는 단계 이름과 넘어가는 조건이에요. 순서가 꼬이지 않는지는 [`airlock_check.py`](../pi/tools/airlock_check.py)로 검사해요.
 
 들어갈 때 (`enter`):
 
@@ -217,7 +217,7 @@ stateDiagram-v2
 | `sh` | `drain_start`, `sensor_fault`, `sensor_ok` | 바깥문만 열어 내보내기 시작, 초음파 고장, 다시 정상 |
 | `sh` | `door_jam` | 2번 더 밀어도 문이 안 닫힘 (`why`: `out` 바깥문, `in` 안쪽 문). 열라고 했는데 접점이 그대로 이어져 있으면 알리기만 함 (`out_shut`, `in_shut`) |
 | `th` | `env_src` | 제어에 쓰는 온습도 값이 바뀜 (`why`: `main` S1, `backup` S2, `none` 없음) |
-| `th` | `kit_dehum_off`, `kit_reheat_off` | 메가가 제습, 재가열 TEC1-12706을 끔 (`why`: [끈 이유](control-system.md#tec1-12706을-끄는-기준), `v`: 온도) |
+| `th` | `kit_dehum_off`, `kit_reheat_off` | 메가가 제습, 재가열 TEC1-12706을 끔 (`why`: [끈 이유](../parts/temp-humid/temp-humid-control.md#tec1-12706을-끄는-기준), `v`: 온도) |
 | `th` | `kit_dehum_ok`, `kit_reheat_ok` | 사람이 `th.kit_ok`로 풂 |
 | `th` | `frost`, `frost_end` | S11이 0°C 아래라 제습을 쉼, 녹아서 다시 켬 |
 | `th` | `kit_stuck` | 껐는데도 온도가 돌아오지 않음 (`why`: `dehum`, `reheat`) |
@@ -275,7 +275,7 @@ stateDiagram-v2
 
 | 설계 | 지금 코드 | 고칠 곳 |
 |---|---|---|
-| 차압과 먼지 재기, P12 Pro ×2 돌리기(정지에도 정한 출력), 리턴 플랩으로 차압 맞추기([규칙](return-flap.md#1-하는-일)) | 켜는 순서와 준비됨 판단(`ready`)은 있음. 거기 들어오는 회전수, 차압, 먼지는 **가짜 값**(`mock_air.cpp`) | 공기 코드. 잰 값을 `ready_fans()`와 `ready_feed()`로 넘기고, `air_safe()`에서 P12 Pro ×2를 끄지 않음 |
+| 차압과 먼지 재기, P12 Pro ×2 돌리기(정지에도 정한 출력), 리턴 플랩으로 차압 맞추기([규칙](../parts/air-clean/return-flap.md#1-하는-일)) | 켜는 순서와 준비됨 판단(`ready`)은 있음. 거기 들어오는 회전수, 차압, 먼지는 **가짜 값**(`mock_air.cpp`) | 공기 코드. 잰 값을 `ready_fans()`와 `ready_feed()`로 넘기고, `air_safe()`에서 P12 Pro ×2를 끄지 않음 |
 | 제습, 재가열 세기 정하기, 가습실 팬과 문(D30)으로 습도 맞추기, 누수일 때 그 팬을 끄고 문을 닫기 | 끄는 기준과 30% 제한(`kit_guard`), S1과 S2 바꿔 쓰기(`env_ref`), 누수 감지(`leak`)는 있음. 얼마나 켤지 정하는 부분이 없고 **가짜 값**(`mock_th.cpp`)을 보냄 | 온습도 코드. `env_get()`으로 읽고 `kit_request()`로 요청하고 `leak_wet()`을 봄 |
 | 메가 센서 S2~S9 읽기 | 가짜 값. S10, S13, S14, S15는 읽고, S11과 S12는 온습도 코드가 들어오면 `kit_guard`가 읽음 | 공기와 온습도 코드 |
 | 워치독 켜기 | 있지만 꺼 둠 (`USE_WATCHDOG 0`). `kit_guard`를 쓰려면 꼭 켜야 해서, 안 켜면 컴파일이 멈춤. [시험](../firmware/main/README.md#11-워치독-시험) 뒤 켬 | `config.h` |

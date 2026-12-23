@@ -1,6 +1,6 @@
 """CSV 내보내기 — 하루치 원본(좁은 표) · 1분 평균(넓은 표 · 열 이름에 단위).
 
-파일: `YYYYMMDD_historian_raw.csv` · `YYYYMMDD_historian_1m.csv` (AGENTS.md 5장 이름 규칙).
+파일: `YYYYMMDD_historian_raw.csv` · `YYYYMMDD_historian_1m.csv` (AGENTS.md 6장 이름 규칙).
 """
 
 from __future__ import annotations

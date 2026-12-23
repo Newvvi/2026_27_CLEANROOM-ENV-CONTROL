@@ -62,7 +62,7 @@
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
-#define PIN_LED2_R 47              // RGB #2 안쪽 문 안내등 (청정 구역을 봄 · docs/air-shower.md 3장)
+#define PIN_LED2_R 47              // RGB #2 안쪽 문 안내등 (청정 구역을 봄 · parts/integration/air-shower.md 3장)
 #define PIN_LED2_G 48
 #define PIN_LED2_B 49
 #define PIN_LED3_R 31              // RGB #3 바깥문 안내등 (바깥을 봄)

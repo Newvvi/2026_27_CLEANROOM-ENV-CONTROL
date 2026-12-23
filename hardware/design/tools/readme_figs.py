@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""첫 화면(README.md)에 넣는 그림 3장 → docs/images/readme_section.svg · readme_system.svg · readme_airlock.svg
+"""저장소 첫 화면과 파트 페이지의 그림 6장 → docs/images/
 
-처음 보는 사람이 5초 안에 읽게 단순하게 그려요. 구역 크기는 3D 설계에서 읽고, 안의 부품은 자리만 맞춘 약도예요.
+  README.md              readme_section.svg (공기가 도는 길 · 누가 어디를 맡나) · readme_control.svg (온도 · 습도 · 기압 지키기)
+  parts/air-clean        part_air_clean.svg
+  parts/temp-humid       part_temp_humid.svg
+  parts/integration      system.svg · airlock.svg
+
+첫 화면의 두 장에는 부품 이름, 개수, 목표 숫자처럼 바뀔 수 있는 것을 넣지 않아요 (AGENTS.md 7장).
+구역 크기는 3D 설계에서 읽고, 안의 부품은 자리만 맞춘 약도예요.
 실행: python3 hardware/design/tools/readme_figs.py [--out docs/images]
 """
 from __future__ import annotations
@@ -15,10 +21,12 @@ import model as m
 W = 1200
 AIR = "#1c6fb8"
 CLEAN, UP, LOW, SHOWER = "#e3f2fd", "#eef3f8", "#dfe8f1", "#fff1dc"
+# 파트 색 (진한 색, 옅은 색): 공기·청정 · 온습도 · 통합·관제
+P_AIR, P_TH, P_INT = (AIR, "#d0e6fa"), ("#2b8a3e", "#d3f0d9"), ("#c25e00", "#ffe3c2")
 
 
 def section(doc: dict) -> tuple[d.Sheet, float]:
-    """옆에서 자른 단면 + 공기가 도는 길 + 목표값."""
+    """옆에서 자른 단면 + 공기가 도는 길 + 누가 어디를 맡나."""
     objs = m.visible(doc)
     z = {n: m.aabb(m.zone(objs, n)) for n in ("A 상류 챔버", "분배 공간", "B 청정 구역", "C 하부 리턴", "D 에어샤워실")}
     st = [m.aabb(o) for o in m.by_part(objs, "28")]
@@ -42,26 +50,26 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
     # 막힌 벽을 가르는 층 (P12 Pro · HEPA)
     sh.rect(X(0), Y(37.5), 24 * s, 2.5 * s, "#cfd8e3", d.INK, 1.5)
     for x in (6, 18):
-        sh.rect(X(x - 5.4), Y(37.5) + 2, 10.8 * s, 2.5 * s - 4, "#4dabf7", d.INK, 1.2, 4)
+        sh.rect(X(x - 5.4), Y(37.5) + 2, 10.8 * s, 2.5 * s - 4, P_AIR[1], d.INK, 1.2, 4)
     for x in (6, 16.8):
-        sh.text(X(x), Y(36.25), "P12 Pro", 15, d.INK, "middle", 700)
-    sh.rect(X(0), Y(30), 24 * s, 2 * s, "#b197fc", d.INK, 1.5)
-    sh.text(X(12), Y(29), "HEPA 필터", 15, "#fff", "middle", 700)
+        sh.text(X(x), Y(36.25), "팬", 15, d.INK, "middle", 700)
+    sh.rect(X(0), Y(30), 24 * s, 2 * s, P_AIR[0], d.INK, 1.5)
+    sh.text(X(11), Y(29), "촘촘한 필터 (HEPA)", 15, "#fff", "middle", 700)
     # 상류 챔버 안
     sh.rect(X(0.6), Y(69.3), 36.8 * s, 1.7 * s, "#fff", d.INK, 1.2, 2)
-    sh.text(X(13), Y(68.45), "프리필터", 14.5, d.INK, "middle", 600)
-    for y, fill, t in ((60, "#a5d8ff", ("제습", "쿨링 키트")), (45, "#ffc9c9", ("재가열", "쿨링 키트"))):
-        sh.box(X(29), Y(y + 4.2), 9 * s, 8.4 * s, t, fill, d.INK, 15)
-    sh.box(X(1), Y(59), 13.5 * s, 9.5 * s, ("가습실", "(젖은 심지)"), "#b2f2bb", d.INK, 15)
+    sh.text(X(13), Y(68.45), "첫 번째 필터", 14.5, d.INK, "middle", 600)
+    for y, t in ((60, ("습기", "빼기")), (45, ("다시", "데우기"))):
+        sh.box(X(29), Y(y + 4.2), 9 * s, 8.4 * s, t, P_TH[1], P_TH[0], 16)
+    sh.box(X(1), Y(57), 13.5 * s, 9.5 * s, ("습기 더하기", "(젖은 천)"), P_TH[1], P_TH[0], 16)
     # 외기 구멍
     sh.path([(X(27), Y(72.5)), (X(35), Y(72.5))], "#fff", 5)
     # 리턴 플랩
     for x in (4.5, 10.5, 16):
         sh.path([(X(x - 2.6), Y(8)), (X(x + 2.6), Y(8))], LOW, 5)
-        sh.path([(X(x) - 9, Y(8) + 16), (X(x) + 9, Y(8) - 16)], d.ORANGE, 5)
+        sh.path([(X(x) - 9, Y(8) + 16), (X(x) + 9, Y(8) - 16)], P_AIR[0], 5)
     # 문과 계단
     for x in (24, 38):
-        sh.path([(X(x), Y(22)), (X(x), Y(8))], "#e8590c", 8)
+        sh.path([(X(x), Y(22)), (X(x), Y(8))], P_INT[0], 8)
     for (a0, b0, _), (a1, b1, _) in sorted(st, key=lambda q: q[0][1]):
         a0 = max(38.5, min(a0, 38.5) if a0 < 40.5 else a0)   # 카드 선이 지나는 홈은 그리지 않음
         sh.rect(X(a0), Y(b1), (a1 - a0) * s, (b1 - b0) * s, "#f1e3bd", "#8a6d1f", 1)
@@ -83,40 +91,139 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
     sh.arrow([(X(-7), Y(12)), (X(-7), Y(30))], "#fff", aw)
     sh.arrow([(X(-7), Y(48)), (X(-7), Y(62))], "#fff", aw)
     # 번호
-    for t, x, y in (("1", 33.6, 74.6), ("2", 17, 63), ("3", 21.8, 36.25), ("4", 21.8, 29), ("5", 18, 23.6), ("6", 20.2, 8), ("7", 22.2, 4.2), ("8", -7, 39)):
+    for t, x, y in (("1", 33.6, 74.6), ("2", 23.8, 57), ("3", 21.8, 36.25), ("4", 21.8, 29), ("5", 18, 23.6), ("6", 20.2, 8), ("7", 22.2, 4.2), ("8", -7, 39)):
         sh.num(X(x), Y(y), t, 14, AIR, "#fff", "#fff", 16)
     # 구역 이름
-    for t, x, y, an in (("A 상류 챔버", 1.2, 64.4, "start"), ("B 청정 구역", 12, 19.8, "middle"), ("D 에어샤워실", 31, 24.6, "middle")):
+    for t, sub, x, y, an in (("A 상류 챔버", "공기를 준비하는 곳", 1.2, 64.4, "start"), ("B 청정 구역", "깨끗하게 지킬 곳", 12, 20.6, "middle"), ("D 에어샤워실", "먼지를 터는 곳", 31, 26.2, "middle")):
         sh.text(X(x), Y(y), t, 19 if t[0] == "B" else 17, d.INK, an, 700, halo=True)
-    sh.text(X(0.8), Y(1.7), "C 하부 리턴", 15, d.INK, "start", 700)
+        sh.text(X(x), Y(y) + 23, sub, 15, d.INK, an, halo=True)
+    sh.text(X(0.8), Y(1.7), "C 하부 리턴 (공기 모으기)", 14.5, d.INK, "start", 600)
     sh.text(X(31), Y(5), "빈 공간", 14.5, d.GRAY, "middle")
-    sh.text(X(38) + 14, Y(17), "바깥문", 15, d.ORANGE, "start", 700)
+    sh.text(X(38) + 14, Y(17), "바깥문", 15, P_INT[0], "start", 700)
     sh.text(X(54), Y(6.2), "바깥 계단", 15, "#7a5f17", "middle", 700)
     sh.text(X(31) - 24, Y(72.5) - 28, "바깥 공기", 16, AIR, "end", 700)
     # 오른쪽 글
-    x, y = 660.0, 128.0
-    steps = (("1", "바깥 공기가 위에서 들어와요"), ("2", "먼지를 거르고 온도와 습도를 맞춰요"), ("3", "P12 Pro 팬 2개가 아래로 밀어요"), ("4", "HEPA 필터가 작은 먼지를 걸러요"),
-             ("5", "청정 구역을 위에서 아래로 지나요"), ("6", "리턴 플랩 3개로 빠져나가요"), ("7", "하부 리턴에 모여요"), ("8", "주름관을 타고 올라가 다시 돌아요"))
+    x, y = 660.0, 108.0
+    sh.head(x, y, "공기가 도는 순서")
+    y += 38
+    steps = (("1", "바깥 공기가 위에서 들어와요"), ("2", "먼지를 한 번 거르고 온도와 습도를 맞춰요"), ("3", "팬이 아래로 밀어요"), ("4", "촘촘한 필터가 아주 작은 먼지까지 걸러요"),
+             ("5", "청정 구역을 위에서 아래로 지나요"), ("6", "바닥의 작은 문으로 빠져나가요"), ("7", "바닥 아래에 모여요"), ("8", "관을 타고 올라가 다시 돌아요"))
     for t, line in steps:
         sh.num(x + 14, y, t, 14, AIR, "#fff", "#fff", 16)
         sh.text(x + 40, y, line, 19)
-        y += 38
-    y += 14
-    sh.rect(x, y, 500, 168, "#e3f2fd", "#90b8dc", 1.5, 10)
-    sh.text(x + 22, y + 28, "청정 구역 목표", 18, d.INK, "start", 700)
-    for i, (k, v, why) in enumerate((("온도", "21 ± 1°C", ""), ("습도", "45 ± 5%", ""), ("차압", "+10 ~ 15Pa", "바깥보다 높게, 먼지가 못 들어옴"))):
-        yy = y + 64 + i * 34
-        sh.text(x + 22, yy, k, 18, d.GRAY)
-        sh.text(x + 78, yy, v, 21, AIR, "start", 700)
-        sh.text(x + 206, yy, why, 16, d.GRAY)
+        y += 36
+    y += 26
+    sh.head(x, y, "누가 어디를 맡나")
+    y += 26
+    for (line, fill), name, what in ((P_AIR, "공기·청정", "팬, 필터, 공기가 도는 길"), (P_TH, "온습도", "습기 빼기, 데우기, 습기 더하기"), (P_INT, "통합·관제", "에어샤워실, 지켜보는 화면, 전기와 상자")):
+        sh.rect(x, y, 508, 56, fill, line, 1.5, 10)
+        sh.text(x + 20, y + 28, name, 19, line, "start", 700)
+        sh.text(x + 132, y + 28, what, 18)
+        y += 65
     base = Y(-2)
-    sh.text(X(-12), base + 26, f"설계 {doc['rev']['ver']} · 청정 구역 안쪽 24 × 20 × 20cm · 전체 높이 74.5cm · 앞에서 잘라 본 약도", 15, d.GRAY)
+    sh.text(X(-12), base + 26, "앞에서 잘라 본 약도예요. 청정 구역은 어른 손 한 뼘쯤 되는 상자예요.", 15, d.GRAY)
     return sh, base + 52
+
+
+def control(doc: dict) -> tuple[d.Sheet, float]:
+    """온도, 습도, 기압을 지키는 방법: 재고, 비교하고, 벗어난 만큼 움직이기."""
+    sh = d.Sheet("readme_control", W, "벗어난 값을 목표로 되돌리기", "", 30)
+    # 되풀이하는 네 걸음
+    y, w, gap = 86.0, 255.0, 40.0
+    for i, (t, sub) in enumerate((("재요", "센서가 쉬지 않고"), ("비교해요", "목표와 얼마나 다른지"), ("움직여요", "벗어난 만큼만"), ("다시 재요", "맞을 때까지 되풀이"))):
+        x = 30 + i * (w + gap)
+        sh.rect(x, y, w, 76, "#f1f3f5", d.LINE, 1.5, 10)
+        sh.num(x + 32, y + 38, str(i + 1), 15, d.INK, "#fff", d.INK, 17)
+        sh.text(x + 60, y + 26, t, 20, d.INK, "start", 700)
+        sh.text(x + 60, y + 52, sub, 16, d.GRAY)
+        if i < 3:
+            sh.arrow([(x + w + 5, y + 38), (x + w + gap - 5, y + 38)], d.INK, 4)
+    # 값마다: 낮으면 · 알맞으면 · 높으면
+    y += 116
+    lx, mx, hx, ww = 160.0, 566.0, 764.0, 406.0
+    for cx, t in ((lx + ww / 2, "낮으면"), ((mx + hx) / 2, "알맞으면"), (hx + ww / 2, "높으면")):
+        sh.text(cx, y, t, 18, d.GRAY, "middle", 700)
+    y += 22
+    rows = (("온도", P_TH, ("따뜻한 판으로", "공기를 데워요"), ("데우는 세기를", "줄여요")),
+            ("습도", P_TH, ("문을 열어 젖은 천을 지난", "촉촉한 공기를 섞어요"), ("공기를 차갑게 식혀", "물방울로 빼내요")),
+            ("기압", P_AIR, ("바닥의 작은 문을 닫아", "공기를 가둬요"), ("바닥의 작은 문을 열어", "공기를 내보내요")))
+    for name, (line, fill), low, high in rows:
+        sh.text(30, y + 44, name, 26, line, "start", 700)
+        sh.rect(lx, y, hx + ww - lx, 88, "#fff", line, 1.8, 12)
+        sh.rect(mx, y + 1, hx - mx, 86, fill, "none")
+        sh.para(lx + ww / 2, y + 31, low, 19, anchor="middle", gap=1.45)
+        sh.para(hx + ww / 2, y + 31, high, 19, anchor="middle", gap=1.45)
+        sh.text((mx + hx) / 2, y + 44, "그대로 둬요", 19, line, "middle", 700)
+        y += 104
+    return sh, y + 14
+
+
+def part_air_clean(doc: dict) -> tuple[d.Sheet, float]:
+    """공기·청정 파트: 거르기와 기압 높이기."""
+    sh = d.Sheet("part_air_clean", W, "공기를 거르고, 기압을 높게 두기", "", 30)
+    top, h = 150.0, 190.0
+    line, fill = P_AIR
+    # 상자 네 칸
+    cells = ((60, 210, "팬", ("공기를 필터로", "밀어 넣어요"), UP), (310, 210, "HEPA 필터", ("아주 작은 먼지까지", "걸러요"), fill), (560, 330, "청정 구역", ("바깥보다 기압이 높아서", "틈으로 공기가 나가기만 해요"), CLEAN), (930, 210, "리턴 플랩", ("바닥의 작은 문.", "열고 닫아 기압을 맞춰요"), UP))
+    for x, w, t, sub, f in cells:
+        sh.rect(x, top, w, h, f, d.INK, 2.5, 6)
+        sh.text(x + w / 2, top + 68, t, 22, d.INK, "middle", 700)
+        sh.para(x + w / 2, top + 108, sub, 16.5, anchor="middle", gap=1.5)
+    for a, b in ((272, 306), (522, 556), (892, 926)):
+        sh.arrow([(a, top + h / 2), (b, top + h / 2)], AIR, 6)
+    # 틈으로 나가는 공기, 못 들어오는 먼지
+    for x in (640, 810):
+        sh.arrow([(x, top - 4), (x, top - 42)], AIR, 4)
+    sh.text(725, top - 60, "깨끗한 공기는 새어 나가고, 먼지는 못 들어와요", 16.5, AIR, "middle", 700)
+    # 다시 도는 길
+    y = top + h + 60
+    sh.arrow([(1035, top + h + 4), (1035, y), (165, y), (165, top + h + 6)], AIR, 5, round_=22)
+    sh.rect(410, y - 18, 380, 36, "#fff", "none")
+    sh.text(600, y, "쓴 공기는 관을 타고 올라가 다시 걸러요", 17.5, AIR, "middle", 700)
+    return sh, y + 44
+
+
+def part_temp_humid(doc: dict) -> tuple[d.Sheet, float]:
+    """온습도 파트: 습기 빼기, 다시 데우기, 습기 더하기."""
+    sh = d.Sheet("part_temp_humid", W, "온도와 습도를 맞추는 세 가지", "", 30)
+    line, fill = P_TH
+    top, w, h, gap = 84.0, 366.0, 318.0, 21.0
+    cold, hot, wet = "#1c6fb8", "#d9480f", "#2b8a3e"
+    cards = (("습기 빼기", "제습 · 너무 습할 때", ("찬 컵에 물방울이 맺히듯, 차가운 판에", "공기를 스치게 해서 물을 빼요"), cold),
+             ("다시 데우기", "재가열 · 식은 공기를 되돌릴 때", ("물을 빼느라 차가워진 공기를", "따뜻한 판으로 데워요"), hot),
+             ("습기 더하기", "가습 · 너무 건조할 때", ("젖은 천에 바람을 보내 촉촉하게 만들고,", "필요할 때만 문을 열어 내보내요"), wet))
+    for i, (t, sub, body, c) in enumerate(cards):
+        x = 30 + i * (w + gap)
+        sh.rect(x, top, w, h, "#fff", d.LINE, 1.5, 10)
+        sh.text(x + 22, top + 32, t, 22, c, "start", 700)
+        sh.text(x + 22, top + 62, sub, 16, d.GRAY)
+        sh.para(x + 22, top + 258, body, 17, gap=1.6)
+        cx, cy = x + w / 2, top + 160
+        sh.arrow([(x + 30, cy - 34), (x + w - 30, cy - 34)], AIR, 5)          # 지나가는 공기
+        if i < 2:
+            for k in range(7):                                                  # 방열판
+                sh.rect(cx - 78 + k * 25, cy - 16, 7, 46, "#ced4da", "#868e96", 1)
+            sh.rect(cx - 86, cy + 30, 172, 12, c, "none", rx=2)
+        if i == 0:
+            for k in range(6):                                                  # 물방울
+                u, v = cx - 62 + k * 25, cy + 2 + (k % 3) * 9
+                sh.raw(f'<path d="M{d.n1(u)} {d.n1(v - 8)}C{d.n1(u + 7)} {d.n1(v)} {d.n1(u + 6)} {d.n1(v + 7)} {d.n1(u)} {d.n1(v + 7)}C{d.n1(u - 6)} {d.n1(v + 7)} {d.n1(u - 7)} {d.n1(v)} {d.n1(u)} {d.n1(v - 8)}Z" fill="#4dabf7"/>')
+        elif i == 1:
+            for k in range(3):                                                  # 올라오는 열
+                u = cx - 50 + k * 50
+                sh.raw(f'<path d="M{d.n1(u)} {d.n1(cy - 46)}q-8 -8 0 -16t0 -16" fill="none" stroke="{hot}" stroke-width="3" stroke-linecap="round"/>')
+        else:
+            for k in range(6):                                                  # 젖은 천
+                sh.rect(cx - 70 + k * 27, cy - 16, 8, 50, "#96d6a4", wet, 1)
+            sh.rect(cx - 86, cy + 24, 172, 20, "#a5d8ff", "#1c6fb8", 1, 3, op=0.75)
+    y = top + h + 34
+    sh.text(W / 2, y, "너무 뜨겁거나 얼면 제어 보드(아두이노 메가)가 스스로 꺼요.", 19, d.INK, "middle", 700)
+    return sh, y + 32
 
 
 def system(doc: dict) -> tuple[d.Sheet, float]:
     """센서 → 메가 → 파이 → 브라우저."""
-    sh = d.Sheet("readme_system", W, "한눈에 보는 시스템", "", 30)
+    sh = d.Sheet("system", W, "센서에서 화면까지", "", 30)
     top, h = 96.0, 300.0
 
     def col(x: float, w: float, title: str, sub: str, lines: tuple[str, ...], fill: str, line: str) -> None:
@@ -147,7 +254,7 @@ def system(doc: dict) -> tuple[d.Sheet, float]:
 
 def airlock(doc: dict) -> tuple[d.Sheet, float]:
     """들어가는 순서 6칸."""
-    sh = d.Sheet("readme_airlock", W, "청정 구역에 들어가는 순서", "", 30)
+    sh = d.Sheet("airlock", W, "청정 구역에 들어가는 순서", "", 30)
     pw, ph, gx, gy, ox, oy = 366.0, 236.0, 21.0, 26.0, 30.0, 92.0
     # (제목, 설명, 바깥문 열림, 안쪽 문 열림, 사람 자리 0 밖 · 1 에어샤워 · 2 청정, 바람)
     frames = (("카드를 대요", "바깥문 옆 RFID", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
@@ -190,12 +297,15 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
     return sh, y + 34
 
 
+FIGS = (section, control, part_air_clean, part_temp_humid, system, airlock)
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="README 그림")
+    ap = argparse.ArgumentParser(description="저장소 첫 화면과 파트 페이지의 그림")
     ap.add_argument("--out", type=Path, default=d.OUT)
     a = ap.parse_args()
     doc = m.load_doc()
-    for f in (section, system, airlock):
+    for f in FIGS:
         sh, h = f(doc)
         print(sh.save(h, a.out))
 

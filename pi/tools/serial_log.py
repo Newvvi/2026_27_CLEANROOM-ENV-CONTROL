@@ -1,4 +1,4 @@
-"""시험 스케치의 CSV 줄을 파일로 — `YYYYMMDD_<부품>_<조건>.csv` (AGENTS.md 5장) + PC 시각 열.
+"""시험 스케치의 CSV 줄을 파일로 — `YYYYMMDD_<부품>_<조건>.csv` (AGENTS.md 6장) + PC 시각 열.
 
     python -m tools.serial_log --port COM5 --part sdp810 --cond door-closed
     python -m tools.serial_log --port /dev/ttyACM0 --part dht11 --cond room --duration 600 --out ../data/temp-humid

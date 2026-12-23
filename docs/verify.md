@@ -67,8 +67,8 @@ python -m tools.proto_check --port COM5                     # 실제 메가 (윈
 |---|---|
 | `python3 .github/scripts/repo_check.py` | 올리기 전에 문서, 핀, 설계, 문법을 한 번에 (몇 초, Node.js 필요) |
 | `python3 firmware/integration/host-sim/run_scenarios.py` | 메가 코드를 PC용으로 빌드해 출입, 문 걸림, 정지, 준비됨, 온습도 값 끊김, TEC1-12706 과열, 누수 44가지를 가상 시간으로 돌림. `vectors-fw`와 같은 준비물이 필요하고, 자동 검사에는 없음 |
-| `python3 pi/tools/airlock_check.py` | 출입 순서가 꼬이지 않는지 모든 경우를 따라감 ([결과](air-shower.md#순서가-꼬이지-않는지-검사)) |
-| `python3 hardware/design/tools/return_flap.py` | 리턴 플랩 계산표 ([표](return-flap.md)) |
+| `python3 pi/tools/airlock_check.py` | 출입 순서가 꼬이지 않는지 모든 경우를 따라감 ([결과](../parts/integration/air-shower.md#순서가-꼬이지-않는지-검사)) |
+| `python3 hardware/design/tools/return_flap.py` | 리턴 플랩 계산표 ([표](../parts/air-clean/return-flap.md)) |
 | `python3 hardware/design/make_all.py --check` | 설계 파일과 그림, 선 길이 표, 재단표가 서로 맞는지 ([설명](../hardware/design/README.md)) |
 
 ## 2. 하드웨어 없이 띄워 보기
@@ -110,7 +110,7 @@ $env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"        # PowerShell
 | 메가 코드 (`firmware/main`) | `millis()`가 넘쳐도 시간 비교가 맞는지 (`ms_passed`). 같은 id의 비상 정지도 실행되는지. 가짜 메가와 **같은 벡터**를 통과하는지. `run_scenarios.py`가 모두 통과하는지 |
 | 메시지, 기록 (`pi/common`, `pi/collector`) | 벡터 파일을 함께 고쳤는지. 시각 보정이 두 번 들어가지 않는지. 다시 연결됐을 때 묵은 경보가 정리되는지 |
 | 관제 화면 (`pi/dashboard`) | 역할별 권한, 위험한 명령의 확인 창, 끊긴 값이 정상처럼 보이지 않는지 |
-| 비전 (`pi/vision`) | [vision.md 6장](vision.md#6-시험-방법) 기준 |
+| 비전 (`pi/vision`) | [vision.md 6장](../parts/integration/vision.md#6-시험-방법) 기준 |
 | 파이 설치 (`pi/deploy`) | 비밀번호가 `.env`에만 있는지, udev ID, 시각 도우미의 범위 검사, `preflight.py` 통과 |
 
 ## 4. 부품 시험
@@ -152,7 +152,7 @@ $env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"        # PowerShell
 | I-03 | 문이 열린 채 분사 | 분사하지 않음 | 상황 시험 `enter` |
 | I-04 | 수동 중 파이 연결 끊김 | 자동으로 돌아감 | 벡터 `link_lost` |
 | I-05 | 비상 정지 중 다른 명령 | `reset`만 받음 | 벡터 `estop_blocks_*` |
-| I-06 | [TEC1-12706을 끄는 기준](control-system.md#tec1-12706을-끄는-기준)의 각 줄 | 그 키트의 TEC1-12706만 끔. 다른 키트와 P12 Pro ×2는 계속 | 상황 시험 `kit_*` (계산 모형). 실물은 온습도 코드가 들어온 뒤 |
+| I-06 | [TEC1-12706을 끄는 기준](../parts/temp-humid/temp-humid-control.md#tec1-12706을-끄는-기준)의 각 줄 | 그 키트의 TEC1-12706만 끔. 다른 키트와 P12 Pro ×2는 계속 | 상황 시험 `kit_*` (계산 모형). 실물은 온습도 코드가 들어온 뒤 |
 | I-07 | 준비됨이 아닐 때 `enter` | 거절 `not_ready`. `exit`는 됨 | 상황 시험 `boot`, `boot_exit`, `ready_lost` |
 | I-08 | 누수 감지선 S13이 젖음 (젖은 휴지) | 가습실 12V 팬 끔, 가습실 문 닫음, 경보. 나머지는 계속 | 감지는 상황 시험 `leak`. 팬과 문은 모형 |
 | I-09 | 문에 물건을 끼움 | 2번 더 밀고 `door_jam`. 바깥문이 걸리면 바깥문은 열린 채, 안쪽 문은 닫힌 채. 안쪽 문이 걸리면 바깥문은 열리지 않음 | 상황 시험 `jam_*`, 그다음 모형 |
@@ -182,7 +182,7 @@ $env:CR_OPERATOR_PINS="eng:2580:engineer,op:1470"        # PowerShell
 | 경보 수, 경보 뒤 정상으로 돌아온 시간 | 경보 기록 |
 | 명령을 보내고 실행되기까지 (ms), 실패한 메시지 수 | 명령 기록, 시험 벡터 결과 |
 | 연속으로 돈 시간, 메가 재시작 수 | `hello`와 `hb` 기록 |
-| 외부 카메라의 위치 오차와 인원 정확도 (비전을 할 때) | [V0 평가](vision.md#6-시험-방법) |
+| 외부 카메라의 위치 오차와 인원 정확도 (비전을 할 때) | [V0 평가](../parts/integration/vision.md#6-시험-방법) |
 
 ## 7. 아직 확인하지 못한 것
 

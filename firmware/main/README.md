@@ -173,7 +173,7 @@ stateDiagram-v2
 | 비상 정지면 모든 모듈의 `safe()`, 서보 힘 풀기. P12 Pro ×2와 쿨링 키트 팬은 계속 | 틀 | 통합 |
 | 수동 10분 뒤 자동, 파이 연결 3초 끊기면 수동에서 자동 | `mode` | 통합 |
 | 워치독 2초 | 틀 | 통합 |
-| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../docs/control-system.md#tec1-12706을-끄는-기준)) | [`kit_guard`](src/integration/kit_guard.h) | 온습도 |
+| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../parts/temp-humid/temp-humid-control.md#tec1-12706을-끄는-기준)) | [`kit_guard`](src/integration/kit_guard.h) | 온습도 |
 | 재가열 TEC1-12706은 최대 30% | `kit_guard` | 온습도 |
 | 누수 감지선 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | 감지는 `leak`, 팬과 문은 `th` 모듈 | 통합 |
 
@@ -219,7 +219,7 @@ flowchart LR
 
 ## 10. 상태 LED
 
-RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 안내등 #2, #3의 색은 [`air-shower.md`](../../docs/air-shower.md#3-출입-순서)에 있어요.
+RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 안내등 #2, #3의 색은 [`air-shower.md`](../../parts/integration/air-shower.md#3-출입-순서)에 있어요.
 
 | 상태 | 색 | 깜빡임 |
 |---|---|---|

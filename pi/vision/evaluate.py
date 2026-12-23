@@ -1,4 +1,4 @@
-"""V0 평가 — pipeline 기록(CSV) + 매트 기준점(gt_points_k*.csv) → 위치 오차 · 재현율 · 정밀도 · FPS · 지연 (docs/vision.md 6장).
+"""V0 평가 — pipeline 기록(CSV) + 매트 기준점(gt_points_k*.csv) → 위치 오차 · 재현율 · 정밀도 · FPS · 지연 (parts/integration/vision.md 6장).
 
 준비 (pi/ 폴더에서)
   1. python -m vision.markers --out <인쇄 폴더>                    → gt_points_k3.csv (P01~P12 · 매트 m)
@@ -25,7 +25,7 @@ segments.csv — point_id,t_start_s,t_end_s[,persons]
   - 측정 = 걸러낸 뒤 · 추적 전(kind=meas · 기본) 또는 --kind track (추적 결과 · 번호 유지 확인)
   - 재현율 · 정밀도는 감지 + 걸러내기 + 바닥 보정을 모두 거친 값이에요 (감지기만의 값은 "감지기 상자 수"로 따로)
   - FPS · 지연은 --stats (pipeline --stats-out) · 파일 입력이면 지연 = 처리 시간만 (촬영 → 읽기 시간 없음)
-기준 (docs/vision.md 6장 V0 · 숫자는 V0 결과를 보고 다시 정해요)
+기준 (parts/integration/vision.md 6장 V0 · 숫자는 V0 결과를 보고 다시 정해요)
   재현율 · 정밀도 ≥ 0.95 · 위치 오차 중앙값 ≤ 10 cm · p90 ≤ 20 cm (마커) / ≤ 20 · ≤ 35 cm (고정 스탠드 · 마커 없이)
   · 5 FPS · 지연 ≤ 1 s · 설치 ≤ 10분 (--setup-min · 사람이 잰 값)
 "방을 옮겨도 같은지"는 방마다 따로 평가해서 두 결과를 비교해요 (--json-out 두 개).
@@ -46,7 +46,7 @@ from typing import Any, Sequence
 
 import numpy as np
 
-# docs/vision.md 6장 V0 기준 (m · FPS · ms · 분)
+# parts/integration/vision.md 6장 V0 기준 (m · FPS · ms · 분)
 CRITERIA: dict[str, dict[str, float]] = {
     "markers": {"recall": 0.95, "precision": 0.95, "err_median_m": 0.10, "err_p90_m": 0.20},
     "fixed": {"recall": 0.95, "precision": 0.95, "err_median_m": 0.20, "err_p90_m": 0.35},

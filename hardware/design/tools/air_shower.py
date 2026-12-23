@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """에어샤워 그림 — 위에서 본 자리 + 바람 길 (옆에서 자른 모습) → docs/images/air_shower.svg
 
-자리는 3D 설계(design.json)에서 읽어요. 문을 여닫는 순서는 docs/air-shower.md와 readme_airlock.svg에 있어요.
+자리는 3D 설계(design.json)에서 읽어요. 문을 여닫는 순서는 parts/integration/air-shower.md와 airlock.svg에 있어요.
 실행: python3 hardware/design/tools/air_shower.py [--out docs/images]
 """
 from __future__ import annotations

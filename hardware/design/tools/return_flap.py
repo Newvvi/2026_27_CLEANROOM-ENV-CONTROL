@@ -6,7 +6,7 @@
   · 바람 양 Q = Cd · A · √(2ΔP/ρ), Cd 0.62 (얇은 구멍), ρ 1.2
   · 재순환 관 안지름 7cm 손실 = 3.5 · ½ρv² (입구 1 + 꺾임 2번 + 출구 1)
   · 열린 넓이 = 위에서 내려다봤을 때 플랩과 스토퍼가 안 가리는 넓이 (작게 잡음)
-실행: python3 hardware/design/tools/return_flap.py [--out docs/images] [--table]   → --table이면 계산 표도 출력 (docs/return-flap.md)
+실행: python3 hardware/design/tools/return_flap.py [--out docs/images] [--table]   → --table이면 계산 표도 출력 (parts/air-clean/return-flap.md)
 """
 from __future__ import annotations
 
