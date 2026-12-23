@@ -12,7 +12,7 @@ Raspberry Pi 4에서 도는 파이썬 코드예요. 메가가 보내는 값을 �
 | [`tools/`](tools) | 한 번에 검증, 시험 벡터, 시리얼 저장 |
 | [`deploy/`](deploy) | 파이에 설치하고 켤 때마다 돌게 하기 ([안내](deploy/README.md)) |
 
-카드로 드나들기(`access`, RC522)는 만들 것이에요. 안쪽 카메라 OV5647은 지금은 모형이라 영상 서비스(`camera`)는 켤 때 만들어요 ([결정 74](../docs/decisions/README.md)).
+카드로 드나들기([`access/`](access), RC522)는 카드 읽기 시험까지 있고, 서비스는 만들 것이에요. 안쪽 카메라 OV5647은 지금은 모형이라 영상 서비스(`camera`)는 켤 때 만들어요 ([결정 74](../docs/decisions/README.md)).
 
 ## 하드웨어 없이 띄우기
 
