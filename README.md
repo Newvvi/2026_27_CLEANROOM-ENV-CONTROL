@@ -30,7 +30,7 @@
 |---|---|---|
 | [**공기·청정**](parts/air-clean/README.md) | 필터로 먼지를 거르고, 바닥의 작은 문을 여닫아 기압을 지켜요 | 임건우 ([@ygw2357](https://github.com/ygw2357)) |
 | [**온습도**](parts/temp-humid/README.md) | 공기에서 습기를 빼거나 더하고, 알맞은 온도로 데워요 | 허남현 ([@namhyon0-star](https://github.com/namhyon0-star)) |
-| [**통합·관제**](parts/integration/README.md) | 들어가기 전에 먼지를 터는 에어샤워실과 지켜보는 화면을 만들고, 위험하면 멈추게 해요 | 박지원 ([@Newvvi](https://github.com/Newvvi)) |
+| [**통합·관제**](parts/integration/README.md) | 에어샤워실과 지켜보는 화면을 만들고, 위험하면 멈추게 해요 | 박지원 ([@Newvvi](https://github.com/Newvvi)) |
 
 ## 설계와 코드
 
