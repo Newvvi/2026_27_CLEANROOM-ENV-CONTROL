@@ -96,6 +96,68 @@ BCM = {1: "3.3V", 2: "5V", 3: "GPIO2 (SDA)", 4: "5V", 5: "GPIO3 (SCL)", 6: "GND"
        31: "GPIO6", 32: "GPIO12", 33: "GPIO13", 34: "GND", 35: "GPIO19", 36: "GPIO16", 37: "GPIO26", 38: "GPIO20", 39: "GND", 40: "GPIO21"}
 
 
+# 핀이 하는 일 → 그 일을 하는 핀. 개수는 여기서 세요
+PWM_ALL = [f"D{i}" for i in (*range(2, 14), 44, 45, 46)]
+KIND: dict[str, list[str]] = {
+    "PWM 출력": ["D3", "D5", "D6", "D11", "D12"],
+    "외부 인터럽트": ["D2", "D18", "D19"],
+    "I2C": ["D20", "D21"],
+    "시리얼 받기": ["D17"],
+    "아날로그 입력": [f"A{i}" for i in range(5)],
+    "일반 디지털": [f"D{i}" for i in (*range(22, 37), 38, 39, 40, 41, 42, 43, 47, 48, 49)],
+}
+Count = tuple[str, str, str, str, str]      # 무엇, 필요, 보드에 있는 것, 남는 것, 비고
+
+
+def free_pins() -> list[str]:
+    return [f"D{i}" for i in range(2, 54) if f"D{i}" not in MEGA] + [f"A{i}" for i in range(16) if f"A{i}" not in MEGA]
+
+
+def count_mega() -> list[Count]:
+    n = {k: str(len(v)) for k, v in KIND.items()}
+    free = free_pins()
+    pwm = [p for p in free if p in PWM_ALL[:12]]
+    ana = [p for p in free if p[0] == "A"]
+    etc = [p for p in free if p not in pwm and p not in ana]
+    return [
+        ("신호 핀 모두", str(len(MEGA)), "70", str(len(free)), "D0, D1은 USB 통신이 써서 뺌"),
+        ("PWM 출력", n["PWM 출력"], str(len(PWM_ALL)), str(len(pwm)), f"남는 것 {runs(pwm)}. D44~D46은 서보 때문에 PWM으로 못 씀"),
+        ("외부 인터럽트", n["외부 인터럽트"], "6", "0", "팬 회전수 3개. 나머지 3개는 D3 PWM과 D20, D21 I2C가 씀"),
+        ("I2C", n["I2C"], "2", "0", "SDP810 혼자 씀"),
+        ("시리얼 받기", n["시리얼 받기"], "4", "1", "PM-G7. 남는 것 Serial3 (D14, D15)"),
+        ("아날로그 입력", n["아날로그 입력"], "16", str(len(ana)), f"남는 것 {runs(ana)}"),
+        ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 7, LED 9, DHT11 3, HC-SR04 2, 문 접점 2, PPD42NS 1"),
+        ("5V 구멍", "5곳", "3", "0", "TACH 풀업 3개는 팬 보드에서 한 줄로 묶어 3줄"),
+        ("GND 구멍", "9곳", "5", "0", "AOD4184 3개와 LED 3개를 하나씩 묶어 5줄"),
+    ]
+
+
+def count_pi() -> list[Count]:
+    gpio = [n for n, b in BCM.items() if b.startswith("GPIO") and "ID_" not in b]
+    used = [n for n in PI if n in gpio]
+
+    def of(name: str) -> tuple[str, str, str]:
+        al = [n for n, b in BCM.items() if b == name]
+        u = [n for n in al if n in PI]
+        return str(len(u)), str(len(al)), str(len(al) - len(u))
+    return [
+        ("GPIO", str(len(used)), str(len(gpio)), str(len(gpio) - len(used)), "S1 2개, RC522 6개. 27번과 28번은 뺌"),
+        ("3.3V 핀", *of("3.3V"), "RC522 #2는 #1에서 이어서 2개로 됨"),
+        ("5V 핀", *of("5V"), "꽂지 않음"),
+        ("GND 핀", *of("GND"), "S1과 RC522"),
+        ("SPI 선택 (CE)", "2", "2", "0", "RC522 #1과 #2가 하나씩"),
+        ("USB-A 단자", "1", "4", "3", "Mega 2560"),
+        ("카메라 단자 (CSI)", "0", "1", "1", "안쪽 카메라 OV5647은 모형이라 비움"),
+    ]
+
+
+BOARDS = [      # 어디에, 몇 대, 하는 일, 헤더 핀, 전원
+    ("제어부", "1대", "관제 화면, 기록, 경보, 카드 읽기, S1, 메가 연결", str(len(PI)), "W&T 5V 3A (멀티탭 B 6번)"),
+    ("비전 (전시할 때)", "1대", "외부 HQ 카메라 IMX477. 제어부와는 와이파이", "0", "5V 3A 1개 더, 자리 미정"),
+    ("안쪽 카메라용", "0대", "OV5647은 지금은 모형. 켤 때 1대 더", "0", "켤 때 5V 3A 1개 더"),
+]
+
+
 class Board(g.Wires):
     def rows(self, y: float, title: str, col: str, heads: g.Row, xs: tuple[float, ...], rows: list[g.Row], cols: list[str] | None = None) -> float:
         """핀 표 · 첫 칸이 핀 이름이에요 (굵게). 끝난 y를 돌려줘요."""
@@ -242,6 +304,7 @@ def mega(rev: dict) -> tuple[Board, float]:
     y += 17 * 26 + 44
 
     # 표
+    y = s.rows(y, f"핀이 몇 개 필요한가: {len(MEGA)}개, 메가 1대로 충분", "#0b7285", ("무엇", "필요", "보드에", "남음", "비고"), (42, 190, 260, 335, 410), count_mega())
     pins = sorted(MEGA, key=key)
     y = s.rows(y, "핀 표 (번호 순서)", "#6741d9", ("핀", "부품", "부품 쪽 핀, 선 색", "비고", "도면"), (42, 100, 410, 590, 800),
                [(p, MEGA[p][1], MEGA[p][2], MEGA[p][4], f"{NUM[MEGA[p][3]]} {WHAT[MEGA[p][3]]}") for p in pins], [COL[MEGA[p][3]] for p in pins])
@@ -257,16 +320,22 @@ def mega(rev: dict) -> tuple[Board, float]:
         ("GND", "S11 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", "① 제습 키트"),
         ("GND", "S12 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", "② 재가열 키트"),
         ("GND", "RGB LED #1, #2, #3", "공통 핀", "공통 음극일 때", "⑥ 파이와 메가")])
-    free = [p for p in {*LEFT, *RIGHT, *EVEN, *ODD} if re.fullmatch(r"[DA]\d+", p) and p not in MEGA and p not in ("D0", "D1")]
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
-        "빈 핀: " + runs(free) + ". D0과 D1은 USB 통신이 써서 비워 둬요.",
+        "빈 핀: " + runs(free_pins()) + ".",
+        "D0과 D1은 USB 통신이 써서 비워 둬요. D16은 PM-G7에 명령을 보낼 때 쓰려고 남겨 둬요.",
         "5V 구멍 3개는 서로 이어져 있고, GND 구멍 5개도 서로 이어져 있어요. 어느 구멍에 꽂아도 같아요.",
-        "GND에 이을 곳은 9군데인데 구멍은 5개예요. RGB LED 3개의 공통 핀처럼 가까운 선끼리 먼저 묶어서 꽂아요.",
+        "GND 5줄: 공통 GND PCT-214, AOD4184 3개를 묶은 줄, S11 NTC, S12 NTC, RGB LED 3개를 묶은 줄.",
+        "AOD4184 3개의 GND는 남는 PCT-214 1개로 묶으면 돼요.",
+        "5V 3줄: S11의 10kΩ, S12의 10kΩ, 팬 보드의 TACH 풀업 줄.",
         "5V 핀은 약 0.4A까지예요. 저항 말고 센서, 서보, 팬의 전원은 여기서 뽑지 않아요.",
-        "RGB LED가 공통 양극이면 공통 핀을 GND 대신 5V에 이어요.",
+        "RGB LED가 공통 양극이면 공통 핀을 GND 대신 5V에 이어요. 그때는 5V가 4줄이라 S11과 S12의 10kΩ 끝을 한 줄로 묶어요.",
+        "팬을 하나 더 달면 회전수를 읽을 외부 인터럽트 핀이 없어요. 팬 PWM은 D11, D12를 나눠 쓰면 돼요.",
         "전원은 파이의 USB로 들어와요. DC 잭, VIN, 3.3V, RESET, IOREF는 비워 둬요."), 14.5)
-    s.small += check_mega()
+    s.small += check_mega() + check_count(count_mega())
+    kinds = [p for v in KIND.values() for p in v]
+    if sorted(kinds) != sorted(MEGA):
+        s.small.append("KIND에 빠지거나 겹친 핀이 있음")
     return s, y + 8
 
 
@@ -346,7 +415,9 @@ def pi(rev: dict) -> tuple[Board, float]:
     s.text(cx, y - 14, "나머지 핀은 비워 둬요.", 13, d.GRAY, "middle")
 
     xs = (42.0, 120.0, 270.0, 560.0, 690.0, 850.0)
-    y = s.rows(y + 8, "핀 표 (물리 핀 순서)", "#6741d9", ("물리 핀", "BCM 이름", "부품", "부품 쪽 핀", "비고", "도면"), xs,
+    y = s.rows(y + 8, "파이가 몇 대 필요한가: 모형만 1대, 전시할 때 2대", "#2f7a23", ("어디에", "대수", "하는 일", "헤더 핀", "전원"), (42, 190, 250, 650, 720), BOARDS)
+    y = s.rows(y, f"제어부 파이의 핀: 40핀 가운데 {len(PI)}개", "#0b7285", ("무엇", "필요", "보드에", "남음", "비고"), (42, 220, 300, 380, 460), count_pi())
+    y = s.rows(y, "핀 표 (물리 핀 순서)", "#6741d9", ("물리 핀", "BCM 이름", "부품", "부품 쪽 핀", "비고", "도면"), xs,
                [(f"{n}번", BCM[n], PI[n][2], PI[n][3], PI[n][4], "⑥") for n in PI], [color(n) for n in PI])
     y = s.rows(y, "USB 단자", "#0f6e56", ("단자", "", "부품", "부품 쪽 단자", "비고", "도면"), xs, [
         ("USB-C", "", "W&T 5V 3A 충전기", "USB-C 플러그", "+와 −가 한 줄", "⑥"),
@@ -358,7 +429,7 @@ def pi(rev: dict) -> tuple[Board, float]:
         "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (40cm). 파이까지 따로 오는 선은 SDA 하나예요.",
         "RC522의 SDA는 I2C가 아니라 카드 리더를 고르는 선(CS)이에요. #1은 24번, #2는 26번이에요.",
         "RC522의 IRQ는 비워 둬요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
-    s.small += check_pi()
+    s.small += check_pi() + check_count(count_pi()) + check_count([(*b[:2], b[3], "", "") for b in BOARDS], 2)
     return s, y + 8
 
 
@@ -371,6 +442,12 @@ def adapter_rows() -> dict[int, list[g.Row]]:
 def words(t: str) -> set[str]:
     """부품을 가리는 말: S7, #2, H3, 부품 이름."""
     return set(re.findall(r"S\d+|#\d|H\d|AOD4184|P12 Pro|DHT11|MQ-135|SDP810|PM-G7|PPD42NS|HC-SR04|SG90|RGB LED|NTC|TRIG|ECHO|TACH|PWM|SDA|SCL|SCK|MOSI|MISO|RST|VIN", t))
+
+
+def check_count(rows: list[Count], n: int = 4) -> list[str]:
+    """pinmap.md의 개수 표와 같은가 (이름, 필요, 보드에, 남음)."""
+    have = [[c.strip(" *") for c in ln.strip().strip("|").split("|")] for ln in g.PINMAP.read_text("utf-8").splitlines() if ln.startswith("|")]
+    return [f"pinmap.md의 개수가 다름: {' | '.join(r[:n])}" for r in rows if not any(h[:n] == list(r[:n]) for h in have)]
 
 
 def check_mega() -> list[str]:
