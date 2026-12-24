@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1725" viewBox="0 0 1000 1725" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>④ 서보용 5V 3A 어댑터: 서보 보드</title>
+<rect width="1000" height="1725" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">④ 서보용 5V 3A 어댑터: 서보 보드</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-23 · SG90 서보 7개, 만능기판 #1</text>
+<rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
+<text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 4번 구</text>
+<rect x="210" y="92" width="202" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="220" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">퓨즈 (+ 선)</text>
+<text x="220" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">없음 (어댑터가 막음)</text>
+<rect x="420" y="92" width="222" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="430" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">전류</text>
+<text x="430" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">플랩 3개 0.6A, 걸리면 2.0A</text>
+<rect x="650" y="92" width="312" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="660" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">− 와 공통 GND</text>
+<text x="660" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#2f7a23">GND 줄을 이어요 (PCT-214)</text>
+<rect x="30" y="184" width="108" height="232" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="84" y="256.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">서보용</text>
+<text x="84" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">5V 3A</text>
+<text x="84" y="295.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">어댑터</text>
+<text x="84" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="84" y="333.6" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">제품은</text>
+<text x="84" y="352.8" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">12/24 확정</text>
+<text x="150" y="202.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
+<text x="150" y="382.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
+<path d="M138 210L975 210" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M138 390L975 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="700" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#d02b2b">5V 줄</text>
+<text x="700" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#4a4a4a">GND 줄</text>
+<path d="M188 210L188 281" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M188 291L188 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M173 281L203 281" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M173 291L203 291" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="188" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="188" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="165.5" y="302" width="45" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="188" y="316.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">560µF</text>
+<text x="188" y="333.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">16V</text>
+<path d="M246 210L246 281" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M246 291L246 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M231 281L261 281" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M231 291L261 291" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="246" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="246" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="223.5" y="302" width="45" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="246" y="316.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">560µF</text>
+<text x="246" y="333.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">16V</text>
+<path d="M304 210L304 281" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M304 291L304 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M289 281L319 281" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M289 291L319 291" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="304" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="304" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="281.5" y="302" width="45" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="304" y="316.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">470µF</text>
+<text x="304" y="333.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">25V</text>
+<path d="M362 210L362 281" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M362 291L362 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M347 281L377 281" fill="none" stroke="#212529" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M347 291L377 291" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="362" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="362" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="339.5" y="302" width="45" height="37" rx="0" fill="#fff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="362" y="316.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">470µF</text>
+<text x="362" y="333.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">25V</text>
+<path d="M448 210L448 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M448 356L448 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="448" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="448" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="412" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="448.5" y="285.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H1</text>
+<text x="448.5" y="304.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">외기 문</text>
+<text x="448.5" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D26</text>
+<path d="M530 210L530 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M530 356L530 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="530" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="530" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="494" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="530.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H2</text>
+<text x="530.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">리턴</text>
+<text x="530.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">플랩 1</text>
+<text x="530.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D27</text>
+<path d="M612 210L612 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M612 356L612 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="612" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="612" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="576" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="612.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H3</text>
+<text x="612.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">리턴</text>
+<text x="612.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">플랩 2</text>
+<text x="612.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D38</text>
+<path d="M694 210L694 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M694 356L694 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="694" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="694" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="658" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="694.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H4</text>
+<text x="694.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">리턴</text>
+<text x="694.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">플랩 3</text>
+<text x="694.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D39</text>
+<path d="M776 210L776 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M776 356L776 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="776" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="776" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="740" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="776.5" y="285.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H5</text>
+<text x="776.5" y="304.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">안쪽 문</text>
+<text x="776.5" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D28</text>
+<path d="M858 210L858 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M858 356L858 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="858" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="858" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="822" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="858.5" y="285.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H6</text>
+<text x="858.5" y="304.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">바깥문</text>
+<text x="858.5" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D29</text>
+<path d="M940 210L940 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M940 356L940 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="940" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
+<circle cx="940" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="904" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="940.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H7</text>
+<text x="940.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">가습실</text>
+<text x="940.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">문</text>
+<text x="940.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D30</text>
+<path d="M925 390L925 426" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="925" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<rect x="870" y="426" width="110" height="44" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
+<text x="925" y="443.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">공통 GND</text>
+<text x="925" y="462.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PCT-214</text>
+<path d="M30 486L970 486" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="518.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">3핀 헤더 (H1~H7이 모두 같아요)</text>
+<rect x="30" y="538" width="130" height="136" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="95" y="601.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">SG90 서보</text>
+<text x="95" y="621" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">3핀 플러그</text>
+<path d="M160 564L330 564" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="245" y="556.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a4a4a">갈색</text>
+<text x="340" y="569" text-anchor="start" font-size="14" font-weight="700" fill="#4a4a4a">GND 줄 (검정 점을 찍는 쪽)</text>
+<path d="M160 606L330 606" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="245" y="598.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d02b2b">빨강</text>
+<text x="340" y="611" text-anchor="start" font-size="14" font-weight="700" fill="#d02b2b">5V 줄 (가운데)</text>
+<path d="M160 648L330 648" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="245" y="640.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a4fd1">주황</text>
+<text x="340" y="653" text-anchor="start" font-size="14" font-weight="700" fill="#7a4fd1">쉴드의 S 핀 (D26 ~ D30, D38, D39)</text>
+<path d="M30 700L64 700" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="705" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
+<path d="M134 700L168 700" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="176" y="705" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+<path d="M238 700L272 700" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="280" y="705" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
+<rect x="30" y="722" width="940" height="30" rx="4" fill="#c0392b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="742.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">+ 배선</text>
+<text x="88" y="770.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="770.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="770.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="780" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="799.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+1</text>
+<text x="88" y="799.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보용 5V 3A 어댑터의 + 선</text>
+<text x="400" y="799.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 5V 줄</text>
+<text x="740" y="799.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="828.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+2</text>
+<text x="88" y="828.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V 줄</text>
+<text x="400" y="828.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">560µF 16V 콘덴서 2개의 긴 다리 (+)</text>
+<text x="740" y="828.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<rect x="30" y="838" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="857.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+3</text>
+<text x="88" y="857.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V 줄</text>
+<text x="400" y="857.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 25V 콘덴서 2개의 긴 다리 (+)</text>
+<text x="740" y="857.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="886.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+4</text>
+<text x="88" y="886.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V 줄</text>
+<text x="400" y="886.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 가운데 핀</text>
+<text x="740" y="886.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<rect x="30" y="896" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="915.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
+<text x="88" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 가운데 핀</text>
+<text x="400" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 빨간 선</text>
+<text x="740" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 선을 이음</text>
+<rect x="30" y="945" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="965.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
+<text x="88" y="993.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="993.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="993.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="1003" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1022.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
+<text x="88" y="1022.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보용 5V 3A 어댑터의 − 선</text>
+<text x="400" y="1022.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 GND 줄</text>
+<text x="740" y="1022.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="1051.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
+<text x="88" y="1051.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">560µF 16V 콘덴서 2개의 − 띠 쪽 다리</text>
+<text x="400" y="1051.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">GND 줄</text>
+<text x="740" y="1051.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<rect x="30" y="1061" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1080.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
+<text x="88" y="1080.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 25V 콘덴서 2개의 − 띠 쪽 다리</text>
+<text x="400" y="1080.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">GND 줄</text>
+<text x="740" y="1080.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<text x="42" y="1109.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
+<text x="88" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 GND 핀</text>
+<text x="400" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">GND 줄</text>
+<text x="740" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
+<rect x="30" y="1119" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1138.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
+<text x="88" y="1138.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 갈색 선</text>
+<text x="400" y="1138.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 GND 핀</text>
+<text x="740" y="1138.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 선을 이음</text>
+<text x="42" y="1167.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
+<text x="88" y="1167.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 GND 줄</text>
+<text x="400" y="1167.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
+<text x="740" y="1167.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<rect x="30" y="1197" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1217.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
+<text x="88" y="1245.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
+<text x="340" y="1245.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품 쪽 핀, 선 색</text>
+<text x="566" y="1245.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">보드 핀</text>
+<text x="740" y="1245.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">비고</text>
+<rect x="30" y="1255" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1274.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
+<text x="88" y="1274.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1 외기 문 SG90</text>
+<text x="340" y="1274.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1274.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D26 S</text>
+<text x="740" y="1274.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 115cm</text>
+<text x="42" y="1303.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
+<text x="88" y="1303.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H2 리턴 플랩 1 SG90</text>
+<text x="340" y="1303.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1303.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D27 S</text>
+<text x="740" y="1303.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 80cm</text>
+<rect x="30" y="1313" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1332.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
+<text x="88" y="1332.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H3 리턴 플랩 2 SG90</text>
+<text x="340" y="1332.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1332.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D38 S</text>
+<text x="740" y="1332.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 80cm</text>
+<text x="42" y="1361.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="88" y="1361.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H4 리턴 플랩 3 SG90</text>
+<text x="340" y="1361.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1361.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D39 S</text>
+<text x="740" y="1361.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 65cm</text>
+<rect x="30" y="1371" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1390.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="88" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H5 안쪽 문 SG90</text>
+<text x="340" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1390.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D28 S</text>
+<text x="740" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 100cm</text>
+<text x="42" y="1419.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="88" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H6 바깥문 SG90</text>
+<text x="340" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1419.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D29 S</text>
+<text x="740" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 60cm</text>
+<rect x="30" y="1429" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1448.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
+<text x="88" y="1448.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H7 가습실 문 SG90</text>
+<text x="340" y="1448.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선</text>
+<text x="566" y="1448.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D30 S</text>
+<text x="740" y="1448.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 135cm</text>
+<text x="30" y="1496.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="1520" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1525.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서 4개는 케이블이 들어오는 자리에 나란히 달아요 (합 2,060µF). 회색 − 띠는 모두 GND 줄 쪽이에요.</text>
+<circle cx="38" cy="1544.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1549.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">16V 콘덴서는 이 보드에만 써요. 12V가 오는 팬 보드에는 쓰지 않아요.</text>
+<circle cx="38" cy="1569.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1574.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판의 구멍은 서로 떨어져 있어서 5V 줄과 GND 줄은 뒷면에서 납으로 이어 만들어요.</text>
+<circle cx="38" cy="1594" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1599.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">어댑터 제품과 케이블은 12/24에 정해요. 라벨에 5V 3A가 있는지 보고, 선은 50cm 이상으로 써요.</text>
+<circle cx="38" cy="1618.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1623.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">잇기 전에 + 선과 − 선 사이가 5V인지, 어느 선이 +인지 재요.</text>
+<circle cx="38" cy="1643.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1648.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">서보 3핀 플러그를 쉴드에 바로 꽂지 않아요. 주황 선만 쉴드 S로 가고, 그 핀의 V와 G는 비워 둬요.</text>
+<circle cx="38" cy="1667.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1673.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">리턴 플랩 3개가 함께 움직여도 되는 전원이에요. 지금 코드는 한 번에 1개씩 움직여요.</text>
+<circle cx="38" cy="1692.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1697.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 보드의 5V는 SRM05020이나 쉴드의 V와 잇지 않아요.</text>
+</svg>

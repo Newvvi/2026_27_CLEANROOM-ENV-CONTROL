@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1959" viewBox="0 0 1000 1959" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</title>
+<rect width="1000" height="1959" fill="#ffffff"/>
+<text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-23 · S1, RC522 2개, 쉴드, RGB LED 3개</text>
+<rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
+<text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 6번 구</text>
+<rect x="210" y="92" width="202" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="220" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">퓨즈 (+ 선)</text>
+<text x="220" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">없음</text>
+<rect x="420" y="92" width="222" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="430" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">전류</text>
+<text x="430" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">최대 3A</text>
+<rect x="650" y="92" width="312" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="660" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">− 와 공통 GND</text>
+<text x="660" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#2f7a23">쉴드 D13의 G를 이어요 (PCT-214)</text>
+<rect x="30" y="180" width="150" height="76" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
+<text x="105" y="213.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">W&amp;T 5V 3A</text>
+<text x="105" y="233" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">USB-C 충전기</text>
+<path d="M180 218L318.3 218" fill="none" stroke="#d02b2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="330,218 316.7,212 316.7,224" fill="#d02b2b"/>
+<text x="252" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">USB-C</text>
+<text x="252" y="242.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">+와 −가 한 줄</text>
+<rect x="330" y="168" width="340" height="296" rx="8" fill="#fff4e6" fill-opacity="1" stroke="#c25e00" stroke-width="1.5"/>
+<text x="500" y="193.4" text-anchor="middle" font-size="15" font-weight="700" fill="#c25e00">Raspberry Pi 4 (물리 핀 번호)</text>
+<rect x="30" y="298" width="190" height="138" rx="6" fill="#e3f4f7" fill-opacity="1" stroke="#0b7285" stroke-width="1.3"/>
+<text x="125" y="352.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">S1 메인 센서</text>
+<text x="125" y="372" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">AHT20+BMP280</text>
+<text x="125" y="391.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">5V 금지</text>
+<path d="M220 318L330 318" fill="none" stroke="#d98200" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="275" y="311.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d98200">VIN</text>
+<text x="340" y="322.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1 (3.3V)</text>
+<path d="M220 350L330 350" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="275" y="343.7" text-anchor="middle" font-size="13" font-weight="700" fill="#4a4a4a">GND</text>
+<text x="340" y="354.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9</text>
+<path d="M220 382L330 382" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="275" y="375.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">SDA</text>
+<text x="340" y="386.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3 (GPIO2)</text>
+<path d="M220 414L330 414" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="275" y="407.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">SCL</text>
+<text x="340" y="418.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5 (GPIO3)</text>
+<rect x="790" y="198" width="180" height="200" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="880" y="274.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RFID RC522 #1</text>
+<text x="880" y="293.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">들어가기 (바깥문 옆)</text>
+<text x="880" y="312.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="880" y="331.6" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">5V 금지</text>
+<path d="M670 216L790 216" fill="none" stroke="#d98200" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="730" y="210.7" text-anchor="middle" font-size="13" font-weight="700" fill="#d98200">3.3V</text>
+<text x="660" y="220.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">17</text>
+<path d="M670 243L790 243" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="730" y="237.7" text-anchor="middle" font-size="13" font-weight="700" fill="#4a4a4a">GND</text>
+<text x="660" y="247.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">20</text>
+<path d="M670 270L790 270" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="264.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">SDA</text>
+<text x="660" y="274.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">24 (GPIO8)</text>
+<path d="M670 297L790 297" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="291.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">SCK</text>
+<text x="660" y="301.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">23 (GPIO11)</text>
+<path d="M670 324L790 324" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="318.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">MOSI</text>
+<text x="660" y="328.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">19 (GPIO10)</text>
+<path d="M670 351L790 351" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="345.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">MISO</text>
+<text x="660" y="355.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">21 (GPIO9)</text>
+<path d="M670 378L790 378" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="372.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">RST</text>
+<text x="660" y="382.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">22 (GPIO25)</text>
+<rect x="790" y="436" width="180" height="62" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="880" y="462.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RFID RC522 #2</text>
+<text x="880" y="481.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">나가기 (안쪽 문 옆)</text>
+<path d="M880 398L880 436" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="872" y="421.7" text-anchor="end" font-size="13" font-weight="600" fill="#212529">SDA 뺀 6선</text>
+<path d="M670 452L790 452" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="730" y="445.7" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4fd1">SDA</text>
+<text x="660" y="456.9" text-anchor="end" font-size="13.5" font-weight="400" fill="#212529">26 (GPIO7)</text>
+<path d="M500 464L500 512.3" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="500,524 506,510.7 494,510.7" fill="#212529"/>
+<text x="514" y="497" text-anchor="start" font-size="14" font-weight="700" fill="#212529">USB A-B: 전원과 통신</text>
+<rect x="330" y="524" width="340" height="216" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
+<text x="500" y="549.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5b47b8">Mega 2560 + Mega Sensor Shield V2.0</text>
+<path d="M670 568L790 568" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 578L790 578" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 588L790 588" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 603L790 603" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="660" y="581.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D41, D42, D43의 S</text>
+<text x="660" y="604.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D41의 G</text>
+<rect x="702" y="561" width="56" height="35" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="730" y="574.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">330Ω</text>
+<text x="730" y="591.9" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">×3</text>
+<rect x="790" y="564" width="180" height="44" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="880" y="581.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RGB LED #1</text>
+<text x="880" y="600.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">상태 표시</text>
+<path d="M670 624L790 624" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 634L790 634" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 644L790 644" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 659L790 659" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="660" y="637.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D47, D48, D49의 S</text>
+<text x="660" y="660.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D47의 G</text>
+<rect x="702" y="617" width="56" height="35" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="730" y="630.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">330Ω</text>
+<text x="730" y="647.9" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">×3</text>
+<rect x="790" y="620" width="180" height="44" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="880" y="637.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RGB LED #2</text>
+<text x="880" y="656.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">안쪽 문 안내등</text>
+<path d="M670 680L790 680" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 690L790 690" fill="none" stroke="#2b8a3e" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 700L790 700" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M670 715L790 715" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="660" y="693.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D31, D32, D33의 S</text>
+<text x="660" y="716.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D31의 G</text>
+<rect x="702" y="673" width="56" height="35" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="730" y="686.1" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">330Ω</text>
+<text x="730" y="703.9" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">×3</text>
+<rect x="790" y="676" width="180" height="44" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
+<text x="880" y="693.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RGB LED #3</text>
+<text x="880" y="712.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">바깥문 안내등</text>
+<rect x="30" y="564" width="190" height="52" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
+<text x="125" y="595" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND PCT-214</text>
+<path d="M220 590L330 590" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="340" y="594.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D13의 G</text>
+<text x="30" y="646.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">구멍 4개: 쉴드 D13의 G, 팬 보드 −,</text>
+<text x="30" y="667.1" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 GND, 센서 레일 −</text>
+<text x="790" y="760.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a4a4a">검은 선 = LED의 공통 핀 (−)</text>
+<path d="M30 784L64 784" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="789" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+<path d="M134 784L168 784" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="176" y="789" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
+<path d="M224 784L258 784" fill="none" stroke="#d98200" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="266" y="789" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+3.3V</text>
+<rect x="30" y="806" width="940" height="30" rx="4" fill="#c0392b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="826.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">+ 배선</text>
+<text x="88" y="854.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="854.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="854.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="864" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="883.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+1</text>
+<text x="88" y="883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">W&amp;T 5V 3A의 USB-C 플러그</text>
+<text x="400" y="883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">Raspberry Pi 4의 USB-C 전원 단자</text>
+<text x="740" y="883.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">+와 −가 한 줄</text>
+<text x="42" y="912.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+2</text>
+<text x="88" y="912.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">Raspberry Pi 4의 USB-A 단자</text>
+<text x="400" y="912.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">Mega 2560의 USB-B 단자</text>
+<text x="740" y="912.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">USB A-B, 통신도 함께</text>
+<rect x="30" y="922" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="941.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+3</text>
+<text x="88" y="941.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">파이 1번 (3.3V)</text>
+<text x="400" y="941.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280의 VIN</text>
+<text x="740" y="941.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3.3V, 85cm</text>
+<text x="42" y="970.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+4</text>
+<text x="88" y="970.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">파이 17번 (3.3V)</text>
+<text x="400" y="970.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 3.3V</text>
+<text x="740" y="970.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3.3V, 60cm</text>
+<rect x="30" y="980" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="999.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
+<text x="88" y="999.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 3.3V</text>
+<text x="400" y="999.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2의 3.3V</text>
+<text x="740" y="999.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3.3V, 40cm</text>
+<rect x="30" y="1029" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1049.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
+<text x="88" y="1077.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
+<text x="400" y="1077.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디로</text>
+<text x="740" y="1077.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">선</text>
+<rect x="30" y="1087" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1106.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
+<text x="88" y="1106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280의 GND</text>
+<text x="400" y="1106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">파이 9번 (GND)</text>
+<text x="740" y="1106.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">85cm</text>
+<text x="42" y="1135.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
+<text x="88" y="1135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 GND</text>
+<text x="400" y="1135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">파이 20번 (GND)</text>
+<text x="740" y="1135.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">60cm</text>
+<rect x="30" y="1145" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1164.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
+<text x="88" y="1164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2의 GND</text>
+<text x="400" y="1164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 GND</text>
+<text x="740" y="1164.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">40cm</text>
+<text x="42" y="1193.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
+<text x="88" y="1193.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #1의 공통 핀 (공통 음극)</text>
+<text x="400" y="1193.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D41 G</text>
+<text x="740" y="1193.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">신호선</text>
+<rect x="30" y="1203" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1222.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
+<text x="88" y="1222.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #2의 공통 핀 (공통 음극)</text>
+<text x="400" y="1222.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D47 G</text>
+<text x="740" y="1222.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 105cm</text>
+<text x="42" y="1251.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
+<text x="88" y="1251.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #3의 공통 핀 (공통 음극)</text>
+<text x="400" y="1251.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D31 G</text>
+<text x="740" y="1251.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 60cm</text>
+<rect x="30" y="1261" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1280.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
+<text x="88" y="1280.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D13 G</text>
+<text x="400" y="1280.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
+<text x="740" y="1280.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">암 점퍼선</text>
+<rect x="30" y="1310" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1330.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
+<text x="88" y="1358.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
+<text x="340" y="1358.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품 쪽 핀, 선 색</text>
+<text x="566" y="1358.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">보드 핀</text>
+<text x="740" y="1358.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">비고</text>
+<rect x="30" y="1368" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1387.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
+<text x="88" y="1387.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280</text>
+<text x="340" y="1387.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA</text>
+<text x="566" y="1387.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 3번 (GPIO2)</text>
+<text x="740" y="1387.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="42" y="1416.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
+<text x="88" y="1416.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280</text>
+<text x="340" y="1416.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCL</text>
+<text x="566" y="1416.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 5번 (GPIO3)</text>
+<text x="740" y="1416.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<rect x="30" y="1426" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1445.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
+<text x="88" y="1445.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1</text>
+<text x="340" y="1445.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA (CS)</text>
+<text x="566" y="1445.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 24번 (GPIO8)</text>
+<text x="740" y="1445.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="42" y="1474.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="88" y="1474.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1</text>
+<text x="340" y="1474.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCK</text>
+<text x="566" y="1474.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 23번 (GPIO11)</text>
+<text x="740" y="1474.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<rect x="30" y="1484" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1503.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="88" y="1503.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1</text>
+<text x="340" y="1503.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">MOSI</text>
+<text x="566" y="1503.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 19번 (GPIO10)</text>
+<text x="740" y="1503.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<text x="42" y="1532.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="88" y="1532.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1</text>
+<text x="340" y="1532.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">MISO</text>
+<text x="566" y="1532.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 21번 (GPIO9)</text>
+<text x="740" y="1532.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<rect x="30" y="1542" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1561.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
+<text x="88" y="1561.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1</text>
+<text x="340" y="1561.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RST</text>
+<text x="566" y="1561.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 22번 (GPIO25)</text>
+<text x="740" y="1561.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">IRQ는 비움</text>
+<text x="42" y="1590.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">8</text>
+<text x="88" y="1590.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2</text>
+<text x="340" y="1590.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA (CS)</text>
+<text x="566" y="1590.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 26번 (GPIO7)</text>
+<text x="740" y="1590.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm</text>
+<rect x="30" y="1600" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1619.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
+<text x="88" y="1619.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2</text>
+<text x="340" y="1619.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCK, MOSI, MISO, RST</text>
+<text x="566" y="1619.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 같은 핀</text>
+<text x="740" y="1619.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 40cm</text>
+<text x="42" y="1648.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">10</text>
+<text x="88" y="1648.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #1 상태 표시</text>
+<text x="340" y="1648.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">R, G, B (330Ω을 하나씩 지남)</text>
+<text x="566" y="1648.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D41, D42, D43 S</text>
+<text x="740" y="1648.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
+<rect x="30" y="1658" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1677.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">11</text>
+<text x="88" y="1677.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #2 안쪽 문 안내등</text>
+<text x="340" y="1677.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">R, G, B (330Ω을 하나씩 지남)</text>
+<text x="566" y="1677.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D47, D48, D49 S</text>
+<text x="740" y="1677.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 105cm</text>
+<text x="42" y="1706.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">12</text>
+<text x="88" y="1706.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RGB LED #3 바깥문 안내등</text>
+<text x="340" y="1706.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">R, G, B (330Ω을 하나씩 지남)</text>
+<text x="566" y="1706.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D31, D32, D33 S</text>
+<text x="740" y="1706.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 60cm</text>
+<text x="30" y="1754.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="1778" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1783.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.</text>
+<circle cx="38" cy="1802.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1807.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">Mega는 파이의 USB로 켜져요. 파이 GND와 Mega GND는 이 USB로 이미 이어져 있어요.</text>
+<circle cx="38" cy="1827.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1832.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드의 V는 Mega의 5V예요. NTC의 10kΩ 2개(그림 ①, ②)와 회전수 풀업 10kΩ 3개(그림 ③)에만 써요.</text>
+<circle cx="38" cy="1852" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1857.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드 핀은 튀어나온 핀이라 선 끝은 암 커넥터예요. 보드에 적힌 번호와 G(GND), V(5V), S(신호)를 보고 꽂아요.</text>
+<circle cx="38" cy="1876.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1881.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드의 파란 2구 단자와 Bluetooth, LCD, SD 자리는 비워 두고, 단자 옆 점퍼는 꽂힌 채로 둬요 (확인 필요).</text>
+<circle cx="38" cy="1901.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1906.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 양극 RGB LED라면 공통 핀을 G 대신 같은 핀의 V에 이어요.</text>
+<circle cx="38" cy="1925.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1931.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드 D37은 비어 있어요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요.</text>
+</svg>

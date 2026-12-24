@@ -49,6 +49,7 @@
     "reader": "mfrc522",
     "spi_bus": 0,
     "spi_device": 0,
+    "spi_device_exit": 1,
     "mock_http_host": "127.0.0.1",
     "mock_http_port": 8091,
     "mock_stdin": true,

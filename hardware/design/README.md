@@ -15,7 +15,9 @@ python3 hardware/design/tools/clash.py         # 부품끼리 겹치거나 문�
 | 고치는 파일 | 바뀌는 것 |
 |---|---|
 | `gen_design.js` | `design.json`, [3D 페이지](../../docs/3d), 구조 · 센서 · 플랩 · 에어샤워 · 전시 그림, [선 길이 표](../harness.md), [재단표](../cut-sheet.md) |
-| `gen_wiring.py` | 전기 도면 5장과 `wiring.pdf`. 배선 내용의 기준은 [power.md](../power.md)와 [pinmap.md](../pinmap.md)라서 그쪽을 먼저 고쳐요 |
+| `gen_wiring.py` | 전기 도면 7장과 `wiring.pdf`. 배선 내용의 기준은 [power.md](../power.md)와 [pinmap.md](../pinmap.md)라서 그쪽을 먼저 고쳐요 |
+| `gen_pinmap.py` | 보드 핀맵 2장(메가, 파이)과 `pinmap.pdf`. 핀이 pinmap.md나 어댑터 도면과 다르면 `make_all.py`가 알려요 |
+| `gen_solder.py` | 만능기판 납땜 배치도 2장(서보 보드, 팬 보드)과 `solder.pdf`. 뒷면의 이음이 회로와 다르면 `make_all.py`가 알려요 |
 | `tools/readme_figs.py` | 저장소 첫 화면 그림 2장, 파트 페이지 그림 4장 |
 
 버전과 날짜는 `gen_design.js` 맨 위 `REV`에 있어요. 그림 제목이 모두 이 값을 읽어요.

@@ -1,5 +1,5 @@
 // 🎯 목적: 가습실 물받이 누수 감지 — 맨 구리선 2가닥이 물에 닿으면 leak
-// 📍 핀: A3 (한 가닥) · 다른 가닥은 센서 레일 GND (hardware/pinmap.md)
+// 📍 핀: 쉴드 A3의 S (한 가닥) · 다른 가닥은 A3의 G (hardware/pinmap.md)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-23
 #pragma once
