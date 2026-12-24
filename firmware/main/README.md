@@ -5,7 +5,7 @@ Arduino Mega 2560 한 대에 세 파트의 코드를 함께 올리는 틀이에�
 | 위치 | 내용 | 담당 |
 |---|---|---|
 | [`main.ino`](main.ino) | 모듈 표와 0.1초 박자 | 박지원 |
-| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 켜는 순서와 준비됨, 온습도 기준값, TEC1-12706 보호, 누수 감지, 에어샤워, 상태 LED, 가짜 모듈 | 박지원 |
+| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 켜는 순서와 준비됨, 온습도 기준값, TEC1-12706 보호, 누수 감지, 에어샤워, 문 위 LCD, 상태 LED, 가짜 모듈 | 박지원 |
 | `src/air-clean/` | 공기·청정 모듈 `air` (폴더는 넣을 때 만듦) | 임건우 |
 | `src/temp-humid/` | 온습도 모듈 `th` (폴더는 넣을 때 만듦) | 허남현 |
 
@@ -20,7 +20,7 @@ Arduino IDE는 스케치 폴더 안의 파일만 함께 컴파일해요. 그래�
 | 설정 | [`config.h`](src/integration/config.h) 한 곳 (기능 스위치, 핀, 시간, 문 각도) |
 | 메가 없이 돌려 보기 | [`host-sim`](../integration/host-sim)이 이 코드를 PC용으로 빌드해요. 명령은 [`verify.md`](../../docs/verify.md) |
 
-컴파일 크기는 플래시 29,754바이트(약 12%), 전역 변수 2,425바이트(약 29%)예요. 공기와 온습도는 가짜 모듈로 두고 2026-12-23에 리눅스 PC에서 avr-gcc로 컴파일만 한 값이라, arduino-cli로 하면 조금 다를 수 있어요. 실제 메가에서 남는 SRAM과 가장 긴 루프 시간은 `hb`의 `ram`, `lmax`로 확인해요 (확인 필요).
+컴파일 크기는 플래시 29,754바이트(약 12%), 전역 변수 2,425바이트(약 29%)예요. 공기와 온습도는 가짜 모듈로 두고 2026-12-23에 리눅스 PC에서 avr-gcc로 컴파일만 한 값(0.3.0, 문 위 LCD를 넣기 전)이라, arduino-cli로 하면 조금 다를 수 있어요. 실제 메가에서 남는 SRAM과 가장 긴 루프 시간은 `hb`의 `ram`, `lmax`로 확인해요 (확인 필요).
 
 ## 2. 구조
 
@@ -39,6 +39,7 @@ flowchart TB
     LEAK["leak<br/>누수 감지"]
     SH["sh<br/>에어샤워 출입 순서"]
     LED["status_led<br/>상태 색"]
+    LCD["door_lcd<br/>문 위 단어"]
     MOCK["mock_air, mock_th<br/>가짜 모듈"]
   end
 
@@ -47,7 +48,7 @@ flowchart TB
     TH["src/temp-humid<br/>th"]
   end
 
-  MAIN --> COMM & MODE & SAFE & SERVO & READY & ENV & LEAK & SH & LED
+  MAIN --> COMM & MODE & SAFE & SERVO & READY & ENV & LEAK & SH & LED & LCD
   MAIN -.->|"진짜 th가 오면"| KIT
   MAIN -.->|"파트 코드가 오기 전"| MOCK
   MAIN -.->|"온 뒤"| AIR & TH
@@ -215,11 +216,11 @@ flowchart LR
 | Serial1 | D18, D19 | 회전수 핀이라 못 씀 |
 | Serial2 | D17 RX2 = PM-G7 | D16 TX2는 PM-G7 명령용으로 비워 둠 (확인 필요) |
 | Serial3, SPI | D14, D15, D50~D53 | 비어 있음 (RFID는 파이에 붙음) |
-| 남는 핀 | PWM D4, D7~D10, D13(보드 LED). 디지털 D37, D44~D46. 아날로그 A5~A15 | |
+| 남는 핀 | PWM D4, D7~D10, D13(보드 LED). 디지털 D33, D37, D44~D46, D49. 아날로그 A5~A15 | |
 
 ## 10. 상태 LED
 
-RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 안내등 #2, #3의 색은 [`air-shower.md`](../../parts/integration/air-shower.md#3-출입-순서)에 있어요.
+RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 위 LCD1602 #2, #3의 단어는 [`air-shower.md`](../../parts/integration/air-shower.md#3-출입-순서)에 있고, 코드는 [`door_lcd.cpp`](src/integration/door_lcd.cpp)예요. LCD 하나에 한 글자씩 번갈아 보내서 루프를 오래 붙잡지 않고, LCD가 없으면 건너뛰고 1초마다 다시 찾아요.
 
 | 상태 | 색 | 깜빡임 |
 |---|---|---|

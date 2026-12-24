@@ -19,12 +19,14 @@
 #include <vector>
 
 #include "../../main/src/integration/config.h"
+#include "../../main/src/integration/door_lcd.h"
 #include "../../main/src/integration/env_ref.h"
 #include "../../main/src/integration/kit_guard.h"
 #include "../../main/src/integration/leak.h"
 #include "../../main/src/integration/ready.h"
 #include "../../main/src/integration/sh.h"
 #include "sim.h"
+#include "sim_lcd.h"
 
 void setup();  // firmware/main/main.ino
 void loop();
@@ -433,6 +435,37 @@ static void s_enter() {
   check(wait_for("seq_done", 8), "seq_done");
   run(1.5);
   check(phase_is("idle") && !sh_in_open(), "idle at the end");
+}
+static bool lcd_says(int i, const char* up, const char* down) {
+  return sim_lcd_text(i, 0) == up && sim_lcd_text(i, 1) == down;
+}
+static const char LCD_READY[] = "     READY      ", LCD_TAP[] = "    TAP CARD    ", LCD_ENTER[] = "     ENTER      ",
+                  LCD_WAIT[] = "      WAIT      ", LCD_NONE[] = "                ";
+static void s_lcd() {  // 문 위 단어 · 주소 2종 · 뽑혀도 문 순서는 그대로
+  sim_lcd_plug(0, true, 0x27);
+  sim_lcd_plug(1, true, 0x3F);
+  boot();
+  run(5);
+  check(door_lcd_ok(0) && door_lcd_ok(1), "both LCDs found (0x27 and 0x3F)");
+  check(lcd_says(0, LCD_WAIT, LCD_NONE) || lcd_says(0, LCD_READY, LCD_TAP), "inner LCD shows a word while starting");
+  mark();
+  check(wait_for("\"ready\",\"name\":\"ready\"", 70) || ready_ok(), "ready");
+  run(1.2);
+  check(lcd_says(0, LCD_READY, LCD_TAP) && lcd_says(1, LCD_READY, LCD_TAP), "READY / TAP CARD on both");
+  check(accepted(cmd("\"op\":\"enter\"")), "enter");
+  run(0.5);
+  check(lcd_says(1, LCD_ENTER, LCD_NONE) && lcd_says(0, LCD_WAIT, LCD_NONE), "outer ENTER, inner WAIT");
+  sim_lcd_plug(1, false);
+  run(2);
+  check(!door_lcd_ok(1) && door_lcd_ok(0), "unplugged LCD noticed");
+  person = true;
+  mark();
+  check(wait_for("blow_end", 25), "sequence goes on without the outer LCD");
+  person = false;
+  check(wait_for("seq_done", 40), "seq_done");
+  sim_lcd_plug(1, true, 0x3F);
+  run(6);
+  check(lcd_says(1, sh_light_out() == LT_WHITE ? LCD_READY : LCD_WAIT, sh_light_out() == LT_WHITE ? LCD_TAP : LCD_NONE), "word comes back after plugging in");
 }
 static void s_exit() {
   boot_ready();
@@ -954,7 +987,7 @@ struct Scenario {
 static const Scenario ALL[] = {
   {"boot", s_boot}, {"boot_exit", s_boot_exit}, {"boot_person", s_boot_person}, {"fan_bad", s_fan_bad},
   {"ready_lost", s_ready_lost}, {"ready_door", s_ready_door},
-  {"enter", s_enter}, {"exit", s_exit}, {"enter_timeout", s_enter_timeout}, {"enter_back", s_enter_back},
+  {"enter", s_enter}, {"lcd", s_lcd}, {"exit", s_exit}, {"enter_timeout", s_enter_timeout}, {"enter_back", s_enter_back},
   {"enter_stays", s_enter_stays}, {"exit_stays", s_exit_stays}, {"exit_queue", s_exit_queue},
   {"jam_out", s_jam_out}, {"jam_in", s_jam_in}, {"jam_boot", s_jam_boot}, {"stuck_out", s_stuck_out},
   {"us_dead", s_us_dead}, {"us_dead_boot", s_us_dead_boot}, {"drain_idle", s_drain_idle}, {"drain_clear", s_drain_clear},

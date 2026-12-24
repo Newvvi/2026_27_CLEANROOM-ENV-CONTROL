@@ -7,7 +7,7 @@ Arduino Mega 2560에 올리는 코드예요. 모형을 움직이는 본 코드�
 | [`main/`](main) | 메가 본 코드. 제어, 안전 감시, 파이와 통신. 설명은 [`main/README.md`](main/README.md) |
 | [`integration/servo/`](integration/servo) | 서보 7개의 각도와 움직이는 시간 |
 | [`integration/hc-sr04/`](integration/hc-sr04) | 에어샤워실 초음파의 빈 거리와 사람 감지 |
-| [`integration/rgb-led/`](integration/rgb-led) | RGB LED 3개의 극성과 색 |
+| [`integration/rgb-led/`](integration/rgb-led) | RGB LED #1의 극성과 색 |
 | [`integration/host-sim/`](integration/host-sim) | 본 코드를 PC에서 돌리는 빌드 (메가 없이 시험) |
 
 공기·청정과 온습도 시험 스케치는 `air-clean/<부품>/`, `temp-humid/<부품>/`에 넣어요. 본 코드에 들어갈 모듈은 `main/src/<파트>/`에 넣고 [모듈 약속](main/README.md#4-모듈-약속)을 따라요.

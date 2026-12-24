@@ -99,16 +99,18 @@ class Board(gw.Wires):
                 h = (R * R - k * k) ** 0.5
                 self.raw(f'<path d="M{d.n1(x - k)} {d.n1(y - h)}A{d.n1(R)} {d.n1(R)} 0 0 0 {d.n1(x - k)} {d.n1(y + h)}Z" fill="#7d8790"/>')
 
-    def header(self, r: int, name: str, nets: str) -> None:
+    def header(self, r: int, name: str, nets: str, c0: int = GND) -> None:
+        """핀 헤더. c0은 1번 핀의 열이고, 6열에서 시작하는 헤더만 1번 핀 옆에 검정 점을 찍어요."""
         n = len(nets)
         for i, k in enumerate(nets):
-            self.leg((GND + i, r), f"{name} {i + 1}번", k if k in "PN" else f"{k}:{name}")
-        self.bodies.append((name, GND - 0.5, r - 0.5, GND + n - 0.5, r + 0.5))
+            self.leg((c0 + i, r), f"{name} {i + 1}번", k if k in "PN" else f"{k}:{name}")
+        self.bodies.append((name, c0 - 0.5, r - 0.5, c0 + n - 0.5, r + 0.5))
         p = self.p
-        x, y = self.at(GND, r)
+        x, y = self.at(c0, r)
         self.rect(x - p * 0.5, y - p * 0.5, n * p, p, "#2b2f33", "#000", 1, 2)
-        self.circle(x - p * 0.68, y, p * 0.15, "#000")
-        x, y = self.at(GND + n - 1, r, True)
+        if c0 == GND:
+            self.circle(x - p * 0.68, y, p * 0.15, "#000")
+        x, y = self.at(c0 + n - 1, r, True)
         self.rect(x - p * 0.5, y - p * 0.5, n * p, p, "none", "#9aa0a6", 1.3, 2, "4 4")
 
     def resistor(self, a: Hole, b: Hole, name: str, na: str, nb: str) -> None:
@@ -139,8 +141,8 @@ class Board(gw.Wires):
         for h in hs:
             self.circle(*self.at(*h, True), self.p * 0.33, COL[kind])
 
-    def feed(self, kind: str, c: int, r0: int, r1: int, edge: int, name: str, later: bool = False) -> None:
-        """기판 위(edge −1)나 아래(1) 끝을 넘어와 뒷면 줄 위에 눕혀 붙이는 굵은 선."""
+    def feed(self, kind: str, c: int, r0: int, r1: int, edge: int, name: str, later: bool = False, via: int = 0) -> None:
+        """기판 위(edge −1)나 아래(1) 끝을 넘어와 뒷면 줄 위에 눕혀 붙이는 굵은 선. via는 피복이 비켜 지나가는 열."""
         h = (c, r0 if edge < 0 else r1)
         self.leg(h, name, kind)
         self.laid.add(h)
@@ -149,9 +151,11 @@ class Board(gw.Wires):
         p = self.p
         e = self.top - 20 if edge < 0 else self.top + ROWS * p + 22
         near, far = (a, b) if edge < 0 else (b, a)
-        self.path([(x, e), (x, near)], ("#e59a9a" if kind == "P" else "#9aa0a6") if later else COL[kind], p * 0.62)
+        xv = self.at(via, r0, True)[0] if via else x
+        self.path([(xv, e), (xv, near + edge * p), (x, near)] if via else [(x, e), (x, near)],
+                  ("#e59a9a" if kind == "P" else "#9aa0a6") if later else COL[kind], p * 0.62)
         ny = self.top - 9 if edge < 0 else self.top + ROWS * p + 10          # 선에 가린 열 번호를 선 위에 다시 적어요
-        self.raw(f'<text x="{d.n1(x)}" y="{d.n1(ny + 4.3)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">{c}</text>')
+        self.raw(f'<text x="{d.n1(xv)}" y="{d.n1(ny + 4.3)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">{via or c}</text>')
         self.path([(x, near + edge * p * 0.3), (x, far - edge * p * 0.3)], CORE, p * 0.36)
 
     def side(self, kind: str, r: int, c0: int, c1: int, name: str) -> None:
@@ -233,36 +237,40 @@ LEGEND = "헤더 왼쪽 작은 검정 점 = 사인펜 표시 · 뒷면의 색 �
 
 
 def servo(rev: dict) -> tuple[Board, float]:
-    s = Board("solder_1_servo_board", 1000, "서보 보드 납땜 배치도 (만능기판 #1)", d.caption(rev, "37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 7개"))
+    s = Board("solder_1_servo_board", 1000, "서보 보드 납땜 배치도 (만능기판 #1)", d.caption(rev, "37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 5개, SF006C 2개"))
     s.setup(14, 22, 196)
     s.text(30, 100, "앞면 왼쪽 위가 1열 1행이에요. 15열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.", 14.5)
     s.board((COL["N"], ""))
     caps = tuple((8 + 5 * i, f"470µF 25V {n}") for i, n in enumerate("①②③④"))
     heads = [(28 + 4 * i, *h) for i, h in enumerate(gw.SERVOS)]
+    SHARE = 57                  # 다른 보드와 −를 나누는 5핀 헤더 (1~5열)
     # 뒷면
     s.run("N", (NEG, 2), (NEG, 57), w=9)
     s.run("P", (POS, 2), (POS, 52), w=9)
+    s.run("N", (1, SHARE), (NEG, SHARE))
     for r, *_ in heads:
         s.run("N", (NEG, r), (GND, r))
         s.run("S", (C8, r), (C10, r))
     s.feed("P", POS, 2, 5, -1, "어댑터 +")
     s.feed("N", NEG, 2, 5, -1, "어댑터 −")
-    s.feed("N", NEG, 54, 57, 1, "공통 GND 선")
+    s.feed("N", NEG, 54, 56, 1, "공통 GND 선", via=GND)
     for r, n in caps:
         s.capacitor(r, n)
         s.tag(r, n[:-2], "띠 5열, 긴 다리 7열")
     for r, h, pin, lab in heads:
         s.header(r, h, "NPSSS")
         s.tag(r, f"{h} {lab.replace('|', ' ')} → {pin}", "", COL["S"])
+    s.header(SHARE, "공통 GND 핀", "NNNNN", 1)
     s.pins()
     for r, *_ in heads:
         s.jumper("S", (C9, r))
     s.tag(2.6, "어댑터 두 선", "뒷면 2~5행에 눕혀요")
-    s.tag(56, "공통 GND 선 18AWG", "뒷면 5열 54~57행")
+    s.tag(54.6, "공통 GND 선 18AWG", "뒷면 5열 54~56행")
+    s.tag(57.2, "공통 GND 핀 5개", "57행 1~5열")
     y = s.top + ROWS * s.p + 44
     s.text(500, y, LEGEND, 13.5, d.GRAY, "middle")
     want = {"5V 줄": {"어댑터 +"} | {f"{n} +" for _, n in caps} | {f"{h} 2번" for _, h, *_ in heads},
-            "GND 줄": {"어댑터 −", "공통 GND 선"} | {f"{n} −" for _, n in caps} | {f"{h} 1번" for _, h, *_ in heads},
+            "GND 줄": {"어댑터 −", "공통 GND 선"} | {f"공통 GND 핀 {i}번" for i in range(1, 6)} | {f"{n} −" for _, n in caps} | {f"{h} 1번" for _, h, *_ in heads},
             **{f"{h} 신호": {f"{h} {n}번" for n in (3, 4, 5)} for _, h, *_ in heads}}
     s.small += s.verify(want)
 
@@ -270,38 +278,46 @@ def servo(rev: dict) -> tuple[Board, float]:
     y = s.table(y, "+ 쪽: 5V 줄 = 7열 2~52행", COL["P"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
         ("COK-2310에 꽂는 USB-A 케이블의 빨강 선", "7열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
         ("470µF 25V 콘덴서 4개의 긴 다리 (+)", "7열 8, 13, 18, 23행", "앞면에서 꽂음"),
-        ("H1~H7 헤더의 2번 핀 (SG90 빨강, 5V)", "7열 28, 32, 36, 40, 44, 48, 52행", "앞면에서 꽂음"),
+        ("H1~H7 헤더의 2번 핀 (서보 빨강, 5V)", "7열 28, 32, 36, 40, 44, 48, 52행", "앞면에서 꽂음"),
         ("뒷면 이음", "7열 2행부터 52행까지", "얇은 심(24~26AWG) 1가닥에 납을 덮음")], "+")
     y = s.table(y, "− 쪽: GND 줄 = 5열 2~57행", COL["N"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
         ("COK-2310에 꽂는 USB-A 케이블의 검정 선", "5열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
         ("470µF 25V 콘덴서 4개의 회색 띠 쪽 다리 (−)", "5열 8, 13, 18, 23행", "앞면에서 꽂음"),
-        ("H1~H7 헤더의 검정 점 핀 (SG90 갈색, GND)", "6열 28, 32, 36, 40, 44, 48, 52행", "같은 행의 5열과 6열을 납으로 이음"),
-        ("공통 GND PCT-214로 가는 18AWG 선", "5열 54~57행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("H1~H7 헤더의 검정 점 핀 (서보 갈색, GND)", "6열 28, 32, 36, 40, 44, 48, 52행", "같은 행의 5열과 6열을 납으로 이음"),
+        ("공통 GND PCT-214로 가는 18AWG 선", "5열 54~56행 (뒷면)", "심을 0.7cm 벗겨 줄 위에 눕혀 납땜"),
+        ("공통 GND 핀 (5핀 헤더, 다른 보드의 G로)", "57행 1, 2, 3, 4, 5열", "앞면에서 꽂고 뒷면에서 5개를 이음"),
         ("뒷면 이음", "5열 2행부터 57행까지", "심 1가닥에 납을 덮음")], "−")
-    y = s.table(y, "신호: 쉴드 S 핀 → 암-암 점퍼선 → 헤더 9열 핀 → 8열 핀 → SG90 주황", COL["S"], ("헤더", "SG90 플러그 (앞면)", "점퍼선 (앞면)", "쉴드 핀", "뒷면"), (88, 300, 500, 660, 790), [
+    y = s.table(y, "신호: 쉴드 S 핀 → 암-암 점퍼선 → 헤더 9열 핀 → 8열 핀 → 서보 주황", COL["S"], ("헤더", "서보 플러그 (앞면)", "점퍼선 (앞면)", "쉴드 핀", "뒷면"), (88, 300, 500, 660, 790), [
         (f"{h} {lab.replace('|', ' ')}", f"6, 7, 8열 {r}행", f"9열 {r}행", f"*{pin} S", "8, 9, 10열을 이음") for r, h, pin, lab in heads], "")
     y = steps(s, y, "납땜 순서", (
         "기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.",
-        "핀 헤더를 5핀씩 7개로 잘라 6~10열에 꽂아 납땜해요. 6열 핀 옆에 검정 점을 찍어요.",
+        "핀 헤더를 5핀씩 8개로 잘라요. 7개는 6~10열에 꽂아 납땜하고, 6열 핀 옆에 검정 점을 찍어요.",
+        "남은 1개는 57행 1~5열에 꽂아 납땜해요. 앞면에 GND라고 적어요.",
         "콘덴서 4개를 꽂아요. 회색 띠가 모두 5열 쪽인지 보고 납땜한 뒤 다리를 잘라요.",
-        "뒷면 5열을 2행부터 57행까지 심을 대고 납으로 이어요. 헤더마다 5열과 6열도 이어요.",
+        "뒷면 5열을 2행부터 57행까지 심을 대고 납으로 이어요. 헤더마다 5열과 6열, 57행의 1~5열도 이어요.",
         "뒷면 7열을 2행부터 52행까지 같은 방법으로 이어요. 6열과 8열로 납이 넘어가지 않게 해요.",
         "헤더마다 8, 9, 10열을 납으로 이어요. 7열(5V)과 8열(신호) 사이에는 납이 없어야 해요.",
-        "공통 GND 선을 5열 54~57행에 붙여요.",
+        "공통 GND 선을 5열 54~56행에 붙여요. 피복은 57행 핀을 피해 6열 쪽으로 내려요.",
         "USB-A 케이블을 COK-2310에 꽂아 빨강이 +인지 재고, 뽑은 뒤 빨강을 7열, 검정을 5열의 2~5행에 붙여요.",
         "USB-A 케이블은 1열 1행 모서리 구멍에 케이블타이로 묶어 당겨도 빠지지 않게 해요."))
     y = steps(s, y, "전원 넣기 전에 멀티미터로 재기", (
         "삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.",
         "7열 2행에서 헤더 7개의 2번 핀, 5열 2행에서 헤더 7개의 검정 점 핀은 모두 울려야 해요.",
+        "7열 2행과 7열 52행은 빨강 선을 살짝 흔드는 동안에도 계속 울려야 해요.",
+        "57행 핀 5개는 H1의 검정 점 핀과 울리고, 7열과는 계속 울리지 않아야 해요.",
         "헤더 7개 모두 7열 핀과 8열 핀 사이가 울리지 않아야 해요. 붙어 있으면 5V가 메가 핀으로 들어가 고장 나요.",
         "헤더마다 8, 9, 10열 핀끼리는 울리고, 검정 점 핀과는 울리지 않아야 해요.",
-        "SG90과 점퍼선을 모두 뺀 채 켜고, 빨간 봉은 2번 핀(7열), 검은 봉은 검정 점 핀에 대요. 4.75~5.5V면 돼요.",
-        "숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 SG90을 1개씩 꽂아 가며 켜요."))
+        "서보와 점퍼선을 모두 뺀 채 켜고, 빨간 봉은 2번 핀(7열), 검은 봉은 검정 점 핀에 대요. 4.75~5.5V면 돼요.",
+        "그대로 재면서 빨강 선을 살짝 흔들어요. 값이 뚝 떨어지면 끄고, 7열 2~5행 납땜을 다시 녹여요.",
+        "숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 서보를 1개씩 꽂아 가며 켜요."))
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
-        "헤더 핀 5개는 왼쪽부터 GND, 5V, 신호, 신호, 신호예요. SG90 플러그가 왼쪽 3개, 점퍼선이 9열을 써요.",
-        "9열에 점퍼선을 먼저 끼우면 SG90 플러그가 한 칸 밀려 꽂히지 않아요. 10열 핀은 비워 둬요.",
-        "이 5V는 SG90에만 써요. 메가 쉴드의 V, 라즈베리파이, 센서에는 잇지 않아요.",
+        "헤더 핀 5개는 왼쪽부터 GND, 5V, 신호, 신호, 신호예요. 서보 플러그가 왼쪽 3개, 점퍼선이 9열을 써요.",
+        "9열에 점퍼선을 먼저 끼우면 서보 플러그가 한 칸 밀려 꽂히지 않아요. 10열 핀은 비워 둬요.",
+        "57행 핀은 아두이노를 여러 개로 나눌 때 보드마다 G를 하나씩 꽂는 자리예요. 나누는 것은 G뿐이에요.",
+        "쉴드의 V끼리는 잇지 않아요. H1~H7의 신호선은 하나마다 한 보드에만 꽂아요.",
+        "납땜 뒤 5열과 7열 사이가 0.4V로 나온 적이 있어요. + 쪽 납땜을 고친 뒤 정상이었어요 (12/24 실측).",
+        "이 5V는 SG90과 SF006C에만 써요. 메가 쉴드의 V, 라즈베리파이, 센서에는 잇지 않아요.",
         "전류가 가장 많이 지나는 곳은 5열과 7열의 2~28행이에요 (최대 3A). 납을 빈틈없이 두껍게 덮어요.",
         "7열에는 굵은 16AWG 심을 대지 않아요. 헤더 핀 옆을 지날 때 6열이나 8열에 닿을 수 있어요.",
         "가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸). 다리가 좁으면 벌려서 꽂아요.",

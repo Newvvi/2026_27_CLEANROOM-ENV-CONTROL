@@ -16,6 +16,7 @@
 #include "src/integration/servos.h"
 #include "src/integration/sh.h"
 #include "src/integration/status_led.h"
+#include "src/integration/door_lcd.h"
 #if USE_MOCK_AIR
 #include "src/integration/mock_air.h"
 #endif
@@ -58,9 +59,10 @@ static bool wdt_test_done = false;  // 이번에 켜진 것이 시험 멈춤 뒤
 
 void setup() {
   status_led_begin();  // 보라 = 켜지는 중
+  door_lcd_begin();
   comm_begin();
   fw_begin(MODULES, sizeof(MODULES) / sizeof(MODULES[0]));  // 각 모듈 begin (안전 상태 · 서보 등록 → loop에서 하나씩 안전 각도로)
-  comm_send_hello();  // {"t":"hello","fw":"0.3.0","proto":2}
+  comm_send_hello();  // {"t":"hello","fw":"0.3.1","proto":2}
 #if USE_WATCHDOG && WDT_SELFTEST
   wdt_test_done = fw_wdt_test_returned();  // WDRF 대신 .noinit 표시 (부트로더가 MCUSR을 지울 수 있음)
   if (wdt_test_done) evt_send("wdt", "selftest_ok");
@@ -91,6 +93,7 @@ void loop() {
   servo_step(now);  // ④ 서보 줄 한 단계 (loop마다)
   if (tick) comm_send_scheduled(now);  // ⑤ hb +0.0 · air +0.1 · th +0.3 · sh +0.5초 (evt · ack는 바로)
   status_led_update(now);
+  door_lcd_update(now);  // 문 위 LCD1602 2개 (글자 1개씩)
 
 #if USE_WATCHDOG
   wdt_reset();  // ⑥

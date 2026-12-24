@@ -61,7 +61,7 @@ def main():
     out = pathlib.Path(a.out) if a.out else HERE / "build" / (("scenario-test" if a.test else "host-sim") + exe)
     out.parent.mkdir(parents=True, exist_ok=True)
     sources = [HERE / "main_ino.cpp"] + sorted((MAIN / "src" / "integration").glob("*.cpp"))
-    sources += [HERE / "arduino_stub.cpp"]
+    sources += [HERE / "arduino_stub.cpp", HERE / "sim_lcd.cpp"]
     sources += [HERE / "scenario_test.cpp"] if a.test else [HERE / "sim_os.cpp", HERE / "sim_main.cpp"]
     flags = ["-std=gnu++17", "-O1", "-Wall", "-Wextra",
              "-I", str(HERE / "stubs"), "-I", str(find_arduinojson(a.arduinojson)),

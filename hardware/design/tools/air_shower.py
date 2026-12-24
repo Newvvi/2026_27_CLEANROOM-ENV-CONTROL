@@ -68,10 +68,10 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
         b = m.one(objs, pid)
         rect(b, d.PURPLE, "none")
         sh.text(X(b["x"] + dx), Z(b["z"] + dz), t, 14, d.PURPLE, an, 600)
-    for nm, dx, an, c, t in (("RGB LED #2", -9, "end", d.RED, "LED #2 빨강"), ("RGB LED #3", 10, "start", d.GREEN, "LED #3 초록")):
+    for nm, dx, an, c, t in (("LCD1602 #2", -8, "end", d.RED, ("LCD #2", "WAIT")), ("LCD1602 #3", 8, "start", d.GREEN, ("LCD #3", "ENTER"))):
         b = m.one(objs, "26", nm)
-        sh.circle(X(b["x"]) + dx, Z(b["z"]), 9, c, "#fff", 2.5)
-        sh.text(X(b["x"]) + (-24 if an == "end" else 25), Z(b["z"]), t, 14, c, an, 700)
+        rect(b, "#1c7ed6")
+        sh.para(X(b["x"] + (b["sx"] / 2 if dx > 0 else -b["sx"] / 2)) + dx, Z(b["z"]) - 10, t, 14, c, an, 700)
     # 계단 (위에서 본 모습 · 앞 세 단)
     for i in range(3):
         sh.rect(X(38) + 128 + i * 2 * s, Z(-5), 2 * s, 10 * s, "#f1e3bd", "#a08040")
@@ -128,7 +128,7 @@ def side(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float
 def draw(doc: dict) -> tuple[d.Sheet, float]:
     objs = m.visible(doc)
     sh = d.Sheet("air_shower", 1000, "에어샤워: 들어가는 사람의 먼지를 바람으로 떼는 방", d.caption(doc["rev"], "단위 cm"))
-    sh.head(30, 124, "위에서 본 모습 (들어가는 중: 바깥 LED만 초록)")
+    sh.head(30, 124, "위에서 본 모습 (들어가는 중: 바깥 LCD만 ENTER)")
     plan(sh, objs, 250, 150, 21)
     y = 150 + 32.6 * 21 + 12
     sh.rule(y)
