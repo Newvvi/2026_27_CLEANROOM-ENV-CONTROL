@@ -8,6 +8,7 @@
 #include <cstdio>
 
 #include "sim.h"
+#include "sim_lcd.h"
 
 bool g_sim_verbose = false;
 
@@ -23,13 +24,23 @@ void delayMicroseconds(unsigned int us) { (void)us; }
 static const int N_PINS = 70;
 static uint8_t pin_level[N_PINS];
 static int pwm[N_PINS];
-void pinMode(uint8_t pin, uint8_t mode) { (void)pin; (void)mode; }
+static uint8_t pin_mode[N_PINS];
+static void drive(uint8_t pin) { sim_lcd_drive(pin, pin_mode[pin] == OUTPUT && !pin_level[pin]); }
+void pinMode(uint8_t pin, uint8_t mode) {
+  if (pin >= N_PINS) return;
+  pin_mode[pin] = mode;
+  drive(pin);
+}
 void digitalWrite(uint8_t pin, uint8_t val) {
-  if (pin < N_PINS) pin_level[pin] = val ? 1 : 0;
+  if (pin >= N_PINS) return;
+  pin_level[pin] = val ? 1 : 0;
+  drive(pin);
 }
 int digitalRead(uint8_t pin) {
   const int in = sim_digital_in(pin, millis());
   if (in >= 0) return in;
+  const int lcd = sim_lcd_read(pin);
+  if (lcd >= 0) return lcd;
   return pin < N_PINS ? pin_level[pin] : 0;
 }
 int analogRead(uint8_t pin) { return sim_analog_in(pin, millis()); }

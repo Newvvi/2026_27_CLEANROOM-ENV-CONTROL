@@ -90,7 +90,7 @@ class SimConfig:
     person: bool = False
     walk_ms: int = 1500
     real_times: bool = False  # 팬 먼저 · 준비됨을 진짜 시간으로
-    fw: str = "0.3.0-sim"
+    fw: str = "0.3.1-sim"
 
     @property
     def fan_first_ms(self) -> int:

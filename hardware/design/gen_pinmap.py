@@ -43,12 +43,11 @@ MEGA: dict[str, Pin] = {
     "D25": ("S8 PPD42NS P1 (먼지-외기)", "S8 먼지-외기, PPD42NS", "P1 (4번)", 5, ""),
     "D26": ("SG90 H1 외기 문", "SG90 H1 외기 문", "주황 선", 4, ""),
     "D27": ("SG90 H2 리턴 플랩 1 (앞 왼쪽)", "SG90 H2 리턴 플랩 1 (앞 왼쪽)", "주황 선", 4, ""),
-    "D28": ("SG90 H5 안쪽 문", "SG90 H5 안쪽 문", "주황 선", 4, ""),
-    "D29": ("SG90 H6 바깥문", "SG90 H6 바깥문", "주황 선", 4, ""),
+    "D28": ("SF006C H5 안쪽 문", "SF006C H5 안쪽 문", "주황 선", 4, ""),
+    "D29": ("SF006C H6 바깥문", "SF006C H6 바깥문", "주황 선", 4, ""),
     "D30": ("SG90 H7 가습실 문", "SG90 H7 가습실 문", "주황 선", 4, ""),
-    "D31": ("RGB LED #3 바깥문, R", "RGB LED #3 바깥문 안내등", "R", 6, "330Ω을 지남"),
-    "D32": ("RGB LED #3 바깥문, G", "RGB LED #3 바깥문 안내등", "G", 6, "330Ω을 지남"),
-    "D33": ("RGB LED #3 바깥문, B", "RGB LED #3 바깥문 안내등", "B", 6, "330Ω을 지남"),
+    "D31": ("LCD1602 #3 바깥문, SDA", "LCD1602 #3 바깥문 위", "SDA", 5, "소프트웨어 I2C"),
+    "D32": ("LCD1602 #3 바깥문, SCL", "LCD1602 #3 바깥문 위", "SCL", 5, "소프트웨어 I2C"),
     "D34": ("S10 HC-SR04 TRIG", "S10 사람-에어샤워실, HC-SR04", "TRIG", 5, ""),
     "D35": ("S10 HC-SR04 ECHO", "S10 사람-에어샤워실, HC-SR04", "ECHO", 5, ""),
     "D36": ("S3 DHT11 신호 (HEPA 앞)", "S3 온습도-HEPA 앞, DHT11", "신호", 5, ""),
@@ -58,9 +57,8 @@ MEGA: dict[str, Pin] = {
     "D41": ("RGB LED #1 상태 표시, R", "RGB LED #1 상태 표시", "R", 6, "330Ω을 지남"),
     "D42": ("RGB LED #1 상태 표시, G", "RGB LED #1 상태 표시", "G", 6, "330Ω을 지남"),
     "D43": ("RGB LED #1 상태 표시, B", "RGB LED #1 상태 표시", "B", 6, "330Ω을 지남"),
-    "D47": ("RGB LED #2 안쪽 문, R", "RGB LED #2 안쪽 문 안내등", "R", 6, "330Ω을 지남"),
-    "D48": ("RGB LED #2 안쪽 문, G", "RGB LED #2 안쪽 문 안내등", "G", 6, "330Ω을 지남"),
-    "D49": ("RGB LED #2 안쪽 문, B", "RGB LED #2 안쪽 문 안내등", "B", 6, "330Ω을 지남"),
+    "D47": ("LCD1602 #2 안쪽 문, SDA", "LCD1602 #2 안쪽 문 위", "SDA", 5, "소프트웨어 I2C"),
+    "D48": ("LCD1602 #2 안쪽 문, SCL", "LCD1602 #2 안쪽 문 위", "SCL", 5, "소프트웨어 I2C"),
     "A0": ("S11 NTC (제습 방열판)", "S11 NTC MF5A-3 10K, 제습 작은 방열판", "NTC와 10kΩ이 만나는 곳", 1, ""),
     "A1": ("S12 NTC (재가열 방열판)", "S12 NTC MF5A-3 10K, 재가열 큰 방열판", "NTC와 10kΩ이 만나는 곳", 2, ""),
     "A2": ("S5 MQ-135 AO (외기)", "S5 가스-외기, MQ-135", "AO (아날로그)", 5, ""),
@@ -81,9 +79,7 @@ GROUND: dict[str, Leg] = {
     "D13": ("공통 GND PCT-214", "구멍 1개", "S와 V는 비움", 6),
     "D22": ("S14 바깥문", "문틀 은박지 조각 2", "", 5),
     "D24": ("S15 안쪽 문", "문틀 은박지 조각 2", "", 5),
-    "D31": ("RGB LED #3", "공통 핀", "공통 음극일 때", 6),
     "D41": ("RGB LED #1", "공통 핀", "공통 음극일 때", 6),
-    "D47": ("RGB LED #2", "공통 핀", "공통 음극일 때", 6),
     "A0": ("S11 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", 1),
     "A1": ("S12 NTC MF5A-3 10K", "10kΩ에 안 닿은 쪽", "", 2),
     "A3": ("S13 누수", "구리선 2", "", 5),
@@ -123,7 +119,7 @@ KIND: dict[str, list[str]] = {
     "I2C": ["D20", "D21"],
     "시리얼 받기": ["D17"],
     "아날로그 입력": [f"A{i}" for i in range(5)],
-    "일반 디지털": [f"D{i}" for i in (*range(22, 37), 38, 39, 40, 41, 42, 43, 47, 48, 49)],
+    "일반 디지털": [f"D{i}" for i in (*range(22, 33), 34, 35, 36, 38, 39, 40, 41, 42, 43, 47, 48)],
 }
 Count = tuple[str, str, str, str, str]      # 무엇, 필요, 보드에 있는 것, 남는 것, 비고
 
@@ -145,9 +141,9 @@ def count_mega() -> list[Count]:
         ("I2C", n["I2C"], "2", "0", "SDP810 혼자 씀"),
         ("시리얼 받기", n["시리얼 받기"], "4", "1", "PM-G7. 남는 것 Serial3 (D14, D15)"),
         ("아날로그 입력", n["아날로그 입력"], "16", str(len(ana)), f"남는 것 {runs(ana)}"),
-        ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 7, LED 9, DHT11 3, HC-SR04 2, 문 접점 2, PPD42NS 1"),
+        ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 5, SF006C 2, LCD1602 4, LED 3, DHT11 3, HC-SR04 2, 문 접점 2, PPD42NS 1"),
         ("쉴드 V (5V)", str(len(VOLT)), "핀마다 1", "넉넉함", "S11, S12의 10kΩ과 팬 보드의 TACH 풀업 줄"),
-        ("쉴드 G (GND)", str(len(GROUND)), "핀마다 1", "넉넉함", "AOD4184 3, LED 3, NTC 2, 문 접점 2, 누수 1, 공통 GND 1"),
+        ("쉴드 G (GND)", str(len(GROUND)), "핀마다 1", "넉넉함", "AOD4184 3, LED 1, NTC 2, 문 접점 2, 누수 1, 공통 GND 1"),
     ]
 
 
@@ -296,7 +292,7 @@ def mega(rev: dict) -> tuple[Board, float]:
         "서보, 팬, 센서의 전원은 쉴드에서 뽑지 않아요. + 와 − 는 서보 보드, 팬 보드, 센서 레일로 가고 S만 꽂아요.",
         "서보나 센서의 3핀 플러그를 쉴드에 통째로 꽂으면 전원 두 개가 부딪쳐요. 신호 선만 뽑아 꽂아요.",
         "V에 이은 것은 10kΩ 저항뿐이라 모두 합쳐 약 2.5mA예요 (계산). Mega의 5V는 약 0.4A까지예요.",
-        "쉴드를 메가에 끼울 때는 핀을 모두 맞춘 다음 끝까지 누르지 않고 조금 띄워요. 꽉 누르면 합선될 수 있다고 판매처가 알려요.",
+        "쉴드를 메가에 끼울 때는 핀을 모두 맞춘 다음 끝까지 눌러요. 끼운 뒤 쉴드 V와 G 사이가 약 5V인지 재요 (12월 24일 4.95V).",
         "쉴드 밑면의 단자 납땜이 메가의 USB 쇠껍데기에 닿지 않게 그 사이에 절연 테이프를 붙여요.",
         "D20, D21 묶음이 없으면 IIC 자리의 SDA(D20), SCL(D21)에 꽂아요. 글자를 보고 한 가닥씩 꽂아요.",
         "빈 핀: " + runs([p for p in free_pins() if p != "D13"]) + ". D13은 G만 써요.",
@@ -412,7 +408,7 @@ def adapter_rows() -> dict[int, list[g.Row]]:
 
 def words(t: str) -> set[str]:
     """부품을 가리는 말: S7, #2, H3, 부품 이름."""
-    return set(re.findall(r"S\d+|#\d|H\d|AOD4184|P12 Pro|DHT11|MQ-135|SDP810|PM-G7|PPD42NS|HC-SR04|SG90|RGB LED|NTC|TRIG|ECHO|TACH|PWM|SDA|SCL|SCK|MOSI|MISO|RST|VIN", t))
+    return set(re.findall(r"S\d+|#\d|H\d|AOD4184|P12 Pro|DHT11|MQ-135|SDP810|PM-G7|PPD42NS|HC-SR04|SG90|SF006C|LCD1602|RGB LED|NTC|TRIG|ECHO|TACH|PWM|SDA|SCL|SCK|MOSI|MISO|RST|VIN", t))
 
 
 def check_count(rows: list[Count], n: int = 4) -> list[str]:
@@ -440,7 +436,7 @@ def check_mega() -> list[str]:
         for w in words(part) - {"NTC"}:
             if not any(w in " ".join(r) for r in hit):
                 out.append(f"{p}: 도면 {NUM[n]}에는 {w}가 아님")
-            if w[0] != "H" and p in want and w not in want[p] and w in ("AOD4184", "P12 Pro", "RGB LED") + tuple(f"S{i}" for i in range(1, 16)):
+            if w[0] != "H" and p in want and w not in want[p] and w in ("AOD4184", "P12 Pro", "RGB LED", "SF006C", "LCD1602") + tuple(f"S{i}" for i in range(1, 16)):
                 out.append(f"{p}: pinmap.md에는 {w}가 아님")
         for r in hit:       # 부품 쪽 핀, LED는 색 순서
             pins = g.shield(r[2])

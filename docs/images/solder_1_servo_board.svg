@@ -2,7 +2,7 @@
 <title>서보 보드 납땜 배치도 (만능기판 #1)</title>
 <rect width="1000" height="3187" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">서보 보드 납땜 배치도 (만능기판 #1)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.4 · 2026-12-24 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 7개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.5 · 2026-12-24 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 5개, SF006C 2개</text>
 <text x="30" y="105.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">앞면 왼쪽 위가 1열 1행이에요. 15열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.</text>
 <rect x="62" y="196" width="308" height="1276" rx="0" fill="#faf7ee" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M370 196L62 196L62 1472L370 1472" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -2118,7 +2118,7 @@
 <text x="640" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
 <rect x="30" y="1662" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1681.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+3</text>
-<text x="88" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 2번 핀 (SG90 빨강, 5V)</text>
+<text x="88" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 2번 핀 (서보 빨강, 5V)</text>
 <text x="400" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 28, 32, 36, 40, 44, 48, 52행</text>
 <text x="640" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
 <text x="42" y="1710.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+4</text>
@@ -2141,7 +2141,7 @@
 <text x="640" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
 <rect x="30" y="1856" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1875.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
-<text x="88" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 검정 점 핀 (SG90 갈색, GND)</text>
+<text x="88" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 검정 점 핀 (서보 갈색, GND)</text>
 <text x="400" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6열 28, 32, 36, 40, 44, 48, 52행</text>
 <text x="640" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">같은 행의 5열과 6열을 납으로 이음</text>
 <text x="42" y="1904.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
@@ -2158,9 +2158,9 @@
 <text x="400" y="1962.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2행부터 57행까지</text>
 <text x="640" y="1962.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심 1가닥에 납을 덮음</text>
 <rect x="30" y="1992" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2012.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호: 쉴드 S 핀 → 암-암 점퍼선 → 헤더 9열 핀 → 8열 핀 → SG90 주황</text>
+<text x="42" y="2012.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호: 쉴드 S 핀 → 암-암 점퍼선 → 헤더 9열 핀 → 8열 핀 → 서보 주황</text>
 <text x="88" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">헤더</text>
-<text x="300" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">SG90 플러그 (앞면)</text>
+<text x="300" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">서보 플러그 (앞면)</text>
 <text x="500" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">점퍼선 (앞면)</text>
 <text x="660" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">쉴드 핀</text>
 <text x="790" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">뒷면</text>
@@ -2262,18 +2262,18 @@
 <text x="62" y="2779.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 8, 9, 10열 핀끼리는 울리고, 검정 점 핀과는 울리지 않아야 해요.</text>
 <rect x="32" y="2791" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
 <text x="42" y="2805.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
-<text x="62" y="2806.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">SG90과 점퍼선을 모두 뺀 채 켜고, 빨간 봉은 2번 핀(7열), 검은 봉은 검정 점 핀에 대요. 4.75~5.5V면 돼요.</text>
+<text x="62" y="2806.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">서보와 점퍼선을 모두 뺀 채 켜고, 빨간 봉은 2번 핀(7열), 검은 봉은 검정 점 핀에 대요. 4.75~5.5V면 돼요.</text>
 <rect x="32" y="2818" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
 <text x="42" y="2832.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
 <text x="62" y="2833.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">그대로 재면서 빨강 선을 살짝 흔들어요. 값이 뚝 떨어지면 끄고, 7열 2~5행 납땜을 다시 녹여요.</text>
 <rect x="32" y="2845" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
 <text x="42" y="2859.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">9</text>
-<text x="62" y="2860.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 SG90을 1개씩 꽂아 가며 켜요.</text>
+<text x="62" y="2860.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 서보를 1개씩 꽂아 가며 켜요.</text>
 <text x="30" y="2908.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
 <circle cx="38" cy="2932" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2937.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 핀 5개는 왼쪽부터 GND, 5V, 신호, 신호, 신호예요. SG90 플러그가 왼쪽 3개, 점퍼선이 9열을 써요.</text>
+<text x="50" y="2937.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 핀 5개는 왼쪽부터 GND, 5V, 신호, 신호, 신호예요. 서보 플러그가 왼쪽 3개, 점퍼선이 9열을 써요.</text>
 <circle cx="38" cy="2956.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2961.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">9열에 점퍼선을 먼저 끼우면 SG90 플러그가 한 칸 밀려 꽂히지 않아요. 10열 핀은 비워 둬요.</text>
+<text x="50" y="2961.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">9열에 점퍼선을 먼저 끼우면 서보 플러그가 한 칸 밀려 꽂히지 않아요. 10열 핀은 비워 둬요.</text>
 <circle cx="38" cy="2981.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2986.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">57행 핀은 아두이노를 여러 개로 나눌 때 보드마다 G를 하나씩 꽂는 자리예요. 나누는 것은 G뿐이에요.</text>
 <circle cx="38" cy="3006" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
@@ -2281,7 +2281,7 @@
 <circle cx="38" cy="3030.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="3035.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">납땜 뒤 5열과 7열 사이가 0.4V로 나온 적이 있어요. + 쪽 납땜을 고친 뒤 정상이었어요 (12/24 실측).</text>
 <circle cx="38" cy="3055.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="3060.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 5V는 SG90에만 써요. 메가 쉴드의 V, 라즈베리파이, 센서에는 잇지 않아요.</text>
+<text x="50" y="3060.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 5V는 SG90과 SF006C에만 써요. 메가 쉴드의 V, 라즈베리파이, 센서에는 잇지 않아요.</text>
 <circle cx="38" cy="3079.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="3085.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">전류가 가장 많이 지나는 곳은 5열과 7열의 2~28행이에요 (최대 3A). 납을 빈틈없이 두껍게 덮어요.</text>
 <circle cx="38" cy="3104.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>

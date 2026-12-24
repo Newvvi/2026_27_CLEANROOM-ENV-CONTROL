@@ -28,7 +28,7 @@
 #endif
 
 // ── 버전 ────────────────────────────────────────────────────
-#define FW_VERSION "0.3.0"
+#define FW_VERSION "0.3.1"
 #define PROTO_VERSION 2    // interface.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
 
 // ── 통신 (interface.md 1 · 4 · 10장) ─────────────────────────
@@ -48,8 +48,8 @@
 #define SERVO_QUEUE 8              // 줄 칸 수
 
 // ── 핀 (hardware/pinmap.md) ──────────────────────────────────
-#define PIN_DOOR_OUT 29            // 서보 · 바깥문 (서보가 문을 직접 여닫음 · 12/16 확인)
-#define PIN_DOOR_IN 28             // 서보 · 안쪽 자동문
+#define PIN_DOOR_OUT 29            // 서보 SF006C · 바깥문 (서보가 문을 직접 여닫음 · 12/16 확인)
+#define PIN_DOOR_IN 28             // 서보 SF006C · 안쪽 자동문
 #define PIN_DC_OUT 22              // 문 닫힘 접점 · 바깥문 (은박지 2조각 · INPUT_PULLUP · LOW = 닫힘)
 #define PIN_DC_IN 24               // 문 닫힘 접점 · 안쪽 문
 #define PIN_US_TRIG 34             // HC-SR04 TRIG
@@ -62,12 +62,14 @@
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
-#define PIN_LED2_R 47              // RGB #2 안쪽 문 안내등 (청정 구역을 봄 · parts/integration/air-shower.md 3장)
-#define PIN_LED2_G 48
-#define PIN_LED2_B 49
-#define PIN_LED3_R 31              // RGB #3 바깥문 안내등 (바깥을 봄)
-#define PIN_LED3_G 32
-#define PIN_LED3_B 33
+#define PIN_LCD_IN_SDA 47          // LCD1602 #2 안쪽 문 위 (청정 구역을 봄 · parts/integration/air-shower.md 3장)
+#define PIN_LCD_IN_SCL 48
+#define PIN_LCD_OUT_SDA 31         // LCD1602 #3 바깥문 위 (바깥을 봄)
+#define PIN_LCD_OUT_SCL 32
+#define LCD_ADDR_A 0x27            // I2C 백팩 주소: PCF8574T는 보통 0x27 · PCF8574AT는 0x3F → 둘 다 찾아봄
+#define LCD_ADDR_B 0x3F
+#define LCD_BOOT_MS 100            // 전원이 들어온 뒤 LCD를 처음 부르기까지
+#define LCD_RETRY_MS 1000          // 대답이 없을 때 다시 부르는 간격 · 다 쓴 뒤 살아 있는지 보는 간격
 #define RGB_COMMON_ANODE 0         // (가정) 0: 공통 음극 (HIGH = 켜짐) · 1: 공통 양극 — rgb-led 시험으로 확인
 
 // ── 문 서보 (가정 · servo 시험 뒤 고침) ───────────────────────

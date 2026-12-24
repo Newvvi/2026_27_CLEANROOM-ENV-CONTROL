@@ -115,9 +115,9 @@ def build_runs(objs: list[dict]) -> list[Run]:
         add(pin, f"서보 · 리턴 플랩 {i}", "서보 · 팬", "16", "B 바닥 밑", "P-C",
             b.through("P-C") + [(e[0], b.yc, b.zin), (e[0], b.yc, e[2]), e], 3, "servo")
     s = c("15", "서보")
-    add("D28", "서보 · 안쪽 문", "서보 · 팬", "15", "B", "24", b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, s[2]), s], 3, "servo")
+    add("D28", "서보 SF006C · 안쪽 문", "서보 · 팬", "15", "B", "24", b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, s[2]), s], 3, "servo")
     s = c("17", "서보")
-    add("D29", "서보 · 바깥문", "서보 · 팬", "17", "D", "P-D", b.through("P-D") + [(b.xri, b.yp, b.zin), (b.xri, b.yp, s[2]), s], 3, "servo")
+    add("D29", "서보 SF006C · 바깥문", "서보 · 팬", "17", "D", "P-D", b.through("P-D") + [(b.xri, b.yp, b.zin), (b.xri, b.yp, s[2]), s], 3, "servo")
     s = c("8", "서보")
     add("D30", "서보 · 가습실 문", "서보 · 팬", "8", "A", "P-A", b.through("P-A") + [(8.0, s[1], b.zin), (s[0], s[1], b.zin), s], 3, "servo")
 
@@ -175,10 +175,10 @@ def build_runs(objs: list[dict]) -> list[Run]:
     add("D24", "S15 문 닫힘-안쪽 문, 은박지 접점 (D24 · GND)", sens, "S15", "D 칸막이 쪽, 문틀 턱", "P-D",
         b.through("P-D") + [(b.wt - 3.0, top, b.zin), (a[0], top, b.zin), (a[0], top, a[2]), a], 2, "pin")
     # 표시등 · 파이
-    a = c("26", "LED #2")
-    add("D47 · D48 · D49", "RGB LED #2, 안쪽 문 위 (R · G · B · GND)", sens, "26", "B", "24", b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, a[2]), a], 4, "pin")
-    a = c("26", "LED #3")
-    add("D31 · D32 · D33", "RGB LED #3, 바깥문 위 (R · G · B · GND)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
+    a = c("26", "LCD1602 #2")
+    add("D47 · D48", "LCD1602 #2, 안쪽 문 위 (5V · GND · SDA · SCL)", sens, "26", "B", "24", b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, a[2]), a], 4, "pin")
+    a = c("26", "LCD1602 #3")
+    add("D31 · D32", "LCD1602 #3, 바깥문 위 (5V · GND · SDA · SCL)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
     a = m.center(m.one(objs, "18"))                 # 바깥문과 계단 뒤, 벽 아래로 돌아감
     under = b.right(b.yc, a[2])
     add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", "D 오른벽 밖", "밖", under + [(b.xr, a[1], a[2]), (a[0] + 0.2, a[1], a[2])], 7, "pin", tags=["SPI"])

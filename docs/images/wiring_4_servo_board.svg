@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1775" viewBox="0 0 1000 1775" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1799" viewBox="0 0 1000 1799" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>④ 서보용 5V 3A 어댑터(COK-2310): 서보 보드</title>
-<rect width="1000" height="1775" fill="#ffffff"/>
+<rect width="1000" height="1799" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">④ 서보용 5V 3A 어댑터(COK-2310): 서보 보드</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.4 · 2026-12-24 · SG90 서보 7개, 만능기판 #1</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.5 · 2026-12-24 · SG90 5개, SF006C 2개, 만능기판 #1</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 4번 구</text>
@@ -103,17 +103,19 @@
 <circle cx="776" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
 <circle cx="776" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
 <rect x="740" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
-<text x="776.5" y="285.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H5</text>
-<text x="776.5" y="304.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">안쪽 문</text>
-<text x="776.5" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D28</text>
+<text x="776.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H5</text>
+<text x="776.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">안쪽 문</text>
+<text x="776.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">SF006C</text>
+<text x="776.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D28</text>
 <path d="M858 210L858 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M858 356L858 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <circle cx="858" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
 <circle cx="858" cy="390" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
 <rect x="822" y="244" width="73" height="112" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
-<text x="858.5" y="285.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H6</text>
-<text x="858.5" y="304.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">바깥문</text>
-<text x="858.5" y="324" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D29</text>
+<text x="858.5" y="276.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">H6</text>
+<text x="858.5" y="295.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">바깥문</text>
+<text x="858.5" y="314.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">SF006C</text>
+<text x="858.5" y="333.6" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">D29</text>
 <path d="M940 210L940 244" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M940 356L940 390" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <circle cx="940" cy="210" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
@@ -131,7 +133,7 @@
 <path d="M30 486L970 486" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="30" y="518.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">5핀 헤더 (H1~H7이 모두 같아요)</text>
 <rect x="30" y="538" width="130" height="136" rx="6" fill="#f3f2ee" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
-<text x="95" y="601.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">SG90 서보</text>
+<text x="95" y="601.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">SG90, SF006C</text>
 <text x="95" y="621" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">3핀 플러그</text>
 <path d="M160 564L330 564" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="245" y="556.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a4a4a">갈색</text>
@@ -174,8 +176,8 @@
 <rect x="30" y="896" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="915.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
 <text x="88" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 2번 핀</text>
-<text x="400" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 빨간 선</text>
-<text x="740" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 플러그를 꽂음</text>
+<text x="400" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90, SF006C 빨간 선</text>
+<text x="740" y="915.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 플러그를 꽂음</text>
 <rect x="30" y="945" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="965.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 배선</text>
 <text x="88" y="993.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어디에서</text>
@@ -196,9 +198,9 @@
 <text x="400" y="1080.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">GND 줄</text>
 <text x="740" y="1080.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">기판 뒷면 납땜</text>
 <text x="42" y="1109.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
-<text x="88" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 갈색 선</text>
+<text x="88" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90, SF006C 갈색 선</text>
 <text x="400" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 1번 핀</text>
-<text x="740" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SG90 플러그를 꽂음</text>
+<text x="740" y="1109.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 플러그를 꽂음</text>
 <rect x="30" y="1119" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1138.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
 <text x="88" y="1138.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 GND 줄</text>
@@ -238,12 +240,12 @@
 <text x="740" y="1361.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">합쳐서 65cm</text>
 <rect x="30" y="1371" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1390.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
-<text x="88" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H5 안쪽 문 SG90</text>
+<text x="88" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H5 안쪽 문 SF006C</text>
 <text x="340" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선 (헤더 3번 → 4번)</text>
 <text x="566" y="1390.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D28 S</text>
 <text x="740" y="1390.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">합쳐서 100cm</text>
 <text x="42" y="1419.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
-<text x="88" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H6 바깥문 SG90</text>
+<text x="88" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H6 바깥문 SF006C</text>
 <text x="340" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">주황 선 (헤더 3번 → 4번)</text>
 <text x="566" y="1419.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D29 S</text>
 <text x="740" y="1419.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">합쳐서 60cm</text>
@@ -269,9 +271,11 @@
 <circle cx="38" cy="1667.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1673.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 GND 핀은 아두이노를 여러 개로 나눌 때 보드마다 G를 꽂는 자리예요. 쉴드의 V끼리는 잇지 않아요.</text>
 <circle cx="38" cy="1692.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="1697.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">SG90 플러그를 쉴드에 바로 꽂지 않아요. 헤더 4번 핀의 점퍼선만 쉴드 S로 가고, 그 핀의 V와 G는 비워 둬요.</text>
+<text x="50" y="1697.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">안쪽 문(H5)과 바깥문(H6)은 SF006C예요. 색과 꽂는 자리는 SG90과 같고, 4.8V부터 쓰는 서보라 4.8V 이상인지 재요.</text>
 <circle cx="38" cy="1717.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="1722.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">리턴 플랩 3개가 함께 움직여도 되는 전원이에요. 지금 코드는 한 번에 1개씩 움직여요.</text>
+<text x="50" y="1722.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">서보 플러그를 쉴드에 바로 꽂지 않아요. 헤더 4번 핀의 점퍼선만 쉴드 S로 가고, 그 핀의 V와 G는 비워 둬요.</text>
 <circle cx="38" cy="1741.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="1747.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 보드의 5V는 SRM05020이나 쉴드의 V와 잇지 않아요.</text>
+<text x="50" y="1747.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">리턴 플랩 3개가 함께 움직여도 되는 전원이에요. 지금 코드는 한 번에 1개씩 움직여요.</text>
+<circle cx="38" cy="1766.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="1771.7" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 보드의 5V는 SRM05020이나 쉴드의 V와 잇지 않아요.</text>
 </svg>

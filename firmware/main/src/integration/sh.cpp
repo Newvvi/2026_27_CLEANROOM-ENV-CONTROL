@@ -640,7 +640,7 @@ bool sh_doors_shut() { return door_closed(d_out) && door_closed(d_in); }
 bool sh_in_open() { return d_in.tgt != 0 || !door_rest(d_in); }
 bool sh_blow() { return blow; }
 
-// 문 위 안내등 (parts/integration/air-shower.md 3장 표) — 초록은 그 문으로 에어샤워실에 들어가는 사람에게만
+// 문 위 표시 (흰색 READY · 초록 ENTER · 빨강 WAIT · 빨강 깜빡임 CHECK DOOR — door_lcd.cpp · parts/integration/air-shower.md 3장 표) — 초록은 그 문으로 에어샤워실에 들어가는 사람에게만
 static Light light(bool inner) {
   if (mode_get() == MODE_ESTOP || sh_fault()) return LT_RED_BLINK;
   if (mode_get() == MODE_MANUAL) return LT_RED;
