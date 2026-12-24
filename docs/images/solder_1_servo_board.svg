@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2904" viewBox="0 0 1000 2904" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2976" viewBox="0 0 1000 2976" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>서보 보드 납땜 배치도 (만능기판 #1)</title>
-<rect width="1000" height="2904" fill="#ffffff"/>
+<rect width="1000" height="2976" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">서보 보드 납땜 배치도 (만능기판 #1)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-24 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 7개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.3 · 2026-12-24 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 7개</text>
 <text x="30" y="105.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">앞면 왼쪽 위가 1열 1행이에요. 15열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.</text>
 <rect x="62" y="196" width="308" height="1276" rx="0" fill="#faf7ee" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M370 196L62 196L62 1472L370 1472" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -1980,12 +1980,12 @@
 <circle cx="183" cy="361" r="44" fill="#dfe7f2" stroke="#33506f" stroke-width="1.6"/>
 <path d="M155.7 326.5A44 44 0 0 0 155.7 395.5Z" fill="#7d8790"/>
 <circle cx="817" cy="361" r="44" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
-<text x="500" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">560µF 16V</text>
+<text x="500" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">470µF 25V</text>
 <text x="500" y="374.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">띠 5열, 긴 다리 7열</text>
 <circle cx="183" cy="471" r="44" fill="#dfe7f2" stroke="#33506f" stroke-width="1.6"/>
 <path d="M155.7 436.5A44 44 0 0 0 155.7 505.5Z" fill="#7d8790"/>
 <circle cx="817" cy="471" r="44" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
-<text x="500" y="468" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">560µF 16V</text>
+<text x="500" y="468" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">470µF 25V</text>
 <text x="500" y="484.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">띠 5열, 긴 다리 7열</text>
 <circle cx="183" cy="581" r="44" fill="#dfe7f2" stroke="#33506f" stroke-width="1.6"/>
 <path d="M155.7 546.5A44 44 0 0 0 155.7 615.5Z" fill="#7d8790"/>
@@ -1997,40 +1997,33 @@
 <circle cx="817" cy="691" r="44" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="688" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">470µF 25V</text>
 <text x="500" y="704.5" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">띠 5열, 긴 다리 7열</text>
-<path d="M271 801L378 801" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="790" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="790" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="801" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="790" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="790" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="806" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H1 외기 문 → D26</text>
-<path d="M271 889L378 889" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="878" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="878" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="889" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="878" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="878" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="894" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H2 리턴 플랩 1 → D27</text>
-<path d="M271 977L378 977" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="966" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="966" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="977" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="966" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="966" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="982" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H3 리턴 플랩 2 → D38</text>
-<path d="M271 1065L378 1065" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="1054" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="1054" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="1065" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="1054" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="1054" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="1070" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H4 리턴 플랩 3 → D39</text>
-<path d="M271 1153L378 1153" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="1142" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="1142" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="1153" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="1142" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="1142" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="1158" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H5 안쪽 문 → D28</text>
-<path d="M271 1241L378 1241" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="1230" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="1230" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="1241" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="1230" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="1230" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="1246" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H6 바깥문 → D29</text>
-<path d="M271 1329L378 1329" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="172" y="1318" width="66" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
+<rect x="172" y="1318" width="110" height="22" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
 <circle cx="168" cy="1329" r="3.3" fill="#000" stroke="none" stroke-width="1.2"/>
-<rect x="762" y="1318" width="66" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<rect x="718" y="1318" width="110" height="22" rx="2" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="1334" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">H7 가습실 문 → D30</text>
 <circle cx="205" cy="361" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="161" cy="361" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
@@ -2040,34 +2033,55 @@
 <circle cx="161" cy="581" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="691" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="161" cy="691" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="801" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="801" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="801" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="801" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="889" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="801" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="801" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="889" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="889" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="889" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="977" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="889" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="889" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="977" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="977" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="977" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="1065" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="977" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="977" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="1065" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="1065" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="1065" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="1153" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="1065" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="1065" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="1153" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="1153" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="1153" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="1241" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="1153" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="1153" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="1241" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="1241" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="1241" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
-<circle cx="271" cy="1329" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="1241" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="1241" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="183" cy="1329" r="5.3" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
 <circle cx="205" cy="1329" r="5.3" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="227" cy="1329" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="249" cy="1329" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="271" cy="1329" r="5.3" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<path d="M249 801L378 801" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="791.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 889L378 889" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="879.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 977L378 977" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="967.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 1065L378 1065" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="1055.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 1153L378 1153" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="1143.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 1241L378 1241" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="1231.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
+<path d="M249 1329L378 1329" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="239.8" y="1319.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
 <text x="500" y="239.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">어댑터 두 선</text>
 <text x="500" y="255.7" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">뒷면 2~5행에 눕혀요</text>
 <text x="500" y="1414" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND 선 18AWG</text>
@@ -2080,151 +2094,163 @@
 <text x="640" y="1594.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어떻게</text>
 <rect x="30" y="1604" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1623.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+1</text>
-<text x="88" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V 3A 어댑터 + 선</text>
+<text x="88" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">COK-2310에 꽂는 USB-A 케이블의 빨강 선</text>
 <text x="400" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 2~5행 (뒷면)</text>
 <text x="640" y="1623.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
 <text x="42" y="1652.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+2</text>
-<text x="88" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">560µF 16V 콘덴서 2개의 긴 다리 (+)</text>
-<text x="400" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 8행, 7열 13행</text>
+<text x="88" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 25V 콘덴서 4개의 긴 다리 (+)</text>
+<text x="400" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 8, 13, 18, 23행</text>
 <text x="640" y="1652.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
 <rect x="30" y="1662" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1681.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+3</text>
-<text x="88" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 25V 콘덴서 2개의 긴 다리 (+)</text>
-<text x="400" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 18행, 7열 23행</text>
+<text x="88" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 2번 핀 (SG90 빨강, 5V)</text>
+<text x="400" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 28, 32, 36, 40, 44, 48, 52행</text>
 <text x="640" y="1681.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
 <text x="42" y="1710.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+4</text>
-<text x="88" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 가운데 핀 (빨강, 5V)</text>
-<text x="400" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 28, 32, 36, 40, 44, 48, 52행</text>
-<text x="640" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
-<rect x="30" y="1720" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1739.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+5</text>
-<text x="88" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음</text>
-<text x="400" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 2행부터 52행까지</text>
-<text x="640" y="1739.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">얇은 심(24~26AWG) 1가닥에 납을 덮음</text>
-<rect x="30" y="1769" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1789.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 쪽: GND 줄 = 5열 2~57행</text>
-<text x="88" y="1817.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">무엇을</text>
-<text x="400" y="1817.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어느 구멍</text>
-<text x="640" y="1817.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어떻게</text>
-<rect x="30" y="1827" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1846.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
-<text x="88" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V 3A 어댑터 − 선</text>
-<text x="400" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2~5행 (뒷면)</text>
-<text x="640" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
-<text x="42" y="1875.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
-<text x="88" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">콘덴서 4개의 회색 띠 쪽 다리 (−)</text>
-<text x="400" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 8, 13, 18, 23행</text>
-<text x="640" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
-<rect x="30" y="1885" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1904.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
-<text x="88" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 검정 점 핀 (갈색, GND)</text>
-<text x="400" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6열 28, 32, 36, 40, 44, 48, 52행</text>
-<text x="640" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">같은 행의 5열과 6열을 납으로 이음</text>
-<text x="42" y="1933.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
-<text x="88" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214로 가는 18AWG 선</text>
-<text x="400" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 54~57행 (뒷면)</text>
-<text x="640" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
-<rect x="30" y="1943" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="1962.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
-<text x="88" y="1962.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음</text>
-<text x="400" y="1962.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2행부터 57행까지</text>
-<text x="640" y="1962.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심 1가닥에 납을 덮음</text>
-<rect x="30" y="1992" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2012.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호: 헤더 8열 핀 → 10열 구멍의 신호선 → 쉴드</text>
-<text x="88" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">헤더</text>
-<text x="340" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">헤더 핀 → 선 구멍</text>
-<text x="640" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">쉴드 핀</text>
-<text x="760" y="2040.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">뒷면</text>
-<rect x="30" y="2050" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2069.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
-<text x="88" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1 외기 문 (주황)</text>
-<text x="340" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 28행 → 10열 28행</text>
-<text x="640" y="2069.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D26 S</text>
-<text x="760" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<text x="42" y="2098.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
-<text x="88" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H2 리턴 플랩 1 (주황)</text>
-<text x="340" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 32행 → 10열 32행</text>
-<text x="640" y="2098.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D27 S</text>
-<text x="760" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<rect x="30" y="2108" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2127.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
-<text x="88" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H3 리턴 플랩 2 (주황)</text>
-<text x="340" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 36행 → 10열 36행</text>
-<text x="640" y="2127.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D38 S</text>
-<text x="760" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<text x="42" y="2156.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
-<text x="88" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H4 리턴 플랩 3 (주황)</text>
-<text x="340" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 40행 → 10열 40행</text>
-<text x="640" y="2156.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D39 S</text>
-<text x="760" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<rect x="30" y="2166" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2185.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
-<text x="88" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H5 안쪽 문 (주황)</text>
-<text x="340" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 44행 → 10열 44행</text>
-<text x="640" y="2185.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D28 S</text>
-<text x="760" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<text x="42" y="2214.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
-<text x="88" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H6 바깥문 (주황)</text>
-<text x="340" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 48행 → 10열 48행</text>
-<text x="640" y="2214.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D29 S</text>
-<text x="760" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<rect x="30" y="2224" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="42" y="2243.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
-<text x="88" y="2243.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H7 가습실 문 (주황)</text>
-<text x="340" y="2243.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8열 52행 → 10열 52행</text>
-<text x="640" y="2243.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D30 S</text>
-<text x="760" y="2243.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
-<text x="30" y="2291.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">납땜 순서</text>
-<rect x="32" y="2307" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2321.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
-<text x="62" y="2322.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.</text>
-<rect x="32" y="2334" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2348.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
-<text x="62" y="2349.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">핀 헤더를 3핀씩 7개로 잘라 H1~H7 자리에 꽂아 납땜해요. 6열 핀 옆에 검정 점을 찍어요.</text>
-<rect x="32" y="2361" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2375.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
-<text x="62" y="2376.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서 4개를 꽂아요. 회색 띠가 모두 5열 쪽인지 보고 납땜한 뒤 다리를 잘라요.</text>
-<rect x="32" y="2388" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2402.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
-<text x="62" y="2403.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 5열을 2행부터 57행까지 심을 대고 납으로 이어요. 헤더마다 5열과 6열도 이어요.</text>
-<rect x="32" y="2415" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2429.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
-<text x="62" y="2430.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 7열을 2행부터 52행까지 같은 방법으로 이어요. 6열과 8열로 납이 넘어가지 않게 해요.</text>
-<rect x="32" y="2442" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2456.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
-<text x="62" y="2457.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">신호선 7개를 앞면에서 10열에 꽂고, 심을 뒷면에서 8열까지 눕혀 납땜해요.</text>
-<rect x="32" y="2469" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2483.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
-<text x="62" y="2484.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 GND 선을 5열 54~57행에 붙여요.</text>
-<rect x="32" y="2496" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2510.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
-<text x="62" y="2511.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">어댑터만 켜서 5V인지, 어느 선이 +인지 재고 표시해요. 플러그를 뽑은 뒤 7열과 5열의 2~5행에 붙여요.</text>
-<rect x="32" y="2523" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2537.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">9</text>
-<text x="62" y="2538.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">어댑터 선은 1열 1행 모서리 구멍에 케이블타이로 묶어 당겨도 빠지지 않게 해요.</text>
-<text x="30" y="2586.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">전원 넣기 전에 멀티미터로 재기</text>
-<rect x="32" y="2602" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2616.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
-<text x="62" y="2617.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.</text>
-<rect x="32" y="2629" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2643.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
-<text x="62" y="2644.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열 2행에서 헤더 7개의 가운데 핀, 5열 2행에서 헤더 7개의 검정 점 핀은 모두 울려야 해요.</text>
-<rect x="32" y="2656" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2670.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
-<text x="62" y="2671.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 8열 핀과 가운데 핀, 8열 핀과 검정 점 핀 사이는 울리지 않아야 해요.</text>
-<rect x="32" y="2683" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2697.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
-<text x="62" y="2698.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">서보를 모두 뺀 채 전원을 켜고, 빨간 봉은 가운데 핀, 검은 봉은 검정 점 핀에 대요. +4.75~5.25V여야 해요.</text>
-<rect x="32" y="2710" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2724.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
-<text x="62" y="2725.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 서보를 1개씩 꽂아 가며 켜요.</text>
-<text x="30" y="2773.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
-<circle cx="38" cy="2797" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2802.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">전류가 가장 많이 지나는 곳은 5열과 7열의 2~28행이에요 (최대 3A). 납을 빈틈없이 두껍게 덮어요.</text>
-<circle cx="38" cy="2821.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2826.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열에는 굵은 16AWG 심을 대지 않아요. 헤더 핀 옆을 지날 때 6열이나 8열에 닿을 수 있어요.</text>
-<circle cx="38" cy="2846.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2851.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸). 다리가 좁으면 벌려서 꽂아요.</text>
-<circle cx="38" cy="2871" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2876.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서는 5칸(12.7mm) 간격이라 지름 12mm까지 들어가요 (계산).</text>
+<text x="88" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음</text>
+<text x="400" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 2행부터 52행까지</text>
+<text x="640" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">얇은 심(24~26AWG) 1가닥에 납을 덮음</text>
+<rect x="30" y="1740" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1760.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 쪽: GND 줄 = 5열 2~57행</text>
+<text x="88" y="1788.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">무엇을</text>
+<text x="400" y="1788.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어느 구멍</text>
+<text x="640" y="1788.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어떻게</text>
+<rect x="30" y="1798" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1817.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
+<text x="88" y="1817.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">COK-2310에 꽂는 USB-A 케이블의 검정 선</text>
+<text x="400" y="1817.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2~5행 (뒷면)</text>
+<text x="640" y="1817.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
+<text x="42" y="1846.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
+<text x="88" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">470µF 25V 콘덴서 4개의 회색 띠 쪽 다리 (−)</text>
+<text x="400" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 8, 13, 18, 23행</text>
+<text x="640" y="1846.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">앞면에서 꽂음</text>
+<rect x="30" y="1856" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1875.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
+<text x="88" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1~H7 헤더의 검정 점 핀 (SG90 갈색, GND)</text>
+<text x="400" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6열 28, 32, 36, 40, 44, 48, 52행</text>
+<text x="640" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">같은 행의 5열과 6열을 납으로 이음</text>
+<text x="42" y="1904.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
+<text x="88" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214로 가는 18AWG 선</text>
+<text x="400" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 54~57행 (뒷면)</text>
+<text x="640" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
+<rect x="30" y="1914" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1933.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
+<text x="88" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음</text>
+<text x="400" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2행부터 57행까지</text>
+<text x="640" y="1933.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심 1가닥에 납을 덮음</text>
+<rect x="30" y="1963" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="1983.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호: 쉴드 S 핀 → 암-암 점퍼선 → 헤더 9열 핀 → 8열 핀 → SG90 주황</text>
+<text x="88" y="2011.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">헤더</text>
+<text x="300" y="2011.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">SG90 플러그 (앞면)</text>
+<text x="500" y="2011.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">점퍼선 (앞면)</text>
+<text x="660" y="2011.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">쉴드 핀</text>
+<text x="790" y="2011.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">뒷면</text>
+<rect x="30" y="2021" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2040.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">1</text>
+<text x="88" y="2040.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H1 외기 문</text>
+<text x="300" y="2040.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 28행</text>
+<text x="500" y="2040.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 28행</text>
+<text x="660" y="2040.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D26 S</text>
+<text x="790" y="2040.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<text x="42" y="2069.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">2</text>
+<text x="88" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H2 리턴 플랩 1</text>
+<text x="300" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 32행</text>
+<text x="500" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 32행</text>
+<text x="660" y="2069.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D27 S</text>
+<text x="790" y="2069.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<rect x="30" y="2079" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2098.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">3</text>
+<text x="88" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H3 리턴 플랩 2</text>
+<text x="300" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 36행</text>
+<text x="500" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 36행</text>
+<text x="660" y="2098.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D38 S</text>
+<text x="790" y="2098.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<text x="42" y="2127.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">4</text>
+<text x="88" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H4 리턴 플랩 3</text>
+<text x="300" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 40행</text>
+<text x="500" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 40행</text>
+<text x="660" y="2127.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D39 S</text>
+<text x="790" y="2127.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<rect x="30" y="2137" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2156.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">5</text>
+<text x="88" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H5 안쪽 문</text>
+<text x="300" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 44행</text>
+<text x="500" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 44행</text>
+<text x="660" y="2156.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D28 S</text>
+<text x="790" y="2156.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<text x="42" y="2185.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">6</text>
+<text x="88" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H6 바깥문</text>
+<text x="300" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 48행</text>
+<text x="500" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 48행</text>
+<text x="660" y="2185.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D29 S</text>
+<text x="790" y="2185.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<rect x="30" y="2195" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2214.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">7</text>
+<text x="88" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">H7 가습실 문</text>
+<text x="300" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6, 7, 8열 52행</text>
+<text x="500" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 52행</text>
+<text x="660" y="2214.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D30 S</text>
+<text x="790" y="2214.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">8, 9, 10열을 이음</text>
+<text x="30" y="2262.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">납땜 순서</text>
+<rect x="32" y="2278" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2292.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
+<text x="62" y="2293.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.</text>
+<rect x="32" y="2305" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2319.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
+<text x="62" y="2320.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">핀 헤더를 5핀씩 7개로 잘라 6~10열에 꽂아 납땜해요. 6열 핀 옆에 검정 점을 찍어요.</text>
+<rect x="32" y="2332" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2346.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
+<text x="62" y="2347.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서 4개를 꽂아요. 회색 띠가 모두 5열 쪽인지 보고 납땜한 뒤 다리를 잘라요.</text>
+<rect x="32" y="2359" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2373.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
+<text x="62" y="2374.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 5열을 2행부터 57행까지 심을 대고 납으로 이어요. 헤더마다 5열과 6열도 이어요.</text>
+<rect x="32" y="2386" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2400.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
+<text x="62" y="2401.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 7열을 2행부터 52행까지 같은 방법으로 이어요. 6열과 8열로 납이 넘어가지 않게 해요.</text>
+<rect x="32" y="2413" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2427.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
+<text x="62" y="2428.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 8, 9, 10열을 납으로 이어요. 7열(5V)과 8열(신호) 사이에는 납이 없어야 해요.</text>
+<rect x="32" y="2440" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2454.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
+<text x="62" y="2455.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 GND 선을 5열 54~57행에 붙여요.</text>
+<rect x="32" y="2467" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2481.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
+<text x="62" y="2482.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">USB-A 케이블을 COK-2310에 꽂아 빨강이 +인지 재고, 뽑은 뒤 빨강을 7열, 검정을 5열의 2~5행에 붙여요.</text>
+<rect x="32" y="2494" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2508.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">9</text>
+<text x="62" y="2509.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">USB-A 케이블은 1열 1행 모서리 구멍에 케이블타이로 묶어 당겨도 빠지지 않게 해요.</text>
+<text x="30" y="2557.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">전원 넣기 전에 멀티미터로 재기</text>
+<rect x="32" y="2573" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2587.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
+<text x="62" y="2588.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.</text>
+<rect x="32" y="2600" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2614.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
+<text x="62" y="2615.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열 2행에서 헤더 7개의 2번 핀, 5열 2행에서 헤더 7개의 검정 점 핀은 모두 울려야 해요.</text>
+<rect x="32" y="2627" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2641.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
+<text x="62" y="2642.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 7개 모두 7열 핀과 8열 핀 사이가 울리지 않아야 해요. 붙어 있으면 5V가 메가 핀으로 들어가 고장 나요.</text>
+<rect x="32" y="2654" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2668.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
+<text x="62" y="2669.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 8, 9, 10열 핀끼리는 울리고, 검정 점 핀과는 울리지 않아야 해요.</text>
+<rect x="32" y="2681" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2695.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
+<text x="62" y="2696.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">SG90과 점퍼선을 모두 뺀 채 켜고, 빨간 봉은 2번 핀(7열), 검은 봉은 검정 점 핀에 대요. 4.75~5.5V면 돼요.</text>
+<rect x="32" y="2708" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2722.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
+<text x="62" y="2723.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 SG90을 1개씩 꽂아 가며 켜요.</text>
+<text x="30" y="2771.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="2795" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2800.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 핀 5개는 왼쪽부터 GND, 5V, 신호, 신호, 신호예요. SG90 플러그가 왼쪽 3개, 점퍼선이 9열을 써요.</text>
+<circle cx="38" cy="2819.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2824.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">9열에 점퍼선을 먼저 끼우면 SG90 플러그가 한 칸 밀려 꽂히지 않아요. 10열 핀은 비워 둬요.</text>
+<circle cx="38" cy="2844.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2849.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 5V는 SG90에만 써요. 메가 쉴드의 V, 라즈베리파이, 센서에는 잇지 않아요.</text>
+<circle cx="38" cy="2869" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2874.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">전류가 가장 많이 지나는 곳은 5열과 7열의 2~28행이에요 (최대 3A). 납을 빈틈없이 두껍게 덮어요.</text>
+<circle cx="38" cy="2893.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2898.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열에는 굵은 16AWG 심을 대지 않아요. 헤더 핀 옆을 지날 때 6열이나 8열에 닿을 수 있어요.</text>
+<circle cx="38" cy="2918.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2923.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸). 다리가 좁으면 벌려서 꽂아요.</text>
+<circle cx="38" cy="2942.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2948.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서는 5칸(12.7mm) 간격이라 지름 12mm까지 들어가요 (계산).</text>
 </svg>

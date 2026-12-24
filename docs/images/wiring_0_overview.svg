@@ -2,7 +2,7 @@
 <title>⓪ 전기 전체: 멀티탭에서 부하까지</title>
 <rect width="1000" height="1075" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⓪ 전기 전체: 멀티탭에서 부하까지</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.2 · 2026-12-24 · 어댑터마다 + 쪽과 − 쪽</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.3 · 2026-12-24 · 어댑터마다 + 쪽과 − 쪽</text>
 <text x="70" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">멀티탭</text>
 <text x="220" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">어댑터</text>
 <text x="390" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">퓨즈</text>
@@ -106,7 +106,7 @@
 <rect x="140" y="555" width="160" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
 <text x="220" y="585.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">④ 서보용 5V 3A</text>
 <text x="220" y="605" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">멀티탭 4번</text>
-<text x="220" y="624.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">제품은 12/24 확정</text>
+<text x="220" y="624.9" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">COK-2310</text>
 <text x="312" y="573.1" text-anchor="middle" font-size="17" font-weight="700" fill="#d02b2b">+</text>
 <text x="312" y="615.1" text-anchor="middle" font-size="17" font-weight="700" fill="#4a4a4a">−</text>
 <path d="M300 579L690 579" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -116,7 +116,7 @@
 <rect x="470" y="555" width="90" height="90" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
 <text x="515" y="586.2" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">서보 보드</text>
 <text x="515" y="604.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">만능기판</text>
-<text x="515" y="623.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">2,060µF</text>
+<text x="515" y="623.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">1,880µF</text>
 <rect x="690" y="555" width="170" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
 <text x="775" y="595.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">서보 SG90 ×7</text>
 <text x="775" y="614.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">플랩 3개는 동시 가능</text>
