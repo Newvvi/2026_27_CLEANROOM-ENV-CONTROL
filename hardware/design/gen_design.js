@@ -7,7 +7,7 @@
 const fs = require('fs');
 const THREE = require('three');
 
-const REV = { ver: 'v4.3', date: '2026-12-24' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
+const REV = { ver: 'v4.4', date: '2026-12-24' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
 
 const objs = [];
 let n = 0;
