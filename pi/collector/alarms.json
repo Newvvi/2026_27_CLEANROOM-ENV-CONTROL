@@ -94,7 +94,7 @@
     {"id": "kit_reheat_off", "type": "event", "match": {"src": "th", "name": "kit_reheat_off"}, "hold_s": 30,
      "priority": 1, "group": "th", "msg": "재가열 TEC1-12706을 메가가 껐음 — 재가열 쿨링 키트 팬이 도는지 확인"},
     {"id": "kit_stuck", "type": "event", "match": {"src": "th", "name": "kit_stuck"}, "hold_s": 30, "priority": 1,
-     "group": "th", "msg": "껐는데도 TEC1-12706이 계속 뜨거움 (AOD4184 붙음 의심) — 지금 멀티탭에서 12V 10A 어댑터 2개를 모두 꺼요"},
+     "group": "th", "msg": "껐는데도 TEC1-12706이 계속 뜨거움 (AOD4184 붙음 의심) — 지금 멀티탭 1번, 2번 구에서 12V 10A 어댑터 플러그 2개를 모두 뽑아요"},
     {"id": "fan_start_bad", "type": "event", "match": {"src": "ready", "name": "fan_bad"}, "hold_s": 30, "priority": 1,
      "group": "air", "msg": "켠 뒤 30초에 청정 구역 P12 Pro 회전수가 이상함 — 온습도 제어를 켜지 않았어요"},
     {"id": "door_jam", "type": "event", "match": {"src": "sh", "name": "door_jam"}, "hold_s": 30, "priority": 2,

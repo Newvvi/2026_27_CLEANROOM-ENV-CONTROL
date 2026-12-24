@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""납땜 배치도 2장 → docs/images/solder_1_servo_board (서보 보드), solder_2_fan_board (팬 보드)
+
+만능기판(37열 × 58행, 구멍이 모두 떨어진 종류)의 어느 구멍에 무엇을 꽂고 뒷면에서 무엇을 잇는지 그려요.
+회로의 기준은 hardware/power.md, 핀 번호는 gen_wiring.py의 표예요. 자리는 servo()와 fan()에서만 고쳐요.
+구멍은 (열, 행)이에요. 부품 쪽에서 볼 때 왼쪽 위가 (1, 1)이고, 뒷면 그림은 좌우를 뒤집어 그려요.
+실행하면 뒷면의 이음을 따라가 회로와 같은지, 떨어져야 할 줄이 붙지 않는지, 부품이 겹치지 않는지 봐요.
+실행: python3 hardware/design/gen_solder.py [docs/images]   (PNG와 PDF는 make_all.py가 만들어요)
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+
+import draw as d  # noqa: E402
+import gen_wiring as gw  # noqa: E402
+import model as m  # noqa: E402
+
+COLS, ROWS = 37, 58
+CORNERS = {(1, 1), (COLS, 1), (1, ROWS), (COLS, ROWS)}      # 구멍 대신 고정 구멍이 있는 네 모서리
+DATE = "2026-12-24"
+NEG, GND, POS, C8, C9 = 5, 6, 7, 8, 9       # 두 보드가 같이 쓰는 열
+COL = {"P": "#d02b2b", "N": "#343a40", "S": "#6741d9", "T": "#0b7285", "V": "#d98200"}
+CORE = "#e8a13a"       # 눕혀 붙이는 굵은 선의 심
+Hole = tuple[int, int]
+
+
+def line(*pts: Hole) -> list[Hole]:
+    """꺾이는 구멍만 적으면 사이 구멍을 채워요."""
+    out = [pts[0]]
+    for x, y in pts[1:]:
+        while out[-1] != (x, y):
+            a, b = out[-1]
+            assert a == x or b == y, f"비스듬한 줄 {pts}"
+            out.append((a + (x > a) - (x < a), b + (y > b) - (y < b)))
+    return out
+
+
+class Board(gw.Wires):
+    def setup(self, crop: int, pitch: float, top: float) -> None:
+        self.crop, self.p, self.top = crop, pitch, top
+        self.w1 = crop * pitch
+        self.legs: dict[Hole, tuple[str, str]] = {}      # 구멍 → (부품 다리, 회로의 줄)
+        self.runs: list[tuple[str, list[Hole]]] = []     # 뒷면에서 잇는 구멍들
+        self.jump: list[tuple[str, Hole, Hole]] = []     # 피복 선으로 건너뛰는 이음
+        self.bodies: list[tuple[str, float, float, float, float]] = []
+        self.bad: list[str] = []
+        self.laid: set[Hole] = set()                     # 뒷면에 눕혀 붙이는 굵은 선의 자리
+
+    def at(self, c: float, r: float, back: bool = False) -> tuple[float, float]:
+        x = (self.w - 62 - self.w1) + (self.crop - c + 0.5) * self.p if back else 62 + (c - 0.5) * self.p
+        return x, self.top + (r - 0.5) * self.p
+
+    def leg(self, h: Hole, name: str, net: str) -> None:
+        if h in self.legs or h in CORNERS or not (1 <= h[0] <= COLS and 1 <= h[1] <= ROWS):
+            self.bad.append(f"구멍 {h}에 {name}을 꽂을 수 없음")
+        self.legs[h] = (name, net)
+
+    def board(self, col_txt: tuple[str, str]) -> None:
+        p = self.p
+        for back in (False, True):
+            x0 = self.at(self.crop if back else 1, 1, back)[0] - p / 2
+            self.rect(x0, self.top, self.w1, ROWS * p, "#faf7ee", "none")
+            xe = x0 + (0 if back else self.w1)
+            xs = x0 + (self.w1 if back else 0)
+            self.path([(xe, self.top), (xs, self.top), (xs, self.top + ROWS * p), (xe, self.top + ROWS * p)], d.INK, 2)
+            self.path([(xe, self.top), (xe, self.top + ROWS * p)], d.GRAY, 1.2, "5 5")
+            self.text(x0 + self.w1 / 2, self.top - 50, "뒷면: 납땜하는 쪽" if back else "앞면: 부품을 꽂는 쪽", 18, d.INK, "middle", 700)
+            self.text(x0 + self.w1 / 2, self.top - 30, "책장 넘기듯 뒤집은 모습, 1열이 오른쪽" if back else "1열이 왼쪽", 13.5, d.GRAY, "middle")
+            for c in range(1, self.crop + 1):
+                for y in (self.top - 9, self.top + ROWS * p + 10):
+                    self.text(self.at(c, 1, back)[0], y, str(c), 12, col_txt[0] if c in (NEG,) else COL["P"] if c == POS else d.GRAY, "middle", 700 if c in (NEG, POS) else 400)
+            for r in range(1, ROWS + 1):
+                self.text(xs + (22 if back else -22), self.at(1, r)[1], str(r), 12, d.INK if r % 5 == 0 else d.GRAY, "middle", 700 if r % 5 == 0 else 400)
+                for c in range(1, self.crop + 1):
+                    x, y = self.at(c, r, back)
+                    if (c, r) in CORNERS:
+                        self.circle(x, y, p * 0.42, "#fff", d.INK, 1.5)
+                    else:
+                        self.circle(x, y, p * 0.30, "#fff", "#b9b3a2", 1.6)
+
+    # ── 부품 (앞면 그림과 다리) ──
+    def capacitor(self, r: int, name: str, dia: float = 4) -> None:
+        """전해 콘덴서 · 긴 다리 7열(+), 띠 쪽 다리 5열(−), 몸통은 6열 가운데."""
+        self.leg((POS, r), f"{name} +", "P")
+        self.leg((NEG, r), f"{name} −", "N")
+        self.bodies.append((name, GND - dia / 2, r - dia / 2, GND + dia / 2, r + dia / 2))
+        R = dia / 2 * self.p
+        for back in (False, True):
+            x, y = self.at(GND, r, back)
+            if back:
+                self.raw(f'<circle cx="{d.n1(x)}" cy="{d.n1(y)}" r="{d.n1(R)}" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>')
+            else:
+                self.circle(x, y, R, "#dfe7f2", "#33506f", 1.6)
+                k = R * 0.62
+                h = (R * R - k * k) ** 0.5
+                self.raw(f'<path d="M{d.n1(x - k)} {d.n1(y - h)}A{d.n1(R)} {d.n1(R)} 0 0 0 {d.n1(x - k)} {d.n1(y + h)}Z" fill="#7d8790"/>')
+
+    def header(self, r: int, name: str, nets: str) -> None:
+        n = len(nets)
+        for i, k in enumerate(nets):
+            self.leg((GND + i, r), f"{name} {i + 1}번", k if k in "PN" else f"{k}:{name}")
+        self.bodies.append((name, GND - 0.5, r - 0.5, GND + n - 0.5, r + 0.5))
+        p = self.p
+        x, y = self.at(GND, r)
+        self.rect(x - p * 0.5, y - p * 0.5, n * p, p, "#2b2f33", "#000", 1, 2)
+        self.circle(x - p * 0.68, y, p * 0.15, "#000")
+        x, y = self.at(GND + n - 1, r, True)
+        self.rect(x - p * 0.5, y - p * 0.5, n * p, p, "none", "#9aa0a6", 1.3, 2, "4 4")
+
+    def resistor(self, a: Hole, b: Hole, name: str, na: str, nb: str) -> None:
+        self.leg(a, f"{name} 왼쪽", na)
+        self.leg(b, f"{name} 오른쪽", nb)
+        self.bodies.append((name, a[0] + 0.7, a[1] - 0.45, b[0] - 0.7, a[1] + 0.45))
+        p = self.p
+        (x0, y), (x1, _) = self.at(*a), self.at(*b)
+        self.path([(x0, y), (x1, y)], "#7a7f85", 2.4)
+        self.rect(x0 + p * 0.75, y - p * 0.42, x1 - x0 - p * 1.5, p * 0.84, "#e8d3a6", "#8a6a2a", 1.3, 4)
+        for i, c in enumerate(("#6b3f1d", "#111", "#e07a1f", "#c9a227")):       # 10kΩ 4줄 띠: 갈 검 주 금
+            self.rect(x0 + p * (1.05 + i * 0.48), y - p * 0.42, p * 0.2, p * 0.84, c, "none")
+        (x0, y), (x1, _) = self.at(*a, True), self.at(*b, True)
+        self.rect(min(x0, x1) + p * 0.75, y - p * 0.42, abs(x1 - x0) - p * 1.5, p * 0.84, "none", "#9aa0a6", 1.3, 4, "4 4")
+
+    def pins(self) -> None:      # noqa: D102  (앞면 구멍에 보이는 다리)
+        for (c, r), (name, net) in self.legs.items():
+            if (c, r) in self.laid:         # 뒷면에 눕혀 붙이는 선은 앞면에 안 보여요
+                continue
+            x, y = self.at(c, r)
+            self.circle(x, y, self.p * 0.24, COL[net[0]], "#fff", 1.4)
+
+    # ── 뒷면 ──
+    def run(self, kind: str, *pts: Hole, w: float = 6) -> None:
+        hs = line(*pts)
+        self.runs.append((kind, hs))
+        self.path([self.at(*h, True) for h in pts], COL[kind], w)
+        for h in hs:
+            self.circle(*self.at(*h, True), self.p * 0.33, COL[kind])
+
+    def feed(self, kind: str, c: int, r0: int, r1: int, edge: int, name: str, later: bool = False) -> None:
+        """기판 위(edge −1)나 아래(1) 끝을 넘어와 뒷면 줄 위에 눕혀 붙이는 굵은 선."""
+        h = (c, r0 if edge < 0 else r1)
+        self.leg(h, name, kind)
+        self.laid.add(h)
+        x, a = self.at(c, r0, True)
+        b = self.at(c, r1, True)[1]
+        p = self.p
+        e = self.top - 20 if edge < 0 else self.top + ROWS * p + 22
+        near, far = (a, b) if edge < 0 else (b, a)
+        self.path([(x, e), (x, near)], ("#e59a9a" if kind == "P" else "#9aa0a6") if later else COL[kind], p * 0.62)
+        ny = self.top - 9 if edge < 0 else self.top + ROWS * p + 10          # 선에 가린 열 번호를 선 위에 다시 적어요
+        self.raw(f'<text x="{d.n1(x)}" y="{d.n1(ny + 4.3)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">{c}</text>')
+        self.path([(x, near + edge * p * 0.3), (x, far - edge * p * 0.3)], CORE, p * 0.36)
+
+    def side(self, kind: str, r: int, c0: int, c1: int, name: str) -> None:
+        """기판 1열 쪽 끝을 넘어와 뒷면에 가로로 눕혀 붙이는 굵은 선."""
+        self.leg((c0, r), name, kind)
+        self.laid.add((c0, r))
+        (x0, y), (x1, _) = self.at(c0, r, True), self.at(c1, r, True)
+        p = self.p
+        self.path([(self.w - 62 + 8, y), (x0, y)], COL[kind], p * 0.62)
+        self.path([(x0 + p * 0.3, y), (x1 - p * 0.3, y)], CORE, p * 0.36)
+
+    def link(self, kind: str, a: Hole, b: Hole) -> None:
+        """뒷면에서 피복 있는 선으로 건너뛰는 이음."""
+        self.jump.append((kind, a, b))
+        self.path([self.at(*a, True), self.at(*b, True)], COL[kind], 4, "8 4")
+
+    def lead(self, kind: str, h: Hole, name: str, net: str) -> None:
+        """앞면에서 꽂아 오른쪽으로 나가는 신호 선."""
+        self.leg(h, name, net)
+        x, y = self.at(*h)
+        self.path([(x, y), (62 + self.w1 + 8, y)], COL[kind], 4)
+
+    def tag(self, r: float, t: str, sub: str = "", col: str = d.INK, both: bool = True) -> None:
+        x = self.w / 2
+        y = self.at(1, r)[1]
+        if sub:
+            self.text(x, y - 8, t, 14, col, "middle", 700)
+            self.text(x, y + 9, sub, 12.5, d.GRAY, "middle")
+        else:
+            self.text(x, y, t, 14, col, "middle", 700)
+
+    # ── 확인 ──
+    def verify(self, want: dict[str, set[str]]) -> list[str]:
+        """뒷면 이음을 따라간 묶음이 회로(want: 줄 이름 → 다리 이름들)와 같은지."""
+        up: dict[Hole, Hole] = {}
+
+        def root(h: Hole) -> Hole:
+            up.setdefault(h, h)
+            while up[h] != h:
+                h = up[h]
+            return h
+        owner: dict[Hole, str] = {}
+        for h, (_, net) in self.legs.items():
+            root(h)
+            owner[h] = net
+        for _, hs in self.runs:
+            for a, b in zip(hs, hs[1:]):
+                up[root(a)] = root(b)
+        for _, a, b in self.jump:
+            up[root(a)] = root(b)
+        out = list(self.bad)
+        out += [f"모서리 {h}에 줄이 지나감" for h in up if h in CORNERS]
+        groups: dict[Hole, set[str]] = {}
+        for h, (name, _) in self.legs.items():
+            groups.setdefault(root(h), set()).add(name)
+        got = {frozenset(g) for g in groups.values()}
+        for net, names in want.items():
+            if frozenset(names) not in got:
+                near = max(got, key=lambda g: len(g & names))
+                out.append(f"{net}: 회로와 다름. 빠짐 {sorted(names - near)}, 더 붙음 {sorted(near - names)}")
+        out += [f"회로에 없는 묶음 {sorted(g)}" for g in got if g not in {frozenset(n) for n in want.values()}]
+        for i, a in enumerate(self.bodies):
+            for b in self.bodies[i + 1:]:
+                if min(a[3], b[3]) - max(a[1], b[1]) > 0.01 and min(a[4], b[4]) - max(a[2], b[2]) > 0.01:
+                    out.append(f"부품이 겹침: {a[0]}, {b[0]}")
+        # 나란한 두 구멍이 서로 다른 줄인 곳 → 헤더 핀 사이와 7·8열만 있어야 해요
+        self.tight = sorted({tuple(sorted((h, k))) for h in up for k in ((h[0] + 1, h[1]), (h[0], h[1] + 1)) if k in up and root(h) != root(k)})
+        return out
+
+
+LEGEND = "헤더 왼쪽 작은 검정 점 = 사인펜 표시 · 뒷면의 색 줄 = 납으로 잇는 자리 · 주황 = 눕혀 붙이는 굵은 선의 심 · 회색 점선 = 앞면 부품"
+
+
+def servo(rev: dict) -> tuple[Board, float]:
+    s = Board("solder_1_servo_board", 1000, "서보 보드 납땜 배치도 (만능기판 #1)", d.caption(rev, "37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 7개"))
+    s.setup(14, 22, 196)
+    s.text(30, 100, "앞면 왼쪽 위가 1열 1행이에요. 15열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.", 14.5)
+    s.board((COL["N"], ""))
+    caps = ((8, "560µF 16V ①"), (13, "560µF 16V ②"), (18, "470µF 25V ①"), (23, "470µF 25V ②"))
+    heads = [(28 + 4 * i, *h) for i, h in enumerate(gw.SERVOS)]
+    # 뒷면
+    s.run("N", (NEG, 2), (NEG, 57), w=9)
+    s.run("P", (POS, 2), (POS, 52), w=9)
+    for r, *_ in heads:
+        s.run("N", (NEG, r), (GND, r))
+        s.run("S", (C8, r), (10, r))
+    s.feed("P", POS, 2, 5, -1, "어댑터 +")
+    s.feed("N", NEG, 2, 5, -1, "어댑터 −")
+    s.feed("N", NEG, 54, 57, 1, "공통 GND 선")
+    for r, n in caps:
+        s.capacitor(r, n)
+        s.tag(r, n[:-2], "띠 5열, 긴 다리 7열")
+    for r, h, pin, lab in heads:
+        s.lead("S", (10, r), f"쉴드 {pin} S", f"S:{h}")
+        s.header(r, h, "NPS")
+        s.tag(r, f"{h} {lab.replace('|', ' ')} → {pin}", "", COL["S"])
+    s.pins()
+    s.tag(2.6, "어댑터 두 선", "뒷면 2~5행에 눕혀요")
+    s.tag(56, "공통 GND 선 18AWG", "뒷면 5열 54~57행")
+    y = s.top + ROWS * s.p + 44
+    s.text(500, y, LEGEND, 13.5, d.GRAY, "middle")
+    want = {"5V 줄": {"어댑터 +"} | {f"{n} +" for _, n in caps} | {f"{h} 2번" for _, h, *_ in heads},
+            "GND 줄": {"어댑터 −", "공통 GND 선"} | {f"{n} −" for _, n in caps} | {f"{h} 1번" for _, h, *_ in heads},
+            **{f"{h} 신호": {f"{h} 3번", f"쉴드 {pin} S"} for _, h, pin, _ in heads}}
+    s.small += s.verify(want)
+
+    y += 30
+    y = s.table(y, "+ 쪽: 5V 줄 = 7열 2~52행", COL["P"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
+        ("5V 3A 어댑터 + 선", "7열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("560µF 16V 콘덴서 2개의 긴 다리 (+)", "7열 8행, 7열 13행", "앞면에서 꽂음"),
+        ("470µF 25V 콘덴서 2개의 긴 다리 (+)", "7열 18행, 7열 23행", "앞면에서 꽂음"),
+        ("H1~H7 헤더의 가운데 핀 (빨강, 5V)", "7열 28, 32, 36, 40, 44, 48, 52행", "앞면에서 꽂음"),
+        ("뒷면 이음", "7열 2행부터 52행까지", "얇은 심(24~26AWG) 1가닥에 납을 덮음")], "+")
+    y = s.table(y, "− 쪽: GND 줄 = 5열 2~57행", COL["N"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
+        ("5V 3A 어댑터 − 선", "5열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("콘덴서 4개의 회색 띠 쪽 다리 (−)", "5열 8, 13, 18, 23행", "앞면에서 꽂음"),
+        ("H1~H7 헤더의 검정 점 핀 (갈색, GND)", "6열 28, 32, 36, 40, 44, 48, 52행", "같은 행의 5열과 6열을 납으로 이음"),
+        ("공통 GND PCT-214로 가는 18AWG 선", "5열 54~57행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("뒷면 이음", "5열 2행부터 57행까지", "심 1가닥에 납을 덮음")], "−")
+    y = s.table(y, "신호: 헤더 8열 핀 → 10열 구멍의 신호선 → 쉴드", COL["S"], ("헤더", "헤더 핀 → 선 구멍", "쉴드 핀", "뒷면"), (88, 340, 640, 760), [
+        (f"{h} {lab.replace('|', ' ')} (주황)", f"8열 {r}행 → 10열 {r}행", f"*{pin} S", "8, 9, 10열을 이음") for r, h, pin, lab in heads], "")
+    y = steps(s, y, "납땜 순서", (
+        "기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.",
+        "핀 헤더를 3핀씩 7개로 잘라 H1~H7 자리에 꽂아 납땜해요. 6열 핀 옆에 검정 점을 찍어요.",
+        "콘덴서 4개를 꽂아요. 회색 띠가 모두 5열 쪽인지 보고 납땜한 뒤 다리를 잘라요.",
+        "뒷면 5열을 2행부터 57행까지 심을 대고 납으로 이어요. 헤더마다 5열과 6열도 이어요.",
+        "뒷면 7열을 2행부터 52행까지 같은 방법으로 이어요. 6열과 8열로 납이 넘어가지 않게 해요.",
+        "신호선 7개를 앞면에서 10열에 꽂고, 심을 뒷면에서 8열까지 눕혀 납땜해요.",
+        "공통 GND 선을 5열 54~57행에 붙여요.",
+        "어댑터만 켜서 5V인지, 어느 선이 +인지 재고 표시해요. 플러그를 뽑은 뒤 7열과 5열의 2~5행에 붙여요.",
+        "어댑터 선은 1열 1행 모서리 구멍에 케이블타이로 묶어 당겨도 빠지지 않게 해요."))
+    y = steps(s, y, "전원 넣기 전에 멀티미터로 재기", (
+        "삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.",
+        "7열 2행에서 헤더 7개의 가운데 핀, 5열 2행에서 헤더 7개의 검정 점 핀은 모두 울려야 해요.",
+        "헤더마다 8열 핀과 가운데 핀, 8열 핀과 검정 점 핀 사이는 울리지 않아야 해요.",
+        "서보를 모두 뺀 채 전원을 켜고, 빨간 봉은 가운데 핀, 검은 봉은 검정 점 핀에 대요. +4.75~5.25V여야 해요.",
+        "숫자 앞에 −가 나오면 +와 −가 바뀐 것이니 바로 꺼요. 맞으면 끄고 서보를 1개씩 꽂아 가며 켜요."))
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "전류가 가장 많이 지나는 곳은 5열과 7열의 2~28행이에요 (최대 3A). 납을 빈틈없이 두껍게 덮어요.",
+        "7열에는 굵은 16AWG 심을 대지 않아요. 헤더 핀 옆을 지날 때 6열이나 8열에 닿을 수 있어요.",
+        "가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸). 다리가 좁으면 벌려서 꽂아요.",
+        "콘덴서는 5칸(12.7mm) 간격이라 지름 12mm까지 들어가요 (계산)."), 14.5)
+    return s, y + 8
+
+
+def fan_pins(rev: dict) -> dict[str, str]:
+    """gen_wiring.py의 팬 보드 신호 표에서 "F1 PWM" → "D11"."""
+    out = {}
+    for r in gw.fanboard(rev)[0].allrows:
+        f, k, pin = re.search(r"\((F\d)\)", r[0]), re.search(r"PWM|TACH", r[1]), gw.shield(r[2]) if len(r) > 3 else []
+        if f and k and pin:
+            out[f"{f[1]} {k[0]}"] = pin[0]
+    return out
+
+
+def fan(rev: dict) -> tuple[Board, float]:
+    s = Board("solder_2_fan_board", 1000, "팬 보드 납땜 배치도 (만능기판 #2)", d.caption(rev, "37열 × 58행, 멀티탭 3번 12V 5A 어댑터, P12 Pro 3개와 가습실 팬"))
+    s.setup(18, 18.5, 196)
+    s.text(30, 100, "앞면 왼쪽 위가 1열 1행이에요. 19열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.", 14.5)
+    s.board((COL["N"], ""))
+    pin = fan_pins(rev)
+    heads = ((14, "F1", "챔버 P12 Pro #1"), (24, "F2", "챔버 P12 Pro #2"), (34, "F3", "에어샤워 P12 Pro"))
+    LINE = 17                   # 풀업 5V 줄
+    s.run("N", (NEG, 2), (NEG, 57), w=8)
+    s.run("P", (POS, 2), (POS, 57), w=8)
+    s.run("N", (2, 44), (NEG, 44), w=8)
+    s.run("V", (LINE, 18), (LINE, 40), w=5)
+    for r, *_ in heads:
+        s.run("N", (NEG, r), (GND, r))
+        s.run("T", (C8, r), (C8, r + 2), (10, r + 2), (10, r + 4), w=5)
+        s.run("T", (14, r + 2), (15, r + 2), w=5)
+        s.run("V", (14, r + 4), (LINE, r + 4), w=5)
+        s.run("S", (C9, r), (12 if r < 30 else 11, r), w=5)
+    s.link("S", (12, 14), (12, 24))
+    s.feed("P", POS, 2, 5, -1, "퓨즈 홀더 선")
+    s.feed("N", NEG, 2, 5, -1, "어댑터 −")
+    s.feed("P", POS, 54, 57, 1, "가습실 팬 PCT-213 선", True)
+    s.feed("N", NEG, 54, 57, 1, "AOD4184 #3 ③ 선", True)
+    s.side("N", 44, 2, 4, "공통 GND 선")
+    s.capacitor(9, "470µF 35V")
+    s.lead("S", (11, 14), f"쉴드 {pin['F1 PWM']} S", "S:F1")
+    s.lead("S", (11, 34), f"쉴드 {pin['F3 PWM']} S", "S:F3")
+    s.lead("V", (LINE, 40), "쉴드 D18 V", "V")
+    for r, f, who in heads:
+        s.lead("T", (15, r + 2), f"쉴드 {pin[f + ' TACH']} S", f"T:{f} 쉴드")
+        s.header(r, f, "NPTS")
+        s.resistor((10, r + 2), (14, r + 2), f"{f} 직렬 10kΩ", f"T:{f}", f"T:{f} 쉴드")
+        s.resistor((10, r + 4), (14, r + 4), f"{f} 풀업 10kΩ", f"T:{f}", "V")
+        s.tag(r - 1.6, f"{f} {who}")
+        s.tag(r, f"속도 → {pin[f + ' PWM']}" if f != "F2" else f"속도: F1과 이음 ({pin['F2 PWM']})", "", COL["S"])
+        s.tag(r + 2, f"직렬 10kΩ → {pin[f + ' TACH']}", "", COL["T"])
+        s.tag(r + 4, "풀업 10kΩ → 17열 줄", "", COL["V"])
+    s.pins()
+    s.tag(2.8, "퓨즈 홀더 선, 어댑터 −", "뒷면 2~5행에 눕혀요")
+    s.tag(9, "470µF 35V", "띠 5열, 긴 다리 7열")
+    s.tag(40, "풀업 줄 → D18의 V (5V)", "", COL["V"])
+    s.tag(44, "공통 GND 선 18AWG", "뒷면 2~4열 44행")
+    s.tag(55.6, "가습실 팬 선 2개 (나중)", "뒷면 5열, 7열 54~57행")
+    y = s.top + ROWS * s.p + 44
+    s.text(500, y, LEGEND, 13, d.GRAY, "middle")
+    fs = [f for _, f, _ in heads]
+    want = {"+12V 줄": {"퓨즈 홀더 선", "470µF 35V +", "가습실 팬 PCT-213 선"} | {f"{f} 2번" for f in fs},
+            "− 줄": {"어댑터 −", "470µF 35V −", "공통 GND 선", "AOD4184 #3 ③ 선"} | {f"{f} 1번" for f in fs},
+            "풀업 5V 줄": {"쉴드 D18 V"} | {f"{f} 풀업 10kΩ 오른쪽" for f in fs},
+            **{f"{f} 회전수": {f"{f} 3번", f"{f} 직렬 10kΩ 왼쪽", f"{f} 풀업 10kΩ 왼쪽"} for f in fs},
+            **{f"{f} 회전수 출력": {f"{f} 직렬 10kΩ 오른쪽", f"쉴드 {pin[f + ' TACH']} S"} for f in fs}}
+    for f in fs:
+        want.setdefault(pin[f"{f} PWM"], {f"쉴드 {pin[f'{f} PWM']} S"}).add(f"{f} 4번")
+    s.small += s.verify(want)
+
+    y += 30
+    y = s.table(y, "+ 쪽: +12V 줄 = 7열 2~57행", COL["P"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
+        ("12V 5A 어댑터 → DC 암-탈피선 + → 2A 퓨즈", "퓨즈 홀더 반대쪽 선이 기판으로", "퓨즈 없이 바로 잇지 않음"),
+        ("2A 퓨즈 홀더의 기판 쪽 선", "7열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("470µF 35V 콘덴서의 긴 다리 (+)", "7열 9행", "앞면에서 꽂음"),
+        ("F1, F2, F3 헤더의 2번 핀 (+12V)", "7열 14행, 24행, 34행", "앞면에서 꽂음"),
+        ("뒷면 이음", "7열 2행부터 57행까지", "얇은 심(24~26AWG) 1가닥에 납을 덮음"),
+        ("나중: 가습실 팬 PCT-213 구멍 1의 선", "7열 54~57행 (뒷면)", "18AWG, AOD4184가 오면 붙임")], "+")
+    y = s.table(y, "− 쪽: − 줄 = 5열 2~57행", COL["N"], ("무엇을", "어느 구멍", "어떻게"), (88, 400, 640), [
+        ("DC 암-탈피선 − 선", "5열 2~5행 (뒷면)", "심을 1cm 벗겨 줄 위에 눕혀 납땜"),
+        ("470µF 35V 콘덴서의 회색 띠 쪽 다리 (−)", "5열 9행", "앞면에서 꽂음"),
+        ("F1, F2, F3 헤더의 1번 핀 (GND, 검정 점)", "6열 14행, 24행, 34행", "같은 행의 5열과 6열을 납으로 이음"),
+        ("공통 GND PCT-214로 가는 18AWG 선", "2~4열 44행 (뒷면)", "44행의 2~5열을 잇고 그 위에 눕힘"),
+        ("뒷면 이음", "5열 2행부터 57행까지", "심 1가닥에 납을 덮음"),
+        ("나중: AOD4184 #3 ③ 전원 −의 선", "5열 54~57행 (뒷면)", "18AWG, AOD4184가 오면 붙임")], "−")
+    y = s.table(y, "회전수(TACH)와 속도(PWM)", COL["S"], ("무엇을", "F1", "F2", "F3"), (88, 420, 610, 800), [
+        ("헤더 3번 핀 (회전수)", *(f"8열 {r}행" for r, *_ in heads)),
+        ("뒷면 이음: 3번 핀 → 두 저항의 왼쪽", *(f"8열 {r}~{r + 2}행,|10열 {r + 2}~{r + 4}행까지" for r, *_ in heads)),
+        ("직렬 10kΩ의 두 다리", *(f"10열, 14열 {r + 2}행" for r, *_ in heads)),
+        ("회전수 선이 나가는 구멍 → 쉴드", *(f"15열 {r + 2}행 → *{pin[f + ' TACH']} S".replace("*", "") for r, f, _ in heads)),
+        ("풀업 10kΩ의 두 다리", *(f"10열, 14열 {r + 4}행" for r, *_ in heads)),
+        ("풀업 오른쪽 → 풀업 줄 (17열 18~40행)", *(f"14~17열 {r + 4}행을 이음" for r, *_ in heads)),
+        ("헤더 4번 핀 (속도)", *(f"9열 {r}행" for r, *_ in heads)),
+        ("속도 선이 나가는 구멍 → 쉴드", f"11열 14행 → {pin['F1 PWM']} S", "12열 24행에서|12열 14행으로 이음", f"11열 34행 → {pin['F3 PWM']} S"),
+        ("풀업 줄 → 쉴드 D18의 V (5V)", "17열 40행의 선 1개", "F1과 같은 선", "F1과 같은 선")], "")
+    y = steps(s, y, "납땜 순서", (
+        "기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.",
+        "10kΩ 6개를 꽂아 납땜해요. 헤더마다 위가 직렬(16, 26, 36행), 아래가 풀업(18, 28, 38행)이에요.",
+        "핀 헤더를 4핀씩 3개로 잘라 F1~F3 자리에 납땜해요. 6열 핀(1번) 옆에 검정 점을 찍어요.",
+        "콘덴서를 9행에 꽂아요. 회색 띠가 5열 쪽인지 보고 납땜해요.",
+        "뒷면 5열을 2~57행까지 심을 대고 이어요. 헤더 행은 5열과 6열, 44행은 2~5열도 이어요.",
+        "뒷면 7열을 2~57행까지 이어요. 옆의 8열은 회전수 자리라 납이 넘어가면 안 돼요.",
+        "회전수, 풀업 줄, 속도 순서로 뒷면을 이어요. 12열 14행과 24행은 피복 있는 선으로 이어요.",
+        "신호선 6개를 앞면에서 꽂아 납땜해요 (D11, D12, D18, D19, D2의 S와 D18의 V).",
+        "공통 GND 선, 어댑터 − 선, 퓨즈 홀더 선을 붙이고, 1열 1행 모서리 구멍에 케이블타이로 묶어요."))
+    y = steps(s, y, "전원 넣기 전에 멀티미터로 재기 (쉴드와 팬은 빼 둔 채)", (
+        "삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.",
+        "7열 2행과 헤더 2번 핀 3개, 5열 2행과 헤더 1번 핀 3개는 모두 울려야 해요.",
+        "헤더마다 2번과 3번, 3번과 4번, 1번과 3번 핀 사이는 울리지 않아야 해요.",
+        "저항 모드: 헤더 3번과 그 회전수 선 끝, 헤더 3번과 풀업 줄 선 끝이 각각 약 10kΩ이에요.",
+        "7열과 17열(풀업 줄) 사이는 울리지 않아야 해요. 붙으면 12V가 Mega로 가요.",
+        "2A 퓨즈를 끼우고 켜서, 빨간 봉은 2번, 검은 봉은 1번에 대요. +11.4~12.6V여야 해요. −가 나오면 바로 꺼요.",
+        "헤더 3번, 4번과 신호선 끝에는 12V가 나오면 안 돼요. 맞으면 끄고 쉴드에 꽂은 뒤 팬을 1개씩 꽂아요."))
+    s.head(30, y + 12, "알아 둘 것", 18)
+    y = s.dots(34, y + 42, (
+        "P12 Pro 플러그의 튀어나온 줄(가이드)은 1~3번 쪽이고 4번은 바깥이에요. 검정 점이 1번이에요.",
+        "전류가 가장 많이 지나는 곳은 5열과 7열의 2~14행이에요 (약 1.4A, 계산). 납을 빈틈없이 덮어요.",
+        "풀업 줄은 쉴드 D18의 V(5V)에만 꽂아요. +12V에 이으면 Mega 핀이 망가져요.",
+        "가습실 팬 선 2개(54~57행)는 AOD4184가 온 뒤에 붙여요. 그 전에는 줄만 만들어 둬요.",
+        "콘덴서는 꼭 35V짜리를 써요. 서보 보드의 16V 콘덴서는 여기에 쓰면 터질 수 있어요.",
+        "가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸), 10kΩ은 1/4W(몸통 6.3mm)."), 14.5)
+    return s, y + 8
+
+
+def steps(s: Board, y: float, title: str, lines: tuple[str, ...]) -> float:
+    s.head(30, y + 12, title, 18)
+    y += 44
+    for i, t in enumerate(lines, 1):
+        s.num(42, y, str(i), 10)
+        s.text(62, y, t, 14.5)
+        if 62 + d.tw(t, 14.5) > 985:
+            s.small.append("줄보다 긴 글: " + t)
+        y += 27
+    return y + 8
+
+
+def sheets(doc: dict) -> list[tuple[Board, float]]:
+    rev = {**doc["rev"], "date": DATE}
+    return [servo(rev), fan(rev)]
+
+
+def main() -> None:
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else d.OUT
+    for sh, h in sheets(m.load_doc()):
+        print(sh.save(h, out))
+        print("  다른 줄이 나란한 구멍:", len(sh.tight), sh.tight)
+
+
+if __name__ == "__main__":
+    main()

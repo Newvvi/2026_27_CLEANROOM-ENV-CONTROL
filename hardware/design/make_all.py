@@ -32,6 +32,7 @@ import air_shower  # noqa: E402
 import cut_sheet  # noqa: E402
 import exhibition  # noqa: E402
 import gen_pinmap  # noqa: E402
+import gen_solder  # noqa: E402
 import gen_wiring  # noqa: E402
 import harness  # noqa: E402
 import overview  # noqa: E402
@@ -43,7 +44,8 @@ DESIGN = HERE / "design.json"
 LATEST = ROOT / "docs/3d/design_latest.json"
 PAGE = ROOT / "docs/3d/cleanroom_3d_editor.html"
 IMAGES = ROOT / "docs/images"
-PDFS = {"wiring_": (IMAGES / "wiring.pdf", "클린룸 전기 도면"), "pinmap_": (IMAGES / "pinmap.pdf", "클린룸 핀맵")}    # 그림 이름의 앞부분 → PDF, 제목
+PDFS = {"wiring_": (IMAGES / "wiring.pdf", "클린룸 전기 도면"), "pinmap_": (IMAGES / "pinmap.pdf", "클린룸 핀맵"),
+        "solder_": (IMAGES / "solder.pdf", "클린룸 납땜 배치도")}    # 그림 이름의 앞부분 → PDF, 제목
 PNG_W = 1600                                    # PNG 폭 (px)
 BOARD, THICK = (90, 60), 0.5                    # 우드락 판 크기와 두께 (cm)
 PICS = {"sensor": "sensor_table", "flap": "return_flap", "door": "air_shower", "exh": "exhibition_camera"}    # 3D 페이지 버튼 → 그림
@@ -88,7 +90,7 @@ def texts(raw: str) -> dict[Path, str]:
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
     draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition)]
     draws += [f(doc) for f in readme_figs.FIGS]
-    draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc)
+    draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc) + gen_solder.sheets(doc)
     for sh, h in draws:
         notes.extend(f"{sh.name}: {p}" for p in sh.problems(h))
         out[IMAGES / f"{sh.name}.svg"] = sh.svg(h)

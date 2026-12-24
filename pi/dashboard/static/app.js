@@ -460,7 +460,7 @@ function lockNote(perm) {
 function buildL2Ctl(z) {
   const parts = [`<h2>🎛 조작</h2><div id="ctllock"></div>`,
     `<h3>운전 모드</h3><div class="line"><button data-cmd="auto">자동</button><button data-cmd="manual">수동</button><button class="danger" data-cmd="estop">⏹ 정지 요청</button><button data-cmd="reset">리셋</button></div>
-     <div class="note">정지 요청 = 메가에 estop을 보내는 화면 버튼이에요. 물리 비상 정지(멀티탭 스위치)를 대신하지 않아요.</div>`];
+     <div class="note">정지 요청 = 메가에 estop을 보내는 화면 버튼이에요. 물리 비상 정지(멀티탭 전체 스위치)를 대신하지 않아요.</div>`];
   if (z.id === "D") {
     parts.push(`<h3>출입 (자동 모드)</h3><div class="line"><button data-cmd="enter">들어가기 순서</button><button data-cmd="exit">나가기 순서</button><button data-exitbtn="1">🚪 나가기 버튼 (카드)</button><button data-cmd="clear">비었음 확인</button></div>
       <div class="note" id="readynote"></div><div class="note" id="accessnote"></div>`);
@@ -544,7 +544,7 @@ function cmdResultText(op, r) {
 const CMD_SPEC = {
   auto: { op: "mode", v: "auto", title: "자동 운전으로 바꿀까요?", html: "수동 출력이 풀리고 메가 자동 제어로 돌아가요." },
   manual: { op: "mode", v: "manual", title: "수동 운전으로 바꿀까요?", html: "자동 제어가 멈추고 화면에서 출력을 직접 조작해요. 마지막 수동 명령 10분 뒤 자동으로 돌아가요. 출입 순서 중에는 거절돼요.", danger: true },
-  estop: { op: "estop", title: "⏹ 정지 요청 (estop)을 보낼까요?", html: "메가가 출력을 안전 상태로 · 분사 끔 · 출입 순서 중단 · 서보 힘을 풀어요. 다시 시작은 리셋으로만 돼요.<br><b>화면 버튼은 물리 비상 정지가 아니에요</b> — 위험하면 멀티탭 스위치를 끄세요.", danger: true, okLabel: "정지 요청 보내기" },
+  estop: { op: "estop", title: "⏹ 정지 요청 (estop)을 보낼까요?", html: "메가가 출력을 안전 상태로 · 분사 끔 · 출입 순서 중단 · 서보 힘을 풀어요. 다시 시작은 리셋으로만 돼요.<br><b>화면 버튼은 물리 비상 정지가 아니에요</b> — 위험하면 멀티탭 전체 스위치를 끄세요.", danger: true, okLabel: "정지 요청 보내기" },
   reset: { op: "reset", title: "리셋할까요?", html: "비상 정지를 풀고 <b>바로 자동 운전</b>으로 돌아가요. 두 문을 하나씩 닫고, 청정 구역 팬(P12 Pro ×2)을 먼저 30초 돌린 뒤 온습도 제어를 켜요. 위험 원인이 남아 있으면 메가가 거절해요.", danger: true, okLabel: "리셋" },
   enter: { op: "enter", title: "들어가기 순서를 시작할까요?", html: "바깥문 열림 → 닫힘 → 분사 → 먼지 빠지기 기다림 → 안쪽 문 열림 → 닫힘. 차압 · 먼지가 준비됨일 때만 돼요. 보통은 카드를 찍어 시작해요 (화면은 예비).", danger: true },
   exit: { op: "exit", title: "나가기 순서를 시작할까요?", html: "안쪽 문 열림 → 닫힘 → 바깥문 열림 → 닫힘 (분사 없음). 다른 순서가 도는 중이면 메가가 하나 기억했다가 이어서 해요. 메가 exit 명령을 바로 보내요 — 카드 안/밖 기록은 바뀌지 않아요.", danger: true },

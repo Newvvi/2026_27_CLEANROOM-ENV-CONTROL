@@ -133,7 +133,7 @@ def overview(rev: dict) -> tuple[Wires, float]:
     for x, w, t in ((30, 80, "멀티탭"), (140, 160, "어댑터"), (345, 90, "퓨즈"), (470, 130, "나누는 곳"), (690, 170, "부하"), (gx, 80, "공통 GND")):
         s.text(x + w / 2, 122, t, 15, d.GRAY, "middle", 700)
     s.part(30, 145, 80, 740, GRAY, ())
-    for ty, t, bold in ((166, "6구 1개", 700), (252, "접지형", 400), (270, "(확인", 400), (288, "필요)", 400)):
+    for ty, t, bold in ((166, "6구 1개", 700), (252, "접지형", 400), (270, "16A", 400), (288, "250V", 400)):
         s.text(60, ty, t, 13, d.INK, "middle", bold)
     for ty, t in zip((200, 328, 461, 600, 713, 826), TAP.values()):       # 어댑터 높이 = 구 번호 순서
         s.text(104, ty, t, 15, d.INK, "end", 700)
@@ -754,7 +754,7 @@ def sheets(doc: dict) -> list[tuple[Wires, float]]:
     sensors = {m.part_id(o): o for o in doc["objects"] if o.get("badge") and m.part_id(o).startswith("S")}
     pages = [kit(rev, 1), kit(rev, 2), fanboard(rev), servo(rev), sensor_rail(rev, sensors), pi_mega(rev)]
     pages[0][0].small += check_pins([p for p, _ in pages])
-    return [overview(rev), *pages]
+    return [overview({**rev, "date": "2026-12-24"}), *pages]
 
 
 def main() -> None:
