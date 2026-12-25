@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """저장소 자동 검사 — 설치 없이 되는 것만 (표준 라이브러리 · 몇 초).
 
-문서 링크, 핀 번호, 설계와 그림이 서로 어긋나면 GitHub에 올릴 때 바로 알려 줘요. 설명: docs/verify.md 1장
+문서 링크, 핀 번호, 설계와 그림이 서로 어긋나면 GitHub에 올릴 때 바로 알려 줘요. 설명: docs/시험_방법.md 1장
 
     python .github/scripts/repo_check.py              # 전부
     python .github/scripts/repo_check.py links pins   # 고른 것만
 
 검사
   links   문서 안 상대 링크 · 그림이 실제로 있는지 (없는 제목으로 가는 링크는 ⚠️ 알림만)
-  pins    pinmap.md의 핀 번호 = 메가 코드 · 시험 스케치 · 센서 표 · 관제 채널 · 3D 설계
+  pins    전체_핀맵.md의 핀 번호 = 메가 코드 · 시험 스케치 · 센서 표 · 관제 채널 · 3D 설계
   design  make_all.py --check (설계 = 3D 페이지 · 그림 · 표) · clash.py (겹침) · 리턴 플랩 계산표
   files   Python · JSON 문법 · 스케치 폴더 이름 = .ino 이름
 
@@ -31,13 +31,13 @@ ROOT = Path(__file__).resolve().parents[2]
 IN_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
 errors = warns = 0
 
-PINMAP = "hardware/pinmap.md"
+PINMAP = "전기/전체_핀맵.md"
 CONFIG_H = "firmware/main/src/integration/config.h"
 CHANNELS = "pi/common/channels_placeholder.json"
 LATEST = "docs/3d/design_latest.json"
-MAKE_ALL = "hardware/design/make_all.py"
-CLASH = "hardware/design/tools/clash.py"
-FLAP, FLAP_DOC = "hardware/design/tools/return_flap.py", "parts/air-clean/return-flap.md"
+MAKE_ALL = "도면_생성코드/make_all.py"
+CLASH = "도면_생성코드/tools/clash.py"
+FLAP, FLAP_DOC = "도면_생성코드/tools/return_flap.py", "파트/공기청정/리턴플랩.md"
 # 코드의 핀 이름에 이 글자가 있으면 pinmap 줄에 뒤의 말이 있어야 해요 (다른 부품 핀과 바뀐 것 찾기)
 PIN_WORDS = {"DOOR_OUT": "바깥문", "DOOR_IN": "안쪽", "US_": "HC-SR04", "TRIG": "HC-SR04", "ECHO": "HC-SR04",
              "LED": "RGB LED"}
@@ -198,7 +198,7 @@ def check_pins() -> None:
 
     n = 0
     for f in tracked():  # 메가 코드 · 시험 스케치
-        if f.startswith("firmware/") and f.endswith((".h", ".cpp", ".ino")) and "/host-sim/" not in f:
+        if f.startswith("firmware/") and f.endswith((".h", ".cpp", ".ino")) and "/pc-simulator/" not in f:
             seen: dict[str, str] = {}
             for name, num, i in code_pins(f):
                 if num in seen:
@@ -214,9 +214,9 @@ def check_pins() -> None:
                     same(CHANNELS, i, p, m[1])
                     n += 1
     table: dict[str, tuple[str, set[str]]] = {}  # 센서 번호 → (부품, 핀)
-    doc = next((f for f in tracked() if f.endswith("/sensors.md")), "")
+    doc = next((f for f in tracked() if f.endswith("/센서_자리와_보정.md")), "")
     if not doc:
-        skip("sensors.md 없음")
+        skip("센서_자리와_보정.md 없음")
     else:
         for i, line in md_lines(doc):
             if m := re.match(r"\|\s*\**(S\d+) ([^|]+?)\**\s*\|([^|]+)\|([^|]+)\|", line):

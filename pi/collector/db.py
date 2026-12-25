@@ -167,7 +167,7 @@ def timeline(
     conn: sqlite3.Connection, *, t0: float | None = None, t1: float | None = None,
     kinds: Iterable[str] = ("evt", "cmd", "alarm", "access", "audit"), limit: int = 200,
 ) -> list[dict[str, Any]]:
-    """경보 · 명령 · 출입 · 이벤트를 한 시간선에 (control-system.md 7장 🔔) — 최신이 앞."""
+    """경보 · 명령 · 출입 · 이벤트를 한 시간선에 (관제와_제어_설계.md 7장 🔔) — 최신이 앞."""
     table_of = {"evt": "events", "cmd": "commands", "alarm": "alarm_history", "access": "access_log", "audit": "audit"}
     items: list[dict[str, Any]] = []
     for kind in kinds:

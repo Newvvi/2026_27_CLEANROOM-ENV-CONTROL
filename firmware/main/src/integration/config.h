@@ -1,5 +1,5 @@
 // 🎯 목적: 메가 본 코드 설정 한 곳 — 기능 스위치 · 핀 · 문 각도 · 시간 · 에어샤워 기본값 · 키트 보호 기준
-// 📍 핀: hardware/pinmap.md · RGB #1은 firmware/main/README.md 10장
+// 📍 핀: 전기/전체_핀맵.md · RGB #1은 firmware/main/README.md 10장
 // 👤 담당: integration · 박지원
 // 📅 2026-12-23
 //
@@ -29,9 +29,9 @@
 
 // ── 버전 ────────────────────────────────────────────────────
 #define FW_VERSION "0.3.1"
-#define PROTO_VERSION 2    // interface.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
+#define PROTO_VERSION 2    // 메가_라즈베리파이_메시지_형식.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
 
-// ── 통신 (interface.md 1 · 4 · 10장) ─────────────────────────
+// ── 통신 (메가_라즈베리파이_메시지_형식.md 1 · 4 · 10장) ─────────────────────────
 #define COMM_BAUD 115200
 #define COMM_RX_MAX 55             // 파이 → 메가 한 줄 글자 수 (줄 끝 제외) · 56바이트 = 55 + '\n'
 #define COMM_TX_MAX 200            // 메가 → 파이 한 줄 최대 (줄 끝 제외) · 넘는 tel은 여러 줄로 나눠요
@@ -47,7 +47,7 @@
 #define SERVO_MAX 8                // 등록할 수 있는 서보 수 (12개 이하 → 모두 Timer5)
 #define SERVO_QUEUE 8              // 줄 칸 수
 
-// ── 핀 (hardware/pinmap.md) ──────────────────────────────────
+// ── 핀 (전기/전체_핀맵.md) ──────────────────────────────────
 #define PIN_DOOR_OUT 29            // 서보 SF006C · 바깥문 (서보가 문을 직접 여닫음 · 12/16 확인)
 #define PIN_DOOR_IN 28             // 서보 SF006C · 안쪽 자동문
 #define PIN_DC_OUT 22              // 문 닫힘 접점 · 바깥문 (은박지 2조각 · INPUT_PULLUP · LOW = 닫힘)
@@ -62,7 +62,7 @@
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
-#define PIN_LCD_IN_SDA 47          // LCD1602 #2 안쪽 문 위 (청정 구역을 봄 · parts/integration/air-shower.md 3장)
+#define PIN_LCD_IN_SDA 47          // LCD1602 #2 안쪽 문 위 (청정 구역을 봄 · 파트/통합관제/에어샤워실.md 3장)
 #define PIN_LCD_IN_SCL 48
 #define PIN_LCD_OUT_SDA 31         // LCD1602 #3 바깥문 위 (바깥을 봄)
 #define PIN_LCD_OUT_SCL 32
@@ -91,7 +91,7 @@
 #define US_MAX_CM 100.0f           // (가정) 이보다 멀면 무효 (빈 에어샤워실은 약 18cm · 계산)
 #define US_STABLE_CM 1.0f          // (가정) 최근 5개 값의 폭이 이 안이면 "안정" → 빈 상태 기준 거리 갱신
 #define US_BASE_ALPHA 0.02f        // (가정) 기준 거리가 천천히 따라가는 비율 (0.1초마다)
-#define SH_LEFT_MS 1000UL          // 나감 = occ 아님이 1초 계속 (interface.md 6장) · 거리 null(NAN)이면 나감으로 치지 않음
+#define SH_LEFT_MS 1000UL          // 나감 = occ 아님이 1초 계속 (메가_라즈베리파이_메시지_형식.md 6장) · 거리 null(NAN)이면 나감으로 치지 않음
 #ifndef US_EMPTY_CM
 #define US_EMPTY_CM 0.0f           // 빈 방 거리를 재 두면 그 값 (cm) · 0이면 켜진 뒤 처음 안정된 값을 빈 방으로 봄
 #endif                             //    0일 때는 켜기 전에 에어샤워실이 비었는지 눈으로 봐요
@@ -101,7 +101,7 @@
 #define US_RISE_MS 2000UL          // 더 먼 값이 이만큼 안정돼야 빈 방 거리를 올림 (튄 값 하나로 안 올림)
 #define SH_OCC_IDLE_MS 2000UL      // 대기 중 감지가 이만큼 이어지면 drain (바깥문을 열어 내보냄)
 
-// ── 에어샤워 목표값 기본 (interface.md 5장 · 가정) ─────────────
+// ── 에어샤워 목표값 기본 (메가_라즈베리파이_메시지_형식.md 5장 · 가정) ─────────────
 #define SH_BLOW_S_DEF 10.0f        // 3~60
 #define SH_WAIT_S_DEF 20.0f        // 5~120
 #define SH_LEAVE_S_DEF 30.0f       // 5~120
@@ -109,7 +109,7 @@
 #define SH_ILK_S_DEF 1.5f          // 0.5~10 · 문이 닫힌 뒤 다른 문을 열기까지
 #define SH_PURGE_S_DEF 3.0f        // 0~30 · 분사가 끝난 뒤 먼지가 빠지는 시간
 
-// ── 켜는 순서 · 준비됨 (docs/control-system.md 4 · 5장 · 시작 값) ──────
+// ── 켜는 순서 · 준비됨 (docs/관제와_제어_설계.md 4 · 5장 · 시작 값) ──────
 #ifndef READY_FAST
 #define READY_FAST USE_MOCK_AIR    // 1: 기다리지 않고 바로 (가짜 air일 때 · 시험 벡터) · 0: 아래 시간대로
 #endif
@@ -126,7 +126,7 @@
 #define ENV_STALE_MS 10000UL       // 이만큼 안 오면 S2 DHT11 값 + 배운 차이로
 #define ENV_LEARN_ALPHA 0.02f      // (가정) S2와의 차이를 배우는 비율 (env 한 줄마다)
 
-// ── 키트 보호 (kit_guard · 계산 · 시험 뒤 고침) ──────────────────
+// ── 키트 보호 (cooling_kit_protection · 계산 · 시험 뒤 고침) ──────────────────
 #define KIT_DEHUM_MAX_PCT 80.0f    // 제습 TEC1-12706 최대 출력
 #define KIT_REHEAT_MAX_PCT 30.0f   // 재가열 TEC1-12706 최대 출력 (바깥 작은 방열판에 이슬이 안 맺히게)
 #define KIT_RISE_K 8.0f            // S11이 가장 차가웠던 값보다 이만큼 오르면 (10초) 큰 팬이 멈춘 것으로 봄 (켠 뒤 큰 방열판이 데워지며 오르는 폭은 계산으로 4~7K)

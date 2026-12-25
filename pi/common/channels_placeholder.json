@@ -1,6 +1,6 @@
 {
-  "note": "채널 목록 — sh는 integration 값 (interface.md 5장 · 💡 초안). air · th는 각 파트가 이름 · 단위를 정하기 전 임시 이름이에요 (가짜 메가 · 관제 화면 개발용). 각 파트가 정하면 그 이름으로 바꿔요.",
-  "pins": "hardware/pinmap.md (센서 이름은 docs/sensors.md와 같음)",
+  "note": "채널 목록 — sh는 integration 값 (메가_라즈베리파이_메시지_형식.md 5장 · 💡 초안). air · th는 각 파트가 이름 · 단위를 정하기 전 임시 이름이에요 (가짜 메가 · 관제 화면 개발용). 각 파트가 정하면 그 이름으로 바꿔요.",
+  "pins": "전기/전체_핀맵.md (센서 이름은 구조/센서_자리와_보정.md와 같음)",
   "channels": [
     {"tag": "sh.door_out", "label": "바깥문", "kind": "enum", "values": ["closed", "open", "moving", "ajar"], "owner": "integration", "status": "draft", "pin": "D29"},
     {"tag": "sh.door_in", "label": "안쪽 문", "kind": "enum", "values": ["closed", "open", "moving", "ajar"], "owner": "integration", "status": "draft", "pin": "D28"},

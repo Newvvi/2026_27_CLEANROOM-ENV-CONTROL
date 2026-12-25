@@ -1,7 +1,7 @@
 """integration 한 번에 검증 — 하드웨어 없이 돌릴 수 있는 시험을 차례로 실행하고 표로 보여 줘요.
 
 🎯 목적: 코드를 고친 뒤(사람 · AI) 같은 방법으로 다시 확인 · 👤 integration · 박지원 · 📅 2026-12-19
-안내: docs/verify.md (무엇을 보는지 · 기대값 · 확인 안 된 것)
+안내: docs/시험_방법.md (무엇을 보는지 · 기대값 · 확인 안 된 것)
 
     cd pi
     python -m tools.verify                    # 전부 (약 3~4분)
@@ -11,8 +11,8 @@
 
 단계
   clock        시각 점프 회귀 시험 (tools.clock_check)
-  vectors-sim  가짜 메가(python -m sim) ↔ 시험 벡터 (tools.proto_check)
-  vectors-fw   펌웨어 호스트 빌드(firmware/integration/host-sim) ↔ 시험 벡터 · C++ 컴파일러 + ArduinoJson 6.21.x 필요
+  vectors-sim  가짜 메가(python -m sim) ↔ 시험 벡터 (tools.protocol_check)
+  vectors-fw   펌웨어 호스트 빌드(firmware/integration/pc-simulator) ↔ 시험 벡터 · C++ 컴파일러 + ArduinoJson 6.21.x 필요
   collector    collector ↔ 가짜 메가 (--local-bus · 임시 DB) → samples · 1분 집계 · traceback 0
   dashboard    collector + 관제 서버(dashboard.dev) ↔ 가짜 메가 → 화면 파일 · 로그인 · 역할 · 명령
   vision       비전 합성 자체 시험 (python -m vision.selftest) · opencv 필요
@@ -124,7 +124,7 @@ def st_clock(tmp: Path) -> str:
 
 
 def vectors_against(port: int, tmp: Path) -> str:
-    rc, out = run([PY, "-m", "tools.proto_check", "--port", f"socket://127.0.0.1:{port}", "--no-csv"], 300,
+    rc, out = run([PY, "-m", "tools.protocol_check", "--port", f"socket://127.0.0.1:{port}", "--no-csv"], 300,
                   env=base_env(tmp))
     line = summary_line(out)
     if rc != 0:
@@ -144,18 +144,18 @@ def st_vectors_sim(tmp: Path) -> str:
 
 
 def st_vectors_fw(tmp: Path) -> str:
-    hs = REPO / "firmware" / "integration" / "host-sim"
-    exe = tmp / ("host-sim" + (".exe" if os.name == "nt" else ""))
+    hs = REPO / "firmware" / "integration" / "pc-simulator"
+    exe = tmp / ("pc-simulator" + (".exe" if os.name == "nt" else ""))
     rc, out = run([PY, str(hs / "build.py"), "--out", str(exe)], 600, cwd=hs)
     if rc != 0:
         if "찾지 못했어요" in out or "컴파일러가 없어요" in out:
             raise Skip(out.strip().splitlines()[-1])
         raise AssertionError("빌드 실패\n" + out[-1500:])
     port = free_port()
-    fw = start([str(exe), "--port", str(port)], tmp / "host-sim.log")
+    fw = start([str(exe), "--port", str(port)], tmp / "pc-simulator.log")
     try:
         wait_port(port, proc=fw)
-        time.sleep(0.5)  # 확인하느라 연 연결이 끊기면 host-sim이 포트를 잠깐(약 0.06초) 닫았다가 다시 열어요
+        time.sleep(0.5)  # 확인하느라 연 연결이 끊기면 pc-simulator이 포트를 잠깐(약 0.06초) 닫았다가 다시 열어요
         return "빌드 OK · " + vectors_against(port, tmp)
     finally:
         stop(fw)

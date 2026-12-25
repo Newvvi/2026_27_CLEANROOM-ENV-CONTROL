@@ -1,4 +1,4 @@
-// 🎯 목적: LCD1602 #2 #3 — 문 위에 출입 안내 단어 (parts/integration/air-shower.md 3장)
+// 🎯 목적: LCD1602 #2 #3 — 문 위에 출입 안내 단어 (파트/통합관제/에어샤워실.md 3장)
 // 📍 핀: #2 안쪽 문 위 D47 SDA · D48 SCL · #3 바깥문 위 D31 SDA · D32 SCL (제안 · config.h)
 // 👤 담당: integration · 박지원
 // 📅 2026-12-24

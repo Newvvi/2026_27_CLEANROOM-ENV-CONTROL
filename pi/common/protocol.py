@@ -1,4 +1,4 @@
-"""메가 ↔ 파이 메시지 형식 v0.3 — docs/interface.md를 코드로.
+"""메가 ↔ 파이 메시지 형식 v0.3 — docs/메가_라즈베리파이_메시지_형식.md를 코드로.
 
 - 파이 → 메가: `encode_cmd()` (한 줄 56바이트 이하 · 키 순서 id · op · k · v)
 - 파이 → 메가 온습도 값: `encode_env()` (2초마다 · id 없음 · 답 없음)
@@ -19,7 +19,7 @@ BAUD = 115200
 MAX_PI_LINE = 56  # 파이 → 메가 · 줄 끝(\n) 포함
 MAX_PI_CONTENT = MAX_PI_LINE - 1  # \n 뺀 내용 (\r은 메가가 무시)
 MAX_MEGA_LINE = 200  # 메가 → 파이
-MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 72}  # interface.md 2장 · 줄 끝 포함 (가장 긴 ack는 65)
+MAX_LEN_BY_T = {"hello": 64, "hb": 96, "tel": 200, "evt": 128, "ack": 72}  # 메가_라즈베리파이_메시지_형식.md 2장 · 줄 끝 포함 (가장 긴 ack는 65)
 MAX_K_LEN = 12
 MAX_V_LEN = 6
 MAX_WHY_LEN = 12
@@ -36,7 +36,7 @@ SH_PHASES = (
     "drain", "drain_close", "fault", "fault_close",
 )
 DOOR_STATES = ("closed", "open", "moving", "ajar")  # ajar: 닫으라고 했는데 덜 닫힘 (문 접점)
-# `env`(파이의 메인 온습도 값)로 받는 범위 — 센서가 낼 수 있는 값 (메가 env_ref.cpp와 같게)
+# `env`(파이의 메인 온습도 값)로 받는 범위 — 센서가 낼 수 있는 값 (메가 temp_humid_reference.cpp와 같게)
 ENV_T_MIN, ENV_T_MAX = -40.0, 85.0  # 양 끝 값은 안 받음
 ENV_H_MIN, ENV_H_MAX = 0.0, 100.0
 BAD_LINE_WHY = ("parse", "too_long", "missing")
@@ -80,7 +80,7 @@ _K_RE = re.compile(r"^[a-z][a-z0-9]*\.[a-z0-9_]+$")
 
 
 class ProtocolError(ValueError):
-    """형식 오류 — `why`는 짧은 이유 (interface.md 7 · 8장 이름을 따름)."""
+    """형식 오류 — `why`는 짧은 이유 (메가_라즈베리파이_메시지_형식.md 7 · 8장 이름을 따름)."""
 
     def __init__(self, why: str, detail: str = "") -> None:
         super().__init__(f"{why}: {detail}" if detail else why)

@@ -1,4 +1,4 @@
-# 메가 코드 · 파이 코드 검사 — firmware/ 나 pi/ 가 바뀐 때만 돌아요 · 설명: docs/verify.md 1장
+# 메가 코드 · 파이 코드 검사 — firmware/ 나 pi/ 가 바뀐 때만 돌아요 · 설명: docs/시험_방법.md 1장
 # 내 컴퓨터에서 돌리기: cd pi 다음에 python -m tools.verify --skip vision
 name: 메가·파이 코드 검사
 

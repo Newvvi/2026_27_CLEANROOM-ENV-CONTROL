@@ -1,8 +1,8 @@
-"""가짜 메가 — interface.md v0.3처럼 행동하는 TCP 서버 (pyserial `socket://127.0.0.1:7000`).
+"""가짜 메가 — 메가_라즈베리파이_메시지_형식.md v0.3처럼 행동하는 TCP 서버 (pyserial `socket://127.0.0.1:7000`).
 
 - 연결하면 메가처럼 리셋 → `boot_ms` 뒤 hello → hb(+0.0초) · air(+0.1) · th(+0.3) · sh(+0.5)
 - 모든 op · 모드 · 같은 id 8개 기억 · 연결 끊김 3초 · 수동 10분 · 비상 정지 · reset
-- 서보 줄 (한 번에 하나 · `servo_ms`) · 출입 순서 (6장 · 메가 sh.cpp와 같은 단계) · 사람 모형 (`person`, 기본 끔)
+- 서보 줄 (한 번에 하나 · `servo_ms`) · 출입 순서 (6장 · 메가 air_shower.cpp와 같은 단계) · 사람 모형 (`person`, 기본 끔)
 - 켜는 순서 · 준비됨: 기본은 기다리지 않음 (`real_times`면 진짜 시간 — 팬 먼저 30초 · 준비됨 30초)
 - 고장 흉내: ack 버리기 · 명령 버리기 · 깨진 줄 · 느린 ack · null 값 · N초 뒤 리셋 · 조용히 있기 · 거리 센서 끊김
 
@@ -38,7 +38,7 @@ from common.protocol import (
 
 log = logging.getLogger(__name__)
 
-# `sp` 키: (최소, 최대, 기본) — sh는 interface.md 5장 · air · th는 가짜 목표값 (가정)
+# `sp` 키: (최소, 최대, 기본) — sh는 메가_라즈베리파이_메시지_형식.md 5장 · air · th는 가짜 목표값 (가정)
 SP_SPEC: dict[str, tuple[float, float, float]] = {
     "sh.blow_s": (3, 60, 10),
     "sh.wait_s": (5, 120, 20),
@@ -353,7 +353,7 @@ class MegaModel:
         if parsed is None:
             return
         if not (isinstance(parsed, BadLine) and parsed.why != "missing"):
-            self._rx_activity(now)  # 펌웨어 comm.cpp와 같게: JSON으로 읽힌 줄만 "파이가 살아 있음"
+            self._rx_activity(now)  # 펌웨어 communication.cpp와 같게: JSON으로 읽힌 줄만 "파이가 살아 있음"
         if isinstance(parsed, BadLine):
             self.stats["bad_lines"] += 1
             self._evt(now, "comm", "bad_line", parsed.why)
@@ -368,7 +368,7 @@ class MegaModel:
         if prev is not None:
             self.stats["dups"] += 1
             if parsed.op == "estop":
-                self._enter_estop(now, "cmd")  # 펌웨어와 같게: 같은 id라도 비상 정지는 다시 실행 (interface.md 4장)
+                self._enter_estop(now, "cmd")  # 펌웨어와 같게: 같은 id라도 비상 정지는 다시 실행 (메가_라즈베리파이_메시지_형식.md 4장)
             self._emit({**prev, "dup": True})
             return
         ok, why = self._execute(parsed, now)
@@ -624,7 +624,7 @@ class MegaModel:
             self.inject_trip("interlock", now, latched=False)
         self.interlock_trip = conflict
 
-    # ── 온습도 값 출처 · 켜는 순서 · 준비됨 (메가 env_ref.cpp · ready.cpp와 같은 규칙) ──
+    # ── 온습도 값 출처 · 켜는 순서 · 준비됨 (메가 temp_humid_reference.cpp · ready.cpp와 같은 규칙) ──
     def _env_step(self, now: float) -> None:
         src = "main" if self.env is not None and now - self.env_t < ENV_STALE_MS else "backup"  # S2는 늘 있다고 봄
         if src != self.env_src:
@@ -661,7 +661,7 @@ class MegaModel:
             self.ready, self.ready_acc = good, 0.0
             self._evt(now, "ready", "ready" if good else "not_ready")
 
-    # ── 에어샤워 순서 (메가 sh.cpp와 같은 단계) ──
+    # ── 에어샤워 순서 (메가 air_shower.cpp와 같은 단계) ──
     def _seq_kind(self) -> str | None:
         return next((k for k in ("in", "out", "drain") if self.phase.startswith(k)), None)
 

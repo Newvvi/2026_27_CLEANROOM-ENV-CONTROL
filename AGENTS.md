@@ -8,21 +8,21 @@ AI(Claude, Codex, Cursor, Copilot, Gemini)가 작업 전에 읽는 파일이에�
 
 **1차 제작 목표:** 온도 21 ± 1°C, 습도 45 ± 5%, 차압 바깥보다 +10~15Pa. 시험하며 조정할 수 있고, 바꾸는 것은 팀이 정해요.
 
-처음이면 [`README.md`](README.md)로 전체를 보고, 작업할 파트의 `README.md`와 `LOG.md`를 읽어요.
+처음이면 [`README.md`](README.md)로 전체를 보고, 작업할 파트의 `README.md`와 `작업기록.md`를 읽어요.
 
 ## 2. 파트
 
-이름이 브랜치, 폴더, 커밋에서 모두 같아요.
+파트 이름은 브랜치, 코드와 데이터 폴더, 커밋에서 모두 같아요. 문서 폴더는 한글이에요: `air-clean` = `파트/공기청정/`, `temp-humid` = `파트/온습도/`, `integration` = `파트/통합관제/`.
 
 | 파트 | 담당 (GitHub) | 맡은 것 | 고치는 폴더 |
 |---|---|---|---|
-| `air-clean` | 임건우 (`ygw2357`) | 차압, 팬, 필터, 먼지와 가스 센서 | `parts/air-clean/`, `firmware/air-clean/`, `firmware/main/src/air-clean/`, `data/air-clean/` |
-| `temp-humid` | 허남현 (`namhyon0-star`) | 제습, 재가열, 가습, 온습도 센서 | `parts/temp-humid/`, `firmware/temp-humid/`, `firmware/main/src/temp-humid/`, `data/temp-humid/` |
-| `integration` | 박지원 (`Newvvi`) | 전체 관리, 관제, 에어샤워실, 전기, 구조 | 나머지 전부 (`parts/integration/`, `firmware/main/`, `firmware/integration/`, `pi/`, `hardware/`, `docs/`) |
+| `air-clean` | 임건우 (`ygw2357`) | 차압, 팬, 필터, 먼지와 가스 센서 | `파트/공기청정/`, `firmware/air-clean/`, `firmware/main/src/air-clean/`, `data/air-clean/` |
+| `temp-humid` | 허남현 (`namhyon0-star`) | 제습, 재가열, 가습, 온습도 센서 | `파트/온습도/`, `firmware/temp-humid/`, `firmware/main/src/temp-humid/`, `data/temp-humid/` |
+| `integration` | 박지원 (`Newvvi`) | 전체 관리, 관제, 에어샤워실, 전기, 구조 | 나머지 전부 (`파트/통합관제/`, `firmware/main/`, `firmware/integration/`, `pi/`, `전기/`, `구조/`, `도면_생성코드/`, `docs/`) |
 
 - 어느 파트 일인지 모르면 **먼저 물어요**: "어느 파트(`air-clean`, `temp-humid`, `integration`)인가요?"
 - 다른 파트의 폴더는 읽기만 해요.
-- `hardware/`, `docs/`, `README.md`는 함께 쓰는 곳이에요. 다른 파트는 자기 줄만 고치고 PR에 적어요. 리뷰할 사람은 [`CODEOWNERS`](.github/CODEOWNERS)가 정해요.
+- `전기/`, `구조/`, `부품_목록.md`, `docs/`, `README.md`는 함께 쓰는 곳이에요. 다른 파트는 자기 줄만 고치고 PR에 적어요. 리뷰할 사람은 [`CODEOWNERS`](.github/CODEOWNERS)가 정해요.
 
 ## 3. 어디에 무엇이 있나
 
@@ -30,23 +30,25 @@ AI(Claude, Codex, Cursor, Copilot, Gemini)가 작업 전에 읽는 파일이에�
 
 | 찾는 것 | 원본 |
 |---|---|
-| 목표 숫자, 경보 기준과 까닭 | [`docs/process-basis.md`](docs/process-basis.md) |
-| 제어 규칙, 정지, 고장 때 동작, 화면, 권한 | [`docs/control-system.md`](docs/control-system.md) |
-| 리턴 플랩 (차압 맞추기) | [`parts/air-clean/return-flap.md`](parts/air-clean/return-flap.md) |
-| 가습, 재가열, TEC1-12706을 끄는 기준 | [`parts/temp-humid/temp-humid-control.md`](parts/temp-humid/temp-humid-control.md) |
-| 에어샤워실과 문 순서 | [`parts/integration/air-shower.md`](parts/integration/air-shower.md) |
-| 센서 이름(S1~S15), 자리, 보정 | [`docs/sensors.md`](docs/sensors.md) |
-| 메가와 파이가 주고받는 메시지 | [`docs/interface.md`](docs/interface.md) |
-| 카메라로 사람 위치 찾기 | [`parts/integration/vision.md`](parts/integration/vision.md) |
-| 시험하는 법, 통과 기준 | [`docs/verify.md`](docs/verify.md) |
-| 핀 번호 | [`hardware/pinmap.md`](hardware/pinmap.md) |
-| 전원과 배선, 켜고 끄는 순서 | [`hardware/power.md`](hardware/power.md) |
-| 부품과 고른 까닭 | [`hardware/bom.md`](hardware/bom.md) |
-| 치수, 3D, 도면을 만드는 곳 | [`hardware/design/`](hardware/design) |
+| 목표 숫자, 경보 기준과 까닭 | [`docs/목표_숫자의_근거.md`](docs/목표_숫자의_근거.md) |
+| 제어 규칙, 정지, 고장 때 동작, 화면, 권한 | [`docs/관제와_제어_설계.md`](docs/관제와_제어_설계.md) |
+| 리턴 플랩 (차압 맞추기) | [`파트/공기청정/리턴플랩.md`](파트/공기청정/리턴플랩.md) |
+| 가습, 재가열, TEC1-12706을 끄는 기준 | [`파트/온습도/온습도_제어.md`](파트/온습도/온습도_제어.md) |
+| 에어샤워실과 문 순서 | [`파트/통합관제/에어샤워실.md`](파트/통합관제/에어샤워실.md) |
+| 센서 이름(S1~S15), 자리, 보정 | [`구조/센서_자리와_보정.md`](구조/센서_자리와_보정.md) |
+| 메가와 파이가 주고받는 메시지 | [`docs/메가_라즈베리파이_메시지_형식.md`](docs/메가_라즈베리파이_메시지_형식.md) |
+| 카메라로 사람 위치 찾기 | [`파트/통합관제/카메라_사람감지.md`](파트/통합관제/카메라_사람감지.md) |
+| 시험하는 법, 통과 기준 | [`docs/시험_방법.md`](docs/시험_방법.md) |
+| 핀 번호 | [`전기/전체_핀맵.md`](전기/전체_핀맵.md) |
+| 어댑터마다의 핀맵, 배선도, 납땜 배치도 | [`전기/`](전기/README.md)의 어댑터 문서. 핀맵 표는 `도면_생성코드/gen_wiring.py`에서 나와요 |
+| 상자 전체 도면, 재단표 | [`구조/`](구조/README.md) |
+| 전원과 배선, 켜고 끄는 순서 | [`전기/전원과_배선.md`](전기/전원과_배선.md) |
+| 부품과 고른 까닭 | [`부품_목록.md`](부품_목록.md) |
+| 치수, 3D, 도면을 만드는 곳 | [`도면_생성코드/`](도면_생성코드) |
 | 메가 코드의 구조와 모듈 약속 | [`firmware/main/README.md`](firmware/main/README.md) |
 | 라즈베리파이 코드 | [`pi/README.md`](pi/README.md) |
-| 정한 것과 까닭 | [`docs/decisions/README.md`](docs/decisions/README.md) |
-| 파트의 지금 상태, 진행 기록 | `parts/<파트>/README.md`, `parts/<파트>/LOG.md` |
+| 정한 것과 까닭 | [`docs/결정_기록.md`](docs/결정_기록.md) |
+| 파트의 지금 상태, 진행 기록 | `파트/<문서 폴더>/README.md`, `파트/<문서 폴더>/작업기록.md` |
 | 판마다 바뀐 것 | [`CHANGELOG.md`](CHANGELOG.md) |
 
 일정, 할 일, 회의록은 팀 노션에, 사진과 원본 데이터는 팀 드라이브에 있어요. 둘 다 팀 전용이에요.
@@ -61,7 +63,7 @@ git pull
 git fetch origin && git merge origin/main
 ```
 
-그다음 `parts/<파트>/README.md`와 `LOG.md`의 최근 기록 3개를 읽어요.
+그다음 `파트/<문서 폴더>/README.md`와 `작업기록.md`의 최근 기록 3개를 읽어요.
 
 **작업할 때**
 
@@ -71,17 +73,17 @@ git fetch origin && git merge origin/main
 
 | 바꾼 것 | 함께 고칠 것 |
 |---|---|
-| 핀 | `hardware/pinmap.md`, `firmware/main/src/integration/config.h`, `hardware/design/gen_wiring.py`, `hardware/design/gen_pinmap.py`. 박지원에게 확인 |
-| 치수, 부품 자리 | `hardware/design/gen_design.js`를 고친 뒤 `python3 hardware/design/make_all.py` |
-| 메시지 형식 | `docs/interface.md`, `pi/common/protocol.py`, `pi/common/protocol_vectors.json`, 메가의 통신 코드 |
-| 센서 추가, 삭제 | `docs/sensors.md`, `hardware/pinmap.md`, `hardware/bom.md` |
+| 핀 | `전기/전체_핀맵.md`, `firmware/main/src/integration/config.h`, `도면_생성코드/gen_wiring.py`, `도면_생성코드/gen_pinmap.py`. 박지원에게 확인 |
+| 치수, 부품 자리 | `도면_생성코드/gen_design.js`를 고친 뒤 `python3 도면_생성코드/make_all.py` |
+| 메시지 형식 | `docs/메가_라즈베리파이_메시지_형식.md`, `pi/common/protocol.py`, `pi/common/protocol_vectors.json`, 메가의 통신 코드 |
+| 센서 추가, 삭제 | `구조/센서_자리와_보정.md`, `전기/전체_핀맵.md`, `부품_목록.md` |
 | 파일 이름, 자리 | 그 파일을 가리키는 링크 전부 (`git grep <옛 이름>`이 0이 될 때까지) |
 
 **끝날 때**
 
-1. 확인해요: `python3 hardware/design/make_all.py --check` (설계), `cd pi && python -m tools.verify` (코드). 무엇을 돌렸고 무엇을 못 돌렸는지 그대로 말해요.
-2. `parts/<파트>/LOG.md` 맨 위에 기록하고 `README.md`의 "지금 상태"를 고쳐요.
-3. 바뀐 파일을 사람에게 보여 주고, 확인받은 뒤 커밋하고 자기 브랜치로 push해요. 올리면 [GitHub 자동 검사](docs/verify.md#올리면-github이-돌리는-검사)가 돌아요. ✗가 뜨면 까닭을 보고 고쳐요.
+1. 확인해요: `python3 도면_생성코드/make_all.py --check` (설계), `cd pi && python -m tools.verify` (코드). 무엇을 돌렸고 무엇을 못 돌렸는지 그대로 말해요.
+2. `파트/<문서 폴더>/작업기록.md` 맨 위에 기록하고 `README.md`의 "지금 상태"를 고쳐요.
+3. 바뀐 파일을 사람에게 보여 주고, 확인받은 뒤 커밋하고 자기 브랜치로 push해요. 올리면 [GitHub 자동 검사](docs/시험_방법.md#올리면-github이-돌리는-검사)가 돌아요. ✗가 뜨면 까닭을 보고 고쳐요.
 4. 한 덩어리가 끝났거나 정기 회의 날이면 `part/<파트>` → `main` PR을 열어요.
 
 ## 5. 브랜치와 합치기
@@ -102,7 +104,7 @@ git fetch origin && git merge origin/main
 |---|---|---|---|---|---|
 | 새 기능, 새 스케치 | 고침 | 시험 코드, 결과 | 측정 샘플 | 문서, 도면 | 정리, 설정 |
 
-**LOG.md:** 최신이 맨 위예요.
+**작업기록.md:** 최신이 맨 위예요.
 
 ```markdown
 ## 2026-12-21
@@ -114,7 +116,9 @@ git fetch origin && git merge origin/main
 
 **이름**
 
-- 폴더와 파일은 영어 소문자와 하이픈으로 적어요 (`fan-pwm`). 파이썬 파일은 밑줄을 써요.
+- **그림, 문서, PDF는 한글로 `대상_자료종류`** 순서로 적어요 (`12V5A_팬보드_배선도.png`, `메가쉴드_핀맵.png`). 폴더 목록이나 내려받은 파일 이름만 보고 무엇인지 알 수 있어야 해요. 빈칸 대신 밑줄을 써요.
+- **코드 파일과 코드 폴더는 영어** 소문자로 적고 줄여 쓰지 않아요 (`air_shower.cpp`, `fan-pwm/`). 폴더는 하이픈, C++와 파이썬 파일은 밑줄을 써요.
+- 도구가 찾는 이름은 그대로 둬요: `README.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `CHANGELOG.md`, `.github/`, `docs/3d/`, `requirements*.txt`, systemd 파일.
 - 파일 이름에 버전이나 날짜를 넣지 않아요. 옛 판은 git 기록에 있어요.
 - 아두이노 스케치는 폴더 이름과 `.ino` 이름이 같아야 열려요 (`sdp810/sdp810.ino`). 맨 위 주석에 목적, 핀, 담당, 날짜를 적어요.
 - 측정 데이터는 `YYYYMMDD_<부품>_<조건>.csv`이고, 첫 줄은 단위를 붙인 열 이름이에요 (`time_s,dp_pa`).
@@ -132,15 +136,16 @@ git fetch origin && git merge origin/main
 - **글의 목표나 요청받은 말을 문구로 옮겨 적지 않아요.** "쉬운 소개", "쉽게 말하면", "궁금하면 여기로", "개발자라면"처럼 문서나 읽는 사람을 설명하는 말은 빼요. 하는 일을 바로 적고, 다음 글로는 제목의 순서와 문장 속 링크로 이어요.
 - 한국어 "해요" 말투로 짧게 써요. 어려운 말은 처음 나올 때 괄호로 풀어요. 아이콘은 폴더 `README.md`의 제목에만 하나 써요.
 - 숫자는 **조건과 함께** 적어요. 재지 않은 값에는 `(계산)`, `(추정)`, `(확인 필요)`를 붙여요. 없는 시험 결과를 지어내지 않아요.
-- 아직 코드에 없는 기능을 되는 것처럼 쓰지 않아요. "정함, 코드는 아직"이라고 적고 [`docs/interface.md` 12장](docs/interface.md#12-코드에-아직-없는-것)에 올려요.
+- 아직 코드에 없는 기능을 되는 것처럼 쓰지 않아요. "정함, 코드는 아직"이라고 적고 [`docs/메가_라즈베리파이_메시지_형식.md` 12장](docs/메가_라즈베리파이_메시지_형식.md#12-코드에-아직-없는-것)에 올려요.
 - 전기 이야기는 **정확한 부품 이름**으로 적어요. "모듈", "펠티어 쪽" 같은 말은 쓰지 않아요 (TEC1-12706 소자인지, 쿨링 키트 JK-A-CH1의 팬인지). 배선은 + 쪽과 − 쪽을 나눠 적고, 다이오드 같은 부품은 어느 선의 어디에 붙는지 적어요.
 - 부품은 지금 쓰는 것과 고른 까닭 한 줄만 적어요. 탈락한 후보 비교는 남기지 않아요.
 - 동아리 이름은 **벤처창업동아리(1210)** 로 적어요. "1210"만 쓰지 않아요.
-- **첫 화면(`README.md`)에는 세 가지만** 둬요: 프로젝트의 큰 틀, 온도·습도·기압을 지키는 방법, 파트와 문서로 가는 길. 소개는 부품 이름 대신 일상 말로 써요. 출입 순서, 관제 화면 캡처, 진행 상황처럼 바뀌는 것은 넣지 않아요.
-- **한 파트의 로직과 그림은 `parts/<파트>/`에** 둬요. 파트 `README.md`는 하는 일 한 문장, 그림, 일상 말로 푼 동작 순서로 시작하고, 숫자와 부품은 그 아래에 적어요.
-- 새 폴더에는 무엇이 들었는지 적은 `README.md`를 둬요 (스케치 폴더는 `.ino`의 맨 위 주석으로 대신).
+- **첫 화면(`README.md`)에는 세 가지만** 둬요: 프로젝트의 큰 틀, 온도·습도·기압을 지키는 방법, 파트와 자료 폴더로 가는 표. 소개는 부품 이름 대신 일상 말로 써요. 출입 순서, 관제 화면 캡처, 진행 상황처럼 바뀌는 것은 넣지 않아요.
+- **폴더의 `README.md`는 이름을 고르는 곳**이에요. 자료 이름과 내용 몇 낱말만 표로 두고, 설명은 그 문서에 적어요. 한 대상의 핀맵, 배선도, 납땜 배치도는 한 문서에 모아요 (`첫 화면 → 전기 → 12V 5A 팬 보드`).
+- **한 파트의 로직과 그림은 `파트/<문서 폴더>/`에** 둬요. 파트 `README.md`는 하는 일 한 문장, 그림, 일상 말로 푼 동작 순서로 시작하고, 숫자와 부품은 그 아래에 적어요.
+- 새 폴더에는 무엇이 들었는지 적은 `README.md`를 둬요 (스케치 폴더는 `.ino`의 맨 위 주석으로 대신하고, `그림/`과 `svg/`에는 두지 않아요).
 - 새 문서를 만들기 전에 3장의 원본에 넣을 수 있는지 먼저 봐요. GitHub 쓰는 법이나 회의록은 저장소에 두지 않아요.
-- `docs/images/`와 `docs/3d/`의 그림과 3D, `harness.md`와 `cut-sheet.md`의 자동 표는 손으로 고치지 않아요. 만드는 스크립트를 고쳐요.
+- `그림/`의 도면, `docs/3d/`의 3D, `<!-- 자동 -->` 사이의 표(어댑터 문서의 핀맵, `선_길이.md`, `재단표.md`)는 손으로 고치지 않아요. 만드는 스크립트를 고쳐요.
 - `docs/`는 GitHub Pages로 공개돼요. 3D 주소가 바뀌지 않게 `docs/3d/`의 자리와 이름을 유지해요.
 
 ## 8. 하지 않는 것

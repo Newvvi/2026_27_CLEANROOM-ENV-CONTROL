@@ -15,7 +15,7 @@
     {"id": "pi_bad_line", "type": "event", "match": {"src": "comm", "name": "bad_line"}, "priority": 3, "group": "sys",
      "msg": "메가가 파이 줄을 읽지 못함 (파이 쪽 형식 확인)"},
     {"id": "mega_loop_slow", "type": "hi", "tag": "mega.lmax", "limit": 50, "deadband": 10, "on_delay_s": 5,
-     "priority": 3, "group": "sys", "msg": "메가 루프가 50ms 넘게 멈춤 (interface.md 10장)"},
+     "priority": 3, "group": "sys", "msg": "메가 루프가 50ms 넘게 멈춤 (메가_라즈베리파이_메시지_형식.md 10장)"},
     {"id": "mega_ram_low", "type": "lo", "tag": "mega.ram", "limit": 500, "deadband": 100, "priority": 3,
      "group": "sys", "msg": "메가 남은 SRAM 부족 (가정 500B)", "assumed": true},
     {"id": "clock_unsynced", "type": "eq", "tag": "sys.clock_ok", "value": false, "priority": 3, "group": "sys",

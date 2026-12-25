@@ -1,5 +1,5 @@
 // 🎯 목적: HC-SR04 초음파 시험 — 에어샤워실 빈 상태 거리 · 사람 모형 감지 거리 · 흔들림 기록
-// 📍 핀: D34 TRIG · D35 ECHO (hardware/pinmap.md) · VCC 5V 센서 레일 · GND 공통
+// 📍 핀: D34 TRIG · D35 ECHO (전기/전체_핀맵.md) · VCC 5V 센서 레일 · GND 공통
 // 👤 담당: integration · 박지원
 // 📅 2026-12-17
 //
@@ -11,7 +11,7 @@
 //   median5_cm = 최근 5번 중 유효 3개 이상일 때 중앙값 (본 코드 sh의 dist_cm과 같은 방법)
 //   pulseIn 시간 제한 10ms (≈171cm) → 센서가 빠져도 loop가 10ms 넘게 멈추지 않음
 //
-// 기록할 것 → data/integration/YYYYMMDD_hc-sr04_<조건>.csv · 결과는 parts/integration/LOG.md
+// 기록할 것 → data/integration/YYYYMMDD_hc-sr04_<조건>.csv · 결과는 파트/통합관제/작업기록.md
 //   1) 빈 상태 기준: 두 문 닫고 1분 → dist_cm 평균 · 표준편차 · ok=0 비율 (본 코드 기준 거리 · US_STABLE_CM)
 //   2) 사람 모형: 가운데 · 벽 쪽 · 각 문 쪽에 30초씩 → 빈 상태와의 차이(cm) → sh.occ_cm (기본 5 가정)
 //   3) 흔들림: 분사 팬을 켠 채 1분 · 문을 연 채 1분 (바람 · 열린 문이 값을 흔드는지)

@@ -28,14 +28,14 @@
 | C 하부 리턴 | 나온 공기를 모아 주름관으로 보냄 | 24 × 20 × 8 |
 | D 에어샤워실 | 들어가기 전에 바람을 쐼 | 14 × 20 × 20 |
 
-부품 번호는 [구조 그림](../images/overview.png), 센서 번호 S1~S15는 [센서 그림](../images/sensor_table.png)과 같아요.
+부품 번호는 [구조 그림](../../구조/그림/상자_전체_도면.png), 센서 번호 S1~S15는 [센서 그림](../../구조/그림/센서_자리_도면.png)과 같아요.
 
 ## 설계를 바꾸려면
 
-이 폴더의 파일은 손으로 고치지 않아요. [`hardware/design/gen_design.js`](../../hardware/design/gen_design.js)를 고치고 아래를 돌리면 3D 페이지와 모든 그림이 같이 바뀌어요.
+이 폴더의 파일은 손으로 고치지 않아요. [`도면_생성코드/gen_design.js`](../../도면_생성코드/gen_design.js)를 고치고 아래를 돌리면 3D 페이지와 모든 그림이 같이 바뀌어요.
 
 ```bash
-python3 hardware/design/make_all.py
+python3 도면_생성코드/make_all.py
 ```
 
 3D에서 옮겨 본 배치를 팀과 나눌 때는 **JSON 내려받기**로 파일을 주고, 정해지면 그 값을 `gen_design.js`에 적어요. `design_latest.json`은 웹 주소로 열었을 때 페이지가 읽는 최신 설계예요.

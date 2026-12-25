@@ -5,7 +5,7 @@
 //
 // 비상 정지로 들어가고 나오는 일(모듈 safe · 서보 힘 풀기 · reset)은 safety.cpp가 해요.
 #include "mode.h"
-#include "sh.h"
+#include "air_shower.h"
 
 static Mode cur = MODE_AUTO;  // 켜지면 자동 (안전 상태에서 · 팬 먼저는 ready.cpp)
 static uint32_t manual_t0 = 0;

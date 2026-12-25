@@ -32,7 +32,7 @@ from .link import SerialLink, resolve_port
 log = logging.getLogger(__name__)
 PING = encode_cmd("ping")
 MAIN_TAGS = ("t_main", "rh_main")  # 파이가 직접 읽는 값 (S1 AHT20) → 메가의 th 묶음에 얹어 보내요
-MS_BACK_REBOOT = 1000  # ms가 이만큼 넘게 줄면 메가 재시작 (조금 줄어드는 것은 줄 순서가 섞인 것 · interface.md 9장)
+MS_BACK_REBOOT = 1000  # ms가 이만큼 넘게 줄면 메가 재시작 (조금 줄어드는 것은 줄 순서가 섞인 것 · 메가_라즈베리파이_메시지_형식.md 9장)
 
 
 class Collector:
