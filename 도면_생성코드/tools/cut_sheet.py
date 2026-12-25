@@ -19,6 +19,7 @@ import model as m
 
 CUT = 0.3      # 조각마다 자르기 여유 (가정)
 STAIRS = "바깥 계단"
+LEG = 2        # 받침 다리 높이
 Vec = m.Vec
 
 
@@ -53,6 +54,20 @@ class Design:
         self.h_low = self.hc + t + self.hb
         self.h_mid = self.hh + self.hd + t + self.hf
         self.h_top = self.ha + t
+
+    def frames(self) -> list[dict]:
+        """틀 상자의 바깥 크기 (3D 페이지의 구역 치수 표). y = 3D에서 그 틀이 있는 높이, vh = 부피를 셀 높이 (받침 다리는 뺌)."""
+        a, c = m.aabb(m.zone(self.o, "A 상류 챔버")), m.aabb(m.zone(self.o, "C 하부 리턴"))
+        b1 = m.aabb(m.zone(self.o, "B 청정 구역"))[1][1]
+        x, z = (c[0][0], a[1][0]), (c[0][2], c[1][2])
+        rows = [("상단 틀", self.h_top + self.t, a[0][1], a[1][1], "천장판 포함"), ("중단 틀", self.h_mid, b1, a[0][1], "HEPA와 팬 판이 있는 칸"),
+                ("하단 틀", self.t + self.h_low, c[0][1], b1, "바닥판 포함 · 받침 다리는 뺌")]
+        out = [{"name": n, "w": self.w_out, "d": self.d_out, "h": h, "vh": h, "y": [y0, y1], "note": note} for n, h, y0, y1, note in rows]
+        vh = sum(r[1] for r in rows)
+        out.append({"name": "전체 틀", "w": self.w_out, "d": self.d_out, "h": vh + LEG, "vh": vh, "y": [c[0][1] - LEG, a[1][1]], "note": f"높이는 받침 다리 {m.f1(LEG)}cm 포함 · 부피는 다리를 뺌"})
+        for f in out:
+            f.update(x=list(x), z=list(z), t=self.t)
+        return out
 
     def one(self, pid: str, name: str) -> dict:
         return m.one(self.o, pid, name)
