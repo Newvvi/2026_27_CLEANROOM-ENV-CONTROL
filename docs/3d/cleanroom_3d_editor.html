@@ -49,7 +49,29 @@ h3{margin:12px 0 6px;font-size:11px;color:var(--muted);font-weight:600;letter-sp
 .eye{padding:0 5px;font-size:11px;line-height:18px;border-radius:50%}
 #right{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:300px;padding:10px;overflow:auto}
 #bottom{position:fixed;left:270px;right:320px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);padding:6px 10px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}
-#tip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 56px);padding:5px 12px;font-weight:600;max-width:calc(100% - 40px)}
+#size{position:fixed;left:270px;right:320px;margin:0 auto;max-width:620px;bottom:calc(env(safe-area-inset-bottom,0px) + 56px);max-height:min(40vh,300px);padding:10px 12px;display:flex;flex-direction:column;z-index:4}
+#size[hidden]{display:none}
+#size.mini{max-height:190px}
+#size .head{display:flex;gap:8px;align-items:center}
+#size .head strong{flex:1;min-width:0;font-size:15px;line-height:1.3}
+#size .body{overflow:auto;margin-top:6px;-webkit-overflow-scrolling:touch}
+#size .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#size .nums div{background:var(--chip);border-radius:8px;padding:6px 4px;text-align:center}
+#size .nums span{display:block;font-size:11px;color:var(--muted)}
+#size .nums b{font-size:19px;font-variant-numeric:tabular-nums}
+#size .nums small{font-size:11px;color:var(--muted)}
+#size table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#size th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:4px 6px;white-space:nowrap}
+#size th:first-child{text-align:left}
+#size td{text-align:right;padding:0 6px;border-top:1px solid var(--line);white-space:nowrap;height:36px}
+#size td:first-child{text-align:left;padding:0;white-space:normal}
+#size tbody tr{cursor:pointer}
+#size tbody tr:hover{background:var(--chip)}
+#size td button{width:100%;min-height:36px;border:0;background:none;text-align:left;font-weight:600;padding:2px 6px}
+#size .piece{border-top:1px solid var(--line);padding:6px 2px}
+#size .piece button{border:0;background:none;padding:2px 0;font-weight:600;text-align:left;color:var(--accent)}
+#size .piece p{margin:2px 0}
+.mlbl{position:absolute;left:0;top:0;white-space:nowrap;padding:1px 7px;border-radius:6px;font-size:13px;font-weight:700;background:#d9480f;color:#fff;will-change:transform;z-index:2}
 #explain{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.6);overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 12px) 10px 24px;box-sizing:border-box}
 #explain[hidden],#explain [hidden]{display:none}
 #expBody{max-width:760px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden}
@@ -71,22 +93,34 @@ h3{margin:12px 0 6px;font-size:11px;color:var(--muted);font-weight:600;letter-sp
 #fold{display:none}
 body.view-only #right,body.view-only .edit-only{display:none}
 @media (max-width:760px),(pointer:coarse){
-  #top{left:8px;right:8px;max-width:none;padding:7px 10px}
-  #intro{font-size:12px}
-  #tours .muted{width:100%}
+  button{touch-action:manipulation}
+  #top{left:8px;right:8px;max-width:none;padding:7px 8px;gap:7px}
+  #intro,#tours .muted{display:none}
+  #tours{flex-wrap:nowrap;gap:5px}
+  #tours button{flex:1 1 auto;padding:0 4px!important;min-height:38px;white-space:nowrap}
+  #top .more button,#moreBtn,#fold{min-height:36px}
+  #moreBtn{margin-left:auto}
+  #tourText{font-size:12px}
+  body.size-open.sizing #top .ttl{display:none}
+  .znm{padding:4px 9px}
   #moreBtn{display:inline-block}
   body:not(.more-open) #top .more{display:none}
-  #tip{bottom:calc(45% + 14px)}
-  body.sheet-closed #tip{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
+  #size{left:8px;right:8px;max-width:none;max-height:44vh;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+  #size .head button{min-height:36px;padding:4px 12px}
+  #size .piece button{min-height:36px}
+  #bottom,body.size-open #left{display:none}
   #expBody{overflow-x:auto}
   #expBody svg{width:820px;max-width:none}
   #left{top:auto;left:8px;right:8px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);height:45%}
   body.sheet-closed #left{height:auto}
   body.sheet-closed #outliner,body.sheet-closed #search{display:none}
   #fold{display:inline-block}
-  #bottom{left:8px;right:8px;bottom:calc(45% + 52px);justify-content:center}
-  body.sheet-closed #bottom{bottom:calc(env(safe-area-inset-bottom,0px) + 60px)}
-  #bottom #status{display:none}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){       /* 휴대폰을 눕혔을 때: 치수 카드를 오른쪽에 세움 */
+  #top{right:auto;width:min(52vw,440px)}
+  #size,#size.mini{left:auto;width:min(44vw,400px);top:calc(env(safe-area-inset-top,0px) + 8px);max-height:none}
+  #left{width:min(44vw,400px);left:auto;height:80%}
+  #tourText{display:none}
 }
 </style>
 </head>
@@ -94,14 +128,14 @@ body.view-only #right,body.view-only .edit-only{display:none}
 <div id="stage"></div>
 <div id="labels"></div>
 <div id="top" class="card">
-  <div class="ttl"><strong>클린룸 3D 설계</strong><span id="rev"></span></div>
+  <div class="ttl"><strong>클린룸 3D 설계</strong><span id="rev"></span><button id="moreBtn">버튼 더 보기</button></div>
   <p id="intro">공기를 거르고 온도, 습도, 압력을 스스로 맞추는 작은 클린룸이에요. 끌면 돌아가고, 휠이나 두 손가락으로 크기를 바꿔요.</p>
-  <div class="row" id="tours"><span class="muted">처음 보면 이렇게</span><button data-tour="all">전체</button><button data-tour="air">공기 길</button><button data-tour="shower">에어샤워</button><button data-tour="sensor">센서</button><button id="moreBtn">버튼 더 보기</button></div>
+  <div class="row" id="tours"><span class="muted">처음 보면 이렇게</span><button data-tour="all">전체</button><button data-tour="air">공기 길</button><button data-tour="shower">에어샤워</button><button data-tour="sensor">센서</button><button id="tSize" style="font-weight:600;padding:5px 14px">구역 치수</button></div>
   <p id="tourText" class="muted" aria-live="polite"></p>
   <div class="row more"><button data-view="iso">기본</button><button data-view="front">정면</button><button data-view="side">측면</button><button data-view="top">위</button><button data-view="focus" class="edit-only">선택 보기</button><button id="tBadge">센서 라벨</button><button id="tDim">치수</button><button id="tFocus">센서 강조</button><button id="tMain">메인 센서 보기</button></div>
   <div class="row more"><button data-exp="sensor">센서 설명</button><button data-exp="flap">리턴 플랩 설명</button><button data-exp="door">에어샤워 설명</button><button data-exp="exh">외부 카메라 설명</button><button id="tExh">전시 배치 보기</button></div>
 </div>
-<div id="tip" class="card" hidden></div>
+<section id="size" class="card" aria-label="치수" hidden></section>
 <aside id="left" class="card" aria-label="부품 목록">
   <div class="row" style="justify-content:space-between"><strong>부품 목록</strong><button id="fold">목록 접기</button></div>
   <input id="search" type="text" placeholder="부품 찾기" style="margin-top:6px">
@@ -1341,6 +1375,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
 {"id":"o426","name":"촬영 범위 (55.3° × 42.9°)","part":"30 전시 배치 · 외부 사람 감지 카메라 HQ IMX477 (실제 크기 · 처음에는 숨김)","type":"cone","x":19,"y":85.81,"z":237.44,"sx":314.34,"sy":300,"sz":235.74,"rx":62.1,"ry":0,"rz":0,"color":"#ffd43b","op":0.1}
 ]}
 </script>
+<script type="application/json" id="frames">[{"name": "상단 틀", "w": 39.5, "d": 21.0, "h": 36.0, "vh": 36.0, "y": [37.5, 72.5], "note": "천장판 포함", "x": [0.0, 38.0], "z": [-10.0, 10.0], "t": 0.5}, {"name": "중단 틀", "w": 39.5, "d": 21.0, "h": 10.0, "vh": 10.0, "y": [28.0, 37.5], "note": "HEPA와 팬 판이 있는 칸", "x": [0.0, 38.0], "z": [-10.0, 10.0], "t": 0.5}, {"name": "하단 틀", "w": 39.5, "d": 21.0, "h": 29.0, "vh": 29.0, "y": [0.0, 28.0], "note": "바닥판 포함 · 받침 다리는 뺌", "x": [0.0, 38.0], "z": [-10.0, 10.0], "t": 0.5}, {"name": "전체 틀", "w": 39.5, "d": 21.0, "h": 77.0, "vh": 75.0, "y": [-2.0, 72.5], "note": "높이는 받침 다리 2cm 포함 · 부피는 다리를 뺌", "x": [0.0, 38.0], "z": [-10.0, 10.0], "t": 0.5}]</script>
 <script>/* three.js r128 · MIT License · https://threejs.org */
 /**
  * @license
@@ -3926,6 +3961,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
   var sel = null;           // {kind:'obj', id} | {kind:'part', part}
   var groupMode = true;
   var showBadge = false, showDim = false, focusSensors = false;
+  var sizeOpen = false, frame = null, focus = null;   // 구역 치수 표를 연 상태 · 고른 틀 · 또렷하게 남길 것 {box} | {part}
   var tour = 'all';         // 둘러보기: all · air · shower · sensor · null(직접 고른 상태)
   var labelsBox = $('labels'), labelEls = [];
   var history = [], future = [];
@@ -3935,6 +3971,9 @@ body.view-only #right,body.view-only .edit-only{display:none}
   selBox.visible = false;
   scene.add(selBox);
 
+  var awakeUntil = 0;       // 이 시각까지만 화면을 다시 그림
+  function wake() { awakeUntil = performance.now() + 700; }
+
   function isDark() {
     var t = document.documentElement.getAttribute('data-theme');
     if (t === 'dark') return true;
@@ -3942,6 +3981,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
   }
   function applyTheme() {
+    wake();
     var dark = isDark();
     scene.background = new THREE.Color(dark ? 0x14171c : 0xf4f6f9);
     if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
@@ -3985,13 +4025,13 @@ body.view-only #right,body.view-only .edit-only{display:none}
     [[21, 2, 0], [0, 2, 0]], [[-6, 4, 0.5], [-6, 34, 0.5]], [[-6, 38, 0.5], [-6, 68, 0.5]]                             // 하부 리턴 → 주름관
   ].forEach(airArrow);
   function setTour(name) {
-    tour = name; focusSensors = false; showDim = false; showBadge = !!TOURS[name].badges;
+    sizeOpen = false; tour = name; focusSensors = false; showDim = false; showBadge = !!TOURS[name].badges;
     sel = null; refreshSelection();
     doc.objects.forEach(applyObj);
     syncTour();
     var t = TOURS[name], b = new THREE.Box3();
     doc.objects.forEach(function (o) {
-      var on = t.zones ? o.part === '구역' && t.zones.test(o.name) || (name === 'air' && /^2 /.test(o.part)) : name === 'sensor' ? o.part === '구역' || /^S\d/.test(o.part) : !/^(27|30) /.test(o.part);
+      var on = t.zones ? o.part === '구역' && t.zones.test(o.name) || (name === 'air' && /^2 /.test(o.part)) : name === 'sensor' ? o.part === '구역' || /^S\d/.test(o.part) : !(VIEW_ONLY ? /^(23|27|30) / : /^(27|30) /).test(o.part);      // 휴대폰은 폭이 좁아 상자와 계단에 맞춤
       if (on && meshes[o.id].visible) b.expandByObject(meshes[o.id]);
     });
     if (name === 'air') b.max.y += 6;                       // 위에서 들어오는 화살표 자리
@@ -4005,7 +4045,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
     document.querySelectorAll('[data-tour]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tour') === tour); });
     $('tourText').textContent = tour ? TOURS[tour].text : '';
     airFlow.visible = tour === 'air';
-    setToggle('tBadge', showBadge); setToggle('tDim', showDim); setToggle('tFocus', focusSensors);
+    setToggle('tBadge', showBadge); setToggle('tDim', showDim); setToggle('tFocus', focusSensors); setToggle('tSize', sizeOpen);
   }
 
   /* ---------- 문서 ↔ 메시 ---------- */
@@ -4030,6 +4070,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
   function applyObj(o) {
     var m = meshes[o.id];
     if (!m) return;
+    wake();
     if (m.geometry !== (GEO[o.type] || GEO.box)) m.geometry = GEO[o.type] || GEO.box;
     m.position.set(o.x, o.y, o.z);
     m.scale.set(Math.max(o.sx, 0.05), Math.max(o.sy, 0.05), Math.max(o.sz, 0.05));
@@ -4038,6 +4079,9 @@ body.view-only #right,body.view-only .edit-only{display:none}
     var op = o.type === 'zone' ? Math.min(o.op, 0.6) : o.op;
     if (focusSensors && !(o.badge && /^S\d/.test(o.part)) && o.type !== 'zone') op = Math.min(op, 0.12);
     if (tour && TOURS[tour].parts && o.part !== '구역' && !TOURS[tour].parts.test(o.part)) op = Math.min(op, 0.06);
+    var out = focus && !(focus.part ? o.part === focus.part : inZone(o, focus.box));
+    if (out) op = Math.min(op, 0.05);
+    if (m.userData.edge) { m.userData.edge.material.transparent = true; m.userData.edge.material.opacity = out ? 0.18 : 1; }
     m.material.transparent = op < 1;
     m.material.opacity = op;
     m.material.depthWrite = op >= 0.6;
@@ -4073,7 +4117,8 @@ body.view-only #right,body.view-only .edit-only{display:none}
         if (kind === 'badge') el.style.borderColor = o.color;
         if (kind === 'badge' && o.main) { el.className += ' main'; el.style.background = o.color; el.style.borderColor = '#fff'; }
         el.addEventListener('click', function () {
-          select(groupMode && o.type !== 'zone' ? { kind: 'part', part: o.part } : { kind: 'obj', id: o.id });
+          if (o.type === 'zone') viewZone({ id: o.id });
+          else select(groupMode ? { kind: 'part', part: o.part } : { kind: 'obj', id: o.id });
         });
         labelsBox.appendChild(el);
         labelEls.push({ el: el, id: o.id, kind: kind, rank: kind === 'dim' ? 3 : o.main ? 0 : /^S\d/.test(o.part) ? 1 : 2, w: 0, h: 0 });
@@ -4083,7 +4128,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
       if (o.part !== '구역') return;
       var el = document.createElement('div');
       el.className = 'znm'; el.textContent = o.name;
-      el.addEventListener('click', function () { select({ kind: 'obj', id: o.id }); });
+      el.addEventListener('click', function () { viewZone({ id: o.id }); });
       labelsBox.appendChild(el);
       labelEls.push({ el: el, id: o.id, kind: 'zone', rank: 2.5, w: 0, h: 0 });
     });
@@ -4167,18 +4212,21 @@ body.view-only #right,body.view-only .edit-only{display:none}
     var objs = selectedObjs();
     objs.forEach(function (o) { if (meshes[o.id]) meshes[o.id].material.emissive.setHex(0x3a2a00); });
     if (!objs.length) {
-      selBox.visible = false;
+      selBox.visible = !!frame;
+      if (frame) selBox.box.copy(frameBox(frame));
       if (tc) tc.detach();
       renderProps();
       highlightOutliner();
-      showTip(null);
+      renderSize();
       return;
     }
     var b = selBounds();
     selBox.box.copy(b);
     selBox.visible = true;
     if (tc) {
-      if (sel.kind === 'obj') {
+      if (sel.view) {                      // 치수를 볼 때는 이동 손잡이를 붙이지 않음
+        tc.detach();
+      } else if (sel.kind === 'obj') {
         tc.attach(meshes[sel.id]);
       } else {
         b.getCenter(pivot.position);
@@ -4192,15 +4240,179 @@ body.view-only #right,body.view-only .edit-only{display:none}
     }
     renderProps();
     highlightOutliner();
-    var first = objs[0];
-    showTip(sel.kind === 'part' ? sel.part : first.name);
+    renderSize();
   }
-  function select(s) { sel = s; refreshSelection(); }
-  function showTip(t) {
-    var tip = $('tip');
-    if (!t) { tip.hidden = true; return; }
-    tip.textContent = t;
-    tip.hidden = false;
+  function select(s) { sel = s; frame = null; refreshSelection(); }
+
+  /* ---------- 치수 보기 ---------- */
+  /* 구역은 안쪽 치수, 틀은 우드락 두께까지 더한 바깥 치수 (make_all.py가 재단표와 같은 계산으로 넣음) */
+  var FRAMES = JSON.parse($('frames').textContent);
+  function inZone(o, b) {                  // 조각의 가운데가 그 구역 안이나 벽에 있는지 (벽 두께 자리 1.1cm)
+    return o.x > b.min.x - 1.1 && o.x < b.max.x + 1.1 && o.y > b.min.y - 1.1 && o.y < b.max.y + 1.1 && o.z > b.min.z - 1.1 && o.z < b.max.z + 1.1;
+  }
+  function frameBox(f) { return new THREE.Box3(new THREE.Vector3(f.x[0], f.y[0], f.z[0]), new THREE.Vector3(f.x[1], f.y[1], f.z[1])); }
+  function sameZones() {                   // 구역을 옮긴 배치에서는 틀 크기가 맞지 않음
+    var pick = function (d) { return JSON.stringify(d.objects.filter(function (o) { return o.part === '구역'; }).map(function (o) { return [o.name, o.x, o.y, o.z, o.sx, o.sy, o.sz]; })); };
+    return pick(doc) === pick(SEED);
+  }
+  function liter(w, d, h) { var v = w * d * h / 1000; return String(v < 0.1 ? Math.round(v * 1000) / 1000 : R2(v)); }
+  function viewZone(z) {                   // z = {id} 구역 · {frame} 틀
+    if (!sizeOpen) openSize();
+    if (z.frame) { sel = null; frame = z.frame; refreshSelection(); }
+    else select({ kind: 'obj', id: z.id, view: true });
+    fitView(z.frame ? frameBox(z.frame) : selBounds(), [0.5, 0.26, 1], 1.25);
+  }
+  function openSize() {
+    sizeOpen = true; tour = null; showBadge = showDim = focusSensors = false;
+    select(null);
+    doc.objects.forEach(applyObj); syncTour();
+  }
+  function closeSheet() { document.body.classList.add('sheet-closed'); $('fold').textContent = '목록 펼치기'; }
+  function showSizeList() {                // 구역 표를 열고 상자 전체가 보이게
+    openSize();
+    var b = new THREE.Box3();
+    doc.objects.forEach(function (o) { if (o.part === '구역') b.expandByObject(meshes[o.id]); });
+    fitView(b.isEmpty() ? sceneCenter() : b, [0.5, 0.26, 1], 1.1);
+  }
+  function closeSize() {                   // 가까이 가서 봤으면 전체로 돌아감
+    if (sizeOpen || sel && sel.view) setTour('all'); else select(null);
+  }
+  function setFocus() {
+    var o = sel && sel.kind === 'obj' && find(sel.id), next = null;
+    if (frame && frame.name !== '전체 틀') next = { box: frameBox(frame) };
+    else if (o && o.type === 'zone') next = { box: selBounds() };
+    else if (sel && sel.kind === 'part' && sel.view) next = { part: sel.part };
+    if (JSON.stringify(next) === JSON.stringify(focus)) return;
+    focus = next; doc.objects.forEach(applyObj);
+  }
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function sizeHead(title, back) {
+    var h = make('div', 'head');
+    if (back) { var b = make('button', '', '‹ 구역 표'); b.addEventListener('click', showSizeList); h.appendChild(b); }
+    h.appendChild(make('strong', '', title));
+    var x = make('button', '', '닫기'); x.addEventListener('click', closeSize); h.appendChild(x);
+    return h;
+  }
+  function sizeTable(title, rows) {
+    var t = make('table'), head = make('tr'), tb = make('tbody');
+    [title, '가로', '세로', '높이', '부피 (L)'].forEach(function (s) { head.appendChild(make('th', '', s)); });
+    var th = make('thead'); th.appendChild(head); t.appendChild(th); t.appendChild(tb);
+    rows.forEach(function (r) {
+      var tr = make('tr'), td = make('td');
+      td.appendChild(make('button', '', r.name)); tr.appendChild(td);
+      [r.w, r.d, r.h].forEach(function (v) { tr.appendChild(make('td', '', String(R2(v)))); });
+      tr.appendChild(make('td', '', liter(r.w, r.d, r.vh || r.h)));
+      tr.addEventListener('click', function () { viewZone(r.go); });
+      tb.appendChild(tr);
+    });
+    return t;
+  }
+  function sizeNums(w, d, h, vh, volName) {
+    var g = make('div', 'nums');
+    [['가로', R2(w), 'cm'], ['세로 (깊이)', R2(d), 'cm'], ['높이', R2(h), 'cm'], [volName, liter(w, d, vh), 'L']].forEach(function (n) {
+      var c = make('div'); c.appendChild(make('span', '', n[0])); c.appendChild(make('b', '', String(n[1]))); c.appendChild(make('small', '', ' ' + n[2])); g.appendChild(c);
+    });
+    return g;
+  }
+  function pieceRow(title, lines, part) {
+    var p = make('div', 'piece'), t = make(part ? 'button' : 'strong', '', title);
+    if (part) t.addEventListener('click', function () { select({ kind: 'part', part: part, view: true }); fitView(selBounds(), [0.5, 0.26, 1], 2); });
+    p.appendChild(t);
+    lines.forEach(function (s) { p.appendChild(make('p', 'muted', s)); });
+    return p;
+  }
+  function pieceText(o) {                  // 치수 글자에 크기가 없으면 3D 크기를 붙임
+    var t = dimText(o);
+    return /\d\s*×\s*\d|Ø\s*\d/.test(t) ? t : t + ' · ' + R2(o.sx) + '×' + R2(o.sz) + '×' + R2(o.sy);
+  }
+  function insidePieces(b, body) {         // 구역 안과 벽에 있는 부품의 치수, 부품 번호별로
+    var by = {}, order = [];
+    doc.objects.forEach(function (o) {
+      if (o.part === '구역' || !(o.dim || partObjs(o.part).length === 1) || doc.hidden.indexOf(o.part) >= 0 || !inZone(o, b)) return;
+      if (!by[o.part]) { by[o.part] = []; order.push(o.part); }
+      var s = pieceText(o); if (by[o.part].indexOf(s) < 0) by[o.part].push(s);
+    });
+    if (!order.length) return;
+    body.appendChild(make('h3', '', '안과 벽에 있는 부품 ' + order.length + '가지 (cm)'));
+    order.forEach(function (p) { body.appendChild(pieceRow(p, by[p], p)); });
+  }
+  var sizeKey = '';
+  function renderSize() {
+    var box = $('size'), objs = selectedObjs(), show = sizeOpen || objs.length > 0;
+    setFocus(); updateMeasure();
+    box.hidden = !show; box.classList.toggle('mini', !sizeOpen);
+    document.body.classList.toggle('size-open', show); document.body.classList.toggle('sizing', sizeOpen);
+    if (show && VIEW_ONLY) closeSheet();
+    if (!show) { sizeKey = ''; return; }
+    var key = frame ? 'f' + frame.name : sel ? sel.kind + (sel.id || sel.part) : 'list', old = box.querySelector('.body'), top = old && key === sizeKey ? old.scrollTop : 0;
+    sizeKey = key; box.innerHTML = '';
+    var body = make('div', 'body'), b, s;
+    if (frame) {
+      box.appendChild(sizeHead(frame.name + ' (바깥 치수)', true));
+      body.appendChild(sizeNums(frame.w, frame.d, frame.h, frame.vh, '부피'));
+      body.appendChild(make('p', 'muted', '우드락 ' + frame.t * 10 + 'mm 두께까지 더한 크기 (계산) · ' + frame.note + ' · 3D에는 판 두께가 없어 그림은 조금 작아요.'));
+      if (focus) insidePieces(frameBox(frame), body);
+    } else if (!objs.length) {
+      box.appendChild(sizeHead('구역 치수 (cm)', false));
+      var zones = doc.objects.filter(function (o) { return o.type === 'zone'; }), row = function (o) { return { name: o.name, w: o.sx, d: o.sz, h: o.sy, go: { id: o.id } }; };
+      body.appendChild(sizeTable('구역 (안쪽)', zones.filter(function (o) { return o.part === '구역'; }).map(row)));
+      if (sameZones()) body.appendChild(sizeTable('틀 상자 (바깥)', FRAMES.map(function (f) { return { name: f.name, w: f.w, d: f.d, h: f.h, vh: f.vh, go: { frame: f } }; })));
+      var more = zones.filter(function (o) { return o.part !== '구역'; });
+      if (more.length) body.appendChild(sizeTable('작은 상자', more.map(row)));
+    } else {
+      var o = objs[0], isZone = sel.kind === 'obj' && o.type === 'zone';
+      b = selBounds(); s = b.getSize(new THREE.Vector3());
+      box.appendChild(sizeHead(sel.kind === 'part' ? sel.part : o.name + (o.part === '구역' ? ' (안쪽 치수)' : ''), sizeOpen));
+      body.appendChild(sizeNums(s.x, s.z, s.y, s.y, isZone ? '부피' : '차지하는 부피'));
+      if (isZone) {
+        var note = typeof o.dim === 'string' ? o.dim.split(' · ').slice(1).join(' · ') : '';
+        body.appendChild(make('p', 'muted', (note ? note + ' · ' : '') + '부피는 안에 든 부품을 빼지 않은 값이에요.'));
+        insidePieces(b, body);
+      } else {
+        body.appendChild(make('p', 'muted', '부품 전체를 감싸는 상자의 크기예요.'));
+        var named = objs.filter(function (x) { return x.dim; }), lines = [];
+        (named.length ? named : objs).forEach(function (x) { var t = pieceText(x); if (lines.indexOf(t) < 0) lines.push(t); });
+        body.appendChild(pieceRow('조각 치수 (cm)', lines));
+      }
+    }
+    box.appendChild(body); body.scrollTop = top;
+  }
+
+  /* 고른 것 둘레의 치수선 3개 (가로 · 세로 · 높이). 보는 쪽에 가까운 모서리에 그림 */
+  var measure = null;                      // {b: Box3, n: [가로, 세로, 높이]}
+  var mLine = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xd9480f, depthTest: false, transparent: true }));
+  mLine.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(54), 3));
+  mLine.frustumCulled = false; mLine.renderOrder = 10; mLine.visible = false; scene.add(mLine);
+  var mEls = ['가로', '세로', '높이'].map(function (n) { var e = make('div', 'mlbl'); e.setAttribute('data-n', n); return e; });
+  function updateMeasure() {
+    var b = frame ? frameBox(frame) : sel ? selBounds() : null;
+    if (!b || b.isEmpty()) measure = null;
+    else { var s = b.getSize(new THREE.Vector3()); measure = { b: b, n: frame ? [frame.w, frame.d, frame.h] : [s.x, s.z, s.y] }; }
+    mLine.visible = !!measure;
+    mEls.forEach(function (e, i) {
+      if (!e.parentNode || e.parentNode !== labelsBox) labelsBox.appendChild(e);
+      if (measure) e.textContent = e.getAttribute('data-n') + ' ' + R2(measure.n[i]); else e.style.display = 'none';
+    });
+  }
+  function drawMeasure(w, h, placed) {
+    if (!measure) return;
+    var a = measure.b.min, c = measure.b.max, cam = camera.position, g = camera.position.distanceTo(orbit.target) * 0.022, k = g * 0.45;
+    var right = cam.x > (a.x + c.x) / 2, front = cam.z > (a.z + c.z) / 2;
+    var nx = right ? c.x : a.x, sx = right ? 1 : -1, nz = front ? c.z : a.z, sz = front ? 1 : -1, y = a.y, fx = right ? a.x : c.x;
+    var zw = nz + sz * g, xd = nx + sx * g, xh = fx - sx * g;
+    var L = [[a.x, y, zw, c.x, y, zw, 0, 0, k], [xd, y, a.z, xd, y, c.z, k, 0, 0], [xh, a.y, nz, xh, c.y, nz, k, 0, 0]], pos = mLine.geometry.attributes.position, n = 0;
+    L.forEach(function (l, i) {
+      pos.setXYZ(n++, l[0], l[1], l[2]); pos.setXYZ(n++, l[3], l[4], l[5]);
+      for (var e = 0; e < 6; e += 3) { pos.setXYZ(n++, l[e] - l[6], l[e + 1] - l[7], l[e + 2] - l[8]); pos.setXYZ(n++, l[e] + l[6], l[e + 1] + l[7], l[e + 2] + l[8]); }
+      var p = new THREE.Vector3(l[0], l[1], l[2]).project(camera), q = new THREE.Vector3(l[3], l[4], l[5]).project(camera), el = mEls[i];
+      var px = Math.hypot((p.x - q.x) * w, (p.y - q.y) * h) / 2;
+      if (p.z > 1 || q.z > 1 || px < 6) { el.style.display = 'none'; return; }     // 정면에서 볼 때의 세로처럼 눌려 보이는 선은 글자를 뺌
+      el.style.display = '';
+      var W = el.offsetWidth, H = el.offsetHeight, r = placeLabel({ w: W, h: H, rank: 0 }, ((p.x + q.x) / 4 + 0.5) * w, (0.5 - (p.y + q.y) / 4) * h, placed);
+      placed.push([r[0] - W / 2, r[1] - H / 2, r[0] + W / 2, r[1] + H / 2]);
+      el.style.transform = 'translate(' + r[0].toFixed(1) + 'px,' + r[1].toFixed(1) + 'px) translate(-50%,-50%)';
+    });
+    pos.needsUpdate = true;
   }
 
   /* ---------- 변형 도구 (컴퓨터) ---------- */
@@ -4225,7 +4437,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
       }
       selBox.box.copy(selBounds());
       renderProps(true);
-      updateDims();
+      updateDims(); renderSize();
     });
     tc.addEventListener('mouseUp', function () { autosave(); renderOutliner(); });
   }
@@ -4304,7 +4516,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
         var old = sel.part;
         doc.objects.forEach(function (o) { if (o.part === old) o.part = v; });
         var hi = doc.hidden.indexOf(old); if (hi >= 0) doc.hidden[hi] = v;
-        sel.part = v; autosave(); renderOutliner(); highlightOutliner(); showTip(v);
+        sel.part = v; autosave(); renderOutliner(); highlightOutliner(); renderSize();
       });
       ['p-cx', 'p-cy', 'p-cz'].forEach(function (id, i) {
         $(id).addEventListener('change', function (e) {
@@ -4348,7 +4560,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
     row.appendChild(field('range', 'f-op', '불투명도', o.op));
     box.appendChild(row);
 
-    $('f-name').addEventListener('change', function (e) { snapshot(); o.name = e.target.value; autosave(); renderOutliner(); highlightOutliner(); showTip(o.name); });
+    $('f-name').addEventListener('change', function (e) { snapshot(); o.name = e.target.value; autosave(); renderOutliner(); highlightOutliner(); renderSize(); });
     $('f-part').addEventListener('change', function (e) {
       var v = e.target.value.trim(); if (!v) return;
       snapshot(); o.part = v; applyObj(o); autosave(); renderOutliner(); highlightOutliner();
@@ -4366,7 +4578,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
       $('f-' + f[0]).addEventListener('change', function (e) {
         var v = parseFloat(e.target.value); if (isNaN(v)) return;
         if (f[0].charAt(0) === 's' && v <= 0) v = 0.1;
-        snapshot(); o[f[0]] = v; applyObj(o); selBox.box.copy(selBounds()); updateDims(); autosave();
+        snapshot(); o[f[0]] = v; applyObj(o); selBox.box.copy(selBounds()); updateDims(); renderSize(); autosave();
       });
     });
     $('f-color').addEventListener('change', function (e) { snapshot(); o.color = e.target.value; applyObj(o); autosave(); });
@@ -4406,7 +4618,9 @@ body.view-only #right,body.view-only .edit-only{display:none}
       var cnt = document.createElement('small'); cnt.textContent = objs.length;
       li.appendChild(eye); li.appendChild(name); li.appendChild(cnt);
       li.addEventListener('click', function () {
-        if (objs.length === 1 || objs[0].type === 'zone' || !groupMode) select({ kind: 'obj', id: objs[0].id });
+        if (p === '구역') showSizeList();
+        else if (VIEW_ONLY) { select({ kind: 'part', part: p, view: true }); fitView(selBounds(), [0.5, 0.26, 1], 2); }
+        else if (objs.length === 1 || objs[0].type === 'zone' || !groupMode) select({ kind: 'obj', id: objs[0].id });
         else select({ kind: 'part', part: p });
       });
       ul.appendChild(li);
@@ -4488,7 +4702,11 @@ body.view-only #right,body.view-only .edit-only{display:none}
   /* 상자 b가 단추와 목록에 가리지 않는 자리에 꽉 차게 · room = 여유 배수 */
   function fitView(b, dir, room) {
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight, wide = !VIEW_ONLY && w > 1000;
-    var L = wide ? 270 : 10, R = wide ? 320 : 10, T = Math.min($('top').getBoundingClientRect().bottom + 16, h * 0.5), B = VIEW_ONLY ? 110 : 60;
+    var L = wide ? 270 : 10, R = wide ? 320 : 10, T = Math.min($('top').getBoundingClientRect().bottom + 16, h * 0.5), B = VIEW_ONLY ? 74 : 60;
+    if (!$('size').hidden) {                // 치수 카드가 가리는 쪽을 비움 (눕힌 휴대폰은 오른쪽, 나머지는 아래)
+      var card = $('size').getBoundingClientRect();
+      if (VIEW_ONLY && card.left > w * 0.4) { R = w - card.left + 10; B = 14; } else B = h - card.top + 24;
+    }
     var c = new THREE.Vector3(), n = new THREE.Vector3().fromArray(dir).normalize(), v = new THREE.Vector3(), tan = Math.tan(camera.fov * D2R / 2), d = 150, x0, x1, y0, y1;
     b.getCenter(c);
     for (var k = 0; k < 6; k++) {
@@ -4517,7 +4735,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
     if (!validDoc(d)) { setStatus('불러올 수 없는 파일이에요.'); return; }
     if (!Array.isArray(d.hidden)) d.hidden = [];
     if (doc) snapshot();
-    doc = d; sel = null; rebuildAll(); autosave();
+    doc = d; sel = null; frame = null; rebuildAll(); autosave();
     if (note) setStatus(note);
   }
   var downloads = null, db = null, teamDoc = null;
@@ -4595,6 +4813,7 @@ body.view-only #right,body.view-only .edit-only{display:none}
   on('explain', 'click', function (e) { if (e.target === $('explain')) showExplain(null); });
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('explain').hidden) { e.stopImmediatePropagation(); showExplain(null); } }, true);
   document.querySelectorAll('[data-tour]').forEach(function (b) { b.addEventListener('click', function () { setTour(b.getAttribute('data-tour')); }); });
+  on('tSize', 'click', function () { if (sizeOpen && !sel && !frame) closeSize(); else showSizeList(); });
   on('moreBtn', 'click', function () { $('moreBtn').textContent = document.body.classList.toggle('more-open') ? '버튼 접기' : '버튼 더 보기'; });
   on('tMain', 'click', function () {
     leaveTour();
@@ -4628,10 +4847,11 @@ body.view-only #right,body.view-only .edit-only{display:none}
     else if (k === 'r') setMode('rotate');
     else if (k === 'delete' || k === 'backspace') removeSel();
     else if (k === 'f') setView('focus');
-    else if (k === 'escape') select(null);
+    else if (k === 'escape') { if (sizeOpen && !sel && !frame) closeSize(); else select(null); }
   });
 
   function resize() {
+    wake();
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
     renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
@@ -4694,15 +4914,20 @@ body.view-only #right,body.view-only .edit-only{display:none}
   }
 
   var lv = new THREE.Vector3();
+  /* 움직임이나 누름이 없으면 그리기를 쉼 (휴대폰 발열과 배터리) */
+  ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'touchmove', 'keydown', 'click', 'input', 'change', 'resize', 'focus'].forEach(function (n) { window.addEventListener(n, wake, { capture: true, passive: true }); });
+  document.addEventListener('visibilitychange', wake);
   function tick() {
     requestAnimationFrame(tick);
-    orbit.update();
+    if (orbit.update()) wake();
+    if (performance.now() > awakeUntil) return;
     renderer.render(scene, camera);
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
     var placed = [], lead = '';
+    drawMeasure(w, h, placed);
     labelEls.forEach(function (L) {
       var o = find(L.id), m = meshes[L.id];
-      var show = o && m && m.visible && (L.kind === 'badge' ? showBadge && (!tour || !TOURS[tour].parts || TOURS[tour].parts.test(o.part)) : L.kind === 'zone' ? !showDim && tour !== 'sensor' : showDim);
+      var show = o && m && m.visible && (L.kind === 'badge' ? showBadge && (!tour || !TOURS[tour].parts || TOURS[tour].parts.test(o.part)) : L.kind === 'zone' ? !showDim && tour !== 'sensor' && !focus : showDim);
       if (!show) { L.el.style.display = 'none'; return; }
       var t = L.kind === 'badge' ? o.badge : L.kind === 'zone' ? o.name : dimText(o);
       if (L.el.textContent !== t) { L.el.textContent = t; L.w = 0; }
