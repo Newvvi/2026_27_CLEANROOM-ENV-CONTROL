@@ -85,3 +85,7 @@ jobs:
             echo "::error::건너뛴 단계가 있어요 · 위 표를 봐요"
             exit 1
           fi
+
+      - name: 메가 상황 시험
+        if: ${{ hashFiles('firmware/integration/pc-simulator/run_scenarios.py') != '' }}
+        run: python firmware/integration/pc-simulator/run_scenarios.py
