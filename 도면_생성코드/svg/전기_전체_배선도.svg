@@ -2,7 +2,7 @@
 <title>⓪ 전기 전체: 멀티탭에서 부하까지</title>
 <rect width="1000" height="1075" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⓪ 전기 전체: 멀티탭에서 부하까지</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.5 · 2026-12-24 · 어댑터마다 + 쪽과 − 쪽</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.6 · 2026-12-26 · 어댑터마다 + 쪽과 − 쪽</text>
 <text x="70" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">멀티탭</text>
 <text x="220" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">어댑터</text>
 <text x="390" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">퓨즈</text>
@@ -37,8 +37,11 @@
 <text x="312" y="223.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">−</text>
 <path d="M300 169L690 169" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M300 231L690 231" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="345" y="152" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
-<text x="390" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">7.5A</text>
+<rect x="345" y="148" width="90" height="42" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="390" y="164.5" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7.5A</text>
+<text x="390" y="182.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">팬에 2A 더</text>
+<text x="390" y="210.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
+<text x="625" y="161.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
 <rect x="470" y="145" width="90" height="110" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
 <text x="515" y="177" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">레버</text>
 <text x="515" y="195.5" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">커넥터</text>
@@ -62,8 +65,11 @@
 <text x="312" y="351.1" text-anchor="middle" font-size="17" font-weight="700" fill="#1a1a1a">−</text>
 <path d="M300 297L690 297" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M300 359L690 359" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="345" y="280" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
-<text x="390" y="302" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">7.5A</text>
+<rect x="345" y="276" width="90" height="42" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
+<text x="390" y="292.4" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7.5A</text>
+<text x="390" y="310.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">팬에 2A 더</text>
+<text x="390" y="338.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
+<text x="625" y="289.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
 <rect x="470" y="273" width="90" height="110" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
 <text x="515" y="305" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">레버</text>
 <text x="515" y="323.4" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">커넥터</text>
@@ -88,6 +94,7 @@
 <path d="M300 425L690 425" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="345" y="408" width="90" height="34" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
 <text x="390" y="430" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">2A</text>
+<text x="390" y="465.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">22AWG</text>
 <path d="M300 497L900 497" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="470" y="401" width="90" height="120" rx="6" fill="#ffffff" fill-opacity="1" stroke="#6b6a65" stroke-width="1.3"/>
 <text x="515" y="447.2" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">팬 보드</text>
@@ -95,9 +102,10 @@
 <text x="515" y="484.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">470µF</text>
 <path d="M560 475L690 475" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="690" y="401" width="170" height="50" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
-<text x="775" y="431" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">P12 Pro ×3</text>
+<text x="775" y="421.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">P12 Pro ×3</text>
+<text x="775" y="440.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">24~26AWG</text>
 <rect x="690" y="459" width="170" height="32" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
-<text x="775" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬 12V</text>
+<text x="775" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬, 18AWG</text>
 <rect x="585" y="456" width="80" height="36" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="625" y="469.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">AOD4184</text>
 <text x="625" y="487.4" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">#3 (D6)</text>

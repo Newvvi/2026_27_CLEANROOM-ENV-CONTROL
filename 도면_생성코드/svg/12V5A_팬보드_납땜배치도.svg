@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="2956" viewBox="0 0 1000 2956" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="3068" viewBox="0 0 1000 3068" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>팬 보드 납땜 배치도 (만능기판 #2)</title>
-<rect width="1000" height="2956" fill="#ffffff"/>
+<rect width="1000" height="3068" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">팬 보드 납땜 배치도 (만능기판 #2)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.5 · 2026-12-24 · 37열 × 58행, 멀티탭 3번 12V 5A 어댑터, P12 Pro 3개와 가습실 팬</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.6 · 2026-12-26 · 37열 × 58행, 멀티탭 3번 12V 5A 어댑터, P12 Pro 3개와 가습실 팬</text>
 <text x="30" y="105.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">앞면 왼쪽 위가 1열 1행이에요. 19열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.</text>
 <rect x="62" y="196" width="333" height="1073" rx="0" fill="#faf7ee" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M395 196L62 196L62 1269L395 1269" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -2522,8 +2522,28 @@
 <circle cx="163.8" cy="353.2" r="37" fill="#dfe7f2" stroke="#33506f" stroke-width="1.6"/>
 <path d="M140.8 324.2A37 37 0 0 0 140.8 382.3Z" fill="#7d8790"/>
 <circle cx="836.2" cy="353.2" r="37" fill="none" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
-<path d="M256.2 445.8L403 445.8" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M256.2 815.8L403 815.8" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M274.8 445.8L348.8 445.8" fill="none" stroke="#7a7f85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="288.6" y="438" width="46.2" height="15.5" rx="4" fill="#e8d3a6" fill-opacity="1" stroke="#8a6a2a" stroke-width="1.3"/>
+<rect x="294.2" y="438" width="3.7" height="15.5" rx="0" fill="#e07a1f" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="303.1" y="438" width="3.7" height="15.5" rx="0" fill="#e07a1f" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="311.9" y="438" width="3.7" height="15.5" rx="0" fill="#6b3f1d" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="320.8" y="438" width="3.7" height="15.5" rx="0" fill="#c9a227" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="665.1" y="438" width="46.2" height="15.5" rx="4" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M651.2 445.8L651.2 427.2" fill="none" stroke="#6741d9" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="651.2" cy="445.8" r="6.1" fill="#6741d9" stroke="none" stroke-width="1.2"/>
+<circle cx="651.2" cy="427.2" r="6.1" fill="#6741d9" stroke="none" stroke-width="1.2"/>
+<path d="M348.8 427.2L403 427.2" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M256.2 815.8L330.2 815.8" fill="none" stroke="#7a7f85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="270.1" y="808" width="46.2" height="15.5" rx="4" fill="#e8d3a6" fill-opacity="1" stroke="#8a6a2a" stroke-width="1.3"/>
+<rect x="275.7" y="808" width="3.7" height="15.5" rx="0" fill="#e07a1f" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="284.6" y="808" width="3.7" height="15.5" rx="0" fill="#e07a1f" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="293.4" y="808" width="3.7" height="15.5" rx="0" fill="#6b3f1d" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="302.3" y="808" width="3.7" height="15.5" rx="0" fill="#c9a227" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="683.6" y="808" width="46.2" height="15.5" rx="4" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M669.8 815.8L669.8 797.2" fill="none" stroke="#6741d9" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="669.8" cy="815.8" r="6.1" fill="#6741d9" stroke="none" stroke-width="1.2"/>
+<circle cx="669.8" cy="797.2" r="6.1" fill="#6741d9" stroke="none" stroke-width="1.2"/>
+<path d="M330.2 797.2L403 797.2" fill="none" stroke="#6741d9" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M367.2 926.8L403 926.8" fill="none" stroke="#d98200" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M330.2 482.8L403 482.8" fill="none" stroke="#0b7285" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="154.5" y="436.5" width="74" height="18.5" rx="2" fill="#2b2f33" fill-opacity="1" stroke="#000" stroke-width="1"/>
@@ -2544,7 +2564,7 @@
 <rect x="283.8" y="512" width="3.7" height="15.5" rx="0" fill="#c9a227" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="702.1" y="512" width="46.2" height="15.5" rx="4" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="421.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">F1 챔버 P12 Pro #1</text>
-<text x="500" y="450.8" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">속도 → D11</text>
+<text x="500" y="450.8" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">330Ω → D11 (속도)</text>
 <text x="500" y="487.8" text-anchor="middle" font-size="14" font-weight="700" fill="#0b7285">직렬 10kΩ → D18</text>
 <text x="500" y="524.8" text-anchor="middle" font-size="14" font-weight="700" fill="#d98200">풀업 10kΩ → 17열 줄</text>
 <path d="M330.2 667.8L403 667.8" fill="none" stroke="#0b7285" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -2588,13 +2608,17 @@
 <rect x="283.8" y="882" width="3.7" height="15.5" rx="0" fill="#c9a227" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="702.1" y="882" width="46.2" height="15.5" rx="4" fill="none" fill-opacity="1" stroke="#9aa0a6" stroke-width="1.3" stroke-dasharray="4 4"/>
 <text x="500" y="791.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">F3 에어샤워 P12 Pro</text>
-<text x="500" y="820.8" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">속도 → D12</text>
+<text x="500" y="820.8" text-anchor="middle" font-size="14" font-weight="700" fill="#6741d9">330Ω → D12 (속도)</text>
 <text x="500" y="857.8" text-anchor="middle" font-size="14" font-weight="700" fill="#0b7285">직렬 10kΩ → D2</text>
 <text x="500" y="894.8" text-anchor="middle" font-size="14" font-weight="700" fill="#d98200">풀업 10kΩ → 17열 줄</text>
 <circle cx="182.2" cy="353.2" r="4.4" fill="#d02b2b" stroke="#fff" stroke-width="1.4"/>
 <circle cx="145.2" cy="353.2" r="4.4" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
-<circle cx="256.2" cy="445.8" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="274.8" cy="445.8" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="348.8" cy="445.8" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="348.8" cy="427.2" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="256.2" cy="815.8" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="330.2" cy="815.8" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
+<circle cx="330.2" cy="797.2" r="4.4" fill="#6741d9" stroke="#fff" stroke-width="1.4"/>
 <circle cx="367.2" cy="926.8" r="4.4" fill="#d98200" stroke="#fff" stroke-width="1.4"/>
 <circle cx="330.2" cy="482.8" r="4.4" fill="#0b7285" stroke="#fff" stroke-width="1.4"/>
 <circle cx="163.8" cy="445.8" r="4.4" fill="#343a40" stroke="#fff" stroke-width="1.4"/>
@@ -2644,7 +2668,7 @@
 <text x="400" y="1420.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">퓨즈 홀더 반대쪽 선이 기판으로</text>
 <text x="640" y="1420.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">퓨즈 없이 바로 잇지 않음</text>
 <text x="42" y="1449.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+2</text>
-<text x="88" y="1449.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">2A 퓨즈 홀더의 기판 쪽 선</text>
+<text x="88" y="1449.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">2A 퓨즈 홀더의 기판 쪽 선 (16AWG)</text>
 <text x="400" y="1449.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 2~5행 (뒷면)</text>
 <text x="640" y="1449.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
 <rect x="30" y="1459" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -2672,7 +2696,7 @@
 <text x="640" y="1643.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">어떻게</text>
 <rect x="30" y="1653" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1672.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
-<text x="88" y="1672.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">DC 암-탈피선 − 선</text>
+<text x="88" y="1672.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">DC 암-탈피선 − 선 (22AWG)</text>
 <text x="400" y="1672.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 2~5행 (뒷면)</text>
 <text x="640" y="1672.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 1cm 벗겨 줄 위에 눕혀 납땜</text>
 <text x="42" y="1701.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
@@ -2746,78 +2770,95 @@
 <text x="610" y="2116.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 24행</text>
 <text x="800" y="2116.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9열 34행</text>
 <text x="42" y="2154.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">8</text>
-<text x="88" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">속도 선이 나가는 구멍 → 쉴드</text>
-<text x="420" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">11열 14행 → D11 S</text>
-<text x="610" y="2145.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12열 24행에서</text>
-<text x="610" y="2163.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12열 14행으로 이음</text>
-<text x="800" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">11열 34행 → D12 S</text>
+<text x="88" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음: 4번 핀 → 330Ω의 왼쪽</text>
+<text x="420" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9~12열 14행</text>
+<text x="610" y="2145.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9~12열 24행,</text>
+<text x="610" y="2163.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12열 24행 → 12열 14행</text>
+<text x="800" y="2154.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">9~11열 34행</text>
 <rect x="30" y="2173" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="2192.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
-<text x="88" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 줄 → 쉴드 D18의 V (5V)</text>
-<text x="420" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">17열 40행의 선 1개</text>
-<text x="610" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 선</text>
-<text x="800" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 선</text>
-<text x="30" y="2240.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">납땜 순서</text>
-<rect x="32" y="2256" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2270.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
-<text x="62" y="2271.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.</text>
-<rect x="32" y="2283" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2297.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
-<text x="62" y="2298.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">10kΩ 6개를 꽂아 납땜해요. 헤더마다 위가 직렬(16, 26, 36행), 아래가 풀업(18, 28, 38행)이에요.</text>
-<rect x="32" y="2310" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2324.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
-<text x="62" y="2325.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">핀 헤더를 4핀씩 3개로 잘라 F1~F3 자리에 납땜해요. 6열 핀(1번) 옆에 검정 점을 찍어요.</text>
-<rect x="32" y="2337" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2351.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
-<text x="62" y="2352.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서를 9행에 꽂아요. 회색 띠가 5열 쪽인지 보고 납땜해요.</text>
-<rect x="32" y="2364" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2378.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
-<text x="62" y="2379.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 5열을 2~57행까지 심을 대고 이어요. 헤더 행은 5열과 6열, 44행은 2~5열도 이어요.</text>
-<rect x="32" y="2391" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2405.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
-<text x="62" y="2406.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 7열을 2~57행까지 이어요. 옆의 8열은 회전수 자리라 납이 넘어가면 안 돼요.</text>
-<rect x="32" y="2418" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2432.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
-<text x="62" y="2433.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">회전수, 풀업 줄, 속도 순서로 뒷면을 이어요. 12열 14행과 24행은 피복 있는 선으로 이어요.</text>
-<rect x="32" y="2445" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2459.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
-<text x="62" y="2460.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">신호선 6개를 앞면에서 꽂아 납땜해요 (D11, D12, D18, D19, D2의 S와 D18의 V).</text>
-<rect x="32" y="2472" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2486.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">9</text>
-<text x="62" y="2487.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 GND 선, 어댑터 − 선, 퓨즈 홀더 선을 붙이고, 1열 1행 모서리 구멍에 케이블타이로 묶어요.</text>
-<text x="30" y="2535.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">전원 넣기 전에 멀티미터로 재기 (쉴드와 팬은 빼 둔 채)</text>
-<rect x="32" y="2551" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2565.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
-<text x="62" y="2566.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.</text>
-<rect x="32" y="2578" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2592.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
-<text x="62" y="2593.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열 2행과 헤더 2번 핀 3개, 5열 2행과 헤더 1번 핀 3개는 모두 울려야 해요.</text>
-<rect x="32" y="2605" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2619.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
-<text x="62" y="2620.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 2번과 3번, 3번과 4번, 1번과 3번 핀 사이는 울리지 않아야 해요.</text>
-<rect x="32" y="2632" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2646.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
-<text x="62" y="2647.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">저항 모드: 헤더 3번과 그 회전수 선 끝, 헤더 3번과 풀업 줄 선 끝이 각각 약 10kΩ이에요.</text>
-<rect x="32" y="2659" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2673.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
-<text x="62" y="2674.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열과 17열(풀업 줄) 사이는 울리지 않아야 해요. 붙으면 12V가 Mega로 가요.</text>
-<rect x="32" y="2686" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2700.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
-<text x="62" y="2701.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">2A 퓨즈를 끼우고 켜서, 빨간 봉은 2번, 검은 봉은 1번에 대요. +11.4~12.6V여야 해요. −가 나오면 바로 꺼요.</text>
-<rect x="32" y="2713" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
-<text x="42" y="2727.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
-<text x="62" y="2728.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 3번, 4번과 신호선 끝에는 12V가 나오면 안 돼요. 맞으면 끄고 쉴드에 꽂은 뒤 팬을 1개씩 꽂아요.</text>
-<text x="30" y="2776.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
-<circle cx="38" cy="2800" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2805.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro 플러그의 튀어나온 줄(가이드)은 1~3번 쪽이고 4번은 바깥이에요. 검정 점이 1번이에요.</text>
-<circle cx="38" cy="2824.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2829.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">전류가 가장 많이 지나는 곳은 5열과 7열의 2~14행이에요 (약 1.4A, 계산). 납을 빈틈없이 덮어요.</text>
-<circle cx="38" cy="2849.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2854.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">풀업 줄은 쉴드 D18의 V(5V)에만 꽂아요. +12V에 이으면 Mega 핀이 망가져요.</text>
-<circle cx="38" cy="2874" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2879.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가습실 팬 선 2개(54~57행)는 AOD4184가 온 뒤에 붙여요. 그 전에는 줄만 만들어 둬요.</text>
-<circle cx="38" cy="2898.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2903.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서는 꼭 35V짜리를 써요. 남은 560µF 16V 콘덴서는 여기에 쓰면 터질 수 있어요.</text>
-<circle cx="38" cy="2923.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2928.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸), 10kΩ은 1/4W(몸통 6.3mm).</text>
+<text x="88" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">330Ω의 두 다리</text>
+<text x="420" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12열, 16열 14행</text>
+<text x="610" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 저항</text>
+<text x="800" y="2192.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">11열, 15열 34행</text>
+<text x="42" y="2221.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">10</text>
+<text x="88" y="2221.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">속도 선이 나가는 구멍 → 쉴드</text>
+<text x="420" y="2221.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16열 13행 → D11 S</text>
+<text x="610" y="2221.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 선</text>
+<text x="800" y="2221.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">15열 33행 → D12 S</text>
+<rect x="30" y="2231" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="42" y="2250.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">11</text>
+<text x="88" y="2250.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 줄 → 쉴드 D18의 V (5V)</text>
+<text x="420" y="2250.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">17열 40행의 선 1개</text>
+<text x="610" y="2250.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 선</text>
+<text x="800" y="2250.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">F1과 같은 선</text>
+<text x="30" y="2298.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">납땜 순서</text>
+<rect x="32" y="2314" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2328.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
+<text x="62" y="2329.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">기판 앞면에 '앞', 뒷면에 '뒤'라고 적고, 앞면 왼쪽 위에 1열 1행을 표시해요.</text>
+<rect x="32" y="2341" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2355.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
+<text x="62" y="2356.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">10kΩ 6개를 꽂아 납땜해요. 헤더마다 위가 직렬(16, 26, 36행), 아래가 풀업(18, 28, 38행)이에요.</text>
+<rect x="32" y="2368" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2382.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
+<text x="62" y="2383.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">330Ω 2개를 14행(12열, 16열)과 34행(11열, 15열)에 꽂아 납땜해요. 10kΩ과 바뀌지 않게 멀티미터로 재고 꽂아요.</text>
+<rect x="32" y="2395" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2409.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
+<text x="62" y="2410.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">핀 헤더를 4핀씩 3개로 잘라 F1~F3 자리에 납땜해요. 6열 핀(1번) 옆에 검정 점을 찍어요.</text>
+<rect x="32" y="2422" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2436.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
+<text x="62" y="2437.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서를 9행에 꽂아요. 회색 띠가 5열 쪽인지 보고 납땜해요.</text>
+<rect x="32" y="2449" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2463.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
+<text x="62" y="2464.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 5열을 2~57행까지 심을 대고 이어요. 헤더 행은 5열과 6열, 44행은 2~5열도 이어요.</text>
+<rect x="32" y="2476" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2490.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
+<text x="62" y="2491.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">뒷면 7열을 2~57행까지 이어요. 옆의 8열은 회전수 자리라 납이 넘어가면 안 돼요.</text>
+<rect x="32" y="2503" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2517.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
+<text x="62" y="2518.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">회전수, 풀업 줄, 속도 순서로 뒷면을 이어요. 12열 14행과 24행은 피복 있는 선으로 이어요.</text>
+<rect x="32" y="2530" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2544.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">9</text>
+<text x="62" y="2545.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">신호선 6개(24~26AWG)를 앞면에서 꽂아 납땜해요 (D11, D12, D18, D19, D2의 S와 D18의 V).</text>
+<rect x="29.2" y="2557" width="25.6" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2571.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">10</text>
+<text x="62" y="2572.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">공통 GND 선, 어댑터 − 선, 퓨즈 홀더 선을 붙이고, 1열 1행 모서리 구멍에 케이블타이로 묶어요.</text>
+<text x="30" y="2620.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">전원 넣기 전에 멀티미터로 재기 (쉴드와 팬은 빼 둔 채)</text>
+<rect x="32" y="2636" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2650.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">1</text>
+<text x="62" y="2651.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">삐 소리 모드: 5열과 7열 사이는 울리지 않아야 해요. 콘덴서 때문에 처음 잠깐 울리는 것은 괜찮아요.</text>
+<rect x="32" y="2663" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2677.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2</text>
+<text x="62" y="2678.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열 2행과 헤더 2번 핀 3개, 5열 2행과 헤더 1번 핀 3개는 모두 울려야 해요.</text>
+<rect x="32" y="2690" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2704.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">3</text>
+<text x="62" y="2705.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더마다 2번과 3번, 3번과 4번, 1번과 3번 핀 사이는 울리지 않아야 해요.</text>
+<rect x="32" y="2717" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2731.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4</text>
+<text x="62" y="2732.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">저항 모드: 헤더 3번과 그 회전수 선 끝, 헤더 3번과 풀업 줄 선 끝이 각각 약 10kΩ이에요.</text>
+<rect x="32" y="2744" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2758.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">5</text>
+<text x="62" y="2759.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">저항 모드: F1과 F2의 4번과 D11 선 끝, F3의 4번과 D12 선 끝이 각각 약 330Ω이에요. 0에 가까우면 저항이 빠진 거예요.</text>
+<rect x="32" y="2771" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2785.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">6</text>
+<text x="62" y="2786.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">7열과 17열(풀업 줄) 사이는 울리지 않아야 해요. 붙으면 12V가 Mega로 가요.</text>
+<rect x="32" y="2798" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2812.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7</text>
+<text x="62" y="2813.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">2A 퓨즈를 끼우고 켜서, 빨간 봉은 2번, 검은 봉은 1번에 대요. +11.4~12.6V여야 해요. −가 나오면 바로 꺼요.</text>
+<rect x="32" y="2825" width="20" height="20" rx="10" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.3"/>
+<text x="42" y="2839.7" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">8</text>
+<text x="62" y="2840.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">헤더 3번, 4번과 신호선 끝에는 12V가 나오면 안 돼요. 맞으면 끄고 쉴드에 꽂은 뒤 팬을 1개씩 꽂아요.</text>
+<text x="30" y="2888.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
+<circle cx="38" cy="2912" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2917.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro 플러그의 튀어나온 줄(가이드)은 1~3번 쪽이고 4번은 바깥이에요. 검정 점이 1번이에요.</text>
+<circle cx="38" cy="2936.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2941.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">전류가 가장 많이 지나는 곳은 5열과 7열의 2~14행이에요 (약 1.4A, 계산). 납을 빈틈없이 덮어요.</text>
+<circle cx="38" cy="2961.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2966.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">풀업 줄은 쉴드 D18의 V(5V)에만 꽂아요. +12V에 이으면 Mega 핀이 망가져요.</text>
+<circle cx="38" cy="2986" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="2991.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가습실 팬 선 2개(54~57행)는 AOD4184가 온 뒤에 붙여요. 그 전에는 줄만 만들어 둬요.</text>
+<circle cx="38" cy="3010.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="3015.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">콘덴서는 꼭 35V짜리를 써요. 남은 560µF 16V 콘덴서는 여기에 쓰면 터질 수 있어요.</text>
+<circle cx="38" cy="3035.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="50" y="3040.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">가정한 값: 구멍 간격 2.54mm, 콘덴서 지름 10mm, 다리 간격 5mm(2칸), 10kΩ은 1/4W(몸통 6.3mm).</text>
 </svg>
