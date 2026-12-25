@@ -109,5 +109,5 @@ bool fw_wdt_test_returned() {
 #else
 uint8_t fw_reset_flags() { return 0; }
 void fw_wdt_test_arm() {}
-bool fw_wdt_test_returned() { return false; }  // host-sim · 워치독 끔: 리셋이 없어요
+bool fw_wdt_test_returned() { return false; }  // pc-simulator · 워치독 끔: 리셋이 없어요
 #endif

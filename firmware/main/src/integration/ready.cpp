@@ -1,4 +1,4 @@
-// 🎯 목적: 켜는 순서와 "준비됨" 판단 — 조건은 docs/control-system.md 4 · 5장 · 숫자는 config.h
+// 🎯 목적: 켜는 순서와 "준비됨" 판단 — 조건은 docs/관제와_제어_설계.md 4 · 5장 · 숫자는 config.h
 // 📍 핀: 없음
 // 👤 담당: integration · 박지원
 // 📅 2026-12-23
@@ -7,7 +7,7 @@
 // 준비됨: 차압 10Pa 이상 + 0.5um 먼지 35개/0.1L 아래가 30초 이어짐 · 10초 이어서 깨지면 풀림
 //         문이 열린 동안과 닫힌 뒤 15초는 세지 않아요 (문을 열면 차압이 잠깐 떨어지는 것이 당연해서)
 #include "ready.h"
-#include "sh.h"
+#include "air_shower.h"
 
 static const char SRC[] = "ready";
 

@@ -14,7 +14,7 @@ log = logging.getLogger("sim")
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="python -m sim", description="가짜 메가 (interface.md v0.3) — TCP 서버")
+    p = argparse.ArgumentParser(prog="python -m sim", description="가짜 메가 (메가_라즈베리파이_메시지_형식.md v0.3) — TCP 서버")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=7000)
     p.add_argument("--demo", action="store_true", help="사람 모형 켜기 (문이 열리면 걸어서 지나감)")

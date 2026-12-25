@@ -1,4 +1,4 @@
-# 문서 · 핀 · 설계 검사 — 올릴 때마다 돌아요 (설치하는 것 없음) · 설명: docs/verify.md 1장
+# 문서 · 핀 · 설계 검사 — 올릴 때마다 돌아요 (설치하는 것 없음) · 설명: docs/시험_방법.md 1장
 # 내 컴퓨터에서 똑같이 돌리기: python .github/scripts/repo_check.py
 name: 문서·핀·설계 검사
 

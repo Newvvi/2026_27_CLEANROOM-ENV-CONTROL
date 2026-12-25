@@ -53,7 +53,7 @@ struct Module {
   bool (*can_reset)();                      // 위험 원인이 사라졌는지 (reset 허락)
 };
 
-// ── 거절 이유 (interface.md 8장) · evt why ─────────────────────
+// ── 거절 이유 (메가_라즈베리파이_메시지_형식.md 8장) · evt why ─────────────────────
 extern const char WHY_BAD_MODE[];   // "bad_mode"
 extern const char WHY_ESTOP[];      // "estop"
 extern const char WHY_BUSY[];       // "busy"
@@ -88,7 +88,7 @@ float round2(float x);                          // 소수 2자리로 반올림 (
 inline bool ms_passed(uint32_t now, uint32_t since, uint32_t dur) { return (int32_t)(now - since) >= (int32_t)dur; }
 bool key_is(const Cmd& c, const char* key);     // c.k == key
 
-// ── 틀 안쪽 (main.ino · comm · safety가 씀 · 모듈은 쓰지 않아요) ──
+// ── 틀 안쪽 (main.ino · communication · safety가 씀 · 모듈은 쓰지 않아요) ──
 extern const char WHY_CMD[];      // evt why: "cmd" · "timeout" · "link" · "trip" · "reset"
 extern const char WHY_TIMEOUT[];
 extern const char WHY_LINK[];

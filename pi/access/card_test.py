@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{st.name} 버전 레지스터(0x37): 0x{version:02X}", flush=True)
             bad = bad or version in (0x00, 0xFF)
         if bad:
-            print("0x00이나 0xFF인 쪽은 배선 문제예요. 전원을 끄고 hardware/pinmap.md의 RC522 핀을 확인하세요.")
+            print("0x00이나 0xFF인 쪽은 배선 문제예요. 전원을 끄고 전기/전체_핀맵.md의 RC522 핀을 확인하세요.")
             return 2
         if args.version_only:
             return 0

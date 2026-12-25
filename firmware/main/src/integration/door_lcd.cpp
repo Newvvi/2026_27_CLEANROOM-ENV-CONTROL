@@ -1,4 +1,4 @@
-// 🎯 목적: LCD1602 #2 #3 — 문 위에 출입 안내 단어 (parts/integration/air-shower.md 3장)
+// 🎯 목적: LCD1602 #2 #3 — 문 위에 출입 안내 단어 (파트/통합관제/에어샤워실.md 3장)
 //   흰색 READY / TAP CARD · 초록 ENTER · 빨강 WAIT · 빨강 깜빡 CHECK DOOR (sh의 Light 값 그대로)
 //   화면은 바뀔 때만, loop 한 번에 글자 1개씩 써요. LCD가 없거나 선이 빠져도 기다리지 않아서 문 순서는 그대로 가요.
 // 📍 핀: #2 D47 SDA · D48 SCL · #3 D31 SDA · D32 SCL · I2C 백팩(PCF8574) 주소는 0x27과 0x3F를 찾아봄
@@ -6,7 +6,7 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-24
 #include "door_lcd.h"
-#include "sh.h"
+#include "air_shower.h"
 
 // 백팩의 PCF8574 → LCD1602 연결 (흔한 배치 · 실물 확인 필요)
 enum : uint8_t { P_RS = 0x01, P_E = 0x04, P_BL = 0x08 };  // P1 = RW (늘 0) · P4~P7 = D4~D7

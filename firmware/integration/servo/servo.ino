@@ -1,5 +1,5 @@
 // 🎯 목적: 서보 7개 시험대 — 각도 · 움직임 시간(settle) · 각도 한계 기록 (한 번에 1개만 움직임)
-// 📍 핀: D26 외기 문 · D27 · D38 · D39 리턴 플랩 1~3 (🌬) · D28 안쪽 문 · D29 바깥문 (🧩 SF006C) · D30 가습실 문 (🌡) — hardware/pinmap.md
+// 📍 핀: D26 외기 문 · D27 · D38 · D39 리턴 플랩 1~3 (🌬) · D28 안쪽 문 · D29 바깥문 (🧩 SF006C) · D30 가습실 문 (🌡) — 전기/전체_핀맵.md
 // 👤 담당: integration · 박지원 (각 서보의 각도는 그 파트가 정함 · 이 스케치는 도구)
 // 📅 2026-12-17
 //
@@ -14,7 +14,7 @@
 //   ?            도움말
 // 출력: CSV time_ms,pin,angle_deg,event (# 줄은 설명) → data/integration/YYYYMMDD_servo_<조건>.csv
 // 기록할 것: 핀별 닫힘 · 열림 각도 · 걸림(소리 · 떨림) · 움직임 시간(ms) · 한계 각도 → 각 파트 LOG · config.h (가정 값 고치기)
-// ⚠️ 서보 전원은 서보 보드 5V 3A (Mega 5V 핀 금지 · hardware/power.md) · GND 공통 · 서보 객체 1개라 동시에 2개가 움직일 수 없음
+// ⚠️ 서보 전원은 서보 보드 5V 3A (Mega 5V 핀 금지 · 전기/전원과_배선.md) · GND 공통 · 서보 객체 1개라 동시에 2개가 움직일 수 없음
 
 #include <Servo.h>
 
@@ -53,7 +53,7 @@ static void row(const char* event) {
 
 static void help() {
   Serial.println(F("# servo 시험 · p <핀> · a <각도> · w <시작> <끝> <간격> [ms] · h <ms> · l <최소> <최대> · m · d · ?"));
-  Serial.println(F("# 핀: 26 외기 문 · 27 38 39 리턴 플랩 · 28 안쪽 문 · 29 바깥문 · 30 가습실 문 (pinmap.md)"));
+  Serial.println(F("# 핀: 26 외기 문 · 27 38 39 리턴 플랩 · 28 안쪽 문 · 29 바깥문 · 30 가습실 문 (전체_핀맵.md)"));
   Serial.print(F("# 유지 시간 h = "));
   Serial.print(hold_ms);
   Serial.println(F(" ms · 각도 한계는 핀마다 l로 (기본 0 180)"));

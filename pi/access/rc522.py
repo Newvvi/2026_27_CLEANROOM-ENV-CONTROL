@@ -1,6 +1,6 @@
 """RC522(MFRC522) 카드 번호 읽기 — SPI, 3.3V.
 
-핀은 `hardware/pinmap.md`의 RC522 #1(SPI 0·0)과 #2(SPI 0·1). RST(GPIO25)는 둘이 함께 쓰고 IRQ는 연결 안 함.
+핀은 `전기/전체_핀맵.md`의 RC522 #1(SPI 0·0)과 #2(SPI 0·1). RST(GPIO25)는 둘이 함께 쓰고 IRQ는 연결 안 함.
 RST를 내리면 둘 다 초기화돼서 `ResetLine`은 프로그램 하나에서 한 번만 열어요.
 카드 번호는 돌려주기만 해요. 출력, 기록, 오류 문구에 넣지 않아요.
 """
@@ -10,7 +10,7 @@ from __future__ import annotations
 import time
 
 RST_GPIO = 25
-SPI_HZ = 1_000_000  # 선이 길어서 1MHz로 시작 (pinmap.md)
+SPI_HZ = 1_000_000  # 선이 길어서 1MHz로 시작 (전체_핀맵.md)
 READ_TRIES = 3
 
 # 레지스터

@@ -3,6 +3,6 @@
 config.json
 # 렌즈 · 바닥 보정 · 모델 · 기록은 local/ 에 (pi/.gitignore가 이미 무시)
 *.onnx
-# 시험 영상 · 사진에는 사람이 나와요 (parts/integration/vision.md 7장)
+# 시험 영상 · 사진에는 사람이 나와요 (파트/통합관제/카메라_사람감지.md 7장)
 *.avi
 *.mkv

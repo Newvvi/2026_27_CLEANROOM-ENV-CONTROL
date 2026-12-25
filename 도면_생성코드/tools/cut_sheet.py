@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""우드락 재단표 — 3D 치수로 자를 판과 조각을 뽑고, 판이 몇 장 필요한지 어림해요.
+
+기준 (우드락을 받으면 두께와 판 크기를 재고 다시 돌려요)
+  · 3D의 구역 치수는 안쪽 치수이고, 판 두께는 바깥으로 붙여요 → 부품이 들어갈 자리를 지켜요.
+  · 맞대는 순서: 바닥판 위에 옆판(왼 · 오른 · 칸막이) → 앞뒤판이 옆판 끝을 덮음 → 천장판이 맨 위.
+  · 가로판(B 바닥 · D 천장 · 팬 판 · A 오른쪽 바닥)은 옆판 사이에 끼워요 → 그 두께만큼 벽이 높아져요.
+  · 팬 판처럼 빼는 판은 사방 0.2cm 틈 · 자를 때 조각마다 0.3cm 여유.
+실행: python3 도면_생성코드/tools/cut_sheet.py [--board 90 60] [--thick 0.5]   → 구조/재단표.md의 자동 표
+"""
+from __future__ import annotations
+
+import argparse
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+import model as m
+
+CUT = 0.3      # 조각마다 자르기 여유 (가정)
+STAIRS = "바깥 계단"
+Vec = m.Vec
+
+
+@dataclass
+class Piece:
+    group: str      # 묶음 (상자 판은 하단 · 중단 · 상단)
+    name: str
+    qty: int
+    w: float
+    h: float
+    ply: int = 1    # 겹 수
+    note: str = ""
+
+    @property
+    def cuts(self) -> int:
+        return self.qty * self.ply
+
+
+def rng(lo: float, hi: float) -> str:
+    return f"{m.f1(lo)}~{m.f1(hi)}"
+
+
+class Design:
+    def __init__(self, objs: list[dict], t: float) -> None:
+        self.o, self.t = objs, t
+        z = lambda n: m.zone(objs, n)  # noqa: E731
+        self.wb, self.wd, self.dep = z("B 청정 구역")["sx"], z("D 에어샤워실")["sx"], z("B 청정 구역")["sz"]
+        self.hc, self.hb, self.ha = z("C 하부 리턴")["sy"], z("B 청정 구역")["sy"], z("A 상류 챔버")["sy"]
+        b1, d0, d1 = m.aabb(z("B 청정 구역"))[1][1], *(p[1] for p in m.aabb(z("분배 공간")))
+        self.hh, self.hd, self.hf = d0 - b1, d1 - d0, m.aabb(z("A 상류 챔버"))[0][1] - d1
+        self.w_out, self.d_out = self.wb + self.wd + 3 * t, self.dep + 2 * t
+        self.h_low = self.hc + t + self.hb
+        self.h_mid = self.hh + self.hd + t + self.hf
+        self.h_top = self.ha + t
+
+    def one(self, pid: str, name: str) -> dict:
+        return m.one(self.o, pid, name)
+
+    def box(self, pid: str, name: str) -> tuple[Vec, Vec]:
+        return m.aabb(self.one(pid, name))
+
+    def door(self, pid: str) -> tuple[float, float, float, float]:
+        """문 폭 · 높이 · 경첩 z · 바닥 y."""
+        top, d = self.one(pid, "문틀 턱 (위)"), self.one(pid, "문")
+        return top["sz"], d["sy"], top["z"] - top["sz"] / 2, d["y"] - d["sy"] / 2
+
+
+def panels(d: Design) -> list[Piece]:
+    t, wt = d.t, d.wb + d.wd
+    gl, gh = d.box("24", "관통부")
+    sdp = m.center(d.one("S9", "포트 → 청정"))
+    noz = [o for o in m.by_part(d.o, "20") if o["name"].startswith("노즐 구멍")]
+    nx, ny = sorted({o["x"] for o in noz}), sorted({o["y"] for o in noz})
+    lo7, slot = d.one("2", "벽 구멍 Ø7"), d.one("2", "벽 구멍 14")
+    wi, hi, zi, yi = d.door("15")
+    wo, ho, zo, yo = d.door("17")
+    grills = ", ".join(f"{m.f1(o['sz'])} × {m.f1(o['sy'])} (z {rng(o['z'] - o['sz'] / 2, o['z'] + o['sz'] / 2)}, y {rng(o['y'] - o['sy'] / 2, o['y'] + o['sy'] / 2)})"
+                       for o in m.by_part(d.o, "19") if o["name"].startswith("배기 그릴"))
+    fl = []
+    for i in (1, 2, 3):
+        le, ri = d.one("16", f"문틀 {i} 왼쪽"), d.one("16", f"문틀 {i} 오른쪽")
+        x0, x1 = le["x"] + le["sx"] / 2, ri["x"] - ri["sx"] / 2
+        fl.append(f"{i}번 x {rng(x0, x1)}, z {rng(le['z'] - le['sz'] / 2, le['z'] + le['sz'] / 2)}")
+    fans = [o for o in m.by_part(d.o, "12") if o["name"].startswith("날개")]
+    pf, dr = d.box("3", "서랍 틀 앞"), d.box("5", "앞판")
+    feed, over = d.one("11", "급수 호스 1"), d.one("9", "넘침 호스 1")
+    k4, k7 = d.one("4", "벽 구멍"), d.one("7", "벽 구멍")
+    il, ih = d.box("1", "외기 필터")
+    P = Piece
+    return [
+        P("하단", "L1 앞판", 1, d.w_out, d.h_low, note="구멍 없음"),
+        P("하단", "L2 뒤판", 1, d.w_out, d.h_low, note=f"관통부 24: {m.f1(gh[0] - gl[0])} × {m.f1(gh[1] - gl[1])} (x {rng(gl[0], gh[0])}, y {rng(gl[1], gh[1])}) · SDP810 포트 Ø0.5 (x {m.f1(sdp[0])}, y {m.f1(sdp[1])}) · "
+          f"노즐 구멍 Ø{m.f1(noz[0]['sx'])} ×{len(noz)} (x {rng(nx[0], nx[-1])} 간격 {m.f1(nx[1] - nx[0])}, y {rng(ny[0], ny[-1])} 간격 {m.f1(ny[1] - ny[0])}) · 선 구멍 P-D, P-C"),
+        P("하단", "L3 왼판", 1, d.dep, d.h_low, note=f"재순환 관 Ø{m.f1(lo7['sx'])} (y {m.f1(lo7['y'])}, z {m.f1(lo7['z'])})"),
+        P("하단", "L4 오른판", 1, d.dep, d.h_low, note=f"바깥문 {m.f1(wo)} × {m.f1(ho)} (z {rng(zo, zo + wo)}, y {rng(yo, yo + ho)}) · 배기 그릴 {grills}"),
+        P("하단", "L5 칸막이 (B · D 사이)", 1, d.dep, d.h_low, note=f"안쪽 문 {m.f1(wi)} × {m.f1(hi)} (z {rng(zi, zi + wi)}, y {rng(yi, yi + hi)})"),
+        P("하단", "L6 B 바닥", 1, d.wb, d.dep, note=f"리턴 플랩 구멍 {m.f1(x1 - x0)} × {m.f1(le['sz'])} ×3: " + " / ".join(fl)),
+        P("하단", "L7 D 천장", 1, d.wd, d.dep, note="구멍 없음"),
+        P("하단", "L8 바닥판", 1, d.w_out, d.d_out, note="구멍 없음"),
+        P("중단", "M1 앞판", 1, d.w_out, d.h_mid, note="구멍 없음"),
+        P("중단", "M2 뒤판", 1, d.w_out, d.h_mid, note="선 구멍 P-M (팬 판 위)"),
+        P("중단", "M3 왼판, M4 오른판", 2, d.dep, d.h_mid, note="구멍 없음"),
+        P("중단", f"M5 칸막이 (x {m.f1(d.wb)})", 1, d.dep, d.h_mid, note="오른쪽 x 24~38은 막힌 빈 공간"),
+        P("중단", "M6 팬 판", 1, d.wb - 0.4, d.dep - 0.4, note=f"P12 Pro 구멍 Ø{m.f1(fans[0]['sx'])} ×2 (x {', '.join(m.f1(o['x']) for o in fans)}, z 0) · 나사 구멍은 실물에 맞춤"),
+        P("상단", "T1 앞판", 1, d.w_out, d.h_top, note=f"프리필터 서랍 {m.f1(pf[1][0] - pf[0][0])} × 2 (y {rng(pf[0][1], pf[1][1])}) · 막이판 서랍 약 {m.f1(dr[1][0] - dr[0][0])} × {m.f1(dr[1][1] - dr[0][1])} (x {rng(dr[0][0], dr[1][0])}, y {rng(dr[0][1], dr[1][1])})"),
+        P("상단", "T2 뒤판", 1, d.w_out, d.h_top, note="선 구멍 P-A (가습실 뒤)"),
+        P("상단", "T3 왼판", 1, d.dep, d.h_top, note=f"급수 호스 Ø0.6 (y {m.f1(feed['y'])}, z {m.f1(feed['z'])}) · 넘침 호스 Ø0.6 (y {m.f1(over['y'])}, z {m.f1(over['z'])}) · "
+          f"재순환 납작 구멍 {m.f1(slot['sz'])} × {m.f1(slot['sy'])} (z {rng(slot['z'] - slot['sz'] / 2, slot['z'] + slot['sz'] / 2)}, y {rng(slot['y'] - slot['sy'] / 2, slot['y'] + slot['sy'] / 2)})"),
+        P("상단", "T4 오른판 (쿨링 키트 벽)", 1, d.dep, d.h_top, 2, f"JK-A-CH1 구멍 약 {m.f1(k4['sy'])} × {m.f1(k4['sz'])} ×2 (제습 y {m.f1(k4['y'])}, 재가열 y {m.f1(k7['y'])}, z 0) · 스펀지 실물을 재고 뚫음 · 선 구멍 P-K4, P-K7 · ㄴ자 앵글 볼트 구멍"),
+        P("상단", "T5 천장", 1, d.w_out, d.d_out, note=f"외기 흡입구 {m.f1(ih[0] - il[0])} × {m.f1(ih[2] - il[2])} (x {rng(il[0], ih[0])}, z {rng(il[2], ih[2])})"),
+        P("상단", f"T6 A 오른쪽 바닥 (x {m.f1(d.wb)}~{m.f1(wt)})", 1, d.wd, d.dep, note="막이판 서랍 기둥 2개가 섬"),
+        P("문", "G1 안쪽 문, G2 바깥문", 2, wi, hi, note="L5, L4에서 뚫어 낸 조각을 쓰면 됨"),
+        P("문", "G3 가습실 문", 1, 12, 10, note="위쪽 경첩"),
+        P("문", "G4 외기 문", 1, 12, 12),
+        P("문", "G5 리턴 플랩", 3, d.one("16", "플랩 1")["sx"], d.one("16", "플랩 1")["sz"], note="L6에서 뚫어 낸 조각 · 축 홈 Ø3mm (가운데에서 3mm)"),
+    ]
+
+
+def tray(group: str, name: str, w: float, dep: float, h: float, t: float, note: str) -> list[Piece]:
+    """바닥판 한 장 + 그 위에 선 턱 4개."""
+    return [Piece(group, f"{name} 바닥", 1, w, dep, note=note),
+            Piece(group, f"{name} 턱, 앞뒤", 2, w, h - t), Piece(group, f"{name} 턱, 옆", 2, dep - 2 * t, h - t)]
+
+
+def small(d: Design) -> list[Piece]:
+    t, one, P = d.t, d.one, Piece
+    s = lambda pid, name, a, b: (one(pid, name)[a], one(pid, name)[b])  # noqa: E731
+    out: list[Piece] = []
+    # 계단
+    st = [o for o in m.by_part(d.o, "28")]
+    out += [P(STAIRS, o["name"].split(" (")[0], 1, o["sx"], o["sz"], 2, "층계참" if "층계참" in o["name"] else "벽 쪽을 1.5 짧게 = 선 지나는 홈" if "홈" in o["name"] else "") for o in st]
+    # 가습실 받침 묶음
+    g = "가습실과 물받이 (9)"
+    leg, bar, plate, pad, band = one("9", "다리판 앞"), one("9", "다리 가로대"), one("9", "받침판"), one("9", "가습실 받침 띠 1"), one("9", "팬 판 받침 띠 앞")
+    lip = one("9", "물받이 턱 앞")
+    hum = m.zone(d.o, "가습실 벽")
+    out += [
+        P(g, "팬 판 받침 띠", 2, band["sx"], band["sz"], 2, "중단 앞판과 뒤판 안쪽, 팬 판 바로 아래에 붙임"),
+        P(g, "다리판", 2, leg["sx"], leg["sy"], 2, "팬 판 앞뒤 테두리 위 · 뒤판 아래에 팬 선 홈 2 × 1 (x 11~13)"),
+        P(g, "다리 가로대", 1, bar["sz"], bar["sy"], 2),
+        P(g, "받침판 (물받이)", 1, plate["sx"], plate["sz"], 2, "안쪽에 필름 한 장을 이음 없이 깜"),
+        P(g, "물받이 턱, 앞뒤", 2, lip["sx"], lip["sy"]), P(g, "물받이 턱, 옆", 2, plate["sz"] - 2 * t, lip["sy"], note="왼쪽 턱에 넘침 호스 구멍 Ø0.6"),
+        P(g, "가습실 받침 띠", 2, pad["sz"], pad["sx"], 3, "세 겹으로 높이 1.5"),
+        P(g, "가습실 위, 아래", 2, hum["sx"], hum["sz"]), P(g, "가습실 앞, 뒤", 2, hum["sx"], hum["sy"] - 2 * t),
+        P(g, "가습실 왼쪽 (팬), 오른쪽 (문)", 2, hum["sz"] - 2 * t, hum["sy"] - 2 * t, note="왼쪽 팬 구멍 Ø7.2 · 오른쪽 문 구멍 10 × 8"),
+        P(g, "가습실 문 턱, 위아래", 2, 10.6, 0.6), P(g, "가습실 문 턱, 옆", 2, 8.0, 0.6),
+    ]
+    # 책상 위 받침
+    g = "책상 위 받침 (6 · 11 · 27)"
+    cf, cs, top = one("11", "기둥 판 앞"), one("11", "기둥 판 왼쪽"), one("11", "선반 (기둥 윗판)")
+    up = 3 * t                                      # 실물은 바닥판 · B 바닥 · 팬 판 두께만큼 상단이 올라감
+    out += [
+        P(g, "급수병 기둥, 앞뒤", 2, cf["sx"], cf["sy"] + up, note=f"3D 높이 {m.f1(cf['sy'])} + 판 3장 두께 {m.f1(up)} · 패킹만큼 더 길면 다듬음"),
+        P(g, "급수병 기둥, 옆", 2, cs["sz"], cs["sy"] + up, note="앞뒤 판 사이에 끼움"),
+        P(g, "급수병 윗판", 1, top["sx"], top["sz"], note="급수 컵과 병이 올라감"),
+        *tray(g, "급수병 쟁반", 10.8, 12, 2, t, "안쪽에 필름 한 장"),
+        *tray(g, "응결수 병 쟁반", 8, 8, 2, t, "안쪽에 필름 한 장"),
+    ]
+    lift = [o for o in m.by_part(d.o, "27") if o["name"].startswith("띄움 받침")]
+    for (dep, h) in sorted({(o["sz"], o["sy"]) for o in lift}, reverse=True):
+        n = sum(1 for o in lift if (o["sz"], o["sy"]) == (dep, h))
+        out.append(P(g, f"멀티탭 · 어댑터 받침 (폭 2, 길이 {m.f1(dep)})", n, dep, h, 4, "네 겹을 세워서 씀"))
+    # 센서 자리
+    g = "센서 자리 (S1 · S2 · S7)"
+    out += [
+        P(g, "S1 · S2 팔", 1, *s("S1", "뒷벽 팔", "sz", "sy"), note="청정 구역 뒷벽에 글루건"),
+        P(g, "S1 · S2 받침판", 1, *s("S1", "센서 받침판", "sx", "sy"), note="AHT20+BMP280, DHT11, 보정 자리 2개"),
+        P(g, "PM-G7 가림판", 1, *s("S7", "가림판 (우드락", "sx", "sz"), note="꼬치 Ø3mm 2개로 PM-G7 위 1.5cm"),
+    ]
+    # 문과 바람 길
+    g = "문틀, 리턴 플랩, HEPA 틀"
+    wi, hi, _, _ = d.door("15")
+    out += [
+        P(g, "문틀 턱 (15 · 17), 자유단", 2, 0.8, hi, note="은박지 접점(S14 · S15)을 붙이는 자리"), P(g, "문틀 턱 (15 · 17), 위", 2, wi, 0.6), P(g, "외기 문 턱 (1)", 1, 10, 0.8),
+        P(g, "플랩 문틀, 옆", 6, *s("16", "문틀 1 왼쪽", "sz", "sy")), P(g, "플랩 문틀, 앞뒤", 6, *s("16", "문틀 1 앞", "sx", "sy"), note="축 구멍 Ø3mm"),
+        P(g, "플랩 스토퍼, 끝", 3, *s("16", "스토퍼 1 끝", "sz", "sx")), P(g, "플랩 스토퍼, 앞뒤", 6, *s("16", "스토퍼 1 앞", "sx", "sz")),
+        P(g, "HEPA 틀, 앞뒤", 4, d.wb, 1), P(g, "HEPA 틀, 옆", 4, d.dep - 2, 1),
+    ]
+    # 에어샤워
+    g = "에어샤워 (19 · 20)"
+    fl, sd, md = one("19", "바닥판"), one("19", "바닥 받침 왼쪽"), one("19", "바닥 받침 가운데")
+    out += [P(g, "바닥판", 1, fl["sz"], fl["sx"], note="윗면을 B 바닥과 맞춤"), P(g, "바닥 받침, 옆", 2, sd["sz"], sd["sy"], 2), P(g, "바닥 받침, 가운데", 1, md["sz"], md["sy"], 2)]
+    for part, note in (("안쪽 통", "구멍 벽에 붙임"), ("필터 틀", "갈아 끼움 · 앞뒤 이음매는 글루건"), ("바깥 통", "P12 Pro가 뒤에 들어감")):
+        a, b = one("20", f"{part} 위"), one("20", f"{part} 왼쪽")
+        out += [P(g, f"{part}, 위아래", 2, a["sx"], a["sz"], note=note), P(g, f"{part}, 옆", 2, b["sy"], b["sz"])]
+    lg = one("20", "팬 상자 다리판 왼쪽")
+    out += [
+        P(g, "팬 앞 받침 띠, 위아래", 2, *s("20", "받침 띠 위", "sx", "sz")), P(g, "팬 앞 받침 띠, 옆", 2, *s("20", "받침 띠 왼쪽", "sy", "sz")),
+        P(g, "팬 상자 다리판", 2, lg["sz"], lg["sy"] + 2 * t, 2, f"3D 높이 {m.f1(lg['sy'])} + 판 2장 두께 {m.f1(2 * t)}"),
+        P(g, "팬 상자 다리 가로대", 1, *s("20", "팬 상자 다리 가로대", "sx", "sy"), 2),
+    ]
+    # 상류 챔버 안과 관
+    g = "상류 챔버 안과 재순환 관 (1 ~ 7)"
+    dry, bx, wing, tr, fp, baf = m.zone(d.o, "제습 통로"), one("2", "변환 상자 (둥근"), one("2", "변환 상자 앞쪽"), one("5", "물받이 판"), one("5", "앞판"), one("5", "막이판")
+    out += [
+        P(g, "제습 통로 (4-1), 앞뒤", 2, dry["sx"], dry["sy"]), P(g, "제습 통로 (4-1), 왼쪽", 1, dry["sz"], dry["sy"]),
+        P(g, "막이판 서랍 (5), 바닥", 1, tr["sx"], tr["sz"], note="안쪽에 필름 한 장"), P(g, "막이판 서랍 (5), 앞판", 1, fp["sx"], fp["sy"]), P(g, "막이판 서랍 (5), 막이판", 1, baf["sz"], baf["sy"]),
+        P(g, "막이판 서랍 (5), 옆 턱", 2, tr["sz"], 1.2), P(g, "막이판 서랍 (5), 뒤 턱", 1, tr["sx"], 1.2),
+        P(g, "프리필터 서랍 틀 (3), 앞뒤", 2, d.wb + d.wd - 1, 1, 4), P(g, "프리필터 서랍 틀 (3), 옆", 2, d.dep - 3, 1, 4, "네 겹으로 두께 2"),
+        P(g, "외기 필터 틀 (1), 앞뒤", 2, 12, 1, 4), P(g, "외기 필터 틀 (1), 옆", 2, 10, 1, 4, "네 겹으로 두께 2"),
+        P(g, "변환 상자 (2), 위아래", 2, bx["sx"], bx["sz"] + wing["sz"], note="Ø7 관 → 14 × 2.8 구멍"), P(g, "변환 상자 (2), 앞뒤", 2, bx["sx"], bx["sy"] - 2 * t), P(g, "변환 상자 (2), 왼쪽", 1, bx["sz"], bx["sy"] - 2 * t),
+        P(g, "주름관 맞댐 테두리 (2)", 1, 10, 10, note="Ø10, 가운데 구멍 Ø7"),
+        P(g, "이슬 받이 (7) 바닥", 1, 4.5, 8, note="재가열 키트의 바깥 작은 방열판 아래, 필름 한 장"), P(g, "이슬 받이 (7) 턱, 긴 쪽", 2, 8, 0.5), P(g, "이슬 받이 (7) 턱, 짧은 쪽", 2, 3.5, 0.5),
+        P("책상 위 받침 (6 · 11 · 27)", "상자 받침 다리 (21)", 4, 2, 2, 4, "네 겹으로 높이 2"),
+    ]
+    return out
+
+
+def pack(pieces: list[Piece], bw: float, bh: float) -> int:
+    """선반 채우기 (높은 조각부터, 처음 맞는 자리에, 돌리기 허용) → 판 수."""
+    items = []
+    for p in pieces:
+        w, h = sorted((p.w + CUT, p.h + CUT), reverse=True)         # 긴 변을 가로로
+        if w > bw or h > bh:
+            raise ValueError(f"판보다 큼: {p.name} {p.w} × {p.h}")
+        items += [(w, h)] * p.cuts
+    items.sort(key=lambda it: (it[1], it[0]), reverse=True)
+    sheets: list[tuple[list[list[float]], list[float]]] = []        # (선반 [높이, 쓴 폭], [쓴 높이])
+    for w, h in items:
+        for shelves, used in sheets:
+            slot = next(((sh, a) for sh in shelves for a, b in ((w, h), (h, w)) if b <= sh[0] + 1e-9 and sh[1] + a <= bw + 1e-9), None)
+            if slot:
+                slot[0][1] += slot[1]
+                break
+            if used[0] + h <= bh + 1e-9:
+                shelves.append([h, w])
+                used[0] += h
+                break
+        else:
+            sheets.append(([[h, w]], [h]))
+    return len(sheets)
+
+
+def area(pieces: list[Piece]) -> float:
+    return math.fsum((p.w + CUT) * (p.h + CUT) * p.cuts for p in pieces)
+
+
+def count_table(ps: list[Piece], bw: float, bh: float) -> str:
+    rows = []
+    for label, use in (("바깥 계단을 빼고", [p for p in ps if p.group != STAIRS]), ("바깥 계단까지", ps)):
+        a = area(use)
+        rows.append([label, sum(p.cuts for p in use), f"{a / 1e4:.2f}", f"**{pack(use, bw, bh)}장**", f"{100 * a / (bw * bh * pack(use, bw, bh)):.0f}%"])
+    return m.md_table(["무엇", "조각 수 (겹까지 셈)", "넓이 (m², 자르기 여유 포함)", f"{m.f1(bw)} × {m.f1(bh)} 판", "판 사용률"], rows)
+
+
+def report(objs: list[dict], board: tuple[float, float] = (90, 60), t: float = 0.5) -> str:
+    d = Design(objs, t)
+    ps, ss = panels(d), small(d)
+    h_low, h_mid, h_top = t + d.h_low, d.h_mid, d.h_top + t
+    floor = 2 + t + d.hc + t
+    qty = lambda p: f"{p.qty}" + (f" ({p.ply}겹 → {p.cuts}장)" if p.ply > 1 else "")  # noqa: E731
+    rows = [[p.name, qty(p), f"{m.f1(p.w)} × {m.f1(p.h)}", p.note] for p in ps]
+    parts = []
+    for g in dict.fromkeys(p.group for p in ss):
+        parts += [f"**{g}**", m.md_table(["조각", "수량", "크기 (cm)", "메모"], [[p.name, qty(p), f"{m.f1(p.w)} × {m.f1(p.h)}", p.note] for p in ss if p.group == g])]
+    return "\n\n".join([
+        f"### 판 수 ({m.f1(t * 10)}mm 우드락, 어림)", count_table(ps + ss, *board),
+        "### 바깥 크기 (cm)",
+        m.md_table(["폭", "깊이", "하단 높이 (바닥판 포함)", "중단 높이", "상단 높이 (천장 포함)", "합 (받침 다리 2 포함)"],
+                   [[m.f1(d.w_out), m.f1(d.d_out), m.f1(h_low), m.f1(h_mid), m.f1(h_top), m.f1(h_low + h_mid + h_top + 2)]]),
+        f"실물의 에어샤워실 바닥은 책상에서 {m.f1(floor)}cm예요 (받침 다리 2 + 바닥판 {m.f1(t)} + 하부 리턴 {m.f1(d.hc)} + 바닥 {m.f1(t)}). 3D는 판 두께를 안 그려서 10cm로 보여요. "
+        f"조립한 뒤 높이를 재고, 1cm 모자라면 계단 맨 밑에 24 × 10을 두 겹으로 한 단 더 깔아요.",
+        "### 상자 판과 문", m.md_table(["판", "수량", "크기 (cm)", "뚫을 곳 (3D 좌표)"], rows),
+        "### 작은 조각", *parts,
+    ])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="우드락 재단표")
+    ap.add_argument("--design", type=Path, default=m.DESIGN)
+    ap.add_argument("--board", type=float, nargs=2, default=(90.0, 60.0), metavar=("가로", "세로"))
+    ap.add_argument("--thick", type=float, default=0.5, help="우드락 두께 (cm)")
+    a = ap.parse_args()
+    print(report(m.load(a.design), tuple(a.board), a.thick))
+
+
+if __name__ == "__main__":
+    main()

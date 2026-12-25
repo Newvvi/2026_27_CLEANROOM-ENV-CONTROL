@@ -406,9 +406,9 @@ def create_app(
     def post_command(body: CommandBody, sess: Session = require("cmd")) -> JSONResponse:
         if body.op not in CMD_OPS:
             raise HTTPException(400, {"reason": "unknown_op"})
-        if body.op == "reset" and "reset" not in PERMS.get(sess.role, frozenset()):  # 비상 정지 해제 = 엔지니어 (docs/control-system.md 8장)
+        if body.op == "reset" and "reset" not in PERMS.get(sess.role, frozenset()):  # 비상 정지 해제 = 엔지니어 (docs/관제와_제어_설계.md 8장)
             raise HTTPException(403, {"reason": "role_required", "need": "reset", "role": sess.role})
-        if body.op == "sp":  # 목표값 변경 = 엔지니어 · 사유 필수 (docs/control-system.md 8장)
+        if body.op == "sp":  # 목표값 변경 = 엔지니어 · 사유 필수 (docs/관제와_제어_설계.md 8장)
             if "sp" not in PERMS.get(sess.role, frozenset()):
                 raise HTTPException(403, {"reason": "role_required", "need": "sp", "role": sess.role})
             if not body.reason.strip():

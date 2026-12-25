@@ -7,7 +7,7 @@
 | 자리 | `data/<파트>/` (`air-clean`, `temp-humid`, `integration`). 처음 넣을 때 폴더를 만들어요 |
 | 파일 이름 | `YYYYMMDD_<부품>_<조건>.csv`. 예: `20270105_sdp810_door-closed.csv` |
 | 첫 줄 | 단위를 붙인 열 이름. 예: `time_s,dp_pa,pm25_ugm3` |
-| 잰 조건 | 장소, 시간, 설정을 `parts/<파트>/LOG.md`에 함께 적어요 |
+| 잰 조건 | 장소, 시간, 설정을 `파트/<파트>/작업기록.md`에 함께 적어요 |
 
 메가 시험 스케치의 값은 [`serial_log.py`](../pi/tools/serial_log.py)가 이 이름으로 저장하고, 맨 앞에 PC 시각 열을 붙여요.
 

@@ -4,9 +4,9 @@
 // 👤 담당: integration · 박지원
 // 📅 2026-12-24
 #include "status_led.h"
-#include "comm.h"
+#include "communication.h"
 #include "ready.h"
-#include "sh.h"
+#include "air_shower.h"
 
 enum : uint8_t { C_OFF = 0, C_R = 1, C_G = 2, C_B = 4 };
 

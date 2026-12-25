@@ -42,7 +42,7 @@ class CommandRequest:
 
 
 class IdAllocator:
-    """collector를 다시 시작해도 같은 id를 피하도록 무작위로 시작해요 (interface.md 3장)."""
+    """collector를 다시 시작해도 같은 id를 피하도록 무작위로 시작해요 (메가_라즈베리파이_메시지_형식.md 3장)."""
 
     def __init__(self, rng: random.Random | None = None, start: int | None = None) -> None:
         self._next = start if start is not None else (rng or random.Random()).randint(ID_MIN, ID_MAX)

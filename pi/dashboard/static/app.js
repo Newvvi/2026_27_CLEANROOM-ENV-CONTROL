@@ -293,7 +293,7 @@ function renderBanners() {
 }
 
 // ───────────────────────── L1 한눈에 ─────────────────────────
-const PLAN = {  // 정면 배치 (hardware/README.md 치수 · 1cm = 10)
+const PLAN = {  // 정면 배치 (구조/README.md 치수 · 1cm = 10)
   A: { x: 0, y: 0, w: 380, h: 350 }, F: { x: 0, y: 350, w: 240, h: 95 },
   B: { x: 0, y: 445, w: 240, h: 200 }, D: { x: 240, y: 445, w: 140, h: 200 }, C: { x: 0, y: 645, w: 240, h: 80 },
 };
@@ -470,7 +470,7 @@ function buildL2Ctl(z) {
   }
   if ((z.sp || []).length) {
     parts.push(`<h3>목표값 (sp · 엔지니어 · 사유 필수)</h3>` + z.sp.map((s, i) => `<div class="line"><label>${esc(s.label)}</label><input type="number" id="sp${i}" min="${s.min}" max="${s.max}" step="${s.step || 1}" placeholder="${s.default}"> <span class="muted">${esc(s.unit)} (${s.min === s.max ? s.min : `${s.min}~${s.max}`})</span><button data-sp="${i}">바꾸기</button></div>`).join("")
-      + `<div class="note">기본값은 가정이에요 (interface.md 5장). 메가가 범위를 다시 검사해요.</div>`);
+      + `<div class="note">기본값은 가정이에요 (메가_라즈베리파이_메시지_형식.md 5장). 메가가 범위를 다시 검사해요.</div>`);
   }
   $("l2ctl").innerHTML = parts.join("");
 }

@@ -1,6 +1,6 @@
 # 메가 본 코드
 
-Arduino Mega 2560 한 대에 세 파트의 코드를 함께 올리는 틀이에요. 내 파트 코드를 여기에 넣는 사람은 4장과 5장을, 메가에 처음 올려 보는 사람은 1장과 11장을 보면 돼요. 주고받는 줄의 모양은 [`interface.md`](../../docs/interface.md), 운전 규칙은 [`control-system.md`](../../docs/control-system.md), 핀은 [`pinmap.md`](../../hardware/pinmap.md)가 원본이에요. 이 문서는 정한 모습을 적어요. 지금 코드가 어디까지 왔는지는 [`interface.md`](../../docs/interface.md) 머리말과 [12장](../../docs/interface.md#12-코드에-아직-없는-것)에 있어요.
+Arduino Mega 2560 한 대에 세 파트의 코드를 함께 올리는 틀이에요. 내 파트 코드를 여기에 넣는 사람은 4장과 5장을, 메가에 처음 올려 보는 사람은 1장과 11장을 보면 돼요. 주고받는 줄의 모양은 [메시지 형식](../../docs/메가_라즈베리파이_메시지_형식.md), 운전 규칙은 [관제와 제어 설계](../../docs/관제와_제어_설계.md), 핀은 [핀맵](../../전기/전체_핀맵.md)이 원본이에요. 이 문서는 정한 모습을 적어요. 지금 코드가 어디까지 왔는지는 [메시지 형식](../../docs/메가_라즈베리파이_메시지_형식.md) 머리말과 [12장](../../docs/메가_라즈베리파이_메시지_형식.md#12-코드에-아직-없는-것)에 있어요.
 
 | 위치 | 내용 | 담당 |
 |---|---|---|
@@ -18,7 +18,7 @@ Arduino IDE는 스케치 폴더 안의 파일만 함께 컴파일해요. 그래�
 | 보드 | Arduino Mega 2560 (FQBN `arduino:avr:mega`), SRAM 8,192바이트, 쓸 수 있는 플래시 253,952바이트 |
 | 라이브러리 | ArduinoJson **6.21.x** (7은 힙을 써서 `framework.h`가 막음), Servo 1.3.0 |
 | 설정 | [`config.h`](src/integration/config.h) 한 곳 (기능 스위치, 핀, 시간, 문 각도) |
-| 메가 없이 돌려 보기 | [`host-sim`](../integration/host-sim)이 이 코드를 PC용으로 빌드해요. 명령은 [`verify.md`](../../docs/verify.md) |
+| 메가 없이 돌려 보기 | [`pc-simulator`](../integration/pc-simulator)이 이 코드를 PC용으로 빌드해요. 명령은 [시험 방법](../../docs/시험_방법.md) |
 
 컴파일 크기는 플래시 29,754바이트(약 12%), 전역 변수 2,425바이트(약 29%)예요. 공기와 온습도는 가짜 모듈로 두고 2026-12-23에 리눅스 PC에서 avr-gcc로 컴파일만 한 값(0.3.0, 문 위 LCD를 넣기 전)이라, arduino-cli로 하면 조금 다를 수 있어요. 실제 메가에서 남는 SRAM과 가장 긴 루프 시간은 `hb`의 `ram`, `lmax`로 확인해요 (확인 필요).
 
@@ -29,18 +29,18 @@ flowchart TB
   MAIN["main.ino<br/>모듈 표, loop"]
 
   subgraph INT["src/integration (틀)"]
-    COMM["comm<br/>줄 받기, 명령 나누기, 보내기"]
+    COMM["communication<br/>줄 받기, 명령 나누기, 보내기"]
     MODE["mode<br/>자동, 수동, 비상 정지"]
     SAFE["safety<br/>안전 감시, reset"]
     SERVO["servos<br/>서보 줄, 한 번에 1개"]
     READY["ready<br/>팬 먼저, 준비됨"]
-    ENV["env_ref<br/>S1, 끊기면 S2"]
-    KIT["kit_guard<br/>TEC1-12706 보호"]
+    ENV["temp_humid_reference<br/>S1, 끊기면 S2"]
+    KIT["cooling_kit_protection<br/>TEC1-12706 보호"]
     LEAK["leak<br/>누수 감지"]
-    SH["sh<br/>에어샤워 출입 순서"]
+    SH["air_shower<br/>에어샤워 출입 순서"]
     LED["status_led<br/>상태 색"]
     LCD["door_lcd<br/>문 위 단어"]
-    MOCK["mock_air, mock_th<br/>가짜 모듈"]
+    MOCK["mock_air_clean, mock_temp_humid<br/>가짜 모듈"]
   end
 
   subgraph PARTS["파트 모듈"]
@@ -135,12 +135,12 @@ const Module MODULES[] = {
 
 | 규칙 | 이유 |
 |---|---|
-| `delay()` 금지 (`setup` 제외). `update` 한 번은 5ms 목표, 30ms 이하 | 메가가 50ms 넘게 멈추면 수신 버퍼(63바이트)가 넘칠 수 있음 ([시간 예산](../../docs/interface.md#10-시간-예산)) |
+| `delay()` 금지 (`setup` 제외). `update` 한 번은 5ms 목표, 30ms 이하 | 메가가 50ms 넘게 멈추면 수신 버퍼(63바이트)가 넘칠 수 있음 ([시간 예산](../../docs/메가_라즈베리파이_메시지_형식.md#10-시간-예산)) |
 | DHT11은 한 박자에 센서 하나, 서보가 움직이는 동안은 읽지 않기 | 한 번 읽는 데 약 25ms이고 그동안 인터럽트를 끔. 서보가 떨 수 있음 (확인 필요) |
 | `pulseIn`은 시간 제한 10ms 이하 | 기본 1초라 센서 선이 빠지면 루프가 1초 멈춤 |
 | `Serial`을 직접 쓰지 않기. 확인용 글은 `evt_send` | 파이 연결 줄에 다른 글자가 섞이면 메시지가 깨짐 |
 | `String`, `new` 금지. 고정 크기 버퍼 | SRAM이 8KB라 조각나면 오래 돌다가 멈춤 |
-| 서보는 `servo_request`로만 | 서보 7개를 한 번에 1개씩 움직이는 줄. 전원은 5V 3A ([power.md](../../hardware/power.md#서보-보드-만능기판-1)) |
+| 서보는 `servo_request`로만 | 서보 7개를 한 번에 1개씩 움직이는 줄. 전원은 5V 3A ([전원과 배선](../../전기/전원과_배선.md#서보-보드-만능기판-1)) |
 | Timer0, Timer5 설정은 바꾸지 않기. Timer1은 한 곳에서만 설정 | 9장 |
 | 위험한 명령은 `apply`에서 거절. 내 부품만 끄면 되는 위험은 그 부품만 끄고, 모형 전체가 위험하면 `safety_trip` | 수동 명령도 안전 규칙을 통과해야 실행됨 |
 
@@ -162,9 +162,9 @@ stateDiagram-v2
   STOP --> AUTO: reset (모든 모듈이 can_reset일 때, 팬 먼저)
 ```
 
-목표값 바꾸기(`sp`)는 자동 모드 안에서 해요. 메가의 모드는 이 3개뿐이고, 준비 상태는 자동 모드 안의 값이에요 ([control-system.md 5장](../../docs/control-system.md#5-준비-상태)).
+목표값 바꾸기(`sp`)는 자동 모드 안에서 해요. 메가의 모드는 이 3개뿐이고, 준비 상태는 자동 모드 안의 값이에요 ([관제와 제어 설계 5장](../../docs/관제와_제어_설계.md#5-준비-상태)).
 
-`safe()`에서 무엇을 끄고 무엇을 남길지는 [정지 두 단계 표](../../docs/control-system.md#4-정지-두-단계)를 따라요. `th_safe()`는 TEC1-12706 두 개와 가습실 12V 팬을 꺼요. `reset`은 정지만 풀어요. 그 뒤와 켜질 때는 [팬 먼저 30초](../../docs/control-system.md#켜는-순서와-끄는-순서) 순서를 따라 한꺼번에 켜지지 않아요.
+`safe()`에서 무엇을 끄고 무엇을 남길지는 [정지 두 단계 표](../../docs/관제와_제어_설계.md#4-정지-두-단계)를 따라요. `th_safe()`는 TEC1-12706 두 개와 가습실 12V 팬을 꺼요. `reset`은 정지만 풀어요. 그 뒤와 켜질 때는 [팬 먼저 30초](../../docs/관제와_제어_설계.md#켜는-순서와-끄는-순서) 순서를 따라 한꺼번에 켜지지 않아요.
 
 ## 7. 안전 감시
 
@@ -174,8 +174,8 @@ stateDiagram-v2
 | 비상 정지면 모든 모듈의 `safe()`, 서보 힘 풀기. P12 Pro ×2와 쿨링 키트 팬은 계속 | 틀 | 통합 |
 | 수동 10분 뒤 자동, 파이 연결 3초 끊기면 수동에서 자동 | `mode` | 통합 |
 | 워치독 2초 | 틀 | 통합 |
-| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../parts/temp-humid/temp-humid-control.md#tec1-12706을-끄는-기준)) | [`kit_guard`](src/integration/kit_guard.h) | 온습도 |
-| 재가열 TEC1-12706은 최대 30% | `kit_guard` | 온습도 |
+| TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../파트/온습도/온습도_제어.md#tec1-12706을-끄는-기준)) | [`cooling_kit_protection`](src/integration/cooling_kit_protection.h) | 온습도 |
+| 재가열 TEC1-12706은 최대 30% | `cooling_kit_protection` | 온습도 |
 | 누수 감지선 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | 감지는 `leak`, 팬과 문은 `th` 모듈 | 통합 |
 
 쿨링 키트 JK-A-CH1의 팬은 전원이 들어오면 늘 돌아요. 메가가 켜고 끄지 않으니 "팬이 도는지"는 방열판 온도(S11, S12)로 알아봐요.
@@ -201,7 +201,7 @@ flowchart LR
 
 ## 9. 메가 자원
 
-핀 하나하나의 쓰임은 [`pinmap.md`](../../hardware/pinmap.md)에 있고, 여기는 겹치면 안 되는 타이머와 포트만 적어요.
+핀 하나하나의 쓰임은 [핀맵](../../전기/전체_핀맵.md)에 있고, 여기는 겹치면 안 되는 타이머와 포트만 적어요.
 
 | 자원 | 쓰는 곳 | 주의 |
 |---|---|---|
@@ -220,7 +220,7 @@ flowchart LR
 
 ## 10. 상태 LED
 
-RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 위 LCD1602 #2, #3의 단어는 [`air-shower.md`](../../parts/integration/air-shower.md#3-출입-순서)에 있고, 코드는 [`door_lcd.cpp`](src/integration/door_lcd.cpp)예요. LCD 하나에 한 글자씩 번갈아 보내서 루프를 오래 붙잡지 않고, LCD가 없으면 건너뛰고 1초마다 다시 찾아요.
+RGB LED #1(D41 R, D42 G, D43 B)이 메가의 상태를 보여 줘요. 문 위 LCD1602 #2, #3의 단어는 [에어샤워실](../../파트/통합관제/에어샤워실.md#3-출입-순서)에 있고, 코드는 [`door_lcd.cpp`](src/integration/door_lcd.cpp)예요. LCD 하나에 한 글자씩 번갈아 보내서 루프를 오래 붙잡지 않고, LCD가 없으면 건너뛰고 1초마다 다시 찾아요.
 
 | 상태 | 색 | 깜빡임 |
 |---|---|---|
@@ -245,7 +245,7 @@ LED가 공통 음극(HIGH = 켜짐)인지 공통 양극인지는 시험 스케�
 | 2 | 시리얼 모니터를 115200, 줄 끝 "Newline"으로 열기 (열면 메가가 리셋돼요) | `{"t":"hello",...}` |
 | 3 | 약 10초 뒤 `"src":"wdt","name":"selftest_hang"` 이벤트를 보내고 일부러 멈춤 | 2초 동안 아무것도 안 옴 |
 | 4 | 워치독 재시작 → `hello` → `"name":"selftest_ok"` | 통과. 그 뒤로 멈추지 않음 |
-| 5 | `WDT_SELFTEST 0`, `USE_WATCHDOG 1`로 다시 업로드 | 결과를 [통합 LOG](../../parts/integration/LOG.md)에 적기 |
+| 5 | `WDT_SELFTEST 0`, `USE_WATCHDOG 1`로 다시 업로드 | 결과를 [통합관제 작업기록](../../파트/통합관제/작업기록.md)에 적기 |
 
 - 실패: 3 뒤로 `hello`가 다시 오지 않거나 계속 재시작해요 (보드 LED가 빠르게 깜빡일 수 있음). USB를 뽑았다 꽂아서 끄고 `USE_WATCHDOG 0`으로 다시 올려요.
 - 재시작이 시험 때문인지는 `.noinit` 표시(`fw_wdt_test_arm`, `fw_wdt_test_returned`)로 알아봐요. 메가 기본 부트로더가 MCUSR의 WDRF를 지울 수 있어서예요. `selftest_ok` 없이 10초마다 다시 멈추면 부트로더가 그 SRAM 자리를 덮어쓴 거예요 (확인 필요).

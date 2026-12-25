@@ -60,7 +60,7 @@ def validate_topic(topic: str) -> None:
 
 
 def _clean(value: Any) -> Any:
-    """NaN · inf → None (JSON에는 NaN이 없음 · interface.md 4장)."""
+    """NaN · inf → None (JSON에는 NaN이 없음 · 메가_라즈베리파이_메시지_형식.md 4장)."""
     if isinstance(value, float) and not math.isfinite(value):
         return None
     if isinstance(value, dict):

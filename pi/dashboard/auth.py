@@ -2,7 +2,7 @@
 
 PIN 두 가지 방법 (둘 다 `pi/.env` · 저장소에 올리지 않음 · 예시는 `pi/deploy/env.example`):
 
-- `CR_OPERATOR_PINS=op1:<PIN>:engineer,op2:<PIN>,op3:<PIN>` — 팀원마다 PIN (docs/control-system.md 8장).
+- `CR_OPERATOR_PINS=op1:<PIN>:engineer,op2:<PIN>,op3:<PIN>` — 팀원마다 PIN (docs/관제와_제어_설계.md 8장).
   `표시:PIN[:역할]` · 역할은 `operator`(기본) 또는 `engineer` · 기록의 `who`는 `op1`처럼 (이름 대신 표시).
 - `CR_OPERATOR_PIN=<PIN>` — 공유 PIN 하나 (예전 방식). 역할은 `operator` (엔지니어 일은 `CR_OPERATOR_PINS`에 `:engineer`) · `who`는 `operator#ab12`
   (세션마다 다른 짧은 표시 · 개인 정보 없음).

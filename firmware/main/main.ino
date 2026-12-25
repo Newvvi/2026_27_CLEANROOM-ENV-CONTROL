@@ -1,5 +1,5 @@
-// 🎯 목적: 메가 통합 본 코드 💡 초안 — 모듈 표 · 0.1초 박자 (firmware/main/README.md · interface.md v0.3)
-// 📍 핀: src/integration/config.h (원본은 hardware/pinmap.md)
+// 🎯 목적: 메가 통합 본 코드 💡 초안 — 모듈 표 · 0.1초 박자 (firmware/main/README.md · 메가_라즈베리파이_메시지_형식.md v0.3)
+// 📍 핀: src/integration/config.h (원본은 전기/전체_핀맵.md)
 // 👤 담당: integration · 박지원 (모듈은 각 파트 · src/<파트>/)
 // 📅 2026-12-23
 // 📦 라이브러리: ArduinoJson 6.21.6 · Servo 1.3.0 · 보드 Arduino Mega 2560 (firmware/main/README.md)
@@ -8,23 +8,23 @@
 // 켜지면 P12 Pro ×2(HEPA 팬)가 먼저 돌고 → 30초 뒤 나머지가 시작 → 차압과 먼지가 맞으면(준비됨) 들어가기를 받아요 (ready.cpp).
 
 #include "src/integration/framework.h"
-#include "src/integration/comm.h"
-#include "src/integration/env_ref.h"
+#include "src/integration/communication.h"
+#include "src/integration/temp_humid_reference.h"
 #include "src/integration/mode.h"
 #include "src/integration/ready.h"
 #include "src/integration/safety.h"
 #include "src/integration/servos.h"
-#include "src/integration/sh.h"
+#include "src/integration/air_shower.h"
 #include "src/integration/status_led.h"
 #include "src/integration/door_lcd.h"
 #if USE_MOCK_AIR
-#include "src/integration/mock_air.h"
+#include "src/integration/mock_air_clean.h"
 #endif
 #if USE_MOCK_TH
-#include "src/integration/mock_th.h"
+#include "src/integration/mock_temp_humid.h"
 #endif
 #if USE_KIT_GUARD
-#include "src/integration/kit_guard.h"
+#include "src/integration/cooling_kit_protection.h"
 #endif
 #if USE_LEAK
 #include "src/integration/leak.h"

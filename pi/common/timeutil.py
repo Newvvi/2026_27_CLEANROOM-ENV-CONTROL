@@ -1,7 +1,7 @@
 """시각 도구 — 벽시계(ts) · 단조 시계 · 파이 시각 동기 상태 · 시각 점프 감지.
 
 파이 4에는 RTC가 없고 전시장에는 인터넷이 없어요. 모든 메시지의 `ts`는 파이 벽시계(epoch 초)이고,
-그 시각을 믿을 수 있는지는 `clock_status()`로 따로 알려요 (interface.md 9장 · control-system.md).
+그 시각을 믿을 수 있는지는 `clock_status()`로 따로 알려요 (메가_라즈베리파이_메시지_형식.md 9장 · 관제와_제어_설계.md).
 """
 
 from __future__ import annotations

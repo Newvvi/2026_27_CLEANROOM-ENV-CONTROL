@@ -9,7 +9,7 @@
 | [`99-cleanroom-mega.rules`](99-cleanroom-mega.rules) | 메가를 늘 `/dev/mega`로 부르기 |
 | [`cr-settime`](cr-settime), [`sudoers.d/cr-settime`](sudoers.d/cr-settime) | 로그인한 노트북의 시각으로 파이 시각 맞추기. 이 프로그램 하나만 sudo를 써요 |
 | [`mosquitto-cleanroom.conf`](mosquitto-cleanroom.conf) | 비전 파이와 주고받는 MQTT 서버 설정. 네트워크 쪽은 비밀번호가 필요해요 |
-| [`hotspot.md`](hotspot.md) | 인터넷이 없는 곳에서 파이가 와이파이 만들기 |
+| [핫스팟 설정](핫스팟_설정.md) | 인터넷이 없는 곳에서 파이가 와이파이 만들기 |
 | [`preflight.py`](preflight.py) | 켜기 전 점검: 설정, PIN, 패키지, 메가 포트, 메인 온습도 센서 S1, 디스크, 시각, 서비스, 화면 |
 
 ## 설치 (한 번만)
@@ -51,7 +51,7 @@ sudo systemctl enable --now cleanroom-collector cleanroom-dashboard
 .venv/bin/python deploy/preflight.py
 ```
 
-- MQTT 서버는 핫스팟 주소 `10.42.0.1`에서도 듣게 되어 있어요. 그 주소가 없으면 시작하지 못할 수 있으니 [핫스팟](hotspot.md)을 먼저 켜고 2)를 해요 (확인 필요).
+- MQTT 서버는 핫스팟 주소 `10.42.0.1`에서도 듣게 되어 있어요. 그 주소가 없으면 시작하지 못할 수 있으니 [핫스팟](핫스팟_설정.md)을 먼저 켜고 2)를 해요 (확인 필요).
 - 비전 파이에는 `cleanroom-vision.service`만 설치해요. `vision/config.example.json`을 `vision/config.json`으로 복사하고, `mqtt.username`을 2)에서 만든 이름 `cleanroom`으로, `mqtt.host`를 제어부 파이 주소로 고쳐요.
 
 ## 운영
@@ -69,5 +69,5 @@ microSD는 갑자기 망가질 수 있어서, 설치가 끝나면 카드 이미�
 
 - `.env`에 PIN이 없으면 화면은 보기만 돼요.
 - 팀원마다 하나씩 써요: `CR_OPERATOR_PINS=op1:<PIN>:engineer,op2:<PIN>,op3:<PIN>`. 누가 눌렀는지 기록에 남아요.
-- 목표값 바꾸기, 비상 정지 해제, 경보 보류는 `engineer`만 할 수 있어요. 나머지 권한은 [관제 문서](../../docs/control-system.md#8-권한)에 있어요.
+- 목표값 바꾸기, 비상 정지 해제, 경보 보류는 `engineer`만 할 수 있어요. 나머지 권한은 [관제 문서](../../docs/관제와_제어_설계.md#8-권한)에 있어요.
 - PIN을 5번 틀리면 60초 동안 잠겨요.
