@@ -2,7 +2,7 @@
 <title>Raspberry Pi 4 핀맵</title>
 <rect width="1000" height="2009" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">Raspberry Pi 4 핀맵</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.5 · 2026-12-24 · USB-A 단자를 아래로 두고 부품 면에서 본 자리</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.6 · 2026-12-26 · USB-A 단자를 아래로 두고 부품 면에서 본 자리</text>
 <rect x="30" y="97" width="14" height="14" rx="2" fill="#0b7285" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="50" y="108.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280</text>
 <rect x="192.8" y="97" width="14" height="14" rx="2" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
