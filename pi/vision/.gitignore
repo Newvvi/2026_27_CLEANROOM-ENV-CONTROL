@@ -6,3 +6,9 @@ config.json
 # 시험 영상 · 사진에는 사람이 나와요 (파트/통합관제/카메라_사람감지.md 7장)
 *.avi
 *.mkv
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.heic

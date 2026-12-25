@@ -10,7 +10,7 @@
 |---|---|
 | [`pipeline.py`](pipeline.py) | 본 프로그램. 프레임 → 사람 찾기 → 발 위치 → 매트 좌표 → 구역 → 추적 → MQTT |
 | [`source.py`](source.py) | 프레임 받기 (파이 카메라, 웹캠, 영상, 사진 폴더) |
-| [`detector.py`](detector.py) | 사람 찾기. RC카 프로젝트의 B 모델(320 × 240, ONNX Runtime) |
+| [`detector.py`](detector.py) | 사람 찾기. 모델 B(320 × 240, ONNX Runtime). 모델의 학습과 채점은 [AI 모델 개발](../../ai-model/README.md) |
 | [`floor.py`](floor.py), [`aruco.py`](aruco.py) | 매트 귀퉁이의 ArUco 마커(네모 무늬)로 화면 점을 바닥 좌표로 바꾸기 |
 | [`track.py`](track.py) | 여러 사람을 이어서 따라가기, 구역 출입과 인원 이벤트 |
 | [`publish.py`](publish.py) | MQTT 보내기. `--demo`는 가짜 사람 |
@@ -28,6 +28,7 @@
 # 0. 설치 (picamera2는 apt의 python3-picamera2, venv는 --system-site-packages로)
 pip install -r requirements-vision.txt
 cp vision/config.example.json vision/config.json
+python ../ai-model/tools/get_model.py              # 사람을 찾는 모델 받기 (vision/local/models/에 저장)
 
 # 1. 인쇄물: 배율 100%로 인쇄하고 10cm 막대를 자로 재요. 마커 한 변을 잰 값은 config.json의 mat.marker_size_m에
 python -m vision.markers --out ../../vision-print
@@ -76,7 +77,7 @@ python vision/rig-plan.py --lens 6 --scale 3  # 스탠드 거리와 기울기
 | `mat.floor_mode` | `auto` | `auto`는 마커로 바닥을 찾고 안 되면 저장한 값, `fixed`는 저장한 값만 |
 | `zones` | B 0~24, D 24~38 | 구역의 x 범위(cm)와 최대 인원 |
 | `doors_cm` | 바깥문 x 38, 안쪽 문 x 24 | 문 자리 (그림과 인쇄용) |
-| `detector.model` | `local/models/…onnx` | 모델 파일은 저장소에 없어요. RC카 프로젝트에서 가져와요 |
+| `detector.model` | `local/models/…onnx` | 모델 파일은 저장소에 없어요. 위 0번의 `get_model.py`로 받아요 |
 | `mqtt.host` | `localhost` | 관제 파이의 주소 |
 | `mqtt.username` | `cleanroom` | MQTT 서버에 만든 이름과 같아야 해요 ([파이 설치](../deploy/README.md)) |
 | `mqtt.password_env` | `VISION_MQTT_PASSWORD` | 비밀번호를 담은 환경 변수의 이름. 비밀번호는 `pi/.env`에만 적어요 |

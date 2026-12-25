@@ -37,9 +37,9 @@
  },
  "detector": {
   "model": "local/models/rc_v2_B_320x240_fp32.onnx",
-  "_model": "RC카 저장소 model zoo에서 복사 (저장소에 올리지 않음)",
+  "_model": "받기: python ai-model/tools/get_model.py (저장소에 올리지 않음) · 448x336 모델로 바꿀 때는 이 경로만 고침",
   "sha256": "",
-  "_sha256": "모델 파일의 sha256 (확인 필요 · 비우면 검사 안 함)",
+  "_sha256": "모델 파일의 sha256 (비우면 검사 안 함 · 320x240 모델의 값은 ai-model/tools/get_model.py에 있음)",
   "threshold": 0.25,
   "nms_iou": 0.5,
   "max_det": 100,
