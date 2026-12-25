@@ -1,0 +1,18 @@
+# 🧠 ai-model — 저장소에 올리지 않는 것 (루트 .gitignore와 함께)
+# 사람 사진 · 라벨 · 학습 묶음은 저장소 밖에 둬요. 실수로 안에 둬도 올라가지 않게 막아요
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+*.heic
+vision_data/
+cleanroom_vision_data/
+data/
+ft_pack/
+# 학습 결과와 코랩용 묶음
+runs/
+runs_exhibition/
+dist/
+*.npz
+kd_labels*.json

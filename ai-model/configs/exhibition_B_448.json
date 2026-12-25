@@ -1,0 +1,8 @@
+{
+ "base": "exhibition_B_320.json",
+ "name": "exhibition_B_448",
+ "input": {
+  "w": 448,
+  "h": 336
+ }
+}

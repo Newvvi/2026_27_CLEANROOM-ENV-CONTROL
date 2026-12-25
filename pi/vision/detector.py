@@ -188,7 +188,7 @@ class OrtDetector:
 
         p = Path(self.model_path)
         if not p.is_file():
-            raise FileNotFoundError(f"모델 파일이 없어요: {p} (config detector.model · 저장소에는 없음 · 드라이브/RC카 저장소에서 복사)")
+            raise FileNotFoundError(f"모델 파일이 없어요: {p} (config detector.model · 받기: python ai-model/tools/get_model.py)")
         if self.expected_sha256:
             got = sha256_file(p)
             if got.lower() != self.expected_sha256.lower():

@@ -18,7 +18,7 @@ AI(Claude, Codex, Cursor, Copilot, Gemini)가 작업 전에 읽는 파일이에�
 |---|---|---|---|
 | `air-clean` | 임건우 (`ygw2357`) | 차압, 팬, 필터, 먼지와 가스 센서 | `파트/공기청정/`, `firmware/air-clean/`, `firmware/main/src/air-clean/`, `data/air-clean/` |
 | `temp-humid` | 허남현 (`namhyon0-star`) | 제습, 재가열, 가습, 온습도 센서 | `파트/온습도/`, `firmware/temp-humid/`, `firmware/main/src/temp-humid/`, `data/temp-humid/` |
-| `integration` | 박지원 (`Newvvi`) | 전체 관리, 관제, 에어샤워실, 전기, 구조 | 나머지 전부 (`파트/통합관제/`, `firmware/main/`, `firmware/integration/`, `pi/`, `전기/`, `구조/`, `도면_생성코드/`, `docs/`) |
+| `integration` | 박지원 (`Newvvi`) | 전체 관리, 관제, 에어샤워실, 전기, 구조 | 나머지 전부 (`파트/통합관제/`, `firmware/main/`, `firmware/integration/`, `pi/`, `ai-model/`, `전기/`, `구조/`, `도면_생성코드/`, `docs/`) |
 
 - 어느 파트 일인지 모르면 **먼저 물어요**: "어느 파트(`air-clean`, `temp-humid`, `integration`)인가요?"
 - 다른 파트의 폴더는 읽기만 해요.
@@ -38,6 +38,7 @@ AI(Claude, Codex, Cursor, Copilot, Gemini)가 작업 전에 읽는 파일이에�
 | 센서 이름(S1~S15), 자리, 보정 | [`구조/센서_자리와_보정.md`](구조/센서_자리와_보정.md) |
 | 메가와 파이가 주고받는 메시지 | [`docs/메가_라즈베리파이_메시지_형식.md`](docs/메가_라즈베리파이_메시지_형식.md) |
 | 카메라로 사람 위치 찾기 | [`파트/통합관제/카메라_사람감지.md`](파트/통합관제/카메라_사람감지.md) |
+| 사람을 찾는 AI 모델 (방향, 학습, 채점, 실험 기록) | [`ai-model/README.md`](ai-model/README.md) |
 | 시험하는 법, 통과 기준 | [`docs/시험_방법.md`](docs/시험_방법.md) |
 | 핀 번호 | [`전기/전체_핀맵.md`](전기/전체_핀맵.md) |
 | 어댑터마다의 핀맵, 배선도, 납땜 배치도 | [`전기/`](전기/README.md)의 어댑터 문서. 핀맵 표는 `도면_생성코드/gen_wiring.py`에서 나와요 |
@@ -154,5 +155,6 @@ git fetch origin && git merge origin/main
 - 비밀번호, PIN, 와이파이, API 키, 개인 정보 올리기. `pi/.env`에만 적어요 (git이 무시해요)
 - **구글 드라이브와 노션의 주소나 ID 적기.** 이 저장소는 누구나 봐요. "팀 드라이브", "팀 노션"이라고만 적어요
 - 영수증 사진, 주문 번호, 영상, 원본 데이터, zip 올리기. 팀 드라이브에 둬요
+- 사람이 찍힌 시험 영상과 사진, 라벨, 모델 가중치(`.onnx`, `.pt`) 올리기. 저장소 밖에 두고, 커밋하기 전에 `python ai-model/tools/exhibition/guard.py`로 확인해요
 - 안전 규칙(두 문 인터록, 과열과 누수 막기, 정지)을 메가 밖으로 옮기거나 시험 없이 바꾸기
 - 220V를 직접 배선하는 방법 안내하기. 220V는 완제품 어댑터와 멀티탭으로만 써요

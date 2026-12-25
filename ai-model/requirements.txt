@@ -1,0 +1,10 @@
+# ai-model — 노트북이나 PC에서 채점하고 학습 준비를 할 때 (파이는 pi/requirements-vision.txt)
+# 2026-12-25 리눅스 PC(Python 3.13)에서 시험한 버전: torch 2.16.0 · torchvision 0.29.2 · numpy 2.5.5 · onnx 1.24.0 · onnxruntime 1.32.0 · Pillow 13.0.0
+numpy
+opencv-python
+Pillow
+torch
+torchvision
+onnx
+onnxruntime
+# 라벨 초안을 만들 때만 따로 (draft_labels.py): pip install ultralytics
