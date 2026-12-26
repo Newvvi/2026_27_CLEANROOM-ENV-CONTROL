@@ -2,7 +2,7 @@
 <title>Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</title>
 <rect width="1000" height="3302" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.8 · 2026-12-26 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
 <circle cx="40" cy="104" r="9.5" fill="#1e5bb8" stroke="none" stroke-width="1.2"/>
 <text x="40" y="108.7" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
 <text x="55" y="108.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">제습 키트</text>

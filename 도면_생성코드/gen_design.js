@@ -7,7 +7,7 @@
 const fs = require('fs');
 const THREE = require('three');
 
-const REV = { ver: 'v4.8', date: '2026-12-26' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
+const REV = { ver: 'v4.9', date: '2026-12-26' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
 
 const objs = [];
 let n = 0;
@@ -358,9 +358,19 @@ add('18-2 RFID 나가기 (정면 바깥면 · 안쪽 문 앞)', 'RFID RC522 #2',
 add('18-3 RFID 모형 (안쪽 문 옆 · 안쪽 면 · 선 없음)', 'RFID RC522 모형', 'box', WB - 0.25, yB0 + 8, 7.8, 0.4, 6, 4, C.pm, { badge: 'RFID 모형', dim: 'RFID 6×4 · 모형' });
 p = '26 문 안내 LCD1602 (RFID 바로 위 · #2 나가기 · #3 들어가기)';
 const LCD_W = 8, LCD_H = 3.6, LCD_T = 2;   // LCD1602 + I2C 백팩 (두께는 백팩까지 · 실물 확인 필요)
-// #2는 청정 구역 안 모형 RC522 위에서 정면을 보게 45° 돌려요 (안쪽 문이 도는 자리 y 22보다 위). #3은 바깥문 문틀 턱(y 22까지)을 넘겨 RC522 #1 위 3.8cm
-add(p, 'LCD1602 #2 (나가기 · 모형 RFID 바로 위 · 안쪽)', 'box', 20.3, yB0 + dH + 2.6, 6.2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { ry: 45, badge: 'LCD 나가기', dim: 'LCD1602 8×3.6 (확인 필요) · D47 · D48' });
-add(p, 'LCD1602 #2 받침 팔 (칸막이에 고정)', 'box', 22.45, yB0 + dH + 2.6, 4.7, 2.9, 1.5, 1, C.wood);
+// #2는 청정 구역 안 모형 RC522 위 2cm, 정면 창 바로 뒤에서 앞을 봐요. 창에 붙어 있어 서서 내려다봐도 위 테두리에 안 가리고, 안쪽 문이 도는 자리(z 5.5까지)보다 앞이에요. #3은 바깥문 문틀 턱(y 22까지)을 넘겨 RC522 #1 위 3.8cm
+add(p, 'LCD1602 #2 (나가기 · 모형 RFID 바로 위 · 안쪽)', 'box', 19.8, yB0 + 14.8, 8.6, LCD_W, LCD_H, LCD_T, '#1c7ed6', { badge: 'LCD 나가기', dim: 'LCD1602 8×3.6 (확인 필요) · D47 · D48' });
+add(p, 'LCD1602 #2 받침 팔 (칸막이에 고정)', 'box', 22.6, yB0 + 14.8, 7, 2.6, 1.5, 1, C.wood);
+/* 정면 창: L1 앞판의 청정 구역 쪽에 뚫고 안쪽 면에 OHP 필름을 붙여요. 위는 버클(y 27.3부터), 아래는 바닥판을 비켜요 */
+p = '29 정면 창 (청정 구역 앞 · 안쪽에 투명 필름)';
+const WIN = { x0: 1.7, x1: 22.7, y0: 9.5, y1: 26.5, lap: 1 };
+const winBar = (name, x0, y0, x1, y1) => add(p, name, 'box', (x0 + x1) / 2, (y0 + y1) / 2, z0 + 0.05, x1 - x0, y1 - y0, 0.1, C.wood, { op: 0.55 });
+winBar('창틀 아래', 0, yB0, WB, WIN.y0);
+winBar('창틀 위', 0, WIN.y1, WB, yB1);
+winBar('창틀 왼쪽', 0, WIN.y0, WIN.x0, WIN.y1);
+winBar('창틀 오른쪽', WIN.x1, WIN.y0, WB, WIN.y1);
+add(p, '투명 필름 (OHP 0.1mm)', 'box', (WIN.x0 + WIN.x1) / 2, (WIN.y0 + WIN.y1) / 2, z0 - 0.02, WIN.x1 - WIN.x0 + 2 * WIN.lap, WIN.y1 - WIN.y0 + 2 * WIN.lap, 0.02, '#74c0fc', { op: 0.12, badge: '정면 창', dim: `창 ${WIN.x1 - WIN.x0}×${WIN.y1 - WIN.y0} · 필름 ${WIN.x1 - WIN.x0 + 2}×${WIN.y1 - WIN.y0 + 2}` });
+p = '26 문 안내 LCD1602 (RFID 바로 위 · #2 나가기 · #3 들어가기)';
 add(p, 'LCD1602 #3 (들어가기 RFID #1 바로 위 · 오른쪽 바깥)', 'box', WT + LCD_T / 2, yB0 + dH + 2.6, z0 - LCD_W / 2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { badge: 'LCD 들어가기', dim: 'LCD1602 8×3.6 (확인 필요) · D31 · D32' });
 
 /* ---------- 19 · 20 에어샤워 ----------

@@ -102,9 +102,11 @@ def panels(d: Design) -> list[Piece]:
     feed, over = d.one("11", "물 트레이) 3"), d.one("9", "넘침 호스 1")
     k4, k7 = d.one("4", "벽 구멍"), d.one("7", "벽 구멍")
     il, ih = d.box("1", "외기 필터")
+    film, bars = d.one("29", "투명 필름"), [d.box("29", f"창틀 {k}") for k in ("왼쪽", "오른쪽", "아래", "위")]
+    wx, wy = (bars[0][1][0], bars[1][0][0]), (bars[2][1][1], bars[3][0][1])
     P = Piece
     return [
-        P("하단", "L1 앞판", 1, d.w_out, d.h_low, note="구멍 없음"),
+        P("하단", "L1 앞판", 1, d.w_out, d.h_low, note=f"정면 창 {m.f1(wx[1] - wx[0])} × {m.f1(wy[1] - wy[0])} (x {rng(*wx)}, y {rng(*wy)}) · 안쪽 면에 필름 {m.f1(film['sx'])} × {m.f1(film['sy'])}"),
         P("하단", "L2 뒤판", 1, d.w_out, d.h_low, note=f"관통부 24: {m.f1(gh[0] - gl[0])} × {m.f1(gh[1] - gl[1])} (x {rng(gl[0], gh[0])}, y {rng(gl[1], gh[1])}) · SDP810 포트 Ø0.5 (x {m.f1(sdp[0])}, y {m.f1(sdp[1])}) · "
           f"노즐 구멍 Ø{m.f1(noz[0]['sx'])} ×{len(noz)} (x {rng(nx[0], nx[-1])} 간격 {m.f1(nx[1] - nx[0])}, y {rng(ny[0], ny[-1])} 간격 {m.f1(ny[1] - ny[0])}) · 선 구멍 P-D, P-C"),
         P("하단", "L3 왼판", 1, d.dep, d.h_low, note=f"재순환 구멍 {m.f1(lo['sz'])} × {m.f1(lo['sy'])} (z {rng(lo['z'] - lo['sz'] / 2, lo['z'] + lo['sz'] / 2)}, y {rng(lo['y'] - lo['sy'] / 2, lo['y'] + lo['sy'] / 2)})"),
@@ -185,7 +187,7 @@ def small(d: Design) -> list[Piece]:
         P(g, "PM-G7 가림판", 1, *s("S7", "가림판 (우드락", "sx", "sz"), note="꼬치 Ø3mm 2개로 PM-G7 위 1.5cm"),
         P(g, "RC522 받침판 (18 · 18-2 · 18-3)", 3, 6.4, 4.4, note="#1과 #2는 선이 나오는 핀 쪽 1cm를 비움 · 모형은 선 없음"),
         P(g, "LCD1602 받침판 (26)", 2, 8.4, 4, note="#2는 안쪽 문 옆 모형 RC522 위, #3은 바깥문 옆 RC522 #1 위"),
-        P(g, "LCD1602 #2 받침 팔 (26)", 1, *s("26", "LCD1602 #2 받침 팔", "sx", "sy"), 2, "칸막이에 붙이고 받침판을 정면 쪽으로 45° 돌림"),
+        P(g, "LCD1602 #2 받침 팔 (26)", 1, *s("26", "LCD1602 #2 받침 팔", "sx", "sy"), 2, "칸막이에 붙이고 받침판이 정면 창을 보게 함"),
         P(g, "LCD1602 #3 받침 (26)", 2, 2, 3.6, 2, "바깥문 벽에서 LCD를 띄움"),
     ]
     # 문과 바람 길

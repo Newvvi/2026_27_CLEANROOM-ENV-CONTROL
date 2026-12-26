@@ -2,7 +2,7 @@
 <title>팬 보드 납땜 배치도 (만능기판 #2)</title>
 <rect width="1000" height="3068" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">팬 보드 납땜 배치도 (만능기판 #2)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.8 · 2026-12-26 · 37열 × 58행, 멀티탭 3번 12V 5A 어댑터, P12 Pro 3개와 가습실 팬</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · 37열 × 58행, 멀티탭 3번 12V 5A 어댑터, P12 Pro 3개와 가습실 팬</text>
 <text x="30" y="105.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">앞면 왼쪽 위가 1열 1행이에요. 19열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.</text>
 <rect x="62" y="196" width="333" height="1073" rx="0" fill="#faf7ee" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M395 196L62 196L62 1269L395 1269" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
