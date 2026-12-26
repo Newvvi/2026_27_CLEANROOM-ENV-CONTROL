@@ -28,7 +28,7 @@
 #endif
 
 // ── 버전 ────────────────────────────────────────────────────
-#define FW_VERSION "0.3.1"
+#define FW_VERSION "0.3.2"
 #define PROTO_VERSION 2    // 메가_라즈베리파이_메시지_형식.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
 
 // ── 통신 (메가_라즈베리파이_메시지_형식.md 1 · 4 · 10장) ─────────────────────────
@@ -62,9 +62,9 @@
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
-#define PIN_LCD_IN_SDA 47          // LCD1602 #2 안쪽 문 위 (청정 구역을 봄 · 파트/통합관제/에어샤워실.md 3장)
+#define PIN_LCD_IN_SDA 47          // LCD1602 #2 나가기 (RC522 #2 바로 위 · 파트/통합관제/에어샤워실.md 3장)
 #define PIN_LCD_IN_SCL 48
-#define PIN_LCD_OUT_SDA 31         // LCD1602 #3 바깥문 위 (바깥을 봄)
+#define PIN_LCD_OUT_SDA 31         // LCD1602 #3 들어가기 (RC522 #1 바로 위)
 #define PIN_LCD_OUT_SCL 32
 #define LCD_ADDR_A 0x27            // I2C 백팩 주소: PCF8574T는 보통 0x27 · PCF8574AT는 0x3F → 둘 다 찾아봄
 #define LCD_ADDR_B 0x3F

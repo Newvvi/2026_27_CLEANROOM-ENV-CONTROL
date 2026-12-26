@@ -450,8 +450,9 @@ static bool lcd_says(int i, const char* up, const char* down) {
   return sim_lcd_text(i, 0) == up && sim_lcd_text(i, 1) == down;
 }
 static const char LCD_READY[] = "     READY      ", LCD_TAP[] = "    TAP CARD    ", LCD_ENTER[] = "     ENTER      ",
-                  LCD_WAIT[] = "      WAIT      ", LCD_NONE[] = "                ";
-static void s_lcd() {  // 문 위 단어 · 주소 2종 · 뽑혀도 문 순서는 그대로
+                  LCD_WAIT[] = "      WAIT      ", LCD_NONE[] = "                ",
+                  LCD_ERROR[] = "     ERROR      ", LCD_CALL[] = "   CALL STAFF   ";
+static void s_lcd() {  // 문 안내 단어 · 주소 2종 · 뽑혀도 문 순서는 그대로
   sim_lcd_plug(0, true, 0x27);
   sim_lcd_plug(1, true, 0x3F);
   boot();
@@ -476,6 +477,9 @@ static void s_lcd() {  // 문 위 단어 · 주소 2종 · 뽑혀도 문 순서�
   sim_lcd_plug(1, true, 0x3F);
   run(6);
   check(lcd_says(1, sh_light_out() == LT_WHITE ? LCD_READY : LCD_WAIT, sh_light_out() == LT_WHITE ? LCD_TAP : LCD_NONE), "word comes back after plugging in");
+  check(accepted(cmd("\"op\":\"estop\"")), "estop");
+  run(1);
+  check(lcd_says(0, LCD_ERROR, LCD_CALL) && lcd_says(1, LCD_ERROR, LCD_CALL), "ERROR / CALL STAFF on both");
 }
 static void s_exit() {
   boot_ready();
@@ -1627,7 +1631,7 @@ static void s_kit_restart_cold() {  // 차가워진 뒤 잠깐 껐다 다시 켬
   check(!saw("kit_dehum_off") && sim_pwm(PIN_KIT_DEHUM) == 204, "keeps dehumidifying at 80%");
 }
 
-// ── 상황 · 문 위 LCD의 화면 켜기 ──────────────────────────────
+// ── 상황 · 문 안내 LCD의 화면 켜기 ──────────────────────────────
 // sim_lcd는 글자 칸만 보고 화면이 켜졌는지는 안 봐요. 그래서 같은 door_lcd.cpp를 한 벌 더 두고,
 // 화면 켜기 · 끄기 명령(HD44780 0x08~0x0F의 D 비트)까지 따르는 LCD를 그 핀에 붙여 눈에 보이는 글자를 확인해요.
 namespace glass {
@@ -1729,7 +1733,7 @@ static void glass_run(double s) {
     glass::door_lcd_update(millis());
   }
 }
-static void s_lcd_visible() {  // 켠 뒤 문 위 단어가 실제로 보임 (에어샤워실.md 3장 · 시험_방법.md T10)
+static void s_lcd_visible() {  // 켠 뒤 문 안내 단어가 실제로 보임 (에어샤워실.md 3장 · 시험_방법.md T10)
   glass::power_on(0, PIN_LCD_IN_SDA, PIN_LCD_IN_SCL);
   glass::power_on(1, PIN_LCD_OUT_SDA, PIN_LCD_OUT_SCL);
   boot_ready();
