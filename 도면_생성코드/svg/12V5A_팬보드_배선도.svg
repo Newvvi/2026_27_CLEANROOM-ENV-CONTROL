@@ -2,7 +2,7 @@
 <title>③ 12V 5A: 팬 보드</title>
 <rect width="1000" height="2490" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">③ 12V 5A: 팬 보드</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · P12 Pro 3개와 가습실 팬, 만능기판 #2</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · P12 Pro 3개와 가습실 팬, 만능기판 #2</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 3번 구</text>
@@ -123,12 +123,12 @@
 <text x="102" y="901" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">+12V 줄</text>
 <text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
 <text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG</text>
-<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 135cm</text>
-<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 135cm</text>
+<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 140cm</text>
+<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 140cm</text>
 <text x="296" y="990.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
 <text x="296" y="990.7" text-anchor="start" font-size="13" font-weight="600" fill="#212529">18AWG</text>
-<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 135cm</text>
-<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 135cm</text>
+<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 140cm</text>
+<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 140cm</text>
 <text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
 <text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG</text>
 <text x="650" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">암 점퍼선</text>
@@ -213,7 +213,7 @@
 <text x="42" y="1481.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+7</text>
 <text x="88" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 구멍 2</text>
 <text x="400" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 빨간 선</text>
-<text x="740" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 135cm</text>
+<text x="740" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 140cm</text>
 <text x="42" y="1510.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+8</text>
 <text x="88" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 구멍 3</text>
 <text x="400" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ① 전원 +</text>
@@ -259,7 +259,7 @@
 <text x="42" y="1820.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
 <text x="88" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
 <text x="400" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ② 부하 −</text>
-<text x="740" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 135cm</text>
+<text x="740" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 140cm</text>
 <text x="42" y="1849.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
 <text x="88" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ③ 전원 −</text>
 <text x="400" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>

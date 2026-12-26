@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1132" viewBox="0 0 1000 1132" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1384" viewBox="0 0 1000 1384" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</title>
-<rect width="1000" height="1132" fill="#ffffff"/>
+<rect width="1000" height="1384" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
 <text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">① 닫힘</text>
 <rect x="106" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="418" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
@@ -67,67 +67,100 @@
 <text x="530" y="443.8" text-anchor="start" font-size="16" font-weight="400" fill="#212529">양쪽을 미는 힘이 거의 지워져서</text>
 <text x="530" y="467.8" text-anchor="start" font-size="16" font-weight="400" fill="#212529">작은 서보(SG90)로도 움직여요.</text>
 <path d="M30 490L970 490" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="30" y="526.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">③ 청정 구역 바닥을 위에서 본 모습 (24 × 20)</text>
-<text x="348" y="563" text-anchor="middle" font-size="14" font-weight="400" fill="#5c636a">뒷벽</text>
-<rect x="60" y="574" width="576" height="480" rx="0" fill="#f7f4ea" fill-opacity="1" stroke="#212529" stroke-width="2.6"/>
-<path d="M636.0 706.0h-240.0A240.0 240.0 0 0 0 636.0 946.0Z" fill="#ffe3e3" stroke="#d02b2b" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text x="547.2" y="807.4" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">안쪽 문이</text>
-<text x="547.2" y="829.9" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">도는 자리</text>
-<rect x="160.8" y="826" width="52.8" height="60" rx="0" fill="none" fill-opacity="1" stroke="#5c636a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<rect x="96" y="910" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<rect x="175.2" y="910" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<path d="M175.2 901L175.2 1037" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="135.6" y="965.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 1</text>
-<text x="135.6" y="987" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D27</text>
-<rect x="412.8" y="826" width="52.8" height="60" rx="0" fill="none" fill-opacity="1" stroke="#5c636a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<rect x="348" y="910" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<rect x="427.2" y="910" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<path d="M427.2 901L427.2 1037" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="387.6" y="965.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 2</text>
-<text x="387.6" y="987" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D38</text>
-<rect x="304.8" y="586" width="52.8" height="60" rx="0" fill="none" fill-opacity="1" stroke="#5c636a" stroke-width="1.6" stroke-dasharray="5 4"/>
-<rect x="240" y="670" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<rect x="319.2" y="670" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
-<path d="M319.2 661L319.2 797" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="279.6" y="725.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 3</text>
-<text x="279.6" y="747" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D39</text>
-<rect x="146.4" y="706" width="76.8" height="48" rx="0" fill="#e67700" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
-<text x="184.8" y="735" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S6</text>
-<text x="142.8" y="701" text-anchor="middle" font-size="14" font-weight="400" fill="#b35c00">MQ-135</text>
-<rect x="445.2" y="574" width="12" height="40.8" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<rect x="403.2" y="614.8" width="96" height="12" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="505.2" y="627.8" text-anchor="start" font-size="14" font-weight="600" fill="#0b7285">S1 · S2</text>
-<circle cx="348" cy="838" r="7" fill="#6741d9" stroke="none" stroke-width="1.2"/>
-<text x="336" y="844" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">S7 PM-G7 받침대</text>
-<circle cx="516" cy="574" r="5" fill="#c2255c" stroke="none" stroke-width="1.2"/>
-<text x="526" y="563" text-anchor="start" font-size="14" font-weight="600" fill="#c2255c">S9 SDP810 구멍</text>
-<rect x="52" y="610" width="8" height="168" rx="0" fill="#1864ab" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="69.6" y="627" text-anchor="start" font-size="14" font-weight="400" fill="#1864ab">재순환 관 (바닥 밑)</text>
-<text x="348" y="1077" text-anchor="middle" font-size="14" font-weight="400" fill="#5c636a">정면</text>
-<text x="670" y="586.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">크기</text>
-<circle cx="674" cy="610" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="615.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">구멍 6 × 5, 3개</text>
-<circle cx="674" cy="635.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="640.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">문 5.8 × 4.8, 우드락 5T</text>
-<circle cx="674" cy="661" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="666.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">축: 나무 꼬치 Ø3mm</text>
-<circle cx="674" cy="686.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="691.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">점선 네모: SG90 (바닥 밑)</text>
-<circle cx="674" cy="712" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="717.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">70°에서 열린 넓이 43.4cm²</text>
-<text x="686" y="742.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">(관 Ø7은 38.5cm²)</text>
-<text x="670" y="785.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">이렇게 정한 까닭</text>
-<circle cx="674" cy="809" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="814.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">압력이 문을 닫는 쪽으로 밀어요.</text>
-<text x="686" y="839.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">서보가 멈춰도 안 열려요.</text>
-<circle cx="674" cy="860" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="865.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">15Pa에서 누르는 힘 1.3g·cm.</text>
-<text x="686" y="890.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">끝에 경첩이면 12.3g·cm.</text>
-<circle cx="674" cy="911" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="916.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">하나가 고장 나도 둘을 80°로</text>
-<text x="686" y="941.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">열면 관 넓이만큼 나와요.</text>
-<circle cx="674" cy="962" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="686" y="967.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">어디서든 11.2cm 안에 구멍이</text>
-<text x="686" y="992.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">있어 고르게 빠져요.</text>
-<text x="30" y="1111" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">넓이와 힘은 계산값이에요. 조립한 뒤 SDP810 값으로 다시 맞춰요.</text>
+<text x="30" y="526.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">③ 서보 자리: 축을 따라 자른 옆모습 (왼쪽이 뒤, 오른쪽이 앞)</text>
+<rect x="41.2" y="580" width="206.4" height="24" rx="0" fill="#e9e4d6" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="487.6" y="580" width="57.6" height="24" rx="0" fill="#e9e4d6" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="223.6" y="604" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="487.6" y="604" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="252.4" y="625.6" width="230.4" height="24" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="70" y="604" width="120" height="4.8" rx="0" fill="#ffd43b" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="70" y="608.8" width="120" height="57.6" rx="0" fill="#4263eb" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="150.4" y="608.8" width="12" height="57.6" rx="0" fill="#2b46b8" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="190" y="608.8" width="28.8" height="57.6" rx="0" fill="#ffffff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="214" y="630.4" width="297.6" height="14.4" rx="0" fill="#212529" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<text x="113.2" y="644.4" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">SG90</text>
+<text x="367.6" y="683.4" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 1</text>
+<text x="367.6" y="571.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">B 청정 구역</text>
+<text x="113.2" y="571" text-anchor="middle" font-size="14" font-weight="400" fill="#5c636a">바닥판 5T</text>
+<path d="M204.4 661.6L204.4 692" fill="none" stroke="#5c636a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="204.4" y="713" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">혼 (팔은 0.6까지 자름)</text>
+<path d="M499.6 661.6L499.6 692" fill="none" stroke="#5c636a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="499.6" y="713" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">문틀, 축 구멍</text>
+<circle cx="614" cy="564" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="626" y="569.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">플랩마다 SG90 1개, 모두 3개예요.</text>
+<circle cx="614" cy="589.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="626" y="594.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">바닥 밑에 눕혀서 축과 일직선으로 둬요.</text>
+<circle cx="614" cy="615" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="626" y="620.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">노란 1mm 틈은 두꺼운 양면테이프예요.</text>
+<circle cx="614" cy="640.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="626" y="645.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">혼과 꼬치를 이어 플랩을 돌려요.</text>
+<circle cx="614" cy="666" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="626" y="671.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">선은 C를 지나 뒤판 구멍으로 나가요.</text>
+<path d="M30 742L970 742" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="778.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">④ 청정 구역 바닥을 위에서 본 모습 (24 × 20)</text>
+<text x="348" y="815" text-anchor="middle" font-size="14" font-weight="400" fill="#5c636a">뒷벽</text>
+<rect x="60" y="826" width="576" height="480" rx="0" fill="#f7f4ea" fill-opacity="1" stroke="#212529" stroke-width="2.6"/>
+<path d="M636.0 958.0h-240.0A240.0 240.0 0 0 0 636.0 1198.0Z" fill="#ffe3e3" stroke="#d02b2b" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="547.2" y="1059.4" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">안쪽 문이</text>
+<text x="547.2" y="1081.9" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">도는 자리</text>
+<rect x="160.8" y="1073.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="187.2" y="1108.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
+<rect x="96" y="1162" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="175.2" y="1162" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<path d="M175.2 1153L175.2 1289" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="135.6" y="1217.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 1</text>
+<text x="135.6" y="1239" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D27</text>
+<rect x="412.8" y="1073.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="439.2" y="1108.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
+<rect x="348" y="1162" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="427.2" y="1162" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<path d="M427.2 1153L427.2 1289" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="387.6" y="1217.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 2</text>
+<text x="387.6" y="1239" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D38</text>
+<rect x="304.8" y="833.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="331.2" y="868.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
+<rect x="240" y="922" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="319.2" y="922" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<path d="M319.2 913L319.2 1049" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="279.6" y="977.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 3</text>
+<text x="279.6" y="999" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D39</text>
+<rect x="146.4" y="958" width="76.8" height="48" rx="0" fill="#e67700" fill-opacity="0.9" stroke="none" stroke-width="1.2"/>
+<text x="184.8" y="987" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S6</text>
+<text x="142.8" y="953" text-anchor="middle" font-size="14" font-weight="400" fill="#b35c00">MQ-135</text>
+<rect x="445.2" y="826" width="12" height="40.8" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="403.2" y="866.8" width="96" height="12" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="505.2" y="879.8" text-anchor="start" font-size="14" font-weight="600" fill="#0b7285">S1 · S2</text>
+<circle cx="348" cy="1090" r="7" fill="#6741d9" stroke="none" stroke-width="1.2"/>
+<text x="336" y="1096" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">S7 PM-G7 받침대</text>
+<circle cx="516" cy="826" r="5" fill="#c2255c" stroke="none" stroke-width="1.2"/>
+<text x="526" y="815" text-anchor="start" font-size="14" font-weight="600" fill="#c2255c">S9 SDP810 구멍</text>
+<rect x="52" y="862" width="8" height="168" rx="0" fill="#1864ab" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="69.6" y="879" text-anchor="start" font-size="14" font-weight="400" fill="#1864ab">재순환 관 (바닥 밑)</text>
+<text x="348" y="1329" text-anchor="middle" font-size="14" font-weight="400" fill="#5c636a">정면</text>
+<text x="670" y="838.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">크기</text>
+<circle cx="674" cy="862" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="867.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">구멍 6 × 5, 3개</text>
+<circle cx="674" cy="887.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="892.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">문 5.8 × 4.8, 우드락 5T</text>
+<circle cx="674" cy="913" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="918.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">축: 나무 꼬치 Ø3mm</text>
+<circle cx="674" cy="938.5" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="943.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">파란 점선: SG90 (바닥 밑)</text>
+<circle cx="674" cy="964" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="969.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">70°에서 열린 넓이 43.4cm²</text>
+<text x="686" y="994.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">(관은 56cm²)</text>
+<text x="670" y="1037.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">이렇게 정한 까닭</text>
+<circle cx="674" cy="1061" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="1066.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">압력이 문을 닫는 쪽으로 밀어요.</text>
+<text x="686" y="1091.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">서보가 멈춰도 안 열려요.</text>
+<circle cx="674" cy="1112" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="1117.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">15Pa에서 누르는 힘 1.3g·cm.</text>
+<text x="686" y="1142.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">끝에 경첩이면 12.3g·cm.</text>
+<circle cx="674" cy="1163" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="1168.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">하나가 고장 나도 둘을 80°로</text>
+<text x="686" y="1193.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">열면 37.6cm²가 나와요.</text>
+<circle cx="674" cy="1214" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="686" y="1219.4" text-anchor="start" font-size="15" font-weight="400" fill="#212529">어디서든 11.2cm 안에 구멍이</text>
+<text x="686" y="1244.9" text-anchor="start" font-size="15" font-weight="400" fill="#212529">있어 고르게 빠져요.</text>
+<text x="30" y="1363" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">넓이와 힘은 계산값이에요. 조립한 뒤 SDP810 값으로 다시 맞춰요.</text>
 </svg>

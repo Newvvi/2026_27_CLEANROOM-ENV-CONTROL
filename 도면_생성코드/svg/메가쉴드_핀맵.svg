@@ -2,7 +2,7 @@
 <title>Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</title>
 <rect width="1000" height="3302" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
 <circle cx="40" cy="104" r="9.5" fill="#1e5bb8" stroke="none" stroke-width="1.2"/>
 <text x="40" y="108.7" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
 <text x="55" y="108.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">제습 키트</text>
@@ -842,13 +842,13 @@
 <text x="600" y="2745.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">330Ω을 지남</text>
 <text x="800" y="2745.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">⑥ 파이와 메가</text>
 <text x="42" y="2771.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#0b7285">D47 S</text>
-<text x="112" y="2771.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, RC522 #2 바로 위</text>
+<text x="112" y="2771.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, 안쪽 모형 RC522 위</text>
 <text x="420" y="2771.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA</text>
 <text x="600" y="2771.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">소프트웨어 I2C</text>
 <text x="800" y="2771.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">⑤ 센서 레일</text>
 <rect x="30" y="2780" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="2797.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#0b7285">D48 S</text>
-<text x="112" y="2797.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, RC522 #2 바로 위</text>
+<text x="112" y="2797.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, 안쪽 모형 RC522 위</text>
 <text x="420" y="2797.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCL</text>
 <text x="600" y="2797.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">소프트웨어 I2C</text>
 <text x="800" y="2797.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">⑤ 센서 레일</text>

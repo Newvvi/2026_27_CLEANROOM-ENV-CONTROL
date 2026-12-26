@@ -175,9 +175,9 @@ def build_runs(objs: list[dict]) -> list[Run]:
     add("D24", "S15 문 닫힘-안쪽 문, 은박지 접점 (D24 · GND)", sens, "S15", "D 칸막이 쪽, 문틀 턱", "P-D",
         b.through("P-D") + [(b.wt - 3.0, top, b.zin), (a[0], top, b.zin), (a[0], top, a[2]), a], 2, "pin")
     # 표시등 · 파이
-    a, zf = c("26", "LCD1602 #2"), -b.zb               # RC522 #2와 같은 길로 정면까지 가서 위로
-    add("D47 · D48", "LCD1602 #2, 나가기 RC522 #2 위 (5V · GND · SDA · SCL)", sens, "26", "정면, 안쪽 문 옆", "밖",
-        b.right(b.yc, zf) + [(a[0], b.yc, zf), (a[0], a[1], zf)], 4, "pin")
+    a, zf = c("26", "LCD1602 #2 (나가기"), -b.zb       # B 안쪽 칸막이 위로 가서 받침 팔까지
+    add("D47 · D48", "LCD1602 #2, 나가기 안내, 모형 RC522 위 (5V · GND · SDA · SCL)", sens, "26", "B 안쪽, 안쪽 문 옆", "24",
+        b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, a[2]), (b.xpi, a[1], a[2]), a], 4, "pin")
     a = c("26", "LCD1602 #3")
     add("D31 · D32", "LCD1602 #3, 들어가기 RC522 #1 위 (5V · GND · SDA · SCL)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
     a = m.center(m.one(objs, "18"))                 # 바깥문과 계단 뒤, 벽 아래로 돌아감
@@ -185,8 +185,8 @@ def build_runs(objs: list[dict]) -> list[Run]:
     add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", "D 오른벽 밖", "밖", under + [(b.xr, a[1], a[2]), (a[0] + 0.2, a[1], a[2])], 7, "pin", tags=["SPI"])
     r2 = m.center(m.one(objs, "18-2"))
     tail = [(b.xr, b.yc, zf), (r2[0], b.yc, zf), (r2[0], r2[1], zf)]
-    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND) · 없으면 #1 하나로", sens, "18-2", "정면, 안쪽 문 옆", "밖", [(b.xr, b.yc, a[2])] + tail, 6, "pin")
-    add("파이 GPIO7 (CE1)", "RC522 #2의 SDA (CS) · 없으면 #1 하나로", sens, "18-2", "정면, 안쪽 문 옆", "밖", b.right(b.yc, zf) + tail, 1, "pin", tags=["SPI"])
+    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND)", sens, "18-2", "정면 바깥, 안쪽 문 앞", "밖", [(b.xr, b.yc, a[2])] + tail, 6, "pin")
+    add("파이 GPIO7 (CE1)", "RC522 #2의 SDA (CS)", sens, "18-2", "정면 바깥, 안쪽 문 앞", "밖", b.right(b.yc, zf) + tail, 1, "pin", tags=["SPI"])
 
     # 12V 부하
     load = "12V 부하"

@@ -57,8 +57,8 @@ MEGA: dict[str, Pin] = {
     "D41": ("RGB LED #1 상태 표시, R", "RGB LED #1 상태 표시", "R", 6, "330Ω을 지남"),
     "D42": ("RGB LED #1 상태 표시, G", "RGB LED #1 상태 표시", "G", 6, "330Ω을 지남"),
     "D43": ("RGB LED #1 상태 표시, B", "RGB LED #1 상태 표시", "B", 6, "330Ω을 지남"),
-    "D47": ("LCD1602 #2 나가기, SDA", "LCD1602 #2, RC522 #2 바로 위", "SDA", 5, "소프트웨어 I2C"),
-    "D48": ("LCD1602 #2 나가기, SCL", "LCD1602 #2, RC522 #2 바로 위", "SCL", 5, "소프트웨어 I2C"),
+    "D47": ("LCD1602 #2 나가기, SDA", "LCD1602 #2, 안쪽 모형 RC522 위", "SDA", 5, "소프트웨어 I2C"),
+    "D48": ("LCD1602 #2 나가기, SCL", "LCD1602 #2, 안쪽 모형 RC522 위", "SCL", 5, "소프트웨어 I2C"),
     "A0": ("S11 NTC (제습 방열판)", "S11 NTC MF5A-3 10K, 제습 작은 방열판", "NTC와 10kΩ이 만나는 곳", 1, ""),
     "A1": ("S12 NTC (재가열 방열판)", "S12 NTC MF5A-3 10K, 재가열 큰 방열판", "NTC와 10kΩ이 만나는 곳", 2, ""),
     "A2": ("S5 MQ-135 AO (외기)", "S5 가스-외기, MQ-135", "AO (아날로그)", 5, ""),
@@ -103,7 +103,7 @@ PI: dict[int, tuple[str, str, str, str, str]] = {
     22: ("GPIO25", f"{RC} RST", RC, "RST", "함께 씀"),
     23: ("GPIO11 (SCLK)", f"{RC} SCK", RC, "SCK", "함께 씀"),
     24: ("GPIO8 (CE0)", "RC522 #1 SDA (CS)", "RC522 #1, 들어가기 (바깥문 옆)", "SDA (CS)", "#1만, 60cm"),
-    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (안쪽 문 옆)", "SDA (CS)", "#2만, 75cm"),
+    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (정면 바깥면)", "SDA (CS)", "#2만, 75cm"),
 }
 BCM = {1: "3.3V", 2: "5V", 3: "GPIO2 (SDA)", 4: "5V", 5: "GPIO3 (SCL)", 6: "GND", 7: "GPIO4", 8: "GPIO14 (TXD)", 9: "GND", 10: "GPIO15 (RXD)",
        11: "GPIO17", 12: "GPIO18", 13: "GPIO27", 14: "GND", 15: "GPIO22", 16: "GPIO23", 17: "3.3V", 18: "GPIO24", 19: "GPIO10 (MOSI)", 20: "GND",
@@ -393,9 +393,9 @@ def pi(rev: dict) -> tuple[Board, float]:
     y = s.dots(34, y + 42, (
         "2번과 4번은 5V예요. 1번 바로 옆이라 한 줄 밀려 꽂으면 S1에 5V가 들어가요. 켜기 전에 1번 자리를 다시 봐요.",
         "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
-        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (45cm). 파이까지 따로 오는 선은 SDA 하나예요.",
+        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (40cm). 파이까지 따로 오는 선은 SDA 하나예요.",
         "RC522의 SDA는 I2C가 아니라 카드 리더를 고르는 선(CS)이에요. #1은 24번, #2는 26번이에요.",
-        "RC522의 IRQ는 비워 둬요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
+        "RC522의 IRQ는 비워 둬요. 안쪽 문 옆의 RC522와 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
     s.small += check_pi() + check_count(count_pi()) + check_count([(*b[:2], b[3], "", "") for b in BOARDS], 2)
     return s, y + 8
 

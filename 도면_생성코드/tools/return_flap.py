@@ -4,7 +4,7 @@
 축을 가운데에서 한쪽으로 3mm 옮겨서, 청정 구역의 압력이 넓은 쪽을 눌러 저절로 닫히는 쪽으로 가요.
 계산에 쓴 가정 (조립한 뒤 SDP810으로 다시 재요)
   · 바람 양 Q = Cd · A · √(2ΔP/ρ), Cd 0.62 (얇은 구멍), ρ 1.2
-  · 재순환 관 안지름 7cm 손실 = 3.5 · ½ρv² (입구 1 + 꺾임 2번 + 출구 1)
+  · 재순환 관 안쪽 14 × 4cm 손실 = 4.4 · ½ρv² (입구, 꺾임 2번, 위쪽 좁은 구멍, 출구, 벽 마찰)
   · 열린 넓이 = 위에서 내려다봤을 때 플랩과 스토퍼가 안 가리는 넓이 (작게 잡음)
 실행: python3 도면_생성코드/tools/return_flap.py [--out 그림을 둘 폴더] [--table]   → --table이면 계산 표도 출력 (파트/공기청정/리턴플랩.md)
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 import draw as d
 import model as m
 
-RHO, CD, K_DUCT, D_DUCT = 1.2, 0.62, 3.5, 7.0
+RHO, CD, K_DUCT, A_DUCT = 1.2, 0.62, 4.4, 14.0 * 4.0
 G_CM = 9.80665e-5          # 1 g·cm = 9.80665e-5 N·m
 Y_FLOOR = 8.0
 
@@ -73,7 +73,7 @@ def flow(a_cm2: float, dp: float) -> float:
 
 
 def duct_dp(q: float) -> float:
-    v = q / 3600 / (math.pi * (D_DUCT / 200) ** 2)
+    v = q / 3600 / (A_DUCT * 1e-4)
     return K_DUCT * 0.5 * RHO * v * v
 
 
@@ -100,13 +100,13 @@ def report(fl: list[Flap], w: float, dep: float) -> str:
     leak = n * f.gap * (f.L + 2 * f.narrow)
     return "\n".join([
         "### 표 1. 바람 양과 필요한 구멍 넓이\n",
-        m.md_table(["재순환 바람 (m³/h)", "B에서 내려오는 속도 (m/s)", f"관 Ø{f1(D_DUCT)} 손실 (Pa)", "필요 넓이, 5Pa (cm²)", "10Pa (cm²)", "15Pa (cm²)"],
+        m.md_table(["재순환 바람 (m³/h)", "B에서 내려오는 속도 (m/s)", "관 14 × 4 손실 (Pa)", "필요 넓이, 5Pa (cm²)", "10Pa (cm²)", "15Pa (cm²)"],
                    [[q, f"{q / 3600 / (w * dep * 1e-4):.2f}", f1(duct_dp(q)), *(f1(need_area(q, p)) for p in (5, 10, 15))] for q in (15, 20, 30, 40)]),
         "\n### 표 2. 여는 각도와 열린 넓이\n",
         m.md_table(["각도", f"{n}개 합 (cm²)", f"{n - 1}개만 (cm²)", "넓은 쪽 끝이 바닥 위로 (cm)"], [[f"{a}°", tot(a), tot(a, fl[1:]), up(a)] for a in (0, 20, 30, 45, 60, 70, 80)]),
         "\n### 표 3. 닫힌 문을 누르는 힘 (1개)\n",
         m.md_table(["B와 C의 압력 차", "치우친 축 (g·cm)", "끝에 경첩을 달았다면 (g·cm)"], [[f"{p}Pa", *(f"{v:.1f}" for v in torque(f, p))] for p in (5, 10, 15, 30)]),
-        f"\n- 구멍 합 {f1(n * (f.x1 - f.x0) * f.L)}cm², 관 Ø{f1(D_DUCT)} 넓이 {f1(math.pi * D_DUCT ** 2 / 4)}cm²",
+        f"\n- 구멍 합 {f1(n * (f.x1 - f.x0) * f.L)}cm², 관 14 × 4 넓이 {f1(A_DUCT)}cm²",
         f"- 바닥에서 가장 가까운 구멍까지: 가장 먼 곳 {f1(far)}cm, 평균 {f1(mean)}cm",
         f"- 닫혔을 때 새는 틈 (스토퍼 없는 좁은 쪽) 약 {f1(leak)}cm² → 10Pa에서 약 {f1(flow(leak, 10))}m³/h. C로 가서 다시 HEPA를 지나요."])
 
@@ -131,6 +131,41 @@ def section(sh: d.Sheet, objs: list[dict], f: Flap, ox: float, oy: float, deg: f
     sh.rect(cx, cy - f.t / 2 * S, b, f.t * S, "#d0ebff")
     sh.raw("</g>")
     sh.circle(cx, cy, 0.17 * S, d.INK)
+
+
+def side_view(sh: d.Sheet, objs: list[dict], f: Flap, ox: float, oy: float, S: float) -> None:
+    """축을 따라 자른 옆모습 (플랩 1 · 왼쪽이 뒤, 오른쪽이 앞)."""
+    sv, ear, horn = (m.one(objs, "16", n) for n in ("서보 1 SG90", "서보 1 귀", "서보 1 혼"))
+    axis, flap = m.one(objs, "16", "축 1"), m.one(objs, "16", "플랩 1")
+    zb = sv["z"] - sv["sz"] / 2
+    Z = lambda z: ox + (z - zb) * S            # noqa: E731
+    Y = lambda y: oy + (Y_FLOOR - y) * S       # noqa: E731
+    blue = "#4263eb"
+
+    def box(za: float, zc: float, ya: float, yc: float, fill: str) -> None:
+        sh.rect(Z(za), Y(yc), (zc - za) * S, (yc - ya) * S, fill)
+    box(zb - 0.6, f.z0, Y_FLOOR - 0.5, Y_FLOOR, "#e9e4d6")
+    box(f.z1, f.z1 + 1.2, Y_FLOOR - 0.5, Y_FLOOR, "#e9e4d6")
+    for side in ("뒤", "앞"):
+        q = m.one(objs, "16", f"문틀 1 {side}")
+        box(q["z"] - q["sz"] / 2, q["z"] + q["sz"] / 2, q["y"] - q["sy"] / 2, q["y"] + q["sy"] / 2, "#d9b98a")
+    box(flap["z"] - flap["sz"] / 2, flap["z"] + flap["sz"] / 2, flap["y"] - flap["sy"] / 2, flap["y"] + flap["sy"] / 2, "#74c0fc")
+    top = sv["y"] + sv["sy"] / 2
+    box(zb, zb + sv["sz"], top, Y_FLOOR - 0.5, "#ffd43b")
+    box(zb, zb + sv["sz"], sv["y"] - sv["sy"] / 2, top, blue)
+    box(ear["z"] - ear["sz"] / 2, ear["z"] + ear["sz"] / 2, ear["y"] - ear["sy"] / 2, ear["y"] + ear["sy"] / 2, "#2b46b8")
+    h0 = horn["z"] - horn["sy"] / 2
+    box(h0, h0 + horn["sy"], horn["y"] - horn["sz"] / 2, horn["y"] + horn["sz"] / 2, "#ffffff")
+    a0 = axis["z"] - axis["sy"] / 2
+    box(a0, a0 + axis["sy"], f.ay - 0.15, f.ay + 0.15, d.INK)
+    sh.text(Z(zb + 0.9), Y(sv["y"]) + 1, "SG90", 16, "#fff", "middle", 700)
+    sh.text(Z(flap["z"]), Y(f.ay) + 40, "플랩 1", 16, d.INK, "middle", 700)
+    sh.text(Z(flap["z"]), Y(Y_FLOOR) - 14, "B 청정 구역", 15, d.BLUE, "middle", 700)
+    sh.text(Z(zb + 0.9), Y(Y_FLOOR) - 14, "바닥판 5T", 14, d.GRAY, "middle")
+    low = Y(6.0)
+    for x, y0, tx, t in ((Z(h0 + 0.3), Y(6.3), Z(h0 + 0.3), "혼 (팔은 0.6까지 자름)"), (Z(f.z1 + 0.25), Y(6.3), Z(f.z1 + 0.25), "문틀, 축 구멍")):
+        sh.path([(x, y0), (x, low + 16)], d.GRAY, 1.4)
+        sh.text(tx, low + 32, t, 14, d.INK, "middle")
 
 
 def draw(doc: dict) -> tuple[d.Sheet, float]:
@@ -164,10 +199,16 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     sh.arrow([(ox + 40, 160), (ox + 56, 372)], d.BLUE, 5)
     sh.arrow([(cx + 92, 160), (cx + 92, 372)], d.BLUE, 5)
     sh.para(ox - 100, y + 52, ("양쪽을 미는 힘이 거의 지워져서", "작은 서보(SG90)로도 움직여요."), 16)
-    # 바닥 위에서 본 모습
+    # 축을 따라 자른 옆모습
     y0 = y + 128
     sh.rule(y0 - 24)
-    sh.head(30, y0 + 6, "③ 청정 구역 바닥을 위에서 본 모습 (24 × 20)")
+    sh.head(30, y0 + 6, "③ 서보 자리: 축을 따라 자른 옆모습 (왼쪽이 뒤, 오른쪽이 앞)")
+    side_view(sh, objs, f, 70.0, y0 + 66, S)
+    sh.dots(610, y0 + 50, ("플랩마다 SG90 1개, 모두 3개예요.", "바닥 밑에 눕혀서 축과 일직선으로 둬요.", "노란 1mm 틈은 두꺼운 양면테이프예요.", "혼과 꼬치를 이어 플랩을 돌려요.", "선은 C를 지나 뒤판 구멍으로 나가요."), 15)
+    # 바닥 위에서 본 모습
+    y0 += 252
+    sh.rule(y0 - 24)
+    sh.head(30, y0 + 6, "④ 청정 구역 바닥을 위에서 본 모습 (24 × 20)")
     s, dep = 24.0, B["sz"]
     fx, fy = 60.0, y0 + 60
     X = lambda x: fx + x * s                    # noqa: E731
@@ -181,7 +222,8 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     sh.para(X(20.3), Z(-0.5), ("안쪽 문이", "도는 자리"), 15, d.RED, "middle")
     for i, (q, pin) in enumerate(zip(fl, ("D27", "D38", "D39")), 1):
         sv = m.one(objs, "16", f"서보 {i} SG90")
-        sh.rect(X(sv["x"] - sv["sx"] / 2), Z(sv["z"] - sv["sz"] / 2), sv["sx"] * s, sv["sz"] * s, "none", d.GRAY, 1.6, 0, "5 4")
+        sh.rect(X(sv["x"] - sv["sx"] / 2), Z(sv["z"] - sv["sz"] / 2), sv["sx"] * s, sv["sz"] * s, "#dbe4ff", "#4263eb", 1.6, 0, "5 4")
+        sh.text(X(sv["x"]), Z(sv["z"]), "SG90", 14, "#2b46b8", "middle", 700)
         sh.rect(X(q.x0), Z(q.z0), q.wide * s, q.L * s, "#74c0fc")
         sh.rect(X(q.ax), Z(q.z0), q.narrow * s, q.L * s, "#d0ebff")
         sh.path([(X(q.ax), Z(q.z0) - 9), (X(q.ax), Z(q.z1) + 7)], d.INK, 4)
@@ -209,11 +251,11 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     off, edge = torque(f, 15)
     far, _ = spread(fl, B["sx"], dep)
     sh.head(rx, fy + 6, "크기", 17)
-    yy = sh.dots(rx, fy + 36, (f"구멍 {f1(f.x1 - f.x0)} × {f1(f.L)}, {len(fl)}개", f"문 {f1(f.x1 - f.x0 - 2 * f.gap)} × {f1(f.L - 2 * f.gap)}, 우드락 5T", "축: 나무 꼬치 Ø3mm", "점선 네모: SG90 (바닥 밑)",
-                               f"70°에서 열린 넓이 {f1(a70)}cm²", f"  (관 Ø7은 {f1(math.pi * 49 / 4)}cm²)"), 15)
+    yy = sh.dots(rx, fy + 36, (f"구멍 {f1(f.x1 - f.x0)} × {f1(f.L)}, {len(fl)}개", f"문 {f1(f.x1 - f.x0 - 2 * f.gap)} × {f1(f.L - 2 * f.gap)}, 우드락 5T", "축: 나무 꼬치 Ø3mm", "파란 점선: SG90 (바닥 밑)",
+                               f"70°에서 열린 넓이 {f1(a70)}cm²", f"  (관은 {f1(A_DUCT)}cm²)"), 15)
     sh.head(rx, yy + 16, "이렇게 정한 까닭", 17)
     sh.dots(rx, yy + 46, ("압력이 문을 닫는 쪽으로 밀어요.", "  서보가 멈춰도 안 열려요.", f"15Pa에서 누르는 힘 {f1(off)}g·cm.", f"  끝에 경첩이면 {f1(edge)}g·cm.",
-                          "하나가 고장 나도 둘을 80°로", "  열면 관 넓이만큼 나와요.", f"어디서든 {f1(far)}cm 안에 구멍이", "  있어 고르게 빠져요."), 15)
+                          "하나가 고장 나도 둘을 80°로", "  열면 37.6cm²가 나와요.", f"어디서든 {f1(far)}cm 안에 구멍이", "  있어 고르게 빠져요."), 15)
     end = Z(10) + 44
     sh.text(30, end + 8, "넓이와 힘은 계산값이에요. 조립한 뒤 SDP810 값으로 다시 맞춰요.", 14, d.GRAY)
     return sh, end + 34

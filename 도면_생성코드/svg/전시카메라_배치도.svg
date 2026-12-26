@@ -2,7 +2,7 @@
 <title>전시할 때 쓰는 카메라 배치</title>
 <rect width="1000" height="1507" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">전시할 때 쓰는 카메라 배치</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · 바깥 매트에 선 사람을 보는 카메라 · 거리는 계산값</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · 바깥 매트에 선 사람을 보는 카메라 · 거리는 계산값</text>
 <text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">옆에서 본 모습</text>
 <polygon points="878,168 483,628 44,628 44,262.3" fill="#ffe066" fill-opacity="0.3" stroke="#f0b400" stroke-width="1.4" stroke-opacity="1" stroke-dasharray="7 6"/>
 <path d="M60 484L184 484" fill="none" stroke="#a08040" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt"/>

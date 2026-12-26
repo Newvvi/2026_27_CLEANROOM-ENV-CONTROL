@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """에어샤워 그림 — 위에서 본 자리 + 바람 길 (옆에서 자른 모습) → 도면_생성코드/svg/에어샤워실_도면.svg
 
-자리는 3D 설계(design.json)에서 읽어요. 문을 여닫는 순서는 파트/통합관제/air-shower.md와 에어샤워실_출입순서.svg에 있어요.
+자리는 3D 설계(design.json)에서 읽어요. 문을 여닫는 순서는 파트/통합관제/에어샤워실.md와 에어샤워실_출입순서.svg에 있어요.
 실행: python3 도면_생성코드/tools/air_shower.py [--out 그림을 둘 폴더]
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
         sh.path([(X(x), Z(-4.5)), (X(x), Z(5.5))], d.RED, 7)
     sh.text(X(23.5), Z(-5.6), "안쪽 문", 16, d.RED, "end", 700)
     sh.text(X(38) + 16, Z(-3.4), "바깥문", 16, d.RED, weight=700)
-    sh.text(X(20.4), Z(7.6), "B 청정 구역", 15, d.BLUE, "middle", 700)
+    sh.text(X(20.4), Z(-8.6), "B 청정 구역", 15, d.BLUE, "middle", 700)
     # 서는 자리 · 센서 · RFID · LED
     st = m.one(objs, "19", "서는 자리")
     rect(st, "#ffd43b")
@@ -64,9 +64,19 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
     us = m.one(objs, "S10")
     rect(us, "#364fc7")
     sh.text(X(us["x"] + us["sx"] / 2) + 8, Z(us["z"]) - 2, "S10 초음파", 14, "#364fc7", weight=600)
-    # LCD는 RFID 바로 위라 겹쳐 보여요 (RFID를 LCD 위에 덧그림)
-    for nm, pid, side_, an, c, word, who in (("LCD1602 #2", "18-2", -1, "end", d.RED, "LCD #2: WAIT", "RFID #2 (나가기)"),
-                                             ("LCD1602 #3", "18", 1, "start", d.GREEN, "LCD #3: ENTER", "RFID #1 (들어가기)")):
+    mock, r2, arm, l2 = m.one(objs, "18-3"), m.one(objs, "18-2"), m.one(objs, "26", "LCD1602 #2 받침 팔"), m.one(objs, "26", "LCD1602 #2 (나가기")
+    rect(arm, STRIP)
+    cs = m.corners(l2)
+    sh.poly([(X(cs[k][0]), Z(cs[k][2])) for k in (0, 1, 5, 4)], "#1c7ed6")
+    rect(mock, "#fff", d.PURPLE)
+    rect(r2, d.PURPLE, "none")
+    sh.text(X(15), Z(8.8), "LCD #2 (안쪽): WAIT", 14, d.RED, "end", 700)
+    sh.path([(X(15.2), Z(8.6)), (X(16.2), Z(8.6))], d.RED, 1.2)
+    sh.text(X(15), Z(6.4), "RC522 모형 (LCD 아래)", 14, d.PURPLE, "end", 600)
+    sh.path([(X(15.2), Z(6.2)), (X(23.4), Z(6.2))], d.PURPLE, 1.2)
+    sh.text(X(17.2), Z(10.5), "RC522 #2 (정면 바깥면, 나가기)", 14, d.PURPLE, "end", 600)
+    # 바깥문 쪽은 LCD가 RFID 바로 위라 겹쳐 보여요 (RFID를 LCD 위에 덧그림)
+    for nm, pid, side_, an, c, word, who in (("LCD1602 #3", "18", 1, "start", d.GREEN, "LCD #3: ENTER", "RC522 #1 (들어가기)"),):
         b, r2 = m.one(objs, "26", nm), m.one(objs, pid)
         rect(b, "#1c7ed6")
         rect(r2, d.PURPLE, "none")
@@ -144,7 +154,21 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
         sh.text(x + 24, yy, t, 16, weight=700)
         yy = sh.para(x + 24, yy + 24, lines, 14.5, d.GRAY) + 14
     sh.para(x - 10, yy + 6, ("P12 Pro와 필터 사이, 필터와 구멍 벽 사이는", "2cm씩 비워요. 상자 깊이는 9.5cm예요."), 14.5)
-    return sh, end + 34
+    # 높이표
+    y = end + 40
+    sh.rule(y)
+    sh.head(30, y + 32, "붙이는 높이 (cm, 에어샤워실 바닥에서 부품 아래쪽까지)")
+    fl = 8.0
+    low = lambda o: m.f1(o["y"] - o["sy"] / 2 - fl)     # noqa: E731
+    r1, mk, r2 = (m.one(objs, k) for k in ("18", "18-3", "18-2"))
+    l2, l3 = m.one(objs, "26", "LCD1602 #2 (나가기"), m.one(objs, "26", "LCD1602 #3")
+    rows = ((f"RC522 #1: {low(r1)}", "바깥문 옆 바깥면"), (f"LCD1602 #3: {low(l3)}", "RC522 #1 바로 위"), (f"RC522 모형: {low(mk)}", "안쪽 문 옆 안쪽 면"),
+            (f"LCD1602 #2: {low(l2)}", "모형 바로 위"), (f"RC522 #2: 책상에서 {m.f1(r2['y'] - r2['sy'] / 2 + 2)}", "정면 바깥면 아래쪽"), (f"SF006C 2개: {low(m.one(objs, '15', '서보'))}", "두 문 위, 경첩 쪽"))
+    for i, (t, sub) in enumerate(rows):
+        x, yy = 30 + (i % 3) * 320, y + 72 + (i // 3) * 56
+        sh.text(x, yy, t, 16, weight=700)
+        sh.text(x, yy + 23, sub, 14, d.GRAY)
+    return sh, y + 180
 
 
 def main() -> None:

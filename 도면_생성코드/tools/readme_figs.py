@@ -43,10 +43,11 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
     room("C 하부 리턴", LOW)
     room("B 청정 구역", CLEAN)
     room("D 에어샤워실", SHOWER)
-    # 재순환 주름관
+    # 재순환 관 (우드락 납작 상자)
     c = "#9db4c8"
-    sh.path([(X(0), Y(4)), (X(-7), Y(4)), (X(-7), Y(71)), (X(0), Y(71))], d.INK, 34, round_=26)
-    sh.path([(X(0) + 2, Y(4)), (X(-7), Y(4)), (X(-7), Y(71)), (X(0) + 2, Y(71))], c, 28, round_=26)
+    sh.rect(X(-5.3), Y(72.5), 5.3 * s, 72.5 * s, c, d.INK, 3)
+    for lo, hi in ((0.7, 4.7), (69.6, 72.4)):
+        sh.path([(X(0), Y(lo)), (X(0), Y(hi))], c, 5)
     # 막힌 벽을 가르는 층 (P12 Pro · HEPA)
     sh.rect(X(0), Y(37.5), 24 * s, 2.5 * s, "#cfd8e3", d.INK, 1.5)
     for x in (6, 18):
@@ -87,11 +88,11 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
         sh.arrow([(X(x), Y(34.4)), (X(x), Y(30.4))], AIR, 3.4)
     for x in (3, 9, 15, 21):
         sh.arrow([(X(x), Y(27.2)), (X(x), Y(13.2 if x != 21 else 13.2))], AIR, 3.4)
-    sh.arrow([(X(20.6), Y(4.2)), (X(1.5), Y(4.2))], AIR, aw)
-    sh.arrow([(X(-7), Y(12)), (X(-7), Y(30))], "#fff", aw)
-    sh.arrow([(X(-7), Y(48)), (X(-7), Y(62))], "#fff", aw)
+    sh.arrow([(X(20.6), Y(4.2)), (X(-1.6), Y(4.2))], AIR, aw)
+    sh.arrow([(X(-2.65), Y(9)), (X(-2.65), Y(30))], "#fff", aw)
+    sh.arrow([(X(-2.65), Y(46)), (X(-2.65), Y(66))], "#fff", aw)
     # 번호
-    for t, x, y in (("1", 33.6, 74.6), ("2", 23.8, 57), ("3", 21.8, 36.25), ("4", 21.8, 29), ("5", 18, 23.6), ("6", 20.2, 8), ("7", 22.2, 4.2), ("8", -7, 39)):
+    for t, x, y in (("1", 33.6, 74.6), ("2", 23.8, 57), ("3", 21.8, 36.25), ("4", 21.8, 29), ("5", 18, 23.6), ("6", 20.2, 8), ("7", 22.2, 4.2), ("8", -2.65, 39)):
         sh.num(X(x), Y(y), t, 14, AIR, "#fff", "#fff", 16)
     # 구역 이름
     for t, sub, x, y, an in (("A 상류 챔버", "공기를 준비하는 곳", 1.2, 64.4, "start"), ("B 청정 구역", "깨끗하게 지킬 곳", 12, 20.6, "middle"), ("D 에어샤워실", "먼지를 터는 곳", 31, 26.2, "middle")):
@@ -107,7 +108,7 @@ def section(doc: dict) -> tuple[d.Sheet, float]:
     sh.head(x, y, "공기가 도는 순서")
     y += 38
     steps = (("1", "바깥 공기가 위에서 들어와요"), ("2", "먼지를 한 번 거르고 온도와 습도를 맞춰요"), ("3", "팬이 아래로 밀어요"), ("4", "촘촘한 필터가 아주 작은 먼지까지 걸러요"),
-             ("5", "청정 구역을 위에서 아래로 지나요"), ("6", "바닥의 작은 문으로 빠져나가요"), ("7", "바닥 아래에 모여요"), ("8", "관을 타고 올라가 다시 돌아요"))
+             ("5", "청정 구역을 위에서 아래로 지나요"), ("6", "바닥의 작은 문으로 빠져나가요"), ("7", "바닥 아래에 모여요"), ("8", "왼쪽 납작한 관을 타고 올라가 다시 돌아요"))
     for t, line in steps:
         sh.num(x + 14, y, t, 14, AIR, "#fff", "#fff", 16)
         sh.text(x + 40, y, line, 19)
@@ -233,12 +234,16 @@ def system(doc: dict) -> tuple[d.Sheet, float]:
         sh.path([(x + 18, top + 82), (x + w - 18, top + 82)], line, 1)
         sh.para(x + 20, top + 110, lines, 17, d.INK, gap=1.75)
     col(30, 220, "센서 15개", "재기", ("온도, 습도, 기압", "차압", "먼지, 가스", "방열판 온도", "사람, 문 닫힘", "물 샘"), "#f1f8f4", "#2b8a3e")
-    col(350, 250, "Arduino Mega 2560", "바로 제어", ("0.1초마다 판단", "출입문 2개, 공기 문 5개", "P12 Pro 팬 3개", "펠티어 소자 2개", "가습실 팬", "이상하면 스스로 끔"), "#f3f0ff", "#6741d9")
-    col(700, 250, "Raspberry Pi 4", "모으고 보여 주기", ("1초마다 기록", "경보", "관제 화면", "RFID 카드", "S1 온습도 센서 읽기", "사람 위치 (외부 카메라)"), "#fff4e6", "#c25e00")
+    col(350, 250, "Arduino Mega 2560", "바로 제어", ("0.1초마다 판단", "출입문 2개, 공기 문 5개", "P12 Pro 팬 3개", "펠티어 소자 2개", "가습실 팬, 문 안내 화면 2개", "이상하면 스스로 끔"), "#f3f0ff", "#6741d9")
+    col(700, 250, "Raspberry Pi 4", "모으고 보여 주기", ("1초마다 기록", "경보", "관제 화면", "RFID 카드", "S1 온습도·기압 읽기", "사람 위치 (외부 카메라)"), "#fff4e6", "#c25e00")
     col(1030, 140, "브라우저", "보기", ("노트북", "휴대폰"), "#e7f5ff", "#1864ab")
     mid = top + 190
     sh.arrow([(254, mid), (346, mid)], "#2b8a3e", 5)
-    sh.text(300, mid - 22, "측정값", 16, "#2b8a3e", "middle", 700)
+    sh.text(300, mid - 22, "14개", 16, "#2b8a3e", "middle", 700)
+    yb = top + h + 22
+    sh.path([(140, top + h), (140, yb), (825, yb)], "#2b8a3e", 4)
+    sh.arrow([(825, yb), (825, top + h + 3)], "#2b8a3e", 4)
+    sh.text(480, yb + 18, "S1 (AHT20+BMP280)만 Raspberry Pi 4가 바로 읽어요", 15.5, "#2b8a3e", "middle", 700)
     sh.arrow([(604, mid - 34), (696, mid - 34)], "#6741d9", 5)
     sh.arrow([(696, mid + 34), (604, mid + 34)], "#c25e00", 5)
     sh.text(650, mid - 58, "상태", 16, "#6741d9", "middle", 700)
@@ -246,55 +251,78 @@ def system(doc: dict) -> tuple[d.Sheet, float]:
     sh.text(650, mid + 58, "요청", 16, "#c25e00", "middle", 700)
     sh.arrow([(954, mid), (1026, mid)], d.BLUE, 5, both=True)
     sh.text(990, mid - 24, "Wi-Fi", 16, d.BLUE, "middle", 700)
-    y = top + h + 40
+    y = top + h + 80
     sh.text(W / 2, y, "안전 판단은 Mega가 해요. Raspberry Pi 4가 멈춰도 자동 운전은 이어져요.", 20, d.INK, "middle", 700)
-    sh.text(W / 2, y + 32, "메인 온습도 센서 S1은 Raspberry Pi 4가 읽어 Mega로 보내요. 공기 문은 리턴 플랩 3개, 외기 문, 가습실 문이에요.", 16, d.GRAY, "middle")
+    sh.text(W / 2, y + 32, "S1 값은 Raspberry Pi 4가 Mega로 다시 보내요. 공기 문은 리턴 플랩 3개, 외기 문, 가습실 문이에요.", 16, d.GRAY, "middle")
     return sh, y + 62
 
 
 def airlock(doc: dict) -> tuple[d.Sheet, float]:
-    """들어가는 순서 6칸."""
-    sh = d.Sheet("에어샤워실_출입순서", W, "청정 구역에 들어가는 순서", "", 30)
-    pw, ph, gx, gy, ox, oy = 366.0, 236.0, 21.0, 26.0, 30.0, 92.0
-    # (제목, 설명, 바깥문 열림, 안쪽 문 열림, 사람 자리 0 밖 · 1 에어샤워 · 2 청정, 바람)
-    frames = (("카드를 대요", "바깥문 옆 RFID", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
-              ("바람을 쐬어요", "뒷벽 구멍에서 10초, 그리고 3초 쉬기", 0, 0, 1, 1), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 1, 0), ("청정 구역에 들어가요", "안쪽 문도 닫혀요", 0, 0, 2, 0))
-    for i, (t, sub, out, inn, who, wind) in enumerate(frames):
-        x, y = ox + (i % 3) * (pw + gx), oy + (i // 3) * (ph + gy)
-        sh.rect(x, y, pw, ph, "#fff", d.LINE, 1.5, 10)
-        sh.num(x + 28, y + 28, str(i + 1), 15, d.INK, "#fff", d.INK, 17)
-        sh.text(x + 54, y + 28, t, 20, d.INK, "start", 700)
-        sh.text(x + 54, y + 56, sub, 16, d.GRAY)
-        fx, fy, fh = x + 18, y + 80, 104.0
-        wo, wd, wb = 92.0, 118.0, 120.0
-        a, b = fx + wo, fx + wo + wd
-        sh.rect(a, fy, wd, fh, SHOWER, "none")
-        sh.rect(b, fy, wb, fh, CLEAN, "none")
-        sh.path([(a, fy), (b + wb, fy), (b + wb, fy + fh), (fx, fy + fh)], d.INK, 3)
-        for wx, open_ in ((a, out), (b, inn)):
-            sh.path([(wx, fy), (wx, fy + 24)], d.INK, 5)
-            if open_:
-                sh.path([(wx, fy + 26), (wx + 34, fy + 40), (wx + 34, fy + fh - 12), (wx, fy + fh - 2)], d.GREEN, 3.5, close=True)
-            else:
-                sh.path([(wx, fy + 24), (wx, fy + fh)], d.RED, 8)
-        px = (fx + wo / 2 - 4, a + wd / 2 + (12 if inn or wind else 6), b + wb / 2 + 6)[who]
-        sh.circle(px, fy + 44, 10, "#495057")
-        sh.rect(px - 10, fy + 57, 20, fh - 59, "#495057", "none", rx=8)
-        if i == 0:
-            sh.rect(a - 20, fy + 56, 11, 18, d.PURPLE, "none", rx=2)
-        if wind:
-            for k in range(3):
-                sh.circle(a + 16, fy + 46 + k * 19, 5, d.INK)
-                sh.arrow([(a + 21, fy + 46 + k * 19), (a + 52, fy + 46 + k * 19)], AIR, 3)
-        for cx, name in ((fx + wo / 2 - 4, "바깥"), (a + wd / 2, "에어샤워실"), (b + wb / 2, "청정 구역")):
-            sh.text(cx, fy + fh + 20, name, 15, d.GRAY, "middle")
-    y = oy + 2 * ph + gy + 40
+    """들어가는 순서 6칸 + 나가는 순서 3칸 · 정면에서 본 모습이라 바깥문이 오른쪽."""
+    sh = d.Sheet("에어샤워실_출입순서", W, "청정 구역에 들어가고 나가는 순서", "", 30)
+    pw, ph, gx, gy, ox = 366.0, 236.0, 21.0, 22.0, 30.0
+    enter = (("바깥 카드를 대요", "바깥문 옆 RC522 #1", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
+             ("바람을 쐬어요", "뒷벽 구멍에서 앞으로 10초, 쉬기 3초", 0, 0, 1, 1), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 1, 0), ("청정 구역에 들어가요", "안쪽 문도 닫혀요", 0, 0, 2, 0))
+    leave = (("정면 카드를 대요", "정면 바깥면 RC522 #2", 0, 0, 2, 0), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 2, 0), ("바깥문이 열려요", "안쪽 문이 닫힌 뒤, 바람 없이", 1, 0, 1, 0))
+    words = {"in": (("WAIT", "ENTER"), ("WAIT", "ENTER")) + (("WAIT", "WAIT"),) * 4, "out": (("ENTER", "WAIT"), ("ENTER", "WAIT"), ("WAIT", "WAIT"))}
+    y0 = 84.0
+    for kind, head, frames in (("in", "들어갈 때", enter), ("out", "나갈 때", leave)):
+        sh.head(ox, y0 + 4, head)
+        y0 += 26
+        for i, (t, sub, out, inn, who, wind) in enumerate(frames):
+            x, y = ox + (i % 3) * (pw + gx), y0 + (i // 3) * (ph + gy)
+            sh.rect(x, y, pw, ph, "#fff", d.LINE, 1.5, 10)
+            sh.num(x + 28, y + 28, str(i + 1), 15, d.INK, "#fff", d.INK, 17)
+            sh.text(x + 54, y + 28, t, 20, d.INK, "start", 700)
+            sh.text(x + 54, y + 56, sub, 16, d.GRAY)
+            fx, fy, fh = x + 18, y + 80, 104.0
+            wo, wd, wb = 92.0, 118.0, 120.0
+            b, a = fx + wb, fx + wb + wd                             # 안쪽 문 벽 · 바깥문 벽
+            sh.rect(b, fy, wd, fh, SHOWER, "none")
+            sh.rect(fx, fy, wb, fh, CLEAN, "none")
+            sh.path([(a, fy), (fx, fy), (fx, fy + fh), (a + wo, fy + fh)], d.INK, 3)
+            for wx, open_ in ((a, out), (b, inn)):
+                sh.path([(wx, fy), (wx, fy + 24)], d.INK, 5)
+                if open_:
+                    sh.path([(wx, fy + 26), (wx - 34, fy + 40), (wx - 34, fy + fh - 12), (wx, fy + fh - 2)], d.GREEN, 3.5, close=True)
+                else:
+                    sh.path([(wx, fy + 24), (wx, fy + fh)], d.RED, 8)
+            for wx, word in ((b - 58, words[kind][i][0]), (a + 8, words[kind][i][1])):    # LCD #2 · #3
+                sh.rect(wx, fy + 6, 50, 20, "#1c7ed6", d.INK, 1, 3)
+                sh.text(wx + 25, fy + 16, word, 12.5, "#fff", "middle", 700)
+            if wind:
+                for k in range(3):
+                    for q in range(3):
+                        cx, cy = b + 22 + q * 37, fy + 40 + k * 22
+                        sh.circle(cx, cy, 7, "#fff", AIR, 2)
+                        sh.circle(cx, cy, 2.6, AIR)
+            px = (a + wo / 2 + 6, b + wd / 2 + (12 if inn or out else 0), fx + wb / 2 - (16 if inn else 6))[who]
+            sh.circle(px, fy + 44, 10, "#495057")
+            sh.rect(px - 10, fy + 57, 20, fh - 59, "#495057", "none", rx=8)
+            # 카드 자리: 실제 2개는 색을 채우고, 안쪽 모형은 테두리만
+            sh.rect(a + 9, fy + 50, 11, 18, d.PURPLE, "none", rx=2)
+            sh.rect(b - 20, fy + 50, 11, 18, "#fff", d.PURPLE, 1.5, 2)
+            sh.rect(b - 27, fy + fh - 22, 18, 12, d.PURPLE, "none", rx=2)
+            if i == 0:
+                sh.circle(*((a + 14.5, fy + 59) if kind == "in" else (b - 18, fy + fh - 16)), 15, "none", d.ORANGE, 3)
+            for cx, name in ((a + wo / 2, "바깥"), (b + wd / 2, "에어샤워실"), (fx + wb / 2, "청정 구역")):
+                sh.text(cx, fy + fh + 20, name, 15, d.GRAY, "middle")
+        rows = (len(frames) + 2) // 3
+        y0 += rows * ph + (rows - 1) * gy + 36
+    y = y0
     sh.path([(ox + 8, y - 11), (ox + 8, y + 11)], d.RED, 8)
     sh.text(ox + 22, y, "닫힌 문", 16, d.RED, "start", 700)
-    sh.path([(ox + 104, y - 11), (ox + 122, y - 5), (ox + 122, y + 9), (ox + 104, y + 11)], d.GREEN, 3, close=True)
+    sh.path([(ox + 122, y - 11), (ox + 104, y - 5), (ox + 104, y + 9), (ox + 122, y + 11)], d.GREEN, 3, close=True)
     sh.text(ox + 132, y, "열린 문", 16, d.GREEN, "start", 700)
-    sh.text(W - 34, y, "두 문은 절대 같이 열리지 않아요. 문이 닫힌 것은 은박지 접점으로 확인해요.", 20, d.INK, "end", 700)
-    return sh, y + 34
+    sh.rect(ox + 214, y - 9, 11, 18, d.PURPLE, "none", rx=2)
+    sh.text(ox + 234, y, "RC522 실제", 16, d.PURPLE, "start", 700)
+    sh.rect(ox + 336, y - 9, 11, 18, "#fff", d.PURPLE, 1.5, 2)
+    sh.text(ox + 356, y, "모형 (선 없음)", 16, d.PURPLE, "start", 700)
+    sh.rect(ox + 482, y - 10, 50, 20, "#1c7ed6", d.INK, 1, 3)
+    sh.text(ox + 540, y, "문 안내 LCD1602", 16, "#1864ab", "start", 700)
+    y += 34
+    sh.text(ox, y, "앞에서 본 모습이에요. 두 문은 절대 같이 열리지 않아요. 문이 닫힌 것은 은박지 접점으로 확인해요.", 18, d.INK, "start", 700)
+    return sh, y + 32
 
 
 FIGS = (section, control, part_air_clean, part_temp_humid, system, airlock)

@@ -2,7 +2,7 @@
 <title>⑤ SRM05020: 센서 레일</title>
 <rect width="1000" height="2389" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑤ SRM05020: 센서 레일</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · 5V 센서 9개, LCD1602 2개, 접점 3개, MB-102 한쪽</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · 5V 센서 9개, LCD1602 2개, 접점 3개, MB-102 한쪽</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 5번 구</text>
@@ -367,16 +367,16 @@
 <text x="566" y="1884.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D35 S</text>
 <text x="740" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 95cm</text>
 <text x="42" y="1913.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">12</text>
-<text x="88" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, RC522 #2 바로 위</text>
+<text x="88" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, 안쪽 모형 RC522 바로 위</text>
 <text x="340" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA</text>
 <text x="566" y="1913.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D47 S</text>
-<text x="740" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm</text>
+<text x="740" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 115cm</text>
 <rect x="30" y="1923" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1942.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">13</text>
-<text x="88" y="1942.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, RC522 #2 바로 위</text>
+<text x="88" y="1942.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #2, 안쪽 모형 RC522 바로 위</text>
 <text x="340" y="1942.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCL</text>
 <text x="566" y="1942.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D48 S</text>
-<text x="740" y="1942.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm</text>
+<text x="740" y="1942.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 115cm</text>
 <text x="42" y="1971.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">14</text>
 <text x="88" y="1971.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">LCD1602 #3, RC522 #1 바로 위</text>
 <text x="340" y="1971.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA</text>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1336" viewBox="0 0 1000 1336" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1522" viewBox="0 0 1000 1522" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
 <title>에어샤워: 들어가는 사람의 먼지를 바람으로 떼는 방</title>
-<rect width="1000" height="1336" fill="#ffffff"/>
+<rect width="1000" height="1522" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">에어샤워: 들어가는 사람의 먼지를 바람으로 떼는 방</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · 단위 cm</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.9 · 2026-12-26 · 단위 cm</text>
 <text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">위에서 본 모습 (들어가는 중: 바깥 LCD만 ENTER)</text>
 <rect x="250" y="360" width="147" height="420" rx="0" fill="#e7f5ff" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="397" y="360" width="294" height="420" rx="0" fill="#fff4e6" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -45,20 +45,25 @@
 <path d="M691 475.5L691 685.5" fill="none" stroke="#d02b2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="386.5" y="458.2" text-anchor="end" font-size="16" font-weight="700" fill="#d02b2b">안쪽 문</text>
 <text x="707" y="504.4" text-anchor="start" font-size="16" font-weight="700" fill="#d02b2b">바깥문</text>
-<text x="321.4" y="735" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">B 청정 구역</text>
+<text x="321.4" y="394.8" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">B 청정 구역</text>
 <rect x="403.3" y="511.2" width="75.6" height="138.6" rx="0" fill="#ffd43b" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <text x="441.1" y="575.9" text-anchor="middle" font-size="15" font-weight="700" fill="#212529">서는</text>
 <text x="441.1" y="598.4" text-anchor="middle" font-size="15" font-weight="700" fill="#212529">자리</text>
 <rect x="404.4" y="747.4" width="94.5" height="31.5" rx="0" fill="#364fc7" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <text x="506.9" y="766.2" text-anchor="start" font-size="14" font-weight="600" fill="#364fc7">S10 초음파</text>
-<rect x="239.5" y="780" width="168" height="42" rx="0" fill="#1c7ed6" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<rect x="340.3" y="706.5" width="54.6" height="21" rx="0" fill="#f4e3b5" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
+<polygon points="224.8,729.6 224.8,771.6 392.8,771.6 392.8,729.6" fill="#1c7ed6" fill-opacity="1" stroke="#212529" stroke-width="1" stroke-opacity="1"/>
+<rect x="387.6" y="691.8" width="8.4" height="84" rx="0" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="1.2"/>
 <rect x="260.5" y="783.1" width="126" height="8.4" rx="0" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="231.5" y="800" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">LCD #2: WAIT</text>
-<text x="231.5" y="819" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">RFID #2 (나가기)</text>
+<text x="208" y="759.8" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">LCD #2 (안쪽): WAIT</text>
+<path d="M212.2 750.6L233.2 750.6" fill="none" stroke="#d02b2b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="208" y="709.4" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">RC522 모형 (LCD 아래)</text>
+<path d="M212.2 700.2L384.4 700.2" fill="none" stroke="#6741d9" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="254.2" y="795.5" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">RC522 #2 (정면 바깥면, 나가기)</text>
 <rect x="691" y="612" width="42" height="168" rx="0" fill="#1c7ed6" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="696.2" y="696" width="8.4" height="84" rx="0" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="741" y="737" text-anchor="start" font-size="14" font-weight="700" fill="#2b8a3e">LCD #3: ENTER</text>
-<text x="741" y="756" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">RFID #1 (들어가기)</text>
+<text x="741" y="756" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">RC522 #1 (들어가기)</text>
 <rect x="819" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
 <rect x="861" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
 <rect x="903" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
@@ -138,4 +143,18 @@
 <text x="604" y="1160.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#5c636a">바깥문 양옆 벽 아래에서 밖으로 나가요.</text>
 <text x="570" y="1202.6" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">P12 Pro와 필터 사이, 필터와 구멍 벽 사이는</text>
 <text x="570" y="1224.3" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">2cm씩 비워요. 상자 깊이는 9.5cm예요.</text>
+<path d="M30 1341.7L970 1341.7" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="30" y="1380.5" text-anchor="start" font-size="19" font-weight="700" fill="#212529">붙이는 높이 (cm, 에어샤워실 바닥에서 부품 아래쪽까지)</text>
+<text x="30" y="1419.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">RC522 #1: 5</text>
+<text x="30" y="1441.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">바깥문 옆 바깥면</text>
+<text x="350" y="1419.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">LCD1602 #3: 14.8</text>
+<text x="350" y="1441.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">RC522 #1 바로 위</text>
+<text x="670" y="1419.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">RC522 모형: 5</text>
+<text x="670" y="1441.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">안쪽 문 옆 안쪽 면</text>
+<text x="30" y="1475.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">LCD1602 #2: 13</text>
+<text x="30" y="1497.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">모형 바로 위</text>
+<text x="350" y="1475.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">RC522 #2: 책상에서 4</text>
+<text x="350" y="1497.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">정면 바깥면 아래쪽</text>
+<text x="670" y="1475.5" text-anchor="start" font-size="16" font-weight="700" fill="#212529">SF006C 2개: 14.4</text>
+<text x="670" y="1497.7" text-anchor="start" font-size="14" font-weight="400" fill="#5c636a">두 문 위, 경첩 쪽</text>
 </svg>
