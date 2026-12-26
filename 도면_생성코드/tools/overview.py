@@ -15,13 +15,13 @@ import model as m
 
 S = 8.7                                     # 1cm = 8.7px
 SKIP = {"구역", "0", "4-3", "5-1", "24"}     # 번호를 안 붙이는 것 (겉테 · 작은 조각)
-SIDE_ONLY = ("2", "17", "18", "19", "20", "26")
+SIDE_ONLY = ("17", "18", "19", "20")
 # 번호표 글 (짧게)
 NAMES = {
-    "1": "외기 흡입구 · 외기 문", "2": "재순환 주름관", "3": "프리필터 서랍", "4": "제습 쿨링 키트 JK-A-CH1", "4-1": "제습 통로",
+    "1": "외기 흡입구 · 외기 문", "2": "재순환 관 (우드락 납작 상자)", "3": "프리필터 서랍", "4": "제습 쿨링 키트 JK-A-CH1", "4-1": "제습 통로",
     "5": "막이판 서랍 (응결수)", "6": "응결수 병", "7": "재가열 쿨링 키트 JK-A-CH1", "8": "가습실 문", "9": "가습실 · 물받이 · 넘침 병", "10": "가습실 팬 12V",
     "11": "급수병", "12": "P12 Pro ×2 · 팬 판", "14": "HEPA (주름형)", "15": "안쪽 자동문", "16": "리턴 플랩 ×3", "17": "바깥문",
-    "18": "RFID RC522 #1 (들어가기)", "18-2": "RFID RC522 #2 (나가기)", "19": "에어샤워실 바닥 · 배기 그릴", "20": "에어샤워 팬 상자",
+    "18": "RFID RC522 #1 (들어가기)", "18-2": "RFID RC522 #2 (나가기)", "18-3": "RFID RC522 모형 (선 없음)", "19": "에어샤워실 바닥 · 배기 그릴", "20": "에어샤워 팬 상자",
     "21": "바닥판 · 받침 다리", "22": "안쪽 카메라 (모형)", "23": "제어부 (Mega · 파이 · 보드)", "26": "문 안내 LCD1602 ×2", "27": "멀티탭 1개 · 어댑터", "28": "바깥 계단 (떼는 방식)",
 }
 
@@ -112,7 +112,7 @@ def dim_v(sh: d.Sheet, x: float, y0: float, y1: float, t: str) -> None:
 
 def biggest(objs: list[dict], pid: str) -> dict:
     """번호를 붙일 조각 (가장 큰 것 · 책상 위 쟁반과 병보다 상자 안쪽 조각을 먼저)."""
-    pick = {"28": "3단", "26": "LCD1602 #3", "1": "외기 필터", "19": "바닥판"}
+    pick = {"28": "3단", "26": "LCD1602 #2 (나가기", "1": "외기 필터", "19": "바닥판"}
     if pid == "9":
         return m.zone(objs, "가습실 벽")
     if pid == "4-1":
@@ -136,7 +136,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     if miss:
         raise SystemExit(f"번호표에 없는 부품: {sorted(miss)}")
     lim = (120.0, top - 6, 996.0, f.at((0, y0, 0))[1] + 8)
-    place(sh, [(p, *f.at(m.center(biggest(show, p)))) for p in pids if p not in SIDE_ONLY] + [("9", *f.at(m.center(m.one(show, "9", "넘침 병"))))], lim)
+    place(sh, [(p, *f.at(m.center(biggest(show, p)))) for p in pids if p not in SIDE_ONLY] + [("9", *f.at(m.center(m.one(show, "9", "넘침 병")))), ("26", *f.at(m.center(m.one(show, "26", "LCD1602 #3"))))], lim)
     base = f.at((0, y0, 0))[1]
     X = lambda x: f.at((x, 0, 0))[0]    # noqa: E731
     Y = lambda y: f.at((0, y, 0))[1]    # noqa: E731
@@ -162,7 +162,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     s.draw(sh, show)
     base2 = s.at((0, y0, 0))[1]
     lim2 = (12.0, top2 - 6, s.at((0, 0, z0))[0] + 24, base2 + 8)
-    place(sh, [(p, *s.at(m.center(biggest(show, p)))) for p in ("17", "18", "26", "19", "20", "28", "23", "27", "2", "6", "4", "7", "3", "1", "14", "12", "5")], lim2)
+    place(sh, [(p, *s.at(m.center(biggest(show, p)))) for p in ("17", "18", "19", "20", "28", "23", "27", "2", "6", "4", "7", "3", "1", "14", "12", "5")] + [("26", *s.at(m.center(m.one(show, "26", "LCD1602 #3"))))], lim2)
     dim_h(sh, s.at((0, 0, 10))[0], s.at((0, 0, -10))[0], base2 + 20, "깊이 20")
     # 번호표
     lx, ly = 590.0, top2 - 48
@@ -172,6 +172,8 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
         sh.num(lx + 18, ly, p)
         sh.text(lx + 44, ly, NAMES[p], 15)
         ly += 25.5
+    ly += 8
+    ly = sh.para(lx, ly, ("24번 선 구멍은 뒷벽에 있어 여기서는 안 보여요.", "13번과 25번은 비어 있는 번호예요."), 14, d.GRAY)
     return sh, max(base2 + 60, ly + 10)
 
 
