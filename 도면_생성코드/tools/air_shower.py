@@ -64,14 +64,15 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
     us = m.one(objs, "S10")
     rect(us, "#364fc7")
     sh.text(X(us["x"] + us["sx"] / 2) + 8, Z(us["z"]) - 2, "S10 초음파", 14, "#364fc7", weight=600)
-    for pid, dx, dz, an, t in (("18", 0.9, 0.6, "start", "RFID #1 (들어가기)"), ("18-2", 0, 1.1, "middle", "RFID #2 (나가기)")):
-        b = m.one(objs, pid)
-        rect(b, d.PURPLE, "none")
-        sh.text(X(b["x"] + dx), Z(b["z"] + dz), t, 14, d.PURPLE, an, 600)
-    for nm, dx, an, c, t in (("LCD1602 #2", -8, "end", d.RED, ("LCD #2", "WAIT")), ("LCD1602 #3", 8, "start", d.GREEN, ("LCD #3", "ENTER"))):
-        b = m.one(objs, "26", nm)
+    # LCD는 RFID 바로 위라 겹쳐 보여요 (RFID를 LCD 위에 덧그림)
+    for nm, pid, side_, an, c, word, who in (("LCD1602 #2", "18-2", -1, "end", d.RED, "LCD #2: WAIT", "RFID #2 (나가기)"),
+                                             ("LCD1602 #3", "18", 1, "start", d.GREEN, "LCD #3: ENTER", "RFID #1 (들어가기)")):
+        b, r2 = m.one(objs, "26", nm), m.one(objs, pid)
         rect(b, "#1c7ed6")
-        sh.para(X(b["x"] + (b["sx"] / 2 if dx > 0 else -b["sx"] / 2)) + dx, Z(b["z"]) - 10, t, 14, c, an, 700)
+        rect(r2, d.PURPLE, "none")
+        x, y = X(b["x"] + side_ * b["sx"] / 2) + side_ * 8, Z(max(b["z"], 8.0 if side_ > 0 else 0)) - 6
+        sh.text(x, y, word, 14, c, an, 700)
+        sh.text(x, y + 19, who, 14, d.PURPLE, an, 600)
     # 계단 (위에서 본 모습 · 앞 세 단)
     for i in range(3):
         sh.rect(X(38) + 128 + i * 2 * s, Z(-5), 2 * s, 10 * s, "#f1e3bd", "#a08040")

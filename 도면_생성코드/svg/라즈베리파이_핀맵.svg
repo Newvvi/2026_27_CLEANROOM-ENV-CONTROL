@@ -2,7 +2,7 @@
 <title>Raspberry Pi 4 핀맵</title>
 <rect width="1000" height="2009" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">Raspberry Pi 4 핀맵</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.6 · 2026-12-26 · USB-A 단자를 아래로 두고 부품 면에서 본 자리</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v4.7 · 2026-12-26 · USB-A 단자를 아래로 두고 부품 면에서 본 자리</text>
 <rect x="30" y="97" width="14" height="14" rx="2" fill="#0b7285" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="50" y="108.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S1 AHT20+BMP280</text>
 <rect x="192.8" y="97" width="14" height="14" rx="2" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -423,7 +423,7 @@
 <circle cx="38" cy="1902.7" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1907.9" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.</text>
 <circle cx="38" cy="1927.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="1932.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (40cm). 파이까지 따로 오는 선은 SDA 하나예요.</text>
+<text x="50" y="1932.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (45cm). 파이까지 따로 오는 선은 SDA 하나예요.</text>
 <circle cx="38" cy="1952" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1957.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">RC522의 SDA는 I2C가 아니라 카드 리더를 고르는 선(CS)이에요. #1은 24번, #2는 26번이에요.</text>
 <circle cx="38" cy="1976.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>

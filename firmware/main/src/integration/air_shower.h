@@ -20,6 +20,6 @@ bool sh_fault();  // 출입 이상 (fault) — clear를 기다림
 bool sh_doors_shut(); // 두 문이 다 닫혀 멈춤 (접점까지)
 bool sh_in_open(); // 안쪽 문이 열려 있거나 움직이는 중 — 플랩을 맡은 모듈이 읽어서 그동안 플랩을 멈춰요
 enum Light : uint8_t { LT_WHITE, LT_GREEN, LT_RED, LT_RED_BLINK };  // 카드를 대세요 · 들어가세요 · 기다리세요 · 사람이 확인
-Light sh_light_in();   // 안쪽 문 위 #2 (나가는 사람)
-Light sh_light_out();  // 바깥문 위 #3 (들어가는 사람)
+Light sh_light_in();   // #2 나가기 (RC522 #2 바로 위)
+Light sh_light_out();  // #3 들어가기 (RC522 #1 바로 위)
 bool sh_blow();   // 분사 요청 중 — 팬을 돌리는 모듈(결정 13 · 26)이 읽어서 D12 팬을 돌려요

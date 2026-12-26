@@ -1,10 +1,10 @@
-// 🎯 목적: LCD1602 #2 #3 — 문 위에 출입 안내 단어 (파트/통합관제/에어샤워실.md 3장)
-//   흰색 READY / TAP CARD · 초록 ENTER · 빨강 WAIT · 빨강 깜빡 CHECK DOOR (sh의 Light 값 그대로)
+// 🎯 목적: LCD1602 #2 #3 — RC522 바로 위에 출입 안내 단어 (파트/통합관제/에어샤워실.md 3장)
+//   흰색 READY / TAP CARD · 초록 ENTER · 빨강 WAIT · 빨강 깜빡 ERROR / CALL STAFF (sh의 Light 값 그대로)
 //   화면은 바뀔 때만, loop 한 번에 글자 1개씩 써요. LCD가 없거나 선이 빠져도 기다리지 않아서 문 순서는 그대로 가요.
 // 📍 핀: #2 D47 SDA · D48 SCL · #3 D31 SDA · D32 SCL · I2C 백팩(PCF8574) 주소는 0x27과 0x3F를 찾아봄
 //   LCD마다 핀이 따로라 주소가 같아도 돼요. SDP810의 I2C(D20 · D21)와도 따로예요.
 // 👤 담당: integration · 박지원
-// 📅 2026-12-24
+// 📅 2026-12-26
 #include "door_lcd.h"
 #include "air_shower.h"
 
@@ -96,9 +96,9 @@ static bool lcd_put(const Lcd& d, uint8_t v, uint8_t rs, bool nibble_only) {
 
 static const char* word_of(Light x, uint8_t row) {
   if (x == LT_WHITE) return row ? "TAP CARD" : "READY";
+  if (x == LT_RED_BLINK) return row ? "CALL STAFF" : "ERROR";
   if (row) return "";
-  if (x == LT_GREEN) return "ENTER";
-  return x == LT_RED ? "WAIT" : "CHECK DOOR";
+  return x == LT_GREEN ? "ENTER" : "WAIT";
 }
 
 static char cell_char(Light x, uint8_t row, uint8_t col) {  // 가운데 맞춤

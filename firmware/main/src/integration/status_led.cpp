@@ -1,4 +1,4 @@
-// 🎯 목적: RGB #1 상태 표시 (firmware/main/README.md 10장). 문 위 안내는 door_lcd
+// 🎯 목적: RGB #1 상태 표시 (firmware/main/README.md 10장). 문 안내는 door_lcd
 //   #1: 보라 켜지는 중 · 초록 1초에 1번 깜빡 준비 중 · 초록 준비됨 · 파랑 출입 순서 · 노랑 수동 · 빨강 깜빡 비상 정지 · 빨강 켜짐 출입 이상(fault) · 흰색 교대 연결 끊김
 // 📍 핀: #1 D41 R · D42 G · D43 B · 디지털 7색 · 핀 하나 20mA 이하 (저항 확인 필요)
 // 👤 담당: integration · 박지원
