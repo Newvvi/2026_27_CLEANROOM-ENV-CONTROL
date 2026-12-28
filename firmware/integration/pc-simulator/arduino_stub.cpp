@@ -115,26 +115,26 @@ size_t HostSerial::write(uint8_t c) {
   return 1;
 }
 
-size_t HostSerial::write(const uint8_t* buf, size_t n) {
+size_t Print::write(const uint8_t* buf, size_t n) {
   for (size_t i = 0; i < n; i++) write(buf[i]);
   return n;
 }
 
-size_t HostSerial::print(const char* s) { return write(reinterpret_cast<const uint8_t*>(s), strlen(s)); }
+size_t Print::print(const char* s) { return write(reinterpret_cast<const uint8_t*>(s), strlen(s)); }
 
-size_t HostSerial::print(long v) {
+size_t Print::print(long v) {
   char b[24];
   snprintf(b, sizeof(b), "%ld", v);
   return print(b);
 }
 
-size_t HostSerial::print(unsigned long v) {
+size_t Print::print(unsigned long v) {
   char b[24];
   snprintf(b, sizeof(b), "%lu", v);
   return print(b);
 }
 
-size_t HostSerial::print(double v, int digits) {
+size_t Print::print(double v, int digits) {
   char b[40];
   snprintf(b, sizeof(b), "%.*f", digits, v);
   return print(b);
