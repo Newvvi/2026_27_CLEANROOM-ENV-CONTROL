@@ -41,14 +41,12 @@ int analogRead(uint8_t pin);
 void analogWrite(uint8_t pin, int val);
 unsigned long pulseIn(uint8_t pin, uint8_t state, unsigned long timeout_us = 1000000UL);
 
-// Serial = TCP 소켓 (sim_main.cpp가 연결) · ArduinoJson은 write() 두 개로 씀
-class HostSerial {
+// Print = 글자 하나를 쓰는 write만 있으면 나머지 print를 줌 (Arduino와 같은 모양 · 쓰는 만큼만)
+class Print {
  public:
-  void begin(unsigned long baud) { (void)baud; }
-  int available();
-  int read();
-  size_t write(uint8_t c);
-  size_t write(const uint8_t* buf, size_t n);
+  virtual ~Print() {}
+  virtual size_t write(uint8_t c) = 0;
+  virtual size_t write(const uint8_t* buf, size_t n);
   size_t print(const char* s);
   size_t print(const __FlashStringHelper* s) { return print(reinterpret_cast<const char*>(s)); }
   size_t print(char c) { return write((uint8_t)c); }
@@ -64,6 +62,17 @@ class HostSerial {
     const size_t n = print(v);
     return n + println();
   }
+};
+
+// Serial = TCP 소켓 (sim_main.cpp가 연결) · ArduinoJson은 write() 두 개로 씀
+class HostSerial : public Print {
+ public:
+  using Print::write;
+  void begin(unsigned long baud) { (void)baud; }
+  int available();
+  int read();
+  size_t write(uint8_t c) override;
+  int availableForWrite() { return 63; }  // 메가 보내기 버퍼 64바이트가 비었을 때
   void flush() {}
   explicit operator bool() const { return true; }
 };

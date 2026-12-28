@@ -28,13 +28,14 @@
 #endif
 
 // ── 버전 ────────────────────────────────────────────────────
-#define FW_VERSION "0.3.2"
+#define FW_VERSION "0.3.4"
 #define PROTO_VERSION 2    // 메가_라즈베리파이_메시지_형식.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
 
 // ── 통신 (메가_라즈베리파이_메시지_형식.md 1 · 4 · 10장) ─────────────────────────
 #define COMM_BAUD 115200
 #define COMM_RX_MAX 55             // 파이 → 메가 한 줄 글자 수 (줄 끝 제외) · 56바이트 = 55 + '\n'
 #define COMM_TX_MAX 200            // 메가 → 파이 한 줄 최대 (줄 끝 제외) · 넘는 tel은 여러 줄로 나눠요
+#define COMM_TX_QUEUE 512          // 내보내기 전에 쌓아 두는 바이트 (2의 거듭제곱) · 꽉 차면 버리지 않고 기다림
 #define LINK_TIMEOUT_MS 3000UL     // 파이 줄이 이만큼 없으면 link_lost
 #define MANUAL_TIMEOUT_MS 600000UL // 마지막 수동 명령 뒤 10분 → 자동
 #define DEDUPE_SIZE 8              // 기억하는 최근 id 수

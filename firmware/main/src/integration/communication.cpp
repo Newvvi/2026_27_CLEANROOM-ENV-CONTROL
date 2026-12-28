@@ -1,11 +1,12 @@
 // 🎯 목적: 메가 ↔ 파이 통신 — 줄 받기(넘침 처리) · 명령 나누기 · 같은 id 막기(최근 8개) · hello · hb · tel · evt · ack
 // 📍 핀: USB 시리얼 (Serial · 115200 8N1) · 다른 용도 금지
 // 👤 담당: integration · 박지원
-// 📅 2026-12-17
+// 📅 2026-12-28
 //
 // 규칙은 docs/메가_라즈베리파이_메시지_형식.md v0.3 · 시험은 pi/common/protocol_vectors.json
 // JSON: 받기는 ArduinoJson 6 (고정 크기 문서 · 받은 줄 버퍼 안에서 바로 해석 · 힙 없음)
 //       보내기는 tel만 ArduinoJson (모듈 약속이 JsonObject) · hb · evt · ack · hello는 직접 씀 (메모리 절약)
+//       모든 줄은 보내기 줄(tx)에 먼저 쌓고 loop마다 조금씩 내보냄 (loop가 USB를 기다리지 않게)
 #include "communication.h"
 #include "temp_humid_reference.h"
 #include "mode.h"
@@ -35,7 +36,7 @@ static uint8_t seen_next = 0;
 
 // ── JSON 문서 (전역 고정 크기 → 컴파일 결과의 "전역 변수"에 보임) ────
 static StaticJsonDocument<JSON_OBJECT_SIZE(10)> in_doc;
-static StaticJsonDocument<JSON_OBJECT_SIZE(4) + JSON_OBJECT_SIZE(TEL_MAX_FIELDS)> out_doc;
+static StaticJsonDocument<JSON_OBJECT_SIZE(TEL_MAX_FIELDS)> out_doc;
 
 // ── loop 시간 (hb) ──────────────────────────────────────────
 static uint32_t lp_last_us = 0;
@@ -61,39 +62,91 @@ static int16_t free_ram() {
 static int16_t free_ram() { return 4321; }  // pc-simulator: 고정값
 #endif
 
+// ── 보내기 줄 ────────────────────────────────────────────────
+// Serial의 보내기 버퍼는 64바이트라 200바이트 줄을 바로 쓰면 loop가 10ms 넘게 기다려요.
+// 여기에 쌓아 두고 loop마다 Serial에 빈 만큼만 옮겨요. 글자 순서는 쌓은 그대로예요.
+// 줄이 꽉 차면 버리지 않고 앞 글자가 나갈 때까지 기다려요 (잘린 줄이 생기지 않게).
+static_assert(COMM_TX_QUEUE >= 256 && (COMM_TX_QUEUE & (COMM_TX_QUEUE - 1)) == 0, "COMM_TX_QUEUE: 256, 512, 1024");
+
+class TxQueue : public Print {
+ public:
+  using Print::write;
+  size_t write(uint8_t c) override {
+    if (count_ == COMM_TX_QUEUE) pop();
+    buf_[(head_ + count_) & (COMM_TX_QUEUE - 1)] = c;
+    count_++;
+    return 1;
+  }
+  void drain() {  // 기다리지 않고 보낼 수 있는 만큼만
+    int room = Serial.availableForWrite();
+    while (room-- > 0 && count_) pop();
+  }
+  void flush_all() {  // 다 나갈 때까지 기다림
+    while (count_) pop();
+    Serial.flush();
+  }
+
+ private:
+  void pop() {  // Serial 버퍼가 꽉 찼으면 Serial.write가 기다림
+    Serial.write(buf_[head_]);
+    head_ = (head_ + 1) & (COMM_TX_QUEUE - 1);
+    count_--;
+  }
+  uint8_t buf_[COMM_TX_QUEUE];
+  uint16_t head_ = 0;
+  uint16_t count_ = 0;
+};
+static TxQueue tx;
+
+void comm_flush() { tx.flush_all(); }
+
 // ── 보내기 도우미 ─────────────────────────────────────────────
-static void print_num2(float x) {  // 소수 2자리까지 · 끝의 0은 지움 · NAN → null
+static char* u32_text(uint32_t x, char* p) {  // 돌려줌: 글자 끝
+  char rev[10];
+  uint8_t n = 0;
+  do {
+    rev[n++] = (char)('0' + x % 10);
+    x /= 10;
+  } while (x);
+  while (n) *p++ = rev[--n];
+  return p;
+}
+
+// 소수 2자리까지 · 끝의 0은 지움 · NAN → null · 돌려줌: 글자 수 (NUM_TEXT_MAX 안)
+#define NUM_TEXT_MAX 16
+static size_t num2_text(float x, char* out) {
   if (isnan(x) || isinf(x)) {
-    Serial.print(F("null"));
-    return;
+    strcpy(out, "null");
+    return 4;
   }
-  if (x > 1.0e6f || x < -1.0e6f) {
-    Serial.print((long)x);
-    return;
-  }
-  long c = (long)(x * 100.0f + (x < 0.0f ? -0.5f : 0.5f));
+  const bool big = x > 1.0e6f || x < -1.0e6f;  // 큰 값은 정수로
+  long c = big ? (long)x : (long)(x * 100.0f + (x < 0.0f ? -0.5f : 0.5f));
+  char* p = out;
   if (c < 0) {
-    Serial.print('-');
+    *p++ = '-';
     c = -c;
   }
-  Serial.print(c / 100);
-  const int f = (int)(c % 100);
-  if (f == 0) return;
-  Serial.print('.');
-  if (f < 10) {
-    Serial.print('0');
-    Serial.print(f);
-  } else if (f % 10 == 0) {
-    Serial.print(f / 10);
-  } else {
-    Serial.print(f);
+  p = u32_text((uint32_t)(big ? c : c / 100), p);
+  const uint8_t f = big ? 0 : (uint8_t)(c % 100);
+  if (f) {
+    *p++ = '.';
+    *p++ = (char)('0' + f / 10);
+    if (f % 10) *p++ = (char)('0' + f % 10);
   }
+  *p = '\0';
+  return (size_t)(p - out);
+}
+
+static void print_num2(float x) {
+  char text[NUM_TEXT_MAX];
+  num2_text(x, text);
+  tx.print(text);
 }
 
 static void put_str(const __FlashStringHelper* key_part, const char* value) {  // ,"key":"value"
-  Serial.print(key_part);
-  Serial.print(value);
-  Serial.print('"');
+  tx.print(key_part);
+  tx.print(value);
+  tx.print('"');
 }
 
 static uint8_t u32_digits(uint32_t x) {
@@ -106,35 +159,36 @@ static uint8_t u32_digits(uint32_t x) {
 }
 
 static void evt_core(const char* src, const char* name, const char* why, bool has_v, float v) {
-  Serial.print(F("{\"t\":\"evt\",\"ms\":"));
-  Serial.print(millis());
+  tx.print(F("{\"t\":\"evt\",\"ms\":"));
+  tx.print(millis());
   put_str(F(",\"src\":\""), src);
   put_str(F(",\"name\":\""), name);
   if (why) put_str(F(",\"why\":\""), why);
   if (has_v) {
-    Serial.print(F(",\"v\":"));
+    tx.print(F(",\"v\":"));
     print_num2(v);
   }
-  Serial.print(F("}\n"));
+  tx.print(F("}\n"));
 }
 
 void evt_send(const char* src, const char* name, const char* why) { evt_core(src, name, why, false, 0.0f); }
 void evt_send_v(const char* src, const char* name, const char* why, float v) { evt_core(src, name, why, true, v); }
 
 static void ack_send(uint16_t id, bool ok, const char* why, bool queued, bool dup) {
-  Serial.print(F("{\"t\":\"ack\",\"id\":"));
-  Serial.print(id);
-  Serial.print(ok ? F(",\"ok\":true") : F(",\"ok\":false"));
+  tx.print(F("{\"t\":\"ack\",\"id\":"));
+  tx.print(id);
+  tx.print(ok ? F(",\"ok\":true") : F(",\"ok\":false"));
   if (!ok && why) put_str(F(",\"why\":\""), why);
-  if (ok && queued) Serial.print(F(",\"q\":true"));  // 기억해 둠 (exit)
-  if (dup) Serial.print(F(",\"dup\":true"));
-  Serial.print(F("}\n"));
+  if (ok && queued) tx.print(F(",\"q\":true"));  // 기억해 둠 (exit)
+  if (dup) tx.print(F(",\"dup\":true"));
+  tx.print(F("}\n"));
 }
 
 void comm_send_hello() {
-  Serial.print(F("{\"t\":\"hello\",\"fw\":\"" FW_VERSION "\",\"proto\":"));
-  Serial.print(PROTO_VERSION);
-  Serial.print(F("}\n"));
+  tx.print('\n');  // 리셋 전에 보내다 만 줄 조각이 hello 앞에 붙지 않게 먼저 줄을 끊음 (파이는 빈 줄을 무시)
+  tx.print(F("{\"t\":\"hello\",\"fw\":\"" FW_VERSION "\",\"proto\":"));
+  tx.print(PROTO_VERSION);
+  tx.print(F("}\n"));
 }
 
 static void send_hb(uint32_t now) {
@@ -143,62 +197,64 @@ static void send_hb(uint32_t now) {
   lp_sum_us = 0;
   lp_max_us = 0;
   lp_count = 0;
-  Serial.print(F("{\"t\":\"hb\",\"ms\":"));
-  Serial.print(now);
+  tx.print(F("{\"t\":\"hb\",\"ms\":"));
+  tx.print(now);
   put_str(F(",\"mode\":\""), mode_name(mode_get()));
-  Serial.print(F(",\"loop\":"));
+  tx.print(F(",\"loop\":"));
   print_num2(avg_ms);
-  Serial.print(F(",\"lmax\":"));
+  tx.print(F(",\"lmax\":"));
   print_num2(max_ms);
-  Serial.print(F(",\"ram\":"));
-  Serial.print(free_ram());
-  Serial.print(F("}\n"));
+  tx.print(F(",\"ram\":"));
+  tx.print(free_ram());
+  tx.print(F("}\n"));
 }
 
-// tel이 COMM_TX_MAX를 넘으면 v의 값들을 나눠 같은 ms · src로 여러 줄 (파이는 값 이름별로 합침)
-static void send_tel_split(const char* src, uint32_t now, JsonObject v) {
+// tel 값 하나의 글자 수. 소수는 text에 글자로도 만들어 둠 → 한 번만 바꿔요.
+// (메가에서 ArduinoJson으로 소수를 바꾸면 하나에 1ms쯤 걸려요 · 가상 실행 값)
+static size_t value_prepare(JsonVariant x, char* text) {
+  text[0] = '\0';
+  if (x.is<float>() && !x.is<long>()) {
+    const float f = x.as<float>();
+    if (!(f > 1.0e6f || f < -1.0e6f)) return num2_text(f, text);
+  }
+  return measureJson(x);  // 정수 · 참거짓 · 글자 · null · 아주 큰 소수
+}
+
+// tel 한 묶음. COMM_TX_MAX를 넘으면 v의 값들을 나눠 같은 ms · src로 여러 줄 (파이는 값 이름별로 합침)
+static void send_tel(const Module& m, uint32_t now) {
+  out_doc.clear();
+  JsonObject v = out_doc.to<JsonObject>();
+  m.tel(v);
+  if (out_doc.overflowed()) evt_send(SRC_COMM, "tel_full", m.src);  // TEL_MAX_FIELDS를 늘려요
   // {"t":"tel","ms":N,"src":"xx","v":{ ... }}
-  const size_t head = 16 + u32_digits(now) + 8 + strlen(src) + 7;
+  const size_t head = 16 + u32_digits(now) + 8 + strlen(m.src) + 7;
+  char text[NUM_TEXT_MAX];
   JsonObject::iterator it = v.begin();
-  while (it != v.end()) {
-    Serial.print(F("{\"t\":\"tel\",\"ms\":"));
-    Serial.print(now);
-    put_str(F(",\"src\":\""), src);
-    Serial.print(F(",\"v\":{"));
+  size_t n = it != v.end() ? value_prepare(it->value(), text) : 0;
+  do {
+    tx.print(F("{\"t\":\"tel\",\"ms\":"));
+    tx.print(now);
+    put_str(F(",\"src\":\""), m.src);
+    tx.print(F(",\"v\":{"));
     size_t len = head + 2;  // + "}}"
     bool first = true;
     while (it != v.end()) {
       const char* key = it->key().c_str();
-      const size_t add = (first ? 0 : 1) + strlen(key) + 3 + measureJson(it->value());
+      const size_t add = (first ? 0 : 1) + strlen(key) + 3 + n;
       if (!first && len + add > COMM_TX_MAX) break;  // 다음 줄로
-      if (!first) Serial.print(',');
-      Serial.print('"');
-      Serial.print(key);
-      Serial.print(F("\":"));
-      serializeJson(it->value(), Serial);
+      if (!first) tx.print(',');
+      tx.print('"');
+      tx.print(key);
+      tx.print(F("\":"));
+      if (text[0]) tx.print(text);
+      else serializeJson(it->value(), tx);
       len += add;
       first = false;
       ++it;
+      if (it != v.end()) n = value_prepare(it->value(), text);
     }
-    Serial.print(F("}}\n"));
-  }
-}
-
-static void send_tel(const Module& m, uint32_t now) {
-  out_doc.clear();
-  JsonObject root = out_doc.to<JsonObject>();
-  root["t"] = "tel";
-  root["ms"] = now;
-  root["src"] = m.src;
-  JsonObject v = root.createNestedObject("v");
-  m.tel(v);
-  if (out_doc.overflowed()) evt_send(SRC_COMM, "tel_full", m.src);  // TEL_MAX_FIELDS를 늘려요
-  if (measureJson(out_doc) <= COMM_TX_MAX) {
-    serializeJson(out_doc, Serial);
-    Serial.print('\n');
-  } else {
-    send_tel_split(m.src, now, v);
-  }
+    tx.print(F("}}\n"));
+  } while (it != v.end());
 }
 
 static uint8_t tel_slot(const char* src, uint8_t index) {  // 메가_라즈베리파이_메시지_형식.md 2장 · 1초 안에서 나눠 보냄
@@ -391,6 +447,7 @@ void comm_begin() {
 }
 
 void comm_poll() {
+  tx.drain();
   int n = Serial.available();  // 지금 와 있는 만큼만 (loop를 오래 붙잡지 않게)
   while (n-- > 0) {
     const int ch = Serial.read();
