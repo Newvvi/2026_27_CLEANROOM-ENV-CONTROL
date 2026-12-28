@@ -277,6 +277,8 @@ class Collector:
 
     # ── 받은 줄 ──
     def _handle_line(self, raw: bytes) -> None:
+        if not raw.strip():
+            return  # 빈 줄 — 메가가 hello 앞에 보내는 줄바꿈 (깨진 줄로 세지 않음)
         ts = self.epoch.stamp()
         try:
             msg = decode_mega_line(raw)

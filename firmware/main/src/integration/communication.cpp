@@ -185,6 +185,7 @@ static void ack_send(uint16_t id, bool ok, const char* why, bool queued, bool du
 }
 
 void comm_send_hello() {
+  tx.print('\n');  // 리셋 전에 보내다 만 줄 조각이 hello 앞에 붙지 않게 먼저 줄을 끊음 (파이는 빈 줄을 무시)
   tx.print(F("{\"t\":\"hello\",\"fw\":\"" FW_VERSION "\",\"proto\":"));
   tx.print(PROTO_VERSION);
   tx.print(F("}\n"));

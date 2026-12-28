@@ -62,7 +62,7 @@ void setup() {
   door_lcd_begin();
   comm_begin();
   fw_begin(MODULES, sizeof(MODULES) / sizeof(MODULES[0]));  // 각 모듈 begin (안전 상태 · 서보 등록 → loop에서 하나씩 안전 각도로)
-  comm_send_hello();  // {"t":"hello","fw":"0.3.3","proto":2}
+  comm_send_hello();  // {"t":"hello","fw":"0.3.4","proto":2}
 #if USE_WATCHDOG && WDT_SELFTEST
   wdt_test_done = fw_wdt_test_returned();  // WDRF 대신 .noinit 표시 (부트로더가 MCUSR을 지울 수 있음)
   if (wdt_test_done) evt_send("wdt", "selftest_ok");
