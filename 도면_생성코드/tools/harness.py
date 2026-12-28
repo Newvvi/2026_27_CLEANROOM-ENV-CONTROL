@@ -180,6 +180,8 @@ def build_runs(objs: list[dict]) -> list[Run]:
         b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, a[2]), (b.xpi, a[1], a[2]), a], 4, "pin")
     a = c("26", "LCD1602 #3")
     add("D31 · D32", "LCD1602 #3, 들어가기 RC522 #1 위 (5V · GND · SDA · SCL)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
+    a = c("31", "YFROBOT")
+    add("D33", "비상 정지 시연 버튼, YFROBOT Sensor Module A2 (V · G · S)", sens, "31", "D 오른벽 밖, 바깥문 옆", "밖", b.right(a[1], a[2]) + [a], 3, "own")
     a = m.center(m.one(objs, "18"))                 # 바깥문과 계단 뒤, 벽 아래로 돌아감
     under = b.right(b.yc, a[2])
     add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", "D 오른벽 밖", "밖", under + [(b.xr, a[1], a[2]), (a[0] + 0.2, a[1], a[2])], 7, "pin", tags=["SPI"])

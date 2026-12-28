@@ -38,7 +38,7 @@ TAP = {     # 어댑터 → 멀티탭 자리 (구 번호는 위에서 볼 때 �
     "서보용 5V 3A": "4번", "SRM05020": "5번", "W&T 5V 3A": "6번",
 }
 SHIELD = "쉴드 핀은 튀어나온 핀이라 선 끝은 암 커넥터예요. 보드에 적힌 번호와 G(GND), V(5V), S(신호)를 보고 꽂아요."
-DATE = "2026-12-26"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
+DATE = "2026-12-28"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
 PINMAP = Path(__file__).resolve().parents[1] / "전기" / "전체_핀맵.md"
 Row = tuple[str, ...]
 
@@ -711,7 +711,7 @@ LEDS = (("RGB LED #1 상태 표시", "D41, D42, D43", ""),)
 
 
 def pi_mega(rev: dict) -> tuple[Page, float]:
-    s = Page("5V3A_라즈베리파이_메가_배선도", 1000, "⑥ W&T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560", d.caption(rev, "S1, RC522 2개, 쉴드, RGB LED 1개"))
+    s = Page("5V3A_라즈베리파이_메가_배선도", 1000, "⑥ W&T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560", d.caption(rev, "S1, RC522 2개, 쉴드, RGB LED 1개, 비상 정지 시연 버튼 1개"))
     s.facts("W&T 5V 3A", "없음", "최대 3A", "쉴드 D13의 G를 이어요 (PCT-214)", True)
     y0 = 108.0
     s.part(30, y0 + 12, 150, 76, TEAL, ("*W&T 5V 3A", "USB-C 충전기"))
@@ -742,7 +742,7 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
     y1 = y0 + 356
     s.arrow([(500, y0 + 296), (500, y1)], d.INK, 4)
     s.text(514, y0 + 324, "USB A-B: 전원과 통신", 14, d.INK, "start", 700)
-    s.part(330, y1, 340, 124, PURPLE, ())
+    s.part(330, y1, 340, 214, PURPLE, ())
     s.text(500, y1 + 20, "Mega 2560 + Mega Sensor Shield V2.0", 15, PURPLE[1], "middle", 700)
     for i, (n, pins, _) in enumerate(LEDS):
         y = y1 + 62 + i * 56
@@ -754,24 +754,32 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         s.text(660, y + 14, f"{pins.split(',')[0]}의 G", 13.5, d.INK, "end", 700)
         s.part(702, y - 25, 56, 35, AMBER, ("*330Ω", "×3"), 12.5)
         s.part(790, y - 22, 180, 44, WHITE, (f"*{n.split()[0]} {n.split()[1]} {n.split()[2]}", " ".join(n.split()[3:])), 13.5)
+    for j, (t, k) in enumerate((("V", "p"), ("G", "n"), ("S", "s"))):
+        yy = y1 + 138 + j * 27
+        s.wire([(670, yy), (790, yy)], k)
+        s.text(730, yy - 10, t, 13, STY[k][0], "middle", 700)
+        s.text(660, yy, f"D33의 {t}", 13.5, d.INK, "end", 700)
+    s.part(790, y1 + 124, 180, 82, ("#ffe3e3", d.RED), ("*비상 정지 시연 버튼", "YFROBOT", "Sensor Module A2"), 13.5)
     s.part(30, y1 + 40, 190, 52, GREEN, ("*공통 GND PCT-214",))
     s.wire([(220, y1 + 66), (330, y1 + 66)], "n")
     s.text(340, y1 + 66, "D13의 G", 13.5, d.INK, "start", 700)
     s.para(30, y1 + 118, ("구멍 4개: 쉴드 D13의 G, 팬 보드 −,", "서보 보드 GND, 센서 레일 −"), 13.5)
     s.text(880, y1 + 104, "검은 선 = LED의 공통 핀 (−)", 13.5, STY["n"][0], "middle", 700)
-    s.legend(y1 + 180, "nsv")
+    s.legend(y1 + 262, "pnsv")
     s.dy = 0
-    y = s.plus(y1 + 262, [
+    y = s.plus(y1 + 344, [
         ("W&T 5V 3A의 USB-C 플러그", "Raspberry Pi 4의 USB-C 전원 단자", "+와 −가 한 줄"),
         ("Raspberry Pi 4의 USB-A 단자", "Mega 2560의 USB-B 단자", "USB A-B, 통신도 함께"),
         ("파이 1번 (3.3V)", "S1 AHT20+BMP280의 VIN", "3.3V, 85cm"),
         ("파이 17번 (3.3V)", "RC522 #1의 3.3V", "3.3V, 60cm"),
-        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 40cm")])
+        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 40cm"),
+        ("쉴드 D33 V (5V)", "비상 정지 시연 버튼의 V", "5V, 40cm")])
     y = s.minus(y, [
         ("S1 AHT20+BMP280의 GND", "파이 9번 (GND)", "85cm"),
         ("RC522 #1의 GND", "파이 20번 (GND)", "60cm"),
         ("RC522 #2의 GND", "RC522 #1의 GND", "40cm"),
         *((f"{n[:10]}의 공통 핀 (공통 음극)", f"쉴드 {p.split(',')[0]} G", c or "신호선") for n, p, c in LEDS),
+        ("비상 정지 시연 버튼의 G", "쉴드 D33 G", "40cm"),
         ("쉴드 D13 G", "공통 GND PCT-214", "암 점퍼선")])
     y = s.pins(y, [
         ("S1 AHT20+BMP280", "SDA", "*파이 3번 (GPIO2)", ""),
@@ -783,17 +791,20 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         ("RC522 #1", "RST", "*파이 22번 (GPIO25)", "IRQ는 비움"),
         ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 75cm"),
         ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 40cm"),
-        *((n, "R, G, B (330Ω을 하나씩 지남)", f"*쉴드 {p} S", c) for n, p, c in LEDS)])
+        *((n, "R, G, B (330Ω을 하나씩 지남)", f"*쉴드 {p} S", c) for n, p, c in LEDS),
+        ("비상 정지 시연 버튼", "S", "*쉴드 D33 S", "LOW = 누름")])
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
         "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
         "안쪽 문 옆의 RC522 하나는 모형이라 선을 잇지 않아요.",
         "Mega는 파이의 USB로 켜져요. 파이 GND와 Mega GND는 이 USB로 이미 이어져 있어요.",
-        "쉴드의 V는 Mega의 5V예요. NTC의 10kΩ 2개(그림 ①, ②)와 회전수 풀업 10kΩ 3개(그림 ③)에만 써요.",
+        "쉴드의 V는 Mega의 5V예요. NTC의 10kΩ 2개(그림 ①, ②), 회전수 풀업 10kΩ 3개(그림 ③), 비상 정지 시연 버튼에만 써요.",
+        "비상 정지 시연 버튼은 쉴드 D33에서 V, G, S를 모두 받아요. 센서 레일에는 잇지 않아요. 안쪽 버튼 2개는 모형이라 선이 없어요.",
+        "이 버튼은 메가 코드가 멈추는 시연용이에요. 전원을 끊을 때는 멀티탭 전체 스위치를 꺼요.",
         SHIELD,
         "쉴드의 파란 2구 단자와 Bluetooth, LCD, SD 자리는 비워 두고, 단자 옆 점퍼는 꽂힌 채로 둬요 (확인 필요).",
         "공통 양극 RGB LED라면 공통 핀을 G 대신 같은 핀의 V에 이어요.",
-        "쉴드 D33, D37, D49는 비어 있어요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
+        "쉴드 D37, D49는 비어 있어요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
     return s, y + 8
 
 
