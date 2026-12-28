@@ -5,7 +5,7 @@ Arduino Mega 2560 한 대에 세 파트의 코드를 함께 올리는 틀이에�
 | 위치 | 내용 | 담당 |
 |---|---|---|
 | [`main.ino`](main.ino) | 모듈 표와 0.1초 박자 | 박지원 |
-| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 켜는 순서와 준비됨, 온습도 기준값, TEC1-12706 보호, 누수 감지, 에어샤워, 문 안내 LCD, 상태 LED, 가짜 모듈 | 박지원 |
+| [`src/integration/`](src/integration) | 틀(통신, 모드, 안전 감시, 서보 줄), 켜는 순서와 준비됨, 온습도 기준값, TEC1-12706 보호, 누수 감지, 에어샤워, 문 안내 LCD, 상태 LED, 비상 정지 시연 버튼, 가짜 모듈 | 박지원 |
 | `src/air-clean/` | 공기·청정 모듈 `air` (폴더는 넣을 때 만듦) | 임건우 |
 | `src/temp-humid/` | 온습도 모듈 `th` (폴더는 넣을 때 만듦) | 허남현 |
 
@@ -40,6 +40,7 @@ flowchart TB
     SH["air_shower<br/>에어샤워 출입 순서"]
     LED["status_led<br/>상태 색"]
     LCD["door_lcd<br/>문 안내 단어"]
+    BTN["stop_button<br/>비상 정지 시연 버튼"]
     MOCK["mock_air_clean, mock_temp_humid<br/>가짜 모듈"]
   end
 
@@ -48,7 +49,7 @@ flowchart TB
     TH["src/temp-humid<br/>th"]
   end
 
-  MAIN --> COMM & MODE & SAFE & SERVO & READY & ENV & LEAK & SH & LED & LCD
+  MAIN --> COMM & MODE & SAFE & SERVO & READY & ENV & LEAK & SH & LED & LCD & BTN
   MAIN -.->|"진짜 th가 오면"| KIT
   MAIN -.->|"파트 코드가 오기 전"| MOCK
   MAIN -.->|"온 뒤"| AIR & TH
@@ -157,8 +158,8 @@ stateDiagram-v2
   MAN --> AUTO: mode auto
   MAN --> AUTO: 마지막 수동 명령 뒤 10분
   MAN --> AUTO: 파이 연결 3초 끊김
-  AUTO --> STOP: estop, safety_trip
-  MAN --> STOP: estop, safety_trip
+  AUTO --> STOP: estop, safety_trip (시연 버튼도)
+  MAN --> STOP: estop, safety_trip (시연 버튼도)
   STOP --> AUTO: reset (모든 모듈이 can_reset일 때, 팬 먼저)
 ```
 
@@ -173,6 +174,7 @@ stateDiagram-v2
 | 두 문이 함께 열리지 않게. 닫힘은 문 접점(D22, D24)으로 확인 | `sh` 순서와 `safety`가 두 번 확인 | 통합 |
 | 비상 정지면 모든 모듈의 `safe()`, 서보 힘 풀기. P12 Pro ×2와 쿨링 키트 팬은 계속 | 틀 | 통합 |
 | 수동 10분 뒤 자동, 파이 연결 3초 끊기면 수동에서 자동 | `mode` | 통합 |
+| 비상 정지 시연 버튼(D33)이 30ms 넘게 LOW면 비상 정지. 누르고 있는 동안은 `reset` 거절. 선이 빠지면 안 누름으로 읽혀 정식 비상 정지를 대신하지 않음 | [`stop_button`](src/integration/stop_button.h) | 통합 |
 | 워치독 2초 | 틀 | 통합 |
 | TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../파트/온습도/온습도_제어.md#tec1-12706을-끄는-기준)) | [`cooling_kit_protection`](src/integration/cooling_kit_protection.h) | 온습도 |
 | 재가열 TEC1-12706은 최대 30% | `cooling_kit_protection` | 온습도 |
@@ -217,7 +219,7 @@ flowchart LR
 | Serial1 | D18, D19 | 회전수 핀이라 못 씀 |
 | Serial2 | D17 RX2 = PM-G7 | D16 TX2는 PM-G7 명령용으로 비워 둠 (확인 필요) |
 | Serial3, SPI | D14, D15, D50~D53 | 비어 있음 (RFID는 파이에 붙음) |
-| 남는 핀 | PWM D4, D7~D10, D13(보드 LED). 디지털 D33, D37, D44~D46, D49. 아날로그 A5~A15 | |
+| 남는 핀 | PWM D4, D7~D10, D13(보드 LED). 디지털 D37, D44~D46, D49. 아날로그 A5~A15 | |
 
 ## 10. 상태 LED
 

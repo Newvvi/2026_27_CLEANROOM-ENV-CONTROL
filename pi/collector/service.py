@@ -31,7 +31,7 @@ from .link import SerialLink, resolve_port
 
 log = logging.getLogger(__name__)
 PING = encode_cmd("ping")
-MAIN_TAGS = ("t_main", "rh_main")  # 파이가 직접 읽는 값 (S1 AHT20) → 메가의 th 묶음에 얹어 보내요
+MAIN_TAGS = ("t_main", "rh_main", "p_main")  # 파이가 직접 읽는 값 (S1 AHT20+BMP280) → 메가의 th 묶음에 얹어 보내요
 MS_BACK_REBOOT = 1000  # ms가 이만큼 넘게 줄면 메가 재시작 (조금 줄어드는 것은 줄 순서가 섞인 것 · 메가_라즈베리파이_메시지_형식.md 9장)
 
 
@@ -249,7 +249,10 @@ class Collector:
             self.next_ping = now + self.ping_period
 
     def _env(self, now: float) -> None:
-        """메인 온습도(S1) → 메가 (제어용) · 기록 · 경보. 값이 없으면 보내지 않고 None으로 적어요 (예비 S2 값으로 채우지 않음)."""
+        """메인 온습도(S1) → 메가 (제어용) · 기록 · 경보. 값이 없으면 보내지 않고 None으로 적어요 (예비 S2 값으로 채우지 않음).
+
+        절대기압(BMP280)은 기록하고 화면에 보여 주기만 해요.
+        """
         if not self.env.enabled or now < self.next_env:
             return
         self.next_env = now + self.env_period
@@ -258,7 +261,7 @@ class Collector:
             self.link.write_line(encode_env(*value))
         ts, q = self.epoch.stamp(), self._q()
         bundle = self.bundles.setdefault("th", {})  # 화면에는 메가의 다음 tel/th에 얹혀 나가요
-        for key, v in zip(MAIN_TAGS, value or (None, None)):
+        for key, v in zip(MAIN_TAGS, (*(value or (None, None)), self.env.latest_pressure())):
             v = None if v is None else round(v, 2)
             bundle[key] = v
             self._value(ts, f"th.{key}", v, q)

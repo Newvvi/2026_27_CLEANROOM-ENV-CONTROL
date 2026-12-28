@@ -39,10 +39,12 @@ SYS_STATUS_ALL = "cr/sys/status/+"  # retained · 서비스 상태 (MQTT last wi
 # 🧪 개발용 (가짜 RFID 태그)
 DEV_TAP = "cr/dev/tap"
 
-# 👁 비전 (pi/vision/README.md "메시지" · 바꾸지 않음)
+# 👁 비전 (pi/vision/README.md "메시지" 그대로)
 VISION_PERSONS = "vision/persons"
 VISION_EVENTS = "vision/events"
 VISION_STATUS = "vision/status"
+VISION_FRAME = "vision/frame"  # 외부 카메라 그림 한 장 (비전 → dashboard) · 누가 볼 때만 · 저장하지 않고 WebSocket에도 안 실음
+VISION_FRAME_REQ = "vision/frame_req"  # "지금 보는 사람이 있음" (dashboard → 비전)
 VISION_ALL = "vision/#"
 
 _RETAINED_EXACT = frozenset({MEGA_HELLO, MEGA_HB, MEGA_LINK, ALARM_STATE, ACCESS_STATE, SYS_CLOCK})

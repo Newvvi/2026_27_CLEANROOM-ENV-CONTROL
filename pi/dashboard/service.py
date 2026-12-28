@@ -37,6 +37,7 @@ def run(bus: Bus, cfg: Config, stop_event: threading.Event) -> None:
         waited = 0.0
         while not stop_event.wait(1.0):
             waited += 1.0
+            ctx.video.tick()
             if waited >= recheck:  # NTP가 붙는 경우 등
                 waited = 0.0
                 ctx.clock.publish_status()
@@ -56,4 +57,5 @@ def run(bus: Bus, cfg: Config, stop_event: threading.Event) -> None:
         raise RuntimeError(f"관제 서버를 열 수 없음 ({host}:{port})") from exc
     finally:
         ctx.live.stop()
+        ctx.video.stop()
         status.offline()

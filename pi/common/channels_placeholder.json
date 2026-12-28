@@ -26,7 +26,7 @@
 
     {"tag": "th.t_main", "label": "온도-청정 (메인)", "kind": "number", "unit": "C", "owner": "temp-humid", "status": "placeholder", "pin": "파이 GPIO2 · GPIO3 AHT20+BMP280", "sim": {"base": 21.0, "noise": 0.1}},
     {"tag": "th.rh_main", "label": "습도-청정 (메인)", "kind": "number", "unit": "%", "owner": "temp-humid", "status": "placeholder", "pin": "파이 GPIO2 · GPIO3 AHT20+BMP280", "sim": {"base": 45, "noise": 0.5}},
-    {"tag": "th.p_main", "label": "기압-청정 (메인)", "kind": "number", "unit": "hPa", "owner": "temp-humid", "status": "placeholder", "pin": "파이 GPIO2 · GPIO3 AHT20+BMP280", "sim": {"base": 1013.0, "noise": 0.1}},
+    {"tag": "th.p_main", "label": "절대기압-청정 (메인)", "kind": "number", "unit": "hPa", "owner": "temp-humid", "status": "placeholder", "pin": "파이 GPIO2 · GPIO3 AHT20+BMP280", "sim": {"base": 1013.0, "noise": 0.1}},
     {"tag": "th.t_work", "label": "온도-청정 (예비)", "kind": "number", "unit": "C", "owner": "temp-humid", "status": "placeholder", "pin": "D23", "sim": {"base": 21.2, "noise": 0.2}},
     {"tag": "th.rh_work", "label": "습도-청정 (예비)", "kind": "number", "unit": "%", "owner": "temp-humid", "status": "placeholder", "pin": "D23", "sim": {"base": 46, "noise": 1}},
     {"tag": "th.t_sup", "label": "온도-HEPA 앞 (감시)", "kind": "number", "unit": "C", "owner": "temp-humid", "status": "placeholder", "pin": "D36", "sim": {"base": 21.4, "noise": 0.2}},

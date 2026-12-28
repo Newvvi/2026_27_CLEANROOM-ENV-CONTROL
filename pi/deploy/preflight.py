@@ -85,7 +85,7 @@ def check_port(cfg) -> None:
 
 
 def check_env_sensor(cfg) -> None:
-    """메인 온습도 센서 S1 (AHT20) — 한 번 읽어 봐요 (collector가 도는 중이면 읽지 않고 장치 파일만)."""
+    """메인 센서 S1 (AHT20+BMP280) — 한 번 읽어 봐요 (collector가 도는 중이면 읽지 않고 장치 파일만)."""
     path = str(cfg.get("collector.env_dev", "") or "") if cfg else "/dev/i2c-1"
     if not path:
         report("WARN", "온습도 S1", "설정에서 꺼짐 (collector.env_dev) → 메가는 예비 S2로 제어")
@@ -100,7 +100,7 @@ def check_env_sensor(cfg) -> None:
                                                     check=False).returncode == 0:
         report("PASS", "온습도 S1", f"{path} 있음 (값은 관제 화면에서 — collector가 읽는 중)")
         return
-    from collector.env_sensor import AHT20_ADDR, EnvError, I2CDevice, read_aht20
+    from collector.env_sensor import AHT20_ADDR, EnvError, I2CDevice, open_bmp280, read_aht20, read_bmp280
 
     try:
         dev = I2CDevice(path, AHT20_ADDR)
@@ -111,6 +111,15 @@ def check_env_sensor(cfg) -> None:
         report("PASS", "온습도 S1", f"AHT20 {t:.1f}C · {h:.0f}%")
     except (OSError, EnvError, IndexError) as exc:
         report("FAIL", "온습도 S1", f"AHT20 답 없음 ({exc}) → SDA GPIO2 · SCL GPIO3 · 3.3V · GND 선 확인")
+    try:
+        dev, calib = open_bmp280(path)
+        try:
+            p = read_bmp280(dev, calib)
+        finally:
+            dev.close()
+        report("PASS", "절대기압 S1", f"BMP280 {p:.1f}hPa")
+    except (OSError, EnvError) as exc:
+        report("WARN", "절대기압 S1", f"BMP280 답 없음 ({exc}) → 화면의 절대기압만 비어요 · 온습도와 차압은 그대로")
 
 
 def check_disk(cfg) -> None:

@@ -76,6 +76,7 @@
     "login_max_fail": 5,
     "login_window_s": 60,
     "camera_url": null,
+    "video_wait_s": 1.0,
     "ws_queue": 500,
     "recent_events": 200
   },

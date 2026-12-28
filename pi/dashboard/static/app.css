@@ -154,6 +154,32 @@ main { flex: 1; padding: 8px; min-height: 0; }
 .sysc .kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
 .sysc .kv dt { color: var(--muted); } .sysc .kv dd { margin: 0; font-weight: 600; }
 
+/* 사람 감지 (외부 카메라) — 상자와 점은 무채색 · 경보 색을 쓰지 않음 */
+.l1r { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cam2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+.cam2.v { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.vid { position: relative; aspect-ratio: 4 / 3; background: #bdbdbd; border: 1px solid var(--line); overflow: hidden; }
+.vid img, .vid svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vid img { object-fit: fill; }
+.vid rect { fill: none; vector-effect: non-scaling-stroke; }
+.vid .bo { stroke: #111; stroke-width: 5; }
+.vid .bi { stroke: #fff; stroke-width: 2.5; }
+.vid .bn { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.vid.old img { filter: grayscale(1) brightness(.75); }
+.vid.none { background: var(--hatch); }
+.vmsg { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; background: rgba(235, 235, 235, .94); font-weight: 600; font-size: 14px; }
+.vmsg:empty { display: none; }
+.vid.none .vmsg { top: 50%; bottom: auto; transform: translateY(-50%); text-align: center; }
+.floor svg { width: 100%; height: auto; max-height: 330px; display: block; }
+.floor .fz { fill: #e9e9e9; stroke: #8c8c8c; stroke-width: 2; }
+.floor.old .fz { fill: url(#hatch); }
+.floor text { font-size: 15px; fill: #333; }
+.floor text.cnt { font-size: 24px; font-weight: 700; fill: #111; text-anchor: end; }
+.floor .fd { stroke: #555; stroke-width: 4; stroke-dasharray: 6 4; }
+.floor .pd { fill: #1f1f1f; stroke: #fff; stroke-width: 2.5; }
+.floor .pd.out { fill: #8a8a8a; }
+.floor text.pi { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+
 /* 값 + 정상 범위 띠 막대 (아날로그 표시) */
 .bar { position: relative; height: 12px; background: var(--track); border-radius: 2px; overflow: hidden; }
 .bar .ok { position: absolute; top: 0; bottom: 0; background: var(--band); border-left: 1px solid #8a8a8a; border-right: 1px solid #8a8a8a; }
@@ -228,6 +254,7 @@ dialog input[type=text], dialog input[type=password] { width: 100%; }
 @media (max-width: 900px) {
   .l1 { grid-template-columns: 1fr; }
   .plan svg { max-height: 46vh; }
+  .cam2.v { grid-template-columns: 1fr; }
   .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .l2, .l3 { grid-template-columns: 1fr; }
   .picker { max-height: 180px; }

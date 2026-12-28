@@ -48,7 +48,23 @@
         </svg>
         <div class="note">구역을 누르면 L2 상세 · 문: 굵은 선 = 닫힘 · 점선 = 열림 · 빗금 = 값 오래됨/끊김</div>
       </div>
-      <div class="zones" id="zones"></div>
+      <div class="l1r">
+        <div class="zones" id="zones"></div>
+        <div class="card cam" id="cam">
+          <h2>👁 사람 감지 <span class="muted" style="font-weight:400;font-size:12.5px">외부 카메라 IMX477</span><span class="spacer"></span><span id="camstate" class="st"></span></h2>
+          <div class="cam2">
+            <div class="vid" id="vid" hidden>
+              <img id="camimg" alt="외부 카메라 영상" hidden>
+              <svg id="cambox" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="cammsg" class="vmsg"></div>
+            </div>
+            <div class="floor">
+              <svg id="floor" viewBox="-20 -26 480 262" role="img" aria-label="위에서 본 바닥과 사람 위치"></svg>
+              <div class="note" id="camnote"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 

@@ -7,7 +7,7 @@
 const fs = require('fs');
 const THREE = require('three');
 
-const REV = { ver: 'v4.9', date: '2026-12-26' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
+const REV = { ver: 'v5.0', date: '2026-12-28' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
 
 const objs = [];
 let n = 0;
@@ -372,6 +372,22 @@ winBar('창틀 오른쪽', WIN.x1, WIN.y0, WB, WIN.y1);
 add(p, '투명 필름 (OHP 0.1mm)', 'box', (WIN.x0 + WIN.x1) / 2, (WIN.y0 + WIN.y1) / 2, z0 - 0.02, WIN.x1 - WIN.x0 + 2 * WIN.lap, WIN.y1 - WIN.y0 + 2 * WIN.lap, 0.02, '#74c0fc', { op: 0.12, badge: '정면 창', dim: `창 ${WIN.x1 - WIN.x0}×${WIN.y1 - WIN.y0} · 필름 ${WIN.x1 - WIN.x0 + 2}×${WIN.y1 - WIN.y0 + 2}` });
 p = '26 문 안내 LCD1602 (RFID 바로 위 · #2 나가기 · #3 들어가기)';
 add(p, 'LCD1602 #3 (들어가기 RFID #1 바로 위 · 오른쪽 바깥)', 'box', WT + LCD_T / 2, yB0 + dH + 2.6, z0 - LCD_W / 2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { badge: 'LCD 들어가기', dim: 'LCD1602 8×3.6 (확인 필요) · D31 · D32' });
+
+/* ---------- 31 비상 정지 시연 버튼 ----------
+   누를 수 있는 것은 바깥 1개뿐이고, 안쪽 2개는 실제 에어샤워의 버튼 자리를 보여 주는 모형이에요 (선 없음).
+   바깥: 바깥문 경첩 쪽 벽. 배기 그릴 부직포(y 16.7까지)와 손잡이(y 24.4부터) 사이라 문 · 계단 · RFID를 안 가려요.
+   에어샤워실 안: 안쪽 문 자유단 옆, 초음파 S10(y 16까지)보다 위. 노즐 바람과 바깥문이 도는 자리(x 28부터) 밖이에요.
+   청정 구역 안: 모형 RFID(y 19까지)와 LCD1602 #2 받침 팔(y 22부터) 사이. 안쪽 문이 도는 자리(z 5.5까지)보다 앞이에요. */
+const SB = { w: 3, h: 2.2, t: 0.8, cap: 1.3, capH: 0.7, y: yB0 + 10.2 };   // YFROBOT Sensor Module A2 (사진 비율로 본 추정 · 실물 확인 필요). t = 기판부터 스위치 몸통까지
+const stopBtn = (part, xw, z, sy, sz, extra, capExtra) => {              // xw = 붙이는 벽 · +x를 봄
+  add(part, 'YFROBOT 빨간 버튼 기판 (Sensor Module A2)', 'box', xw + SB.t / 2, SB.y, z, SB.t, sy, sz, '#1864ab', extra);
+  add(part, '빨간 누름 단추', 'cyl', xw + SB.t + SB.capH / 2, SB.y, z, SB.cap, SB.capH, SB.cap, C.stop, Object.assign({ rz: 90 }, capExtra || {}));
+};
+stopBtn('31 비상 정지 시연 버튼 (바깥문 옆 바깥벽 · 누를 수 있음 · D33)', WT + 0.1, -7.4, SB.h, SB.w, { badge: '비상 정지 버튼', dim: '버튼 기판 3×2.2 (추정) · D33' });
+stopBtn('31-2 비상 정지 버튼 모형 (에어샤워실 안 · 안쪽 문 옆 · 선 없음)', WB + 0.1, 8, SB.w, SB.h, { badge: '버튼 모형 (에어샤워실)', dim: '버튼 기판 3×2.2 (추정) · 모형' });
+p = '31-3 비상 정지 버튼 모형 (청정 구역 안 · 안쪽 문 옆 · 직접 만듦 · 선 없음)';
+add(p, '노란 바탕판 (우드락 5T)', 'box', WB - 0.35, yB0 + 12.1, 6.65, 0.5, 1.7, 1.7, '#ffd43b', { badge: '버튼 모형 (청정 구역)', dim: '노란 판 1.7×1.7 · 직접 만듦' });
+add(p, '빨간 동그라미 (Ø1.1)', 'cyl', WB - 0.75, yB0 + 12.1, 6.65, 1.1, 0.3, 1.1, C.stop, { rz: 90 });
 
 /* ---------- 19 · 20 에어샤워 ----------
    바람은 뒷벽 노즐 구멍에서 나와 바깥문 양옆 벽 아래 그릴로 나가요. 그릴 넓이는 노즐의 약 2배. */

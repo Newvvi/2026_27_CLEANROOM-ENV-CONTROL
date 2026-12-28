@@ -80,6 +80,7 @@ static bool jam_out = false;       // 바깥문이 덜 닫힘
 static bool jam_in = false;
 static bool stuck_out = false;     // 바깥문이 안 열림 (접점이 계속 붙음)
 static bool wet = false;
+static bool stop_btn = false;      // 비상 정지 시연 버튼을 누름
 static bool lcd_sda_gnd = false;   // 바깥문 LCD의 SDA 선이 GND에 닿음
 static int leak_adc = -1;          // 0~1023이면 A3를 그 값으로 (덜 마른 물받이)
 static float dp = 12.0f;           // SDP810
@@ -116,6 +117,7 @@ unsigned long sim_echo_us(uint8_t pin, uint32_t now) {
 int sim_digital_in(uint8_t pin, uint32_t now) {
   if (pin == PIN_LCD_IN_SCL) lcd_starts.push_back(vt_us);  // 안쪽 LCD에 보내기 시작한 때
   if (pin == PIN_LCD_OUT_SDA && lcd_sda_gnd) return LOW;
+  if (pin == PIN_STOP_BTN) return stop_btn ? LOW : HIGH;
   if (pin == PIN_DC_OUT) return (stuck_out || (phys_shut(PIN_DOOR_OUT, DOOR_OUT_CLOSED_DEG, now) && !jam_out)) ? LOW : HIGH;
   if (pin == PIN_DC_IN) return (phys_shut(PIN_DOOR_IN, DOOR_IN_CLOSED_DEG, now) && !jam_in) ? LOW : HIGH;
   return -1;
@@ -2426,6 +2428,69 @@ static void s_led_link() {  // 파이 연결 끊김 = 지금 색과 흰색 번�
   check(white == 0 && green == 80, "steady green again after the Pi is back");
 }
 
+static void s_stop_btn() {  // 비상 정지 시연 버튼 → 까닭 "button"으로 정지 · 떼어도 유지 · 누른 채로는 reset 거절
+  want_dehum = 60;
+  boot_ready();
+  check(sim_pwm(PIN_KIT_DEHUM) == 153, "dehum on");
+  cmd("\"op\":\"enter\"");
+  check(wait_door(PIN_DOOR_OUT, DOOR_OUT_OPEN_DEG, 5), "outer opens");
+  person = true;
+  check(wait_for("blow_start", 8), "blow starts");
+  run(1);
+  mark();
+  stop_btn = true;
+  run(0.2);  // 30ms 확인 + 다음 0.1초 박자
+  check(saw("\"name\":\"trip\",\"why\":\"button\"") && saw("to_estop"), "button press stops within 0.2 s, reason button");
+  check(mode_get() == MODE_ESTOP && !sh_blow() && sim_pwm(PIN_KIT_DEHUM) == 0, "blow and TEC1-12706 off");
+  run(5);
+  check(count("\"name\":\"trip\"") == 1, "a long press is told once");
+  check(has(cmd("\"op\":\"reset\""), "\"why\":\"not_ready\""), "reset refused while the button is held");
+  stop_btn = false;
+  run(20);
+  check(mode_get() == MODE_ESTOP && !saw("to_auto"), "letting go does not end the stop");
+  mark();
+  check(accepted(cmd("\"op\":\"reset\"")), "reset after letting go");
+  person = false;
+  run(10);
+  check(saw("to_auto") && !saw("\"name\":\"trip\""), "auto again, no new trip");
+  mark();
+  stop_btn = true;
+  run(0.2);
+  check(count("\"why\":\"button\"") == 1 && mode_get() == MODE_ESTOP, "a second press stops again");
+}
+
+static void s_stop_btn_blip() {  // 30ms보다 짧은 잡음에는 멈추지 않고, 짧게 톡 눌러도(60ms) 멈춤
+  boot_ready();
+  for (int i = 0; i < 20; i++) {
+    stop_btn = true;
+    run(0.02);
+    stop_btn = false;
+    run(0.05);
+  }
+  check(!saw("\"name\":\"trip\"") && mode_get() == MODE_AUTO, "20 ms blips are ignored");
+  stop_btn = true;
+  run(0.06);
+  stop_btn = false;
+  run(0.3);
+  check(saw("\"why\":\"button\"") && mode_get() == MODE_ESTOP, "a 60 ms tap still stops");
+}
+
+static void s_stop_btn_boot() {  // 누른 채로 켜지면 바로 정지 · 수동 모드에서도 정지
+  stop_btn = true;
+  boot();
+  run(1);
+  check(saw("\"why\":\"button\"") && mode_get() == MODE_ESTOP, "held at power on stops at once");
+  stop_btn = false;
+  run(1);
+  check(accepted(cmd("\"op\":\"reset\"")), "reset");
+  run(5);
+  check(accepted(cmd("\"op\":\"mode\",\"v\":\"manual\"")), "manual");
+  mark();
+  stop_btn = true;
+  run(0.2);
+  check(saw("\"why\":\"button\"") && mode_get() == MODE_ESTOP, "stops from manual too");
+}
+
 struct Scenario {
   const char* name;
   void (*fn)();
@@ -2512,6 +2577,7 @@ static const Scenario ALL[] = {
   {"estop_limp", s_estop_limp},
   {"led_ready", s_led_ready},
   {"led_link", s_led_link},
+  {"stop_btn", s_stop_btn}, {"stop_btn_blip", s_stop_btn_blip}, {"stop_btn_boot", s_stop_btn_boot},
 };
 
 int main(int argc, char** argv) {

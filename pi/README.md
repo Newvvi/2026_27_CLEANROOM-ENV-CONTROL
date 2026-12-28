@@ -25,6 +25,8 @@ python -m sim                                                         # 창 1: �
 python -m dashboard.dev --set collector.port=socket://127.0.0.1:7000  # 창 2: http://127.0.0.1:8080
 ```
 
+창 2의 명령 끝에 `--demo-vision`을 붙이면 가짜 사람 3명과 가짜 영상도 나와요. 영상은 [시험용 PIN](../docs/시험_방법.md)으로 로그인해야 보이고, 그림을 그리는 데 Pillow가 필요해요.
+
 고친 뒤에는 `python -m tools.verify`로 전부 확인해요. 자세한 것은 [시험과 돌려 보기](../docs/시험_방법.md)에 있어요.
 
 ## 규칙

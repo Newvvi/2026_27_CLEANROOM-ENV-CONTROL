@@ -13,7 +13,7 @@
 | [`cr-settime`](cr-settime), [`sudoers.d/cr-settime`](sudoers.d/cr-settime) | 로그인한 노트북의 시각으로 파이 시각 맞추기. 이 프로그램 하나만 sudo를 써요 |
 | [`mosquitto-cleanroom.conf`](mosquitto-cleanroom.conf) | 비전 파이와 주고받는 MQTT 서버 설정. 네트워크 쪽은 비밀번호가 필요해요 |
 | [핫스팟 설정](핫스팟_설정.md) | 인터넷이 없는 곳에서 파이가 와이파이 만들기 |
-| [`preflight.py`](preflight.py) | 켜기 전 점검: 설정, PIN, 패키지, 메가 포트, 메인 온습도 센서 S1, 디스크, 시각, 서비스, 화면 |
+| [`preflight.py`](preflight.py) | 켜기 전 점검: 설정, PIN, 패키지, 메가 포트, 메인 센서 S1(온습도, 절대기압), 디스크, 시각, 서비스, 화면 |
 
 ## 설치 (한 번만)
 

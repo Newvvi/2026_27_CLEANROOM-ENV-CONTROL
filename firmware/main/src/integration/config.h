@@ -28,7 +28,7 @@
 #endif
 
 // ── 버전 ────────────────────────────────────────────────────
-#define FW_VERSION "0.3.4"
+#define FW_VERSION "0.3.5"
 #define PROTO_VERSION 2    // 메가_라즈베리파이_메시지_형식.md v0.3 (줄 모양은 v0.2와 같아서 2 그대로)
 
 // ── 통신 (메가_라즈베리파이_메시지_형식.md 1 · 4 · 10장) ─────────────────────────
@@ -60,6 +60,7 @@
 #define PIN_NTC_COLD A0            // S11 · 제습 키트 작은 방열판 (차가운 쪽)
 #define PIN_NTC_HOT A1             // S12 · 재가열 키트 큰 방열판 (뜨거운 쪽)
 #define PIN_LEAK A3                // 누수 감지선 (맨 구리선 2가닥)
+#define PIN_STOP_BTN 33            // 비상 정지 시연 버튼 (YFROBOT 빨간 버튼 · 쉴드 D33의 G V S · 누르면 LOW)
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
@@ -72,6 +73,9 @@
 #define LCD_BOOT_MS 100            // 전원이 들어온 뒤 LCD를 처음 부르기까지
 #define LCD_RETRY_MS 1000          // 대답이 없을 때 다시 부르는 간격 · 다 쓴 뒤 살아 있는지 보는 간격
 #define RGB_COMMON_ANODE 0         // (가정) 0: 공통 음극 (HIGH = 켜짐) · 1: 공통 양극 — rgb-led 시험으로 확인
+
+// ── 비상 정지 시연 버튼 (stop_button) ─────────────────────────
+#define STOP_BTN_MS 30UL           // LOW가 이만큼 이어지면 눌림 · HIGH가 이만큼 이어지면 뗌 (접점이 튀는 것과 잡음을 거름)
 
 // ── 문 서보 (가정 · servo 시험 뒤 고침) ───────────────────────
 #define DOOR_OUT_CLOSED_DEG 0      // (가정) 바깥문 닫힘 각도

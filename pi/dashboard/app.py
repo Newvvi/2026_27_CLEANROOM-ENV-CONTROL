@@ -1,7 +1,7 @@
 """관제 서버 — FastAPI REST + WebSocket. 전체 API는 이 파일의 `@app` 경로들 (따로 README는 없음).
 
-읽기(GET · /ws)는 로그인 없이 누구나 (관람 화면). 조작은 로그인한 사람만, 역할에 따라 (`PERMS`):
-운영(`operator`) = 경보 확인 · 모드 · 수동 조작 · 정지 요청 · 출입 · 나가기 버튼 · 시각 맞춤,
+읽기(GET · /ws)는 로그인 없이 누구나 (관람 화면). 외부 카메라 영상(`/api/vision/frame`)만 로그인이 필요해요. 조작은 로그인한 사람만, 역할에 따라 (`PERMS`):
+운영(`operator`) = 영상 보기 · 경보 확인 · 모드 · 수동 조작 · 정지 요청 · 출입 · 나가기 버튼 · 시각 맞춤,
 엔지니어(`engineer`) = 그 위에 비상 정지 리셋 · 목표값(`sp` · 사유 필수) · 경보 보류 · 카드 안/밖 고침.
 오류 모양: `{"detail": {"reason": "<짧은 영어 코드>", ...}}`.
 """
@@ -41,6 +41,7 @@ from common.protocol import CMD_OPS, ProtocolError, encode_cmd
 from .auth import COOKIE, LOGIN_HINT, Auth, Session
 from .clock import ClockService
 from .live import LiveState, WsHub
+from .video import VideoHub
 
 log = logging.getLogger(__name__)
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -49,7 +50,7 @@ DAY = re.compile(r"^\d{8}$")
 MAX_TREND_TAGS = 12
 MAX_RAW_SPAN_S = 86400 + 3600
 MAX_WIDE_SPAN_S = 31 * 86400
-OPERATOR_PERMS = frozenset({"ack", "cmd", "access_exit", "clock"})  # clock: 운영 노트북 로그인 때 시각 맞춤 (12/16 결정)
+OPERATOR_PERMS = frozenset({"ack", "cmd", "access_exit", "clock", "video"})  # clock: 운영 노트북 로그인 때 시각 맞춤 (12/16 결정)
 PERMS: dict[str, frozenset[str]] = {
     "viewer": frozenset(),
     "operator": OPERATOR_PERMS,
@@ -98,10 +99,13 @@ class ClockBody(BaseModel):
 
 
 class Ctx:
-    def __init__(self, bus: Bus, cfg: Config, auth: Auth, clock: ClockService, live: LiveState, hub: WsHub) -> None:
+    def __init__(self, bus: Bus, cfg: Config, auth: Auth, clock: ClockService, live: LiveState, hub: WsHub,
+                 video: VideoHub) -> None:
         self.bus, self.cfg, self.auth, self.clock, self.live, self.hub = bus, cfg, auth, clock, live, hub
+        self.video = video
         d = cfg.section("dashboard")
         self.cmd_wait_s = float(d.get("cmd_wait_s", 4.5))
+        self.video_wait_s = float(d.get("video_wait_s", 1.0))
         self.camera_url: str | None = d.get("camera_url")
         self.max_shelve_min = float(cfg.get("alarms.max_shelve_min", 15))
         self.db_path = cfg.path("paths.db")
@@ -207,7 +211,7 @@ def create_app(
         live = LiveState(bus, recent=int(d.get("recent_events", 200)))
         live.start()
     live.add_listener(hub.publish_threadsafe)
-    ctx = Ctx(bus, cfg, auth, clock or ClockService(bus, cfg), live, hub)
+    ctx = Ctx(bus, cfg, auth, clock or ClockService(bus, cfg), live, hub, VideoHub(bus))
 
     @contextlib.asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
@@ -285,6 +289,21 @@ def create_app(
     def state(request: Request) -> dict[str, Any]:
         return {**ctx.live.snapshot(), "me": me(request), "clock_status": ctx.clock.status(),
                 "camera_url": ctx.camera_url}
+
+    # ── 외부 카메라 영상 (로그인한 사람만 · 저장 안 함) ──
+    @app.get("/api/vision/frame")
+    async def vision_frame(after: int = 0, sess: Session = require("video")) -> Response:
+        """`after`와 다른 새 그림이 올 때까지 잠깐 기다렸다가 JPEG 한 장 · 없으면 204."""
+        ctx.video.ask()
+        t_end = time.monotonic() + ctx.video_wait_s
+        while True:
+            f = ctx.video.latest()
+            if f is not None and f.n != after:
+                return Response(f.jpg, media_type="image/jpeg", headers={
+                    "X-Frame": str(f.n), "X-Age": f"{time.monotonic() - f.rx:.2f}", "X-Boxes": f.boxes})
+            if time.monotonic() >= t_end:
+                return Response(status_code=204)
+            await asyncio.sleep(0.03)
 
     @app.get("/api/channels")
     def channels() -> dict[str, Any]:

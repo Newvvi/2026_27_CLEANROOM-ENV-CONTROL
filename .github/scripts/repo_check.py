@@ -40,7 +40,7 @@ CLASH = "도면_생성코드/tools/clash.py"
 FLAP, FLAP_DOC = "도면_생성코드/tools/return_flap.py", "파트/공기청정/리턴플랩.md"
 # 코드의 핀 이름에 이 글자가 있으면 pinmap 줄에 뒤의 말이 있어야 해요 (다른 부품 핀과 바뀐 것 찾기)
 PIN_WORDS = {"DOOR_OUT": "바깥문", "DOOR_IN": "안쪽", "US_": "HC-SR04", "TRIG": "HC-SR04", "ECHO": "HC-SR04",
-             "LED": "RGB LED"}
+             "LED": "RGB LED", "STOP_BTN": "버튼"}
 
 
 # ── 알림 ──
