@@ -13,7 +13,7 @@
   clock        시각 점프 회귀 시험 (tools.clock_check)
   vectors-sim  가짜 메가(python -m sim) ↔ 시험 벡터 (tools.protocol_check)
   vectors-fw   펌웨어 호스트 빌드(firmware/integration/pc-simulator) ↔ 시험 벡터 · C++ 컴파일러 + ArduinoJson 6.21.x 필요
-  collector    collector ↔ 가짜 메가 (--local-bus · 임시 DB) → samples · 1분 집계 · traceback 0
+  collector    S1 읽기 시험(tools.env_check · 가짜 I2C) + collector ↔ 가짜 메가 (--local-bus · 임시 DB) → samples · 1분 집계 · traceback 0
   dashboard    collector + 관제 서버(dashboard.dev) ↔ 가짜 메가 → 화면 파일 · 로그인 · 역할 · 명령
   vision       비전 합성 자체 시험 (python -m vision.selftest) · opencv 필요
   avr          메가 본 코드 AVR 컴파일 (arduino-cli · arduino:avr:mega) · arduino-cli 필요
@@ -163,6 +163,9 @@ def st_vectors_fw(tmp: Path) -> str:
 
 def st_collector(tmp: Path, seconds: float = 40.0) -> str:
     env = base_env(tmp)
+    rc, out = run([PY, "-m", "tools.env_check"], 60, env=env)
+    if rc != 0 or "통과" not in out:
+        raise AssertionError("S1 읽기 시험 실패\n" + out[-1500:])
     port = free_port()
     sim = start([PY, "-m", "sim", "--port", str(port)], tmp / "sim-collector.log", env=env)
     col = None
@@ -192,7 +195,7 @@ def st_collector(tmp: Path, seconds: float = 40.0) -> str:
         con.close()
     if n["samples"] < 100:
         raise AssertionError(f"samples가 너무 적음: {n}")
-    return f"{seconds:.0f}초 · samples {n['samples']} · agg_1m {n['agg_1m']} · events {n['events']} · traceback 0"
+    return f"S1 읽기 통과 · {seconds:.0f}초 · samples {n['samples']} · agg_1m {n['agg_1m']} · events {n['events']} · traceback 0"
 
 
 class Client:
