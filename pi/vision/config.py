@@ -88,6 +88,8 @@ class TopicsConfig:
     persons: str = "vision/persons"
     events: str = "vision/events"
     status: str = "vision/status"
+    frame: str = "vision/frame"
+    frame_req: str = "vision/frame_req"
 
 
 @dataclass
@@ -113,6 +115,16 @@ class MqttConfig:
 
 
 @dataclass
+class StreamConfig:
+    """관제 화면으로 보내는 그림 (stream.py) · 보는 사람이 있을 때만."""
+    enabled: bool = True
+    width: int = 640                          # 보내는 그림의 폭 px (세로는 비율대로)
+    fps: float = 5.0                          # 1초에 몇 장까지
+    quality: int = 70                         # JPEG 품질
+    hold_s: float = 5.0                       # 마지막 요청 뒤 이만큼만 더 보냄
+
+
+@dataclass
 class VisionConfig:
     camera: CameraConfig = field(default_factory=CameraConfig)
     mat: MatConfig = field(default_factory=MatConfig)
@@ -128,6 +140,7 @@ class VisionConfig:
     filter: FilterConfig = field(default_factory=FilterConfig)
     tracker: TrackerConfig = field(default_factory=TrackerConfig)
     mqtt: MqttConfig = field(default_factory=MqttConfig)
+    stream: StreamConfig = field(default_factory=StreamConfig)
     base_dir: Path = field(default_factory=Path.cwd)  # 상대 경로 기준 (설정 파일 폴더)
 
     def resolve(self, p: str | Path | None) -> Path | None:
@@ -236,3 +249,6 @@ def validate(cfg: VisionConfig) -> None:
     q = cfg.mqtt
     if q.persons_hz <= 0 or q.status_hz <= 0:
         raise ValueError("mqtt.persons_hz · status_hz > 0")
+    s = cfg.stream
+    if s.fps <= 0 or s.hold_s <= 0 or not 160 <= s.width <= 1280 or not 10 <= s.quality <= 95:
+        raise ValueError("stream: fps · hold_s > 0 · width 160~1280 · quality 10~95")

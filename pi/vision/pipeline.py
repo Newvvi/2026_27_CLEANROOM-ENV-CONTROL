@@ -46,6 +46,7 @@ from .floor import (FloorCalibration, FloorError, FloorMapper, Intrinsics, Zone,
 from .overlay import BoxInfo, draw_boxes, draw_floor, draw_tracks, hud, paste, plan_view
 from .publish import Publisher, make_publisher
 from .source import Frame, FrameSource, open_source
+from .stream import FrameStream, boxes_of
 from .track import Measurement, PersonState, Tracker
 
 Log = Callable[[str], None]
@@ -251,7 +252,7 @@ class Stats:
     fps_ema: float = 0.0
     latency_ms: list[float] = field(default_factory=list)
     stage_ms: dict[str, list[float]] = field(default_factory=lambda: {k: [] for k in
-                                                                       ("marker", "detect", "floor", "track", "draw")})
+                                                                       ("marker", "detect", "floor", "track", "video", "draw")})
     detections: int = 0
     used: int = 0
     reasons: dict[str, int] = field(default_factory=dict)
@@ -354,6 +355,7 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
     floor = FloorState(cfg, intr, o.floor_mode or cfg.mat.floor_mode, log)
     zones = zones_from_config(cfg.zones)
     tracker = Tracker(cfg.tracker, zones, cfg.mat.k)
+    stream = FrameStream(cfg.stream, cfg.mqtt.topics, pub.sink, log=log)
     stats = Stats()
     csvlog = CsvLog(o.log_csv) if o.log_csv else None
     writer: cv2.VideoWriter | None = None
@@ -424,11 +426,15 @@ def run(cfg: VisionConfig, source: FrameSource, detector: PersonDetector, pub: P
             pub_clock = now if source.live else frame.t   # 파일은 영상 속 시각으로 보내는 간격을 맞춤
             pub.persons(frame.wall, persons, pub_clock)
             fps = stats.tick(now)
-            pub.status(frame.wall, fps, floor.markers_seen, floor.ok, pub_clock)
+            pub.status(frame.wall, fps, floor.markers_seen, floor.ok, pub_clock, k=cfg.mat.k)
             tm4 = time.perf_counter()
             stats.latency_ms.append((time.monotonic() - frame.t_capture) * 1e3)
             for k, v in (("marker", tm1 - tm0), ("detect", tm2 - tm1), ("floor", tm3 - tm2), ("track", tm4 - tm3)):
                 stats.stage_ms[k].append(v * 1e3)
+            if stream.due(now):  # 관제 화면에서 보는 사람이 있을 때만
+                tv = time.perf_counter()
+                stream.send(frame.image, boxes_of(dets, reasons, size), frame.wall, now)
+                stats.stage_ms["video"].append((time.perf_counter() - tv) * 1e3)
             stats.detections += len(dets)
             stats.used += len(meas)
             for r in reasons:

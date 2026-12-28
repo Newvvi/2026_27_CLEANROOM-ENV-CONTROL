@@ -4,7 +4,9 @@
 |---|---|---|
 | vision/persons | 약 5 Hz (사람이 없어도 빈 목록) | {"ts":…, "persons":[{"id":3,"x_m":1.12,"y_m":0.64,"zone":"D","conf":0.81}]} |
 | vision/events  | 일이 생겼을 때 | {"ts":…, "name":"zone_enter", "id":3, "zone":"B"} |
-| vision/status  | 1 Hz | {"ts":…, "fps":5.1, "markers":4, "ok":true} |
+| vision/status  | 1 Hz | {"ts":…, "fps":5.1, "markers":4, "ok":true, "k":3.0} |
+
+그림(vision/frame)은 stream.py · k = 매트 배율 (관제 화면이 m를 모형 cm로 바꿀 때 씀)
 
 README에 예시가 없는 이벤트의 항목 (제안):
   over_capacity {"ts","name","zone","count","max"} · count_mismatch {"ts","name","zone","rfid","camera"}
@@ -25,10 +27,13 @@ import sys
 import threading
 import time
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Protocol, Sequence, TextIO
+from typing import TYPE_CHECKING, Any, Callable, Iterable, Protocol, Sequence, TextIO
 
 from .config import MqttConfig
-from .track import PersonState, ZoneEvent
+from .demo import demo_measurements
+
+if TYPE_CHECKING:  # track은 OpenCV가 필요해요 → 메시지만 쓸 때(관제 쪽 가짜 비전)는 안 불러옴
+    from .track import PersonState, ZoneEvent
 
 EVENT_NAMES: tuple[str, ...] = ("zone_enter", "zone_leave", "count_mismatch", "over_capacity", "vision_lost")
 
@@ -56,8 +61,11 @@ def event_message(ev: ZoneEvent) -> dict[str, Any]:
     return msg
 
 
-def status_message(ts: float, fps: float, markers: int, ok: bool) -> dict[str, Any]:
-    return {"ts": round(ts, 3), "fps": round(fps, 1), "markers": int(markers), "ok": bool(ok)}
+def status_message(ts: float, fps: float, markers: int, ok: bool, k: float | None = None) -> dict[str, Any]:
+    msg: dict[str, Any] = {"ts": round(ts, 3), "fps": round(fps, 1), "markers": int(markers), "ok": bool(ok)}
+    if k is not None:
+        msg["k"] = float(k)
+    return msg
 
 
 def lost_message(ts: float | None, reason: str) -> dict[str, Any]:
@@ -68,6 +76,8 @@ def count_mismatch_event(ts: float, zone: str, rfid: int, camera: int) -> ZoneEv
     """RFID 인원 ≠ 카메라 인원이면 이벤트 (V1 · RFID 인원을 어디서 받을지는 미정 → README)."""
     if rfid == camera:
         return None
+    from .track import ZoneEvent
+
     return ZoneEvent("count_mismatch", None, zone, ts, {"rfid": int(rfid), "camera": int(camera)})
 
 
@@ -121,6 +131,10 @@ class MqttSink:
             self.client.will_set(cfg.topics.events, dumps(lost_message(None, "mqtt_disconnect")), qos=1)
         self.client.on_connect = self._on_connect
         self.client.on_disconnect = self._on_disconnect
+        self.client.on_message = self._on_message
+        self._subs: dict[str, Callable[[], None]] = {}
+        self._frame: Any = None     # 아직 나가는 중인 그림
+        self._frame_t = 0.0
         self.client.reconnect_delay_set(1, 10)
         self.client.connect_async(cfg.host, cfg.port, keepalive=cfg.keepalive_s)
         self.client.loop_start()
@@ -129,13 +143,37 @@ class MqttSink:
     def _on_connect(self, client: Any, userdata: Any, flags: Any, reason_code: Any, properties: Any) -> None:
         if not getattr(reason_code, "is_failure", False):
             self.connected.set()
+            for topic in list(self._subs):
+                client.subscribe(topic, qos=0)
             self.log(f"[mqtt] 연결됨 {self.host}")
         else:
             self.log(f"[mqtt] 연결 거절 {self.host}: {reason_code}")
 
     def _on_disconnect(self, client: Any, userdata: Any, flags: Any, reason_code: Any, properties: Any) -> None:
         self.connected.clear()
+        self._frame = None
         self.log(f"[mqtt] 끊김 {self.host}: {reason_code} (다시 연결 시도)")
+
+    def _on_message(self, client: Any, userdata: Any, msg: Any) -> None:
+        fn = self._subs.get(msg.topic)
+        if fn is not None:
+            fn()
+
+    def subscribe(self, topic: str, fn: Callable[[], None]) -> None:
+        self._subs[topic] = fn
+        if self.connected.is_set():
+            self.client.subscribe(topic, qos=0)
+
+    def send_latest(self, topic: str, payload: str) -> bool:
+        """그림처럼 큰 것 · 앞의 것이 아직 나가는 중이면 이번 것은 버림 (느린 와이파이에서 줄이 쌓이지 않게)."""
+        now = time.monotonic()
+        if not self.connected.is_set():
+            return False
+        if self._frame is not None and now - self._frame_t < 5.0 and not self._frame.is_published():
+            return False
+        info = self.client.publish(topic, payload, qos=0)
+        self._frame, self._frame_t = (info, now) if info.rc == 0 else (None, now)
+        return info.rc == 0
 
     def wait(self, timeout: float) -> bool:
         return self.connected.wait(timeout)
@@ -179,11 +217,12 @@ class Publisher:
         self.sink.send(self.cfg.topics.events, dumps(lost_message(ts, reason)), self.cfg.qos.events)
         self.count["events"] += 1
 
-    def status(self, ts: float, fps: float, markers: int, ok: bool, now: float, force: bool = False) -> bool:
+    def status(self, ts: float, fps: float, markers: int, ok: bool, now: float, force: bool = False,
+               k: float | None = None) -> bool:
         if not force and not self._due(self._last_status, now, self.cfg.status_hz):
             return False
         self._last_status = now
-        self.sink.send(self.cfg.topics.status, dumps(status_message(ts, fps, markers, ok)), self.cfg.qos.status)
+        self.sink.send(self.cfg.topics.status, dumps(status_message(ts, fps, markers, ok, k)), self.cfg.qos.status)
         self.count["status"] += 1
         return True
 
@@ -196,38 +235,17 @@ def make_publisher(cfg: MqttConfig, dry_run: bool, log: Any = print) -> Publishe
 
 
 # ---------------------------------------------------------------- 가짜 비전 (관제 화면 개발용)
-def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
-    """시연 순서: 밖 → 바깥문 → D (3초 대기 · 분사) → 안쪽 문 → B · 12초 뒤 둘째 · 셋째 사람.
-
-    좌표는 모형 cm로 정하고 k배 → 매트 m. 26초마다 반복.
-    """
-    t = t % 26.0
-
-    def lerp(a: tuple[float, float], b: tuple[float, float], u: float) -> tuple[float, float]:
-        u = min(max(u, 0.0), 1.0)
-        return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
-
-    path = [((44.0, 10.0), 0.0), ((31.0, 10.0), 3.0), ((31.0, 10.0), 6.0), ((16.0, 10.0), 9.0), ((10.0, 6.0), 12.0),
-            ((10.0, 6.0), 26.0)]   # 모형 평면 (38 × 20 · 문 가운데 y 10)
-    pts: list[tuple[float, float]] = []
-    for (a, ta), (b, tb) in zip(path[:-1], path[1:]):
-        if ta <= t <= tb:
-            pts.append(lerp(a, b, (t - ta) / max(tb - ta, 1e-9)))
-            break
-    if t >= 12.0:
-        pts.append(lerp((44.0, 14.0), (16.0, 15.0), (t - 12.0) / 6.0))
-    if t >= 15.0:
-        pts.append(lerp((44.0, 6.0), (20.0, 5.0), (t - 15.0) / 6.0))
-    return [(x * k / 100.0, y * k / 100.0) for x, y in pts]
-
-
 def run_demo(cfg_path: str | None, dry_run: bool, seconds: float, hz: float = 10.0) -> int:
     from .config import load_config
     from .floor import zones_from_config
+    from .stream import FrameStream
     from .track import Measurement, Tracker
+
+    from . import demo
 
     cfg = load_config(cfg_path)
     pub = make_publisher(cfg.mqtt, dry_run, log=lambda s: print(s, file=sys.stderr))
+    stream = FrameStream(cfg.stream, cfg.mqtt.topics, pub.sink, encode=demo.encode)
     tracker = Tracker(cfg.tracker, zones_from_config(cfg.zones), cfg.mat.k)
     t0 = time.monotonic()
     i = 0
@@ -242,7 +260,10 @@ def run_demo(cfg_path: str | None, dry_run: bool, seconds: float, hz: float = 10
             for ev in tracker.update(meas, t, ts):
                 pub.event(ev)
             pub.persons(ts, tracker.persons(t), now)
-            pub.status(ts, hz, 4, True, now)
+            pub.status(ts, hz, 4, True, now, k=cfg.mat.k)
+            if stream.due(now):
+                img, boxes = demo.picture(t)
+                stream.send(img, boxes, ts, now)
             i += 1
             time.sleep(max(0.0, t0 + i / hz - time.monotonic()))
     except KeyboardInterrupt:

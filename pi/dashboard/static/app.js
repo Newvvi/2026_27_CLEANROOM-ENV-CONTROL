@@ -41,7 +41,7 @@ const OPNAME = { mode: "모드", sp: "목표값", set: "수동 조작", estop: "
 
 const S = {
   tel: {}, rx: {}, hb: null, hbRx: 0, link: null, hello: null, alarms: null, access: null, clock: null,
-  services: {}, svcRx: {}, events: [], vision: {}, me: { role: "viewer", perms: [], login_enabled: true },
+  services: {}, svcRx: {}, events: [], vision: {}, visRx: {}, me: { role: "viewer", perms: [], login_enabled: true },
   clockStatus: null, skew: 0, lastMsg: 0,
 };
 const readyText = (v) => (v === true ? "● 준비됨" : v === false ? "○ 준비 중 (차압 · 먼지)" : "—");
@@ -363,7 +363,7 @@ function sysCard() {
   const svc = ["collector", "dashboard", "access", "vision"].map((n) => {
     const s = S.services[n];
     const age = S.svcRx[n] ? nowS() - S.svcRx[n] : Infinity;
-    const st = !s ? "없음" : s.state === "online" && age > SVC_STALE_S ? "응답 없음" : s.state === "online" ? "켜짐" : s.state;
+    const st = !s ? "없음" : s.state === "online" && age > SVC_STALE_S ? "응답 없음" : ({ online: "켜짐", offline: "끊김", error: "오류" })[s.state] || s.state;
     return `<dt>${n}</dt><dd>${st === "켜짐" ? "● " : "○ "}${esc(st)}</dd>`;
   }).join("");
   const cs = S.clockStatus;
@@ -379,6 +379,102 @@ function renderL1() {
   if (!Z) return;
   renderPlan();
   $("zones").innerHTML = Z.zones.map(zoneCard).join("") + sysCard();
+  renderCam();
+  camLoop();
+}
+
+// ───────────────────────── L1 사람 감지 (외부 카메라) ─────────────────────────
+const VIS_LOST_S = 5, VIS_STALE_S = 3;      // status 1초 · persons 0.2초마다 (다시 읽기 2초 주기에도 안 깜빡이게)
+const VID_STALE_S = 3, VID_DROP_S = 10;     // 그림이 멈췄다고 알리는 때 · 지우는 때
+const FLOOR = { B: { x: 0, w: 24, name: "B 청정 구역" }, D: { x: 24, w: 14, name: "D 에어샤워실" }, d: 20 };  // 모형 cm · 1cm = 10
+const CAM = { n: 0, at: 0, since: 0, url: null, busy: false };
+function visionState() {
+  const v = S.vision, now = nowS();
+  const st = S.visRx.status ? now - S.visRx.status : Infinity, ps = S.visRx.persons ? now - S.visRx.persons : Infinity;
+  if (!v.status && !v.lost) return { id: "none", text: "○ 카메라 없음" };
+  if (v.lost || st > VIS_LOST_S) return { id: "lost", text: `✕ 비전 끊김${isFinite(st) ? ` · ${fmtAge(st)} 전` : ""}` };
+  if (v.status.ok === false) return { id: "nofloor", text: "△ 바닥 위치 모름" };
+  if (ps > VIS_STALE_S) return { id: "stale", text: `△ 위치 오래됨 · ${fmtAge(ps)} 전` };
+  return { id: "ok", text: `● 켜짐 · 1초에 ${Number(v.status.fps || 0).toFixed(0)}번` };
+}
+const VIS_NOTE = {
+  none: "외부 카메라에서 신호를 받은 적이 없어요. 비전 파이를 켜면 저절로 나와요.",
+  lost: "사람 위치와 인원을 알 수 없어요. 비전 파이의 전원, 와이파이, 카메라 리본을 봐요. 차압과 팬은 그대로 움직여요.",
+  nofloor: "바닥 마커를 못 찾아서 위치와 인원을 셀 수 없어요. 영상은 나와요.",
+  stale: "마지막으로 받은 위치예요. 지금과 다를 수 있어요.",
+};
+function renderFloor(vs) {
+  const known = vs.id === "ok" || vs.id === "stale";
+  const ps = known ? ((S.vision.persons || {}).persons || []) : [];
+  const k = Number((S.vision.status || {}).k) || 0;
+  const cnt = { B: 0, D: 0, out: 0 };
+  for (const p of ps) if (p.zone in cnt) cnt[p.zone]++;
+  const box = (id) => {
+    const z = FLOOR[id], x = z.x * 10, w = z.w * 10;
+    return `<rect class="fz" x="${x}" y="0" width="${w}" height="${FLOOR.d * 10}"/><text x="${x + 2}" y="-8">${z.name}</text><text class="cnt" x="${x + w - 8}" y="26">${known ? cnt[id] + "명" : "—"}</text>`;
+  };
+  const dots = k > 0 ? ps.map((p) => {
+    const x = Math.min(Math.max(p.x_m * 1000 / k, -8), 446), y = Math.min(Math.max(p.y_m * 1000 / k, -8), 212);
+    return `<circle class="pd${p.zone === "out" ? " out" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12"/><text class="pi" x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}">${esc(p.id)}</text>`;
+  }).join("") : "";
+  $("floor").innerHTML = `${box("B")}${box("D")}<path class="fd" d="M240 50V150M380 50V150"/>${dots}<text x="0" y="226">▼ 카메라 쪽</text>${cnt.out ? `<text x="380" y="226" text-anchor="end">매트 밖 ${cnt.out}명</text>` : ""}`;
+  $("floor").parentElement.classList.toggle("old", vs.id !== "ok");
+}
+function renderCam() {
+  const vs = visionState(), video = can("video");
+  $("camstate").textContent = vs.text;
+  renderFloor(vs);
+  document.querySelector(".cam2").classList.toggle("v", video);
+  $("vid").hidden = !video;
+  $("camnote").textContent = VIS_NOTE[vs.id] || (video ? "흰 상자 = 위치를 잡은 사람 · 점선 상자 = 매트에서 멀거나 발이 안 보여 세지 않은 사람 · 영상은 저장하지 않아요" : "위에서 본 바닥이에요. 점선은 문 자리예요.");
+  if (!video) return dropFrame();
+  if (!CAM.since) CAM.since = nowS();
+  const age = CAM.at ? nowS() - CAM.at : Infinity;
+  if (CAM.url && (vs.id === "lost" || age > VID_DROP_S)) dropFrame();
+  const has = !!CAM.url;
+  $("vid").classList.toggle("none", !has);
+  $("vid").classList.toggle("old", has && age > VID_STALE_S);
+  $("cammsg").textContent = has ? (age > VID_STALE_S ? `△ 영상 멈춤 · ${fmtAge(age)} 전 그림` : "")
+    : vs.id === "none" ? "○ 카메라 없음" : vs.id === "lost" ? "✕ 비전 끊김"
+    : nowS() - CAM.since > VIS_LOST_S ? "✕ 영상이 안 와요" : "영상 기다리는 중";
+}
+function dropFrame() {
+  if (CAM.url) { URL.revokeObjectURL(CAM.url); CAM.since = nowS(); }
+  CAM.url = null; CAM.at = 0;
+  if (!can("video")) CAM.since = 0;
+  $("camimg").hidden = true; $("camimg").removeAttribute("src"); $("cambox").innerHTML = "";
+}
+async function showFrame(res) {
+  const blob = await res.blob(), url = URL.createObjectURL(blob), img = $("camimg");
+  let boxes = [];
+  try { boxes = JSON.parse(res.headers.get("X-Boxes") || "[]"); } catch (e) { /* 상자 없이 그림만 */ }
+  const pre = new Image();
+  pre.src = url;
+  try { await pre.decode(); } catch (e) { URL.revokeObjectURL(url); return; }
+  if (!can("video")) { URL.revokeObjectURL(url); return; }  // 받는 사이에 로그아웃
+  const old = CAM.url;
+  img.src = url; img.hidden = false;
+  CAM.url = url; CAM.n = Number(res.headers.get("X-Frame")) || 0; CAM.at = nowS() - (Number(res.headers.get("X-Age")) || 0);
+  $("cambox").innerHTML = boxes.map((b) => {
+    const [x, y, w, h, , used] = b.map(Number), a = `x="${x}" y="${y}" width="${w}" height="${h}"`;
+    return used ? `<rect class="bo" ${a}/><rect class="bi" ${a}/>` : `<rect class="bn" ${a}/>`;
+  }).join("");
+  if (old) setTimeout(() => URL.revokeObjectURL(old), 500);
+}
+async function camLoop() {  // 보고 있을 때만 한 장씩 (서버가 새 그림을 잠깐 기다려 줌)
+  if (CAM.busy) return;
+  CAM.busy = true;
+  try {
+    while (view === "l1" && !document.hidden && can("video")) {
+      const ab = new AbortController(), timer = setTimeout(() => ab.abort(), 6000);
+      try {
+        const res = await fetch(`/api/vision/frame?after=${CAM.n}`, { credentials: "same-origin", signal: ab.signal });
+        if (res.status === 200) await showFrame(res);
+        else if (res.status === 401 || res.status === 403) { await loadMe(); scheduleRender(); break; }
+        else if (res.status !== 204) await new Promise((r) => setTimeout(r, 1000));
+      } catch (e) { await new Promise((r) => setTimeout(r, 1000)); } finally { clearTimeout(timer); }
+    }
+  } finally { CAM.busy = false; }
 }
 
 // ───────────────────────── L2 구역 ─────────────────────────
@@ -986,9 +1082,21 @@ function applySnapshot(d) {
   for (const [src, b] of Object.entries(S.tel)) S.rx[src] = t - Math.max(0, (d.ts || 0) - (b.ts || 0));
   S.services = d.services || {};
   for (const [n, s] of Object.entries(S.services)) S.svcRx[n] = t - Math.max(0, (d.ts || 0) - (s.ts || 0));
+  S.visRx = {};
+  for (const [n, a] of Object.entries(S.vision.age || {})) S.visRx[n] = t - a;
+  if (S.vision.status || S.vision.lost) setVisionSvc();
   S.events = d.events || [];
   if (d.me) S.me = d.me;
   if (d.clock_status) S.clockStatus = d.clock_status;
+}
+function setVisionSvc() {  // 비전은 cr/sys/status를 안 보내요 → status와 끊김 이벤트로 만듦
+  const v = S.vision;
+  S.services.vision = { service: "vision", state: v.lost ? "offline" : v.status.ok === false ? "error" : "online" };
+  S.svcRx.vision = S.visRx.status || nowS();
+}
+function pushEvent(kind, p) {
+  S.events.push({ kind, ...p });
+  if (S.events.length > 200) S.events.splice(0, S.events.length - 200);
 }
 function onMessage(msg) {
   const t = nowS(), p = msg.data || {};
@@ -1003,13 +1111,14 @@ function onMessage(msg) {
     case "clock": S.clock = p; loadClock(); break;
     case "status": S.services[p.service] = p; S.svcRx[p.service] = t; break;
     case "hello": S.hello = p; S.events.push({ kind: msg.type, ...p }); break;
-    case "vision_persons": S.vision.persons = p; break;  // 초당 여러 번 → 이벤트 목록에 넣지 않음 (비상 정지 원인이 밀려나지 않게)
+    case "vision_persons": S.vision.persons = p; S.visRx.persons = t; break;  // 초당 여러 번 → 이벤트 목록에 넣지 않음 (비상 정지 원인이 밀려나지 않게)
     case "vision_status":
-      S.vision.status = p; S.services.vision = { service: "vision", state: p.ok === false ? "error" : "online" }; S.svcRx.vision = t; break;
+      S.vision.status = p; S.vision.lost = null; S.visRx.status = t; setVisionSvc(); break;
+    case "vision_event":
+      if (p.name === "vision_lost" && p.reason !== "no_floor") { S.vision.lost = p; setVisionSvc(); }
+      pushEvent(msg.type, p); break;
     case "pong": return;
-    default:
-      S.events.push({ kind: msg.type, ...p });
-      if (S.events.length > 200) S.events.splice(0, S.events.length - 200);
+    default: pushEvent(msg.type, p);
   }
   scheduleRender();
 }

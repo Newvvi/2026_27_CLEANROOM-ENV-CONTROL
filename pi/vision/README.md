@@ -1,6 +1,6 @@
 # 👁 비전
 
-모형 앞에 세운 외부 HQ 카메라로 사람을 찾고, 바닥 매트 위 위치를 계산해 MQTT로 관제 화면에 보내요. **보기, 기록, 경보만** 하고 차압이나 팬은 건드리지 않아요. 왜 이렇게 만들었는지는 [비전 설계](../../파트/통합관제/카메라_사람감지.md)에 있어요.
+모형 앞에 세운 외부 HQ 카메라로 사람을 찾고, 바닥 매트 위 위치를 계산해 영상과 함께 MQTT로 관제 화면에 보내요. **보기, 기록, 경보만** 하고 차압이나 팬은 건드리지 않아요. 왜 이렇게 만들었는지는 [비전 설계](../../파트/통합관제/카메라_사람감지.md)에 있어요.
 
 지금은 첫 판(V0)이에요. 합성 그림으로만 시험했고, 실제 카메라, 사람 감지 모델, 인쇄한 매트로는 아직 안 해 봤어요 (확인 필요).
 
@@ -14,6 +14,8 @@
 | [`floor.py`](floor.py), [`aruco.py`](aruco.py) | 매트 귀퉁이의 ArUco 마커(네모 무늬)로 화면 점을 바닥 좌표로 바꾸기 |
 | [`track.py`](track.py) | 여러 사람을 이어서 따라가기, 구역 출입과 인원 이벤트 |
 | [`publish.py`](publish.py) | MQTT 보내기. `--demo`는 가짜 사람 |
+| [`stream.py`](stream.py) | 관제 화면에서 누가 볼 때만 그림을 줄여 보내기 |
+| [`demo.py`](demo.py) | 가짜 사람과 가짜 영상 (OpenCV 없이) |
 | [`calibrate.py`](calibrate.py) | 렌즈 보정 (체스판 모양 ChArUco 보정판 사진으로) |
 | [`markers.py`](markers.py), [`sheet.py`](sheet.py) | 인쇄 파일 만들기 (보정판, 마커, 매트, 기준점) |
 | [`evaluate.py`](evaluate.py), [`selftest.py`](selftest.py) | 위치 오차와 재현율 계산, 합성 장면으로 스스로 시험 |
@@ -81,6 +83,8 @@ python vision/rig-plan.py --lens 6 --scale 3  # 스탠드 거리와 기울기
 | `mqtt.host` | `localhost` | 관제 파이의 주소 |
 | `mqtt.username` | `cleanroom` | MQTT 서버에 만든 이름과 같아야 해요 ([파이 설치](../deploy/README.md)) |
 | `mqtt.password_env` | `VISION_MQTT_PASSWORD` | 비밀번호를 담은 환경 변수의 이름. 비밀번호는 `pi/.env`에만 적어요 |
+| `stream.enabled` | `true` | `false`면 영상을 보내지 않고 사람 위치만 보내요 |
+| `stream.width`, `fps`, `quality` | 640, 5, 70 | 보내는 그림의 폭(px), 1초에 최대 장수, JPEG 품질. 비전 파이가 느리거나 뜨거우면 `fps`부터 줄여요 |
 
 ## 좌표
 
@@ -99,8 +103,12 @@ JSON 한 줄이고 `ts`는 비전 파이의 유닉스 시각(초)이에요.
 | 주제 | 언제 | 예 |
 |---|---|---|
 | `vision/persons` | 1초에 5번 (사람이 없으면 빈 목록) | `{"ts":1797379200.2,"persons":[{"id":3,"x_m":1.12,"y_m":0.64,"zone":"D","conf":0.81}]}` |
-| `vision/status` | 1초에 1번 | `{"ts":1797379201.0,"fps":5.1,"markers":4,"ok":true}` |
+| `vision/status` | 1초에 1번 | `{"ts":1797379201.0,"fps":5.1,"markers":4,"ok":true,"k":3.0}` (`k`는 매트 배율) |
 | `vision/events` | 일이 생겼을 때 | `{"ts":1797379201.0,"name":"zone_enter","id":3,"zone":"B"}` |
+| `vision/frame` | 누가 볼 때만, 1초에 5장까지 | `{"ts":1797379200.2,"n":12,"w":640,"h":480,"jpg":"…","boxes":[[0.41,0.22,0.08,0.39,0.81,1]]}` |
+| `vision/frame_req` | 관제 서버가 보냄. 누가 보는 동안 1초에 1번 | `{}` |
+
+`jpg`는 base64로 바꾼 JPEG예요. `boxes`는 왼쪽, 위, 폭, 높이(그림에 대한 비율), 점수, 위치를 잡았는지(1 또는 0)예요. 마지막 요청에서 5초가 지나면 그림을 보내지 않아요.
 
 이벤트는 `zone_enter`, `zone_leave`(구역 출입), `over_capacity`(최대 인원 넘음), `vision_lost`(카메라, 바닥 값, MQTT 가운데 하나가 끊김)예요. `count_mismatch`(카드 인원과 카메라 인원이 다름)는 카드 인원을 어디서 받을지 정한 뒤에 써요.
 

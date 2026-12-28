@@ -27,6 +27,7 @@ class LiveState:
         self.tel: dict[str, dict[str, Any]] = {}
         self.services: dict[str, dict[str, Any]] = {}
         self.vision: dict[str, Any] = {}
+        self._vision_rx: dict[str, float] = {}  # 받은 시각 (비전 파이의 시계가 달라도 나이를 알 수 있게)
         self.events: deque[dict[str, Any]] = deque(maxlen=recent)
         self._cmd: OrderedDict[str, dict[str, Any]] = OrderedDict()
         self._cmd_cache = cmd_cache
@@ -68,8 +69,13 @@ class LiveState:
                 self.services[str(p.get("service") or topic.rsplit("/", 1)[-1])] = p
             elif kind == "vision_persons":
                 self.vision["persons"] = p
+                self._vision_rx["persons"] = time.monotonic()
             elif kind == "vision_status":
                 self.vision["status"] = p
+                self.vision.pop("lost", None)
+                self._vision_rx["status"] = time.monotonic()
+            elif kind == "vision_event" and p.get("name") == "vision_lost" and p.get("reason") != "no_floor":
+                self.vision["lost"] = p  # 카메라 · MQTT 끊김 (다음 status가 오면 풀림)
             if kind in ("cmd_res", "access_event") and p.get("rid"):
                 key = f"{kind}:{p['rid']}"
                 self._cmd[key] = p
@@ -120,7 +126,7 @@ class LiveState:
                 "access": self.access,
                 "clock": self.clock,
                 "services": dict(self.services),
-                "vision": dict(self.vision),
+                "vision": {**self.vision, "age": {k: round(time.monotonic() - t, 2) for k, t in self._vision_rx.items()}},
                 "events": list(self.events)[-50:],
             }
 

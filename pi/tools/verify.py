@@ -218,6 +218,24 @@ class Client:
             return status, raw.decode("utf-8", "replace")
 
 
+def check_video(anon: Client, op: Client) -> None:
+    """가짜 비전으로: 영상은 로그인한 사람만 · 사람 위치는 누구나 · 그림은 /api/state에 안 실림."""
+    st, _ = anon.req("GET", "/api/vision/frame")
+    assert st == 401, f"로그인 없이 영상 → {st}"
+    for _ in range(5):
+        with op.op.open(op.base + "/api/vision/frame", timeout=15) as r:
+            status, jpg, head = r.status, r.read(), r.headers
+        if status == 200:
+            break
+    assert status == 200 and jpg[:2] == b"\xff\xd8", f"operator 영상 → {status}"
+    boxes = json.loads(head["X-Boxes"])
+    assert isinstance(boxes, list) and all(len(b) == 6 for b in boxes), f"사람 상자 {boxes}"
+    st, state = anon.req("GET", "/api/state")
+    vis = state["vision"]
+    assert st == 200 and vis["status"]["k"] > 0 and "persons" in vis["persons"] and vis["age"]["persons"] < 3, vis
+    assert "jpg" not in json.dumps(state) and "vision/frame" not in json.dumps(state), "/api/state에 영상이 실림"
+
+
 def st_dashboard(tmp: Path) -> str:
     env = base_env(tmp)
     pin_eng, pin_op = f"{secrets.randbelow(9000) + 1000}", f"{secrets.randbelow(9000) + 1000}"
@@ -232,7 +250,7 @@ def st_dashboard(tmp: Path) -> str:
     try:
         wait_port(port, proc=sim)
         srv = start([PY, "-m", "dashboard.dev", "--set", f"collector.port=socket://127.0.0.1:{port}",
-                     "--set", "dashboard.host=127.0.0.1", "--set", f"dashboard.port={web}", *tmp_paths(tmp)],
+                     "--set", "dashboard.host=127.0.0.1", "--set", f"dashboard.port={web}", *tmp_paths(tmp), "--demo-vision"],
                     tmp / "dashboard.log", env=env)
         wait_port(web, timeout=30, proc=srv)
         base = f"http://127.0.0.1:{web}"
@@ -254,6 +272,8 @@ def st_dashboard(tmp: Path) -> str:
         st, body = op.req("POST", "/api/commands", {"op": "sp", "k": "sh.blow_s", "v": 12, "reason": "verify"})
         assert st == 403, f"operator 목표값 → {st} {body}"
         checks.append("operator 목표값 403")
+        check_video(anon, op)
+        checks.append("영상 로그인 없이 401 · operator JPEG · 상태에는 영상 없음")
         eng = Client(base)
         st, me = eng.req("POST", "/api/login", {"pin": pin_eng})
         assert st == 200, f"engineer 로그인 → {st} {me}"

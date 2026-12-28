@@ -75,10 +75,19 @@
   "username": "cleanroom",
   "password_env": "VISION_MQTT_PASSWORD",
   "_password_env": "비밀번호는 이 이름의 환경 변수에만 (파일에 적지 않음)",
-  "topics": {"persons": "vision/persons", "events": "vision/events", "status": "vision/status"},
+  "topics": {"persons": "vision/persons", "events": "vision/events", "status": "vision/status",
+             "frame": "vision/frame", "frame_req": "vision/frame_req"},
   "qos": {"persons": 0, "events": 1, "status": 0},
   "persons_hz": 5.0,
   "status_hz": 1.0,
   "lwt": true
+ },
+ "stream": {
+  "_note": "관제 화면으로 보내는 그림 · 로그인한 사람이 볼 때만 보내요 · 비전 파이가 느리거나 뜨거우면 fps를 줄이거나 enabled를 false로",
+  "enabled": true,
+  "width": 640,
+  "fps": 5.0,
+  "quality": 70,
+  "hold_s": 5.0
  }
 }
