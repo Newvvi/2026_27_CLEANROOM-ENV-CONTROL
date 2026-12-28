@@ -89,6 +89,7 @@ int sim_digital_in(uint8_t pin, uint32_t now) {
     const bool shut = sim_servo_angle(PIN_DOOR_IN) == DOOR_IN_CLOSED_DEG && now - sim_servo_since(PIN_DOOR_IN) >= 500;
     return shut && !opt_jam_in ? LOW : HIGH;
   }
+  if (pin == PIN_STOP_BTN) return HIGH;  // 비상 정지 시연 버튼 · 누르지 않음
   return -1;
 }
 int sim_analog_in(uint8_t pin, uint32_t now) {

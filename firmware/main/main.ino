@@ -14,6 +14,7 @@
 #include "src/integration/ready.h"
 #include "src/integration/safety.h"
 #include "src/integration/servos.h"
+#include "src/integration/stop_button.h"
 #include "src/integration/air_shower.h"
 #include "src/integration/status_led.h"
 #include "src/integration/door_lcd.h"
@@ -49,6 +50,7 @@ static const Module MODULES[] = {
 #if USE_LEAK
   {"leak", leak_begin, leak_update, nullptr, nullptr, nullptr, nullptr},
 #endif
+  {"stop", stop_button_begin, nullptr, nullptr, nullptr, nullptr, stop_button_can_reset},  // 읽기는 loop마다 (stop_button_poll)
   {"sh", sh_begin, sh_update, sh_tel, sh_apply, sh_safe, sh_can_reset},
 };
 
@@ -62,7 +64,7 @@ void setup() {
   door_lcd_begin();
   comm_begin();
   fw_begin(MODULES, sizeof(MODULES) / sizeof(MODULES[0]));  // 각 모듈 begin (안전 상태 · 서보 등록 → loop에서 하나씩 안전 각도로)
-  comm_send_hello();  // {"t":"hello","fw":"0.3.4","proto":2}
+  comm_send_hello();  // {"t":"hello","fw":"0.3.5","proto":2}
 #if USE_WATCHDOG && WDT_SELFTEST
   wdt_test_done = fw_wdt_test_returned();  // WDRF 대신 .noinit 표시 (부트로더가 MCUSR을 지울 수 있음)
   if (wdt_test_done) evt_send("wdt", "selftest_ok");
@@ -78,6 +80,7 @@ void loop() {
   const uint32_t now = millis();
   comm_loop_mark();
   comm_poll();  // ① 받은 글자 → 줄 → 명령 (loop마다)
+  stop_button_poll(now);  //    비상 정지 시연 버튼 (실행은 아래 safety_tick)
 
   const bool tick = (int32_t)(now - next_tick_ms) >= 0;  // 0.1초 박자
   if (tick) {

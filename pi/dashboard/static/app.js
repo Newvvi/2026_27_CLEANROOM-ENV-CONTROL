@@ -259,6 +259,7 @@ function renderBand() {
 }
 
 const MODE_WHY = { cmd: "정지 요청 (명령)", timeout: "시간 초과", link: "연결 끊김", trip: "안전 차단", reset: "리셋" };
+const TRIP_WHY = { button: "비상 정지 시연 버튼을 누름", interlock: "두 문이 동시에 열리게 됨" };
 function estopCause() {
   // 메가 evt mode/to_estop의 why + 같은 때 울린 높음(1) 경보 중 처음(first-out) — 없으면 "모름"
   const ev = [...S.events].reverse().find((e) => e.kind === "evt" && e.src === "mode" && e.name === "to_estop");
@@ -266,7 +267,7 @@ function estopCause() {
   const fo = alarmList().filter((a) => a.active && a.priority === 1 && a.first_out && a.id !== "mega_estop").sort((a, b) => (a.since || 0) - (b.since || 0))[0];
   const parts = [];
   if (ev) parts.push(MODE_WHY[ev.why] || ev.why || "모름");
-  if (ev && ev.why === "trip" && trip && trip.why) parts.push(String(trip.why));
+  if (ev && ev.why === "trip" && trip && trip.why) parts.push(TRIP_WHY[trip.why] || String(trip.why));
   if (fo) parts.push(`처음 경보: ${fo.msg}`);
   return parts.join(" · ") || "모름 (화면을 연 뒤의 이벤트가 없음 · L4 진단 참고)";
 }
