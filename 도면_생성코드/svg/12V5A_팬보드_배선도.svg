@@ -2,7 +2,7 @@
 <title>③ 12V 5A: 팬 보드</title>
 <rect width="1000" height="2490" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">③ 12V 5A: 팬 보드</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-28 · P12 Pro 3개와 가습실 팬, 만능기판 #2</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · P12 Pro 3개와 가습실 팬, 만능기판 #2</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 3번 구</text>
@@ -80,8 +80,8 @@
 <text x="800" y="400.7" text-anchor="start" font-size="13" font-weight="600" fill="#4a4a4a">1번</text>
 <path d="M925 415L925 460" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <circle cx="925" cy="415" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
-<text x="916" y="446.7" text-anchor="end" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
-<text x="916" y="446.7" text-anchor="end" font-size="13" font-weight="600" fill="#212529">18AWG</text>
+<text x="916" y="446.7" text-anchor="end" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">학교 얇은 선</text>
+<text x="916" y="446.7" text-anchor="end" font-size="13" font-weight="600" fill="#212529">학교 얇은 선</text>
 <rect x="870" y="460" width="110" height="44" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
 <text x="925" y="477.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">공통 GND</text>
 <text x="925" y="496.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">PCT-214</text>
@@ -108,10 +108,10 @@
 <rect x="540" y="748" width="130" height="40" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
 <text x="605" y="773" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">직렬 330Ω</text>
 <text x="208" y="760.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a4fd1">4 속도(PWM)</text>
-<text x="330" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P12 Pro 선 + 연장 신호선 24~26AWG</text>
-<text x="330" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">P12 Pro 선 + 연장 신호선 24~26AWG</text>
-<text x="736" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">신호선 24~26AWG</text>
-<text x="736" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">신호선 24~26AWG</text>
+<text x="330" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">P12 Pro 선 + 연장 학교 얇은 선</text>
+<text x="330" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">P12 Pro 선 + 연장 학교 얇은 선</text>
+<text x="736" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">학교 얇은 선</text>
+<text x="736" y="789.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">학교 얇은 선</text>
 <rect x="800" y="574" width="170" height="220" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="812" y="617" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18의 V</text>
 <text x="812" y="717" text-anchor="start" font-size="14" font-weight="700" fill="#212529">D18, D19, D2의 S</text>
@@ -119,18 +119,18 @@
 <text x="812" y="659" text-anchor="start" font-size="14" font-weight="700" fill="#5b47b8">Mega Sensor Shield</text>
 <path d="M30 814L970 814" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="30" y="848.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">가습실 팬 (12V 80×80×20mm, 0.2A)</text>
-<path d="M110 896L190 896" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M110 896L190 896" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="102" y="901" text-anchor="end" font-size="14" font-weight="700" fill="#d02b2b">+12V 줄</text>
-<text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
-<text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG</text>
-<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 140cm</text>
-<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 140cm</text>
-<text x="296" y="990.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
-<text x="296" y="990.7" text-anchor="start" font-size="13" font-weight="600" fill="#212529">18AWG</text>
-<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG, 140cm</text>
-<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG, 140cm</text>
-<text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
-<text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG</text>
+<text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG</text>
+<text x="150" y="914.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
+<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG, 140cm</text>
+<text x="440" y="927.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG, 140cm</text>
+<text x="298" y="988.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG</text>
+<text x="298" y="988.7" text-anchor="start" font-size="13" font-weight="600" fill="#212529">16AWG</text>
+<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG, 140cm</text>
+<text x="586" y="1044.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG, 140cm</text>
+<text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG</text>
+<text x="225" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
 <text x="650" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">암 점퍼선</text>
 <text x="650" y="1115.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">암 점퍼선</text>
 <rect x="190" y="872" width="58" height="128" rx="5" fill="#f4f3ee" fill-opacity="1" stroke="#55544f" stroke-width="1.3"/>
@@ -142,16 +142,16 @@
 <rect x="214" y="969" width="27" height="14" rx="3" fill="#f28c28" fill-opacity="1" stroke="#a0560a" stroke-width="0.9"/>
 <text x="219" y="862.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529"></text>
 <text x="256" y="882.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">PCT-213</text>
-<path d="M248 936L770 936" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M248 976L290 976L290 1024L340 1024" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M248 936L770 936" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M248 976L290 976L290 1024L340 1024" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="340" y="996" width="190" height="150" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="435" y="1097" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">AOD4184 #3</text>
 <text x="350" y="1028.7" text-anchor="start" font-size="13" font-weight="700" fill="#5b47b8">① 전원 +</text>
 <text x="520" y="1058.7" text-anchor="end" font-size="13" font-weight="700" fill="#5b47b8">② 부하 −</text>
 <text x="350" y="1128.7" text-anchor="start" font-size="13" font-weight="700" fill="#5b47b8">③ 전원 −</text>
 <text x="520" y="1128.7" text-anchor="end" font-size="13" font-weight="700" fill="#5b47b8">PWM, GND</text>
-<path d="M530 1054L770 1054" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<path d="M340 1124L110 1124" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M530 1054L770 1054" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M340 1124L110 1124" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="102" y="1129" text-anchor="end" font-size="14" font-weight="700" fill="#4a4a4a">− 줄</text>
 <path d="M530 1124L770 1124" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
 <rect x="770" y="912" width="200" height="166" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
@@ -164,18 +164,22 @@
 <text x="870" y="1129" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">쉴드 D6의 S와 G</text>
 <path d="M640 936L640 972" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M640 1018L640 1054" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<circle cx="640" cy="936" r="4.2" fill="#d02b2b" stroke="none" stroke-width="1.2"/>
-<circle cx="640" cy="1054" r="4.2" fill="#4a4a4a" stroke="none" stroke-width="1.2"/>
+<circle cx="640" cy="936" r="4.2" fill="#1e5bb8" stroke="none" stroke-width="1.2"/>
+<circle cx="640" cy="1054" r="4.2" fill="#1a1a1a" stroke="none" stroke-width="1.2"/>
 <rect x="630" y="972" width="20" height="46" rx="0" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="630" y="977" width="20" height="7" rx="0" fill="#dee2e6" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="620" y="984.7" text-anchor="end" font-size="13" font-weight="400" fill="#212529">은색 띠</text>
 <text x="660" y="1001" text-anchor="start" font-size="14" font-weight="700" fill="#212529">1N4007</text>
-<path d="M30 1176L64 1176" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="72" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
-<path d="M134 1176L168 1176" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<text x="176" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
-<path d="M238 1176L272 1176" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
-<text x="280" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
+<path d="M30 1176L64 1176" fill="none" stroke="#1e5bb8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="72" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 16AWG 파랑</text>
+<path d="M181.6 1176L215.6 1176" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="223.6" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 16AWG 검정</text>
+<path d="M333.2 1176L367.2 1176" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="375.2" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
+<path d="M437.2 1176L471.2 1176" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
+<text x="479.2" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">− 검정</text>
+<path d="M541.2 1176L575.2 1176" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<text x="583.2" y="1181" text-anchor="start" font-size="14" font-weight="400" fill="#212529">신호</text>
 <text x="30" y="1204.9" text-anchor="start" font-size="13.5" font-weight="600" fill="#c2410c">주황 글씨는 아직 안 잰 굵기예요. 숫자는 계산에 쓴 가정이니, 피복의 AWG 글씨나 스트리퍼 눈금으로 확인하고 고쳐 적어요.</text>
 <rect x="30" y="1230" width="940" height="30" rx="4" fill="#c0392b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1250.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">+ 배선</text>
@@ -208,16 +212,16 @@
 <text x="42" y="1452.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+6</text>
 <text x="88" y="1452.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">+12V 줄</text>
 <text x="400" y="1452.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 구멍 1</text>
-<text x="740" y="1452.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="740" y="1452.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 파랑, 약 20cm</text>
 <rect x="30" y="1462" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1481.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+7</text>
 <text x="88" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 구멍 2</text>
 <text x="400" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 빨간 선</text>
-<text x="740" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 140cm</text>
+<text x="740" y="1481.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 파랑, 140cm</text>
 <text x="42" y="1510.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+8</text>
 <text x="88" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 구멍 3</text>
 <text x="400" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ① 전원 +</text>
-<text x="740" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="740" y="1510.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 파랑</text>
 <rect x="30" y="1520" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1539.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+9</text>
 <text x="88" y="1539.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1N4007 은색 띠 쪽 다리</text>
@@ -226,7 +230,7 @@
 <text x="42" y="1568.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+10</text>
 <text x="88" y="1568.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D18 V (5V)</text>
 <text x="400" y="1568.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 10kΩ 3개의 끝을 이은 줄</text>
-<text x="740" y="1568.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">신호선 24~26AWG</text>
+<text x="740" y="1568.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">학교 얇은 선</text>
 <rect x="30" y="1578" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1597.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+11</text>
 <text x="88" y="1597.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">풀업 10kΩ 3개의 다른 끝</text>
@@ -259,16 +263,16 @@
 <text x="42" y="1820.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−5</text>
 <text x="88" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">가습실 팬 검은 선</text>
 <text x="400" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ② 부하 −</text>
-<text x="740" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 140cm</text>
+<text x="740" y="1820.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 검정, 140cm</text>
 <text x="42" y="1849.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
 <text x="88" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 파란 단자 ③ 전원 −</text>
 <text x="400" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">− 줄</text>
-<text x="740" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="740" y="1849.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 검정, 약 20cm</text>
 <rect x="30" y="1859" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1878.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
 <text x="88" y="1878.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드 − 줄</text>
 <text x="400" y="1878.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
-<text x="740" y="1878.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG</text>
+<text x="740" y="1878.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">학교 얇은 선 (검정)</text>
 <text x="42" y="1907.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−8</text>
 <text x="88" y="1907.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #3 초록 단자 GND</text>
 <text x="400" y="1907.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D6 G</text>

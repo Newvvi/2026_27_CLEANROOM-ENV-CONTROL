@@ -2,7 +2,7 @@
 <title>⓪ 전기 전체: 멀티탭에서 부하까지</title>
 <rect width="1000" height="1075" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⓪ 전기 전체: 멀티탭에서 부하까지</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-28 · 어댑터마다 + 쪽과 − 쪽</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · 어댑터마다 + 쪽과 − 쪽</text>
 <text x="70" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">멀티탭</text>
 <text x="220" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">어댑터</text>
 <text x="390" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">퓨즈</text>
@@ -103,9 +103,9 @@
 <path d="M560 475L690 475" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="690" y="401" width="170" height="50" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
 <text x="775" y="421.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">P12 Pro ×3</text>
-<text x="775" y="440.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">24~26AWG</text>
+<text x="775" y="440.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">학교 얇은 선</text>
 <rect x="690" y="459" width="170" height="32" rx="6" fill="#fdecea" fill-opacity="1" stroke="#b33a2e" stroke-width="1.3"/>
-<text x="775" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬, 18AWG</text>
+<text x="775" y="480" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">가습실 팬, 16AWG</text>
 <rect x="585" y="456" width="80" height="36" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="625" y="469.6" text-anchor="middle" font-size="12.5" font-weight="700" fill="#212529">AOD4184</text>
 <text x="625" y="487.4" text-anchor="middle" font-size="12.5" font-weight="400" fill="#212529">#3 (D6)</text>

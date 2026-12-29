@@ -2,7 +2,7 @@
 <title>② 12V 10A #2: 재가열 쿨링 키트</title>
 <rect width="1000" height="2133" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">② 12V 10A #2: 재가열 쿨링 키트</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-28 · JK-A-CH1 1벌과 TEC1-12706 1개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · JK-A-CH1 1벌과 TEC1-12706 1개</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 2번 구</text>
@@ -36,8 +36,8 @@
 <rect x="272" y="237" width="118" height="46" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
 <text x="331" y="255.5" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">7.5A 퓨즈</text>
 <text x="331" y="273.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">ATO, 방수 홀더</text>
-<text x="172" y="298.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG ?</text>
-<text x="172" y="298.7" text-anchor="start" font-size="13" font-weight="600" fill="#c2410c">18AWG ?</text>
+<text x="172" y="298.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">어댑터 선 ?</text>
+<text x="172" y="298.7" text-anchor="start" font-size="13" font-weight="600" fill="#c2410c">어댑터 선 ?</text>
 <text x="331" y="298.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">홀더 선 16AWG</text>
 <text x="331" y="298.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">홀더 선 16AWG</text>
 <rect x="430" y="236" width="58" height="168" rx="5" fill="#f4f3ee" fill-opacity="1" stroke="#55544f" stroke-width="1.3"/>
@@ -60,8 +60,8 @@
 <rect x="514" y="277" width="92" height="46" rx="6" fill="#fcf1dc" fill-opacity="1" stroke="#a0660a" stroke-width="1.3"/>
 <text x="560" y="295.4" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">2A 퓨즈</text>
 <text x="560" y="313.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">홀더 없이</text>
-<text x="560" y="269.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG</text>
-<text x="560" y="269.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">18AWG</text>
+<text x="560" y="269.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">16AWG</text>
+<text x="560" y="269.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">16AWG</text>
 <rect x="626" y="284" width="54" height="32" rx="5" fill="#f4f3ee" fill-opacity="1" stroke="#55544f" stroke-width="1.3"/>
 <circle cx="640" cy="300" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
 <circle cx="666" cy="300" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
@@ -74,8 +74,8 @@
 <text x="692" y="382.7" text-anchor="end" font-size="13" font-weight="600" fill="#212529">16AWG</text>
 <path d="M150 525L430 525" fill="none" stroke="#1a1a1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="290" y="515.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">퓨즈 없음</text>
-<text x="172" y="545.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">18AWG ?</text>
-<text x="172" y="545.7" text-anchor="start" font-size="13" font-weight="600" fill="#c2410c">18AWG ?</text>
+<text x="172" y="545.7" text-anchor="start" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">어댑터 선 ?</text>
+<text x="172" y="545.7" text-anchor="start" font-size="13" font-weight="600" fill="#c2410c">어댑터 선 ?</text>
 <rect x="430" y="501" width="58" height="128" rx="5" fill="#f4f3ee" fill-opacity="1" stroke="#55544f" stroke-width="1.3"/>
 <circle cx="442" cy="525" r="5" fill="#fff" stroke="#55544f" stroke-width="1.2"/>
 <rect x="454" y="518" width="27" height="14" rx="3" fill="#f28c28" fill-opacity="1" stroke="#a0560a" stroke-width="0.9"/>
@@ -165,10 +165,10 @@
 <text x="715" y="821" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">쉴드 A1 G</text>
 <text x="180" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">암 점퍼선</text>
 <text x="180" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">암 점퍼선</text>
-<text x="438" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24~26AWG</text>
-<text x="438" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">24~26AWG</text>
-<text x="620" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">24~26AWG</text>
-<text x="620" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">24~26AWG</text>
+<text x="438" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">학교 얇은 선</text>
+<text x="438" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">학교 얇은 선</text>
+<text x="620" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">학교 얇은 선</text>
+<text x="620" y="806.7" text-anchor="middle" font-size="13" font-weight="600" fill="#212529">학교 얇은 선</text>
 <path d="M400 816L400 852" fill="none" stroke="#7a4fd1" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="7 4"/>
 <rect x="345" y="852" width="110" height="34" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="400" y="874" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">쉴드 A1 S</text>
@@ -194,7 +194,7 @@
 <text x="42" y="1041.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+1</text>
 <text x="88" y="1041.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12V 10A 어댑터 #2의 + 선</text>
 <text x="400" y="1041.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-212 구멍 1</text>
-<text x="740" y="1041.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">30cm 남김, 18AWG ? 실물 확인</text>
+<text x="740" y="1041.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">30cm 남김, 굵기 ? 실물 확인</text>
 <text x="42" y="1070.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+2</text>
 <text x="88" y="1070.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-212 구멍 2</text>
 <text x="400" y="1070.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7.5A 퓨즈 홀더 한쪽</text>
@@ -207,12 +207,12 @@
 <text x="42" y="1128.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+4</text>
 <text x="88" y="1128.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-214 (+) 구멍 2</text>
 <text x="400" y="1128.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 2A 퓨즈 한쪽 날</text>
-<text x="740" y="1128.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 10cm, 날에 납땜</text>
+<text x="740" y="1128.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 파랑, 10cm, 날에 납땜</text>
 <rect x="30" y="1138" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1157.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
 <text x="88" y="1157.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 2A 퓨즈 다른 쪽 날</text>
 <text x="400" y="1157.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 PCT-212 구멍 1</text>
-<text x="740" y="1157.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">18AWG, 10cm, 날에 납땜</text>
+<text x="740" y="1157.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">16AWG 파랑, 10cm, 날에 납땜</text>
 <text x="42" y="1186.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+6</text>
 <text x="88" y="1186.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 PCT-212 구멍 2</text>
 <text x="400" y="1186.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">키트 쪽 PCT-213 (팬 +) 구멍 1</text>
@@ -253,7 +253,7 @@
 <text x="42" y="1467.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−1</text>
 <text x="88" y="1467.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">12V 10A 어댑터 #2의 − 선</text>
 <text x="400" y="1467.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 (−) 구멍 1</text>
-<text x="740" y="1467.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">30cm 남김, 18AWG ? 실물 확인</text>
+<text x="740" y="1467.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">30cm 남김, 굵기 ? 실물 확인</text>
 <text x="42" y="1496.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−2</text>
 <text x="88" y="1496.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">PCT-213 (−) 구멍 2</text>
 <text x="400" y="1496.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">AOD4184 #2 파란 단자 ③ 전원 −</text>
@@ -284,7 +284,7 @@
 <text x="42" y="1670.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−8</text>
 <text x="88" y="1670.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S12 NTC 다른 쪽 다리</text>
 <text x="400" y="1670.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 A1 G</text>
-<text x="740" y="1670.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">24~26AWG, 100cm</text>
+<text x="740" y="1670.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">학교 얇은 선, 100cm</text>
 <rect x="30" y="1700" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1720.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
 <text x="88" y="1748.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
@@ -301,7 +301,7 @@
 <text x="88" y="1806.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S12 NTC (재가열 큰 방열판)</text>
 <text x="340" y="1806.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">NTC와 10kΩ이 만나는 곳</text>
 <text x="566" y="1806.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 A1 S</text>
-<text x="740" y="1806.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">24~26AWG, 100cm</text>
+<text x="740" y="1806.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">학교 얇은 선, 100cm</text>
 <text x="30" y="1854.5" text-anchor="start" font-size="18" font-weight="700" fill="#212529">알아 둘 것</text>
 <circle cx="38" cy="1878" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1883.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">이 어댑터의 −는 공통 GND에도, 12V 10A #1의 −에도 잇지 않아요. 쉴드 G는 AOD4184의 초록 단자에만 가요.</text>
