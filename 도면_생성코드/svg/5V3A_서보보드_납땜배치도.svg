@@ -2,7 +2,7 @@
 <title>서보 보드 납땜 배치도 (만능기판 #1)</title>
 <rect width="1000" height="3187" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">서보 보드 납땜 배치도 (만능기판 #1)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-26 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 5개, SF006C 2개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · 37열 × 58행, 멀티탭 4번 5V 3A 어댑터, SG90 5개, SF006C 2개</text>
 <text x="30" y="105.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">앞면 왼쪽 위가 1열 1행이에요. 15열부터 37열까지는 비어서 그리지 않았어요. 색 구멍만 써요.</text>
 <rect x="62" y="196" width="308" height="1276" rx="0" fill="#faf7ee" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M370 196L62 196L62 1472L370 1472" fill="none" stroke="#212529" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -2097,11 +2097,11 @@
 <rect x="239.8" y="1319.8" width="18.5" height="18.5" rx="2" fill="#fff" fill-opacity="1" stroke="#6741d9" stroke-width="2.4"/>
 <text x="500" y="239.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">어댑터 두 선</text>
 <text x="500" y="255.7" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">뒷면 2~5행에 눕혀요</text>
-<text x="500" y="1383.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND 선 18AWG</text>
+<text x="500" y="1383.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND 선 (검정)</text>
 <text x="500" y="1399.7" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">뒷면 5열 54~56행</text>
 <text x="500" y="1440.4" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND 핀 5개</text>
 <text x="500" y="1456.9" text-anchor="middle" font-size="12.5" font-weight="400" fill="#5c636a">57행 1~5열</text>
-<text x="500" y="1520.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">헤더 왼쪽 작은 검정 점 = 사인펜 표시 · 뒷면의 색 줄 = 납으로 잇는 자리 · 주황 = 눕혀 붙이는 굵은 선의 심 · 회색 점선 = 앞면 부품</text>
+<text x="500" y="1520.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">헤더 왼쪽 작은 검정 점 = 사인펜 표시 · 뒷면의 색 줄 = 납으로 잇는 자리 · 주황 = 눕혀 붙이는 선의 심 · 회색 점선 = 앞면 부품</text>
 <rect x="30" y="1546" width="940" height="30" rx="4" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1566.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">+ 쪽: 5V 줄 = 7열 2~52행</text>
 <text x="88" y="1594.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">무엇을</text>
@@ -2124,7 +2124,7 @@
 <text x="42" y="1710.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#d02b2b">+4</text>
 <text x="88" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">뒷면 이음</text>
 <text x="400" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">7열 2행부터 52행까지</text>
-<text x="640" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">얇은 심(24~26AWG) 1가닥에 납을 덮음</text>
+<text x="640" y="1710.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">얇은 선의 심 1가닥에 납을 덮음</text>
 <rect x="30" y="1740" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1760.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">− 쪽: GND 줄 = 5열 2~57행</text>
 <text x="88" y="1788.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">무엇을</text>
@@ -2145,7 +2145,7 @@
 <text x="400" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">6열 28, 32, 36, 40, 44, 48, 52행</text>
 <text x="640" y="1875.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">같은 행의 5열과 6열을 납으로 이음</text>
 <text x="42" y="1904.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
-<text x="88" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214로 가는 18AWG 선</text>
+<text x="88" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214로 가는 얇은 검정 선</text>
 <text x="400" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5열 54~56행 (뒷면)</text>
 <text x="640" y="1904.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">심을 0.7cm 벗겨 줄 위에 눕혀 납땜</text>
 <rect x="30" y="1914" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
