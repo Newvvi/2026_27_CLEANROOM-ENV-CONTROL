@@ -2,7 +2,7 @@
 <title>Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</title>
 <rect width="1000" height="3404" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">Mega Sensor Shield V2.0 핀맵 (Arduino Mega 2560 위)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.1 · 2026-12-29 · USB 단자를 위로 두고 쉴드를 위에서 본 모습</text>
 <circle cx="40" cy="104" r="9.5" fill="#1e5bb8" stroke="none" stroke-width="1.2"/>
 <text x="40" y="108.7" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
 <text x="55" y="108.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">제습 키트</text>
@@ -454,7 +454,7 @@
 <rect x="716.5" y="698.5" width="19" height="19" rx="2" fill="#ffffff" fill-opacity="1" stroke="#adb5bd" stroke-width="1.2"/>
 <rect x="739.5" y="698.5" width="19" height="19" rx="2" fill="#ffffff" fill-opacity="1" stroke="#adb5bd" stroke-width="1.2"/>
 <text x="685" y="712.9" text-anchor="end" font-size="13.5" font-weight="700" fill="#212529">D13</text>
-<text x="768" y="712.7" text-anchor="start" font-size="13" font-weight="600" fill="#212529">G만: 공통 GND PCT-214</text>
+<text x="768" y="712.7" text-anchor="start" font-size="13" font-weight="600" fill="#212529">G만: 공통 GND 핀 1번</text>
 <rect x="693.5" y="722.5" width="19" height="19" rx="2" fill="#ffffff" fill-opacity="1" stroke="#adb5bd" stroke-width="1.2"/>
 <rect x="716.5" y="722.5" width="19" height="19" rx="2" fill="#ffffff" fill-opacity="1" stroke="#adb5bd" stroke-width="1.2"/>
 <rect x="739.5" y="722.5" width="19" height="19" rx="2" fill="#ffffff" fill-opacity="1" stroke="#adb5bd" stroke-width="1.2"/>
@@ -601,12 +601,12 @@
 <rect x="30" y="1506" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1523.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#1e5bb8">A0 V</text>
 <text x="112" y="1523.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S11 NTC의 10kΩ 저항</text>
-<text x="420" y="1523.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">NTC에 안 닿은 쪽</text>
+<text x="420" y="1523.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 1행</text>
 <text x="600" y="1523.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="1523.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">① 제습 키트</text>
 <text x="42" y="1549.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#b33a2e">A1 V</text>
 <text x="112" y="1549.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S12 NTC의 10kΩ 저항</text>
-<text x="420" y="1549.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">NTC에 안 닿은 쪽</text>
+<text x="420" y="1549.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 10행</text>
 <text x="600" y="1549.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="1549.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">② 재가열 키트</text>
 <rect x="30" y="1578" width="940" height="30" rx="4" fill="#343a40" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -634,8 +634,8 @@
 <text x="600" y="1705.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="1705.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">③ 팬 보드</text>
 <text x="42" y="1731.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">D13 G</text>
-<text x="112" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
-<text x="420" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">구멍 1개</text>
+<text x="112" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND 핀 (팬 보드)</text>
+<text x="420" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">1번 핀</text>
 <text x="600" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S와 V는 비움</text>
 <text x="800" y="1731.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">⑥ 파이와 메가</text>
 <rect x="30" y="1740" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -663,12 +663,12 @@
 <rect x="30" y="1844" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1861.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#1e5bb8">A0 G</text>
 <text x="112" y="1861.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S11 NTC MF5A-3 10K</text>
-<text x="420" y="1861.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">10kΩ에 안 닿은 쪽</text>
+<text x="420" y="1861.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 8행</text>
 <text x="600" y="1861.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="1861.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">① 제습 키트</text>
 <text x="42" y="1887.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#b33a2e">A1 G</text>
 <text x="112" y="1887.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S12 NTC MF5A-3 10K</text>
-<text x="420" y="1887.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">10kΩ에 안 닿은 쪽</text>
+<text x="420" y="1887.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 17행</text>
 <text x="600" y="1887.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="1887.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">② 재가열 키트</text>
 <rect x="30" y="1896" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
@@ -874,12 +874,12 @@
 <rect x="30" y="2884" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="2901.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#1e5bb8">A0 S</text>
 <text x="112" y="2901.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S11 NTC MF5A-3 10K, 제습 작은 방열판</text>
-<text x="420" y="2901.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">NTC와 10kΩ이 만나는 곳</text>
+<text x="420" y="2901.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 5행</text>
 <text x="600" y="2901.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="2901.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">① 제습 키트</text>
 <text x="42" y="2927.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#b33a2e">A1 S</text>
 <text x="112" y="2927.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S12 NTC MF5A-3 10K, 재가열 큰 방열판</text>
-<text x="420" y="2927.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">NTC와 10kΩ이 만나는 곳</text>
+<text x="420" y="2927.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">미니 브레드보드 14행</text>
 <text x="600" y="2927.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="800" y="2927.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">② 재가열 키트</text>
 <rect x="30" y="2936" width="940" height="26" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
