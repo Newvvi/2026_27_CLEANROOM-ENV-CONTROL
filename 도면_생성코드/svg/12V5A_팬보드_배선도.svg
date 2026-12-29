@@ -384,5 +384,5 @@
 <circle cx="38" cy="2647.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2652.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">퓨즈는 2A로 시작해요. 끊기면 합선부터 다시 재고, 합선이 없으면 3A로 바꿔요. 3A보다 크게는 쓰지 않아요.</text>
 <circle cx="38" cy="2671.8" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2677" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">입력 PCT-212 2개에는 1.2cm 벗긴 선을 꽂아요. 납이 묻은 끝은 잘라 내요. 글씨가 적힌 선이 5열에 바로 붙어 있으면 (−)는 없어도 돼요.</text>
+<text x="50" y="2677" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">입력 PCT-212 2개에는 1.2cm 벗긴 선을 꽂아요. 납이 묻은 끝은 잘라 내요. +와 −에 하나씩 써요.</text>
 </svg>
