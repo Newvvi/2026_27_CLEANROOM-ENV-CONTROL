@@ -2,7 +2,7 @@
 <title>⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</title>
 <rect width="1000" height="2006" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · S1, RC522 2개, 쉴드, RGB LED 1개, 비상 정지 시연 버튼 1개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.1 · 2026-12-29 · S1, RC522 2개, 쉴드, RGB LED 1개, 비상 정지 시연 버튼 1개</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 6번 구</text>
@@ -14,7 +14,7 @@
 <text x="430" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">최대 3A</text>
 <rect x="650" y="92" width="312" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="660" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">− 와 공통 GND</text>
-<text x="660" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#2f7a23">쉴드 D13의 G를 이어요 (PCT-214)</text>
+<text x="660" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#2f7a23">쉴드 D13의 G를 이어요</text>
 <rect x="30" y="180" width="150" height="76" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
 <text x="105" y="213.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">W&amp;T 5V 3A</text>
 <text x="105" y="233" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">USB-C 충전기</text>
@@ -105,11 +105,13 @@
 <text x="880" y="693.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">YFROBOT</text>
 <text x="880" y="713" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">Sensor Module A2</text>
 <rect x="30" y="564" width="190" height="52" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
-<text x="125" y="595" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND PCT-214</text>
+<text x="125" y="585.1" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">팬 보드의</text>
+<text x="125" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">공통 GND 핀 1번</text>
 <path d="M220 590L330 590" fill="none" stroke="#4a4a4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="340" y="594.9" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">D13의 G</text>
-<text x="30" y="646.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">구멍 4개: 쉴드 D13의 G, 팬 보드 −,</text>
-<text x="30" y="667.1" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">서보 보드 GND, 센서 레일 −</text>
+<text x="30" y="646.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">핀 4개: 1번 쉴드 D13의 G,</text>
+<text x="30" y="667.1" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">2번 서보 보드 GND,</text>
+<text x="30" y="687.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3번 센서 레일 −, 4번 비움</text>
 <text x="880" y="632.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4a4a4a">검은 선 = LED의 공통 핀 (−)</text>
 <path d="M30 786L64 786" fill="none" stroke="#d02b2b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="72" y="791" text-anchor="start" font-size="14" font-weight="400" fill="#212529">+ 빨강</text>
@@ -181,8 +183,8 @@
 <text x="740" y="1253.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">40cm</text>
 <text x="42" y="1282.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
 <text x="88" y="1282.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D13 G</text>
-<text x="400" y="1282.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">공통 GND PCT-214</text>
-<text x="740" y="1282.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">암 점퍼선</text>
+<text x="400" y="1282.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">팬 보드의 공통 GND 핀 1번</text>
+<text x="740" y="1282.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">암-암 점퍼선</text>
 <rect x="30" y="1312" width="940" height="30" rx="4" fill="#6741d9" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1332.8" text-anchor="start" font-size="16" font-weight="700" fill="#fff">신호 핀맵</text>
 <text x="88" y="1360.7" text-anchor="start" font-size="13" font-weight="700" fill="#5c636a">부품</text>
@@ -258,7 +260,7 @@
 <circle cx="38" cy="1800.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1805.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">Mega는 파이의 USB로 켜져요. 파이 GND와 Mega GND는 이 USB로 이미 이어져 있어요.</text>
 <circle cx="38" cy="1825" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="1830.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드의 V는 Mega의 5V예요. NTC의 10kΩ 2개(그림 ①, ②), 회전수 풀업 10kΩ 3개(그림 ③), 비상 정지 시연 버튼에만 써요.</text>
+<text x="50" y="1830.2" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">쉴드의 V는 Mega의 5V예요. NTC용 10kΩ 2개(①, ②), 회전수 풀업 10kΩ 3개(③), 비상 정지 시연 버튼에만 써요.</text>
 <circle cx="38" cy="1849.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="1854.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">비상 정지 시연 버튼은 쉴드 D33에서 V, G, S를 모두 받아요. 센서 레일에는 잇지 않아요. 안쪽 버튼 2개는 모형이라 선이 없어요.</text>
 <circle cx="38" cy="1874.3" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
