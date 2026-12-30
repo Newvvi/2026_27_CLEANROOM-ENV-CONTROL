@@ -32,6 +32,7 @@ sys.dont_write_bytecode = True
 import air_shower  # noqa: E402
 import cut_sheet  # noqa: E402
 import exhibition  # noqa: E402
+import gen_breadboard  # noqa: E402
 import gen_pinmap  # noqa: E402
 import gen_solder  # noqa: E402
 import gen_wiring  # noqa: E402
@@ -51,7 +52,7 @@ WIRING = {      # 전기 도면 → 신호 핀맵 표를 넣을 문서 (전체 �
     "5V3A_라즈베리파이_메가_배선도": "5V3A_라즈베리파이_메가"}
 PDFS = {        # PDF → 제목, 쪽 순서대로 그림 이름
     ROOT / "전기/배선도_모음_인쇄용.pdf": ("클린룸 전기 도면", tuple(WIRING)),
-    ROOT / "전기/핀맵_모음_인쇄용.pdf": ("클린룸 핀맵", ("메가쉴드_핀맵", "라즈베리파이_핀맵")),
+    ROOT / "전기/핀맵_모음_인쇄용.pdf": ("클린룸 핀맵", ("메가쉴드_핀맵", "라즈베리파이_핀맵", "5V2A_센서레일_브레드보드_핀맵")),
     ROOT / "전기/납땜배치도_모음_인쇄용.pdf": ("클린룸 납땜 배치도", ("5V3A_서보보드_납땜배치도", "12V5A_팬보드_납땜배치도"))}
 PNGS = {        # PNG를 두는 폴더 → 그림 이름
     "전기/그림": tuple(n for _, names in PDFS.values() for n in names),
@@ -118,7 +119,7 @@ def texts(raw: str) -> dict[Path, str]:
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
     draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition)]
     draws += [f(doc) for f in readme_figs.FIGS]
-    draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc) + gen_solder.sheets(doc)
+    draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc) + gen_solder.sheets(doc) + gen_breadboard.sheets(doc)
     for sh, h in draws:
         notes.extend(f"{sh.name}: {p}" for p in sh.problems(h))
         out[SVG / f"{sh.name}.svg"] = sh.svg(h)
