@@ -150,7 +150,7 @@ def build_runs(objs: list[dict]) -> list[Run]:
         b.through("24") + [(a[0], b.yp, b.zin), (a[0], fl, b.zin), (a[0], fl, round(a[2] - 1.0, 2))], 3, "pin")
     a = c("S7", "PM-G7")
     x = a[0] + 4.5                                  # 리턴 플랩 3 오른쪽 바닥으로 → 받침대
-    add("D17", "S7 먼지-청정, PM-G7 (TX → RX2)", sens, "S7", "B 받침대", "24",
+    add("D17", "S7 먼지-청정, PM-G7 (5V · GND · TX → RX2)", sens, "S7", "B 받침대", "24",
         b.through("24") + [(x, b.yp, b.zin), (x, fl, b.zin), (x, fl, a[2]), (a[0] + 0.25, fl, a[2]), (a[0] + 0.25, a[1] - 0.6, a[2])], 3, "own")
     a = c("S8")
     add("D25", "S8 먼지-외기, PPD42NS", sens, "S8", "A 윗면", "밖", b.top(a[0], a[2]), 3, "own")

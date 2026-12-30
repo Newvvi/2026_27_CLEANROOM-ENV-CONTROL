@@ -3,7 +3,7 @@
 // 담당: air-clean 임건우
 // 날짜: 2026-12-29
 //
-// 보드: Arduino Mega 2560 + Mega Sensor Shield V2.0 (전원은 5V 2A 센서 레일, GND 공통)
+// 보드: Arduino Mega 2560 + Mega Sensor Shield V2.0 (VCC → D17 V, GND → D17 G. 5V 2A 센서 레일에는 꽂지 않음)
 // 시리얼 모니터: 115200 · 줄 끝 "Newline"
 //   p   멈춤 · 계속
 //   ?   도움말
