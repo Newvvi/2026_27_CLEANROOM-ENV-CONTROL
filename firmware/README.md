@@ -9,6 +9,7 @@ Arduino Mega 2560에 올리는 코드예요. 모형을 움직이는 본 코드�
 | [`integration/hc-sr04/`](integration/hc-sr04) | 에어샤워실 초음파의 빈 거리와 사람 감지 |
 | [`integration/rgb-led/`](integration/rgb-led) | RGB LED #1의 극성과 색 |
 | [`air-clean/pm-g7/`](air-clean/pm-g7) | 먼지 센서 PM-G7의 PM2.5와 입자 개수 (실제 메가에서는 아직 시험하지 않음) |
+| [`air-clean/ppd42ns/`](air-clean/ppd42ns) | 먼지 센서 PPD42NS의 30초 평균 (Uno R3로 잰 값은 있고, 이 스케치는 실제 메가에서 아직 돌려 보지 않음) |
 | [`air-clean/fan-pwm/`](air-clean/fan-pwm) | P12 Pro의 속도와 회전수 (실제 메가에서는 아직 시험하지 않음) |
 | [`integration/pc-simulator/`](integration/pc-simulator) | 본 코드를 PC에서 돌리는 빌드 (메가 없이 시험) |
 
