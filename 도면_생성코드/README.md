@@ -17,7 +17,8 @@ python3 도면_생성코드/tools/clash.py         # 부품끼리 겹치거나 �
 | `gen_design.js` | `design.json`, [3D 페이지](../docs/3d)와 그 안의 구역 치수 표, 구조 · 센서 · 플랩 · 에어샤워 · 전시 그림, [선 길이 표](../전기/선_길이.md), [재단표](../구조/재단표.md) |
 | `part_shapes.js` | 3D 페이지에 보이는 부품의 모양만. 임건우의 [cleanroom-cad-studio](https://github.com/ygw2357/cleanroom-cad-studio) `js/geometry.js`를 옮긴 것이고 출처는 파일 맨 위에 있어요. 자리와 크기는 `gen_design.js`가 정하고, 겹침 검사와 그림도 그 값을 봐요 |
 | `gen_wiring.py` | 전기 도면 7장과 `전기/배선도_모음_인쇄용.pdf`, 어댑터 문서의 핀맵 표. 배선 내용의 기준은 [전원과 배선](../전기/전원과_배선.md)과 [핀맵](../전기/전체_핀맵.md)라서 그쪽을 먼저 고쳐요 |
-| `gen_pinmap.py` | 보드 핀맵 2장(메가, 파이)과 `전기/핀맵_모음_인쇄용.pdf`. 핀이 `전체_핀맵.md`나 어댑터 도면과 다르면 `make_all.py`가 알려요 |
+| `gen_pinmap.py` | 보드 핀맵 2장(메가, 파이)과 `전기/핀맵_모음_인쇄용.pdf`의 1, 2쪽. 핀이 `전체_핀맵.md`나 어댑터 도면과 다르면 `make_all.py`가 알려요 |
+| `gen_breadboard.py` | 센서 레일 브레드보드 핀맵(MB-102)과 `전기/핀맵_모음_인쇄용.pdf`의 3쪽. 부품이나 신호 핀이 센서 레일 도면, `전체_핀맵.md`와 다르면 `make_all.py`가 알려요 |
 | `gen_solder.py` | 만능기판 납땜 배치도 2장(서보 보드, 팬 보드)과 `전기/납땜배치도_모음_인쇄용.pdf`. 뒷면의 이음이 회로와 다르면 `make_all.py`가 알려요 |
 | `tools/readme_figs.py` | 저장소 첫 화면 그림 2장, 파트 페이지 그림 4장 |
 
