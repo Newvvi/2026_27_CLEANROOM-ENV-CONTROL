@@ -130,6 +130,8 @@ def texts(raw: str) -> dict[Path, str]:
     page = between(page, '<script type="application/json" id="seed">', "</script>", raw.replace("</", "<\\/"), PAGE.name)
     frames = json.dumps(cut_sheet.Design(doc["objects"], THICK).frames(), ensure_ascii=False)
     page = between(page, '<script type="application/json" id="frames">', "</script>", frames, PAGE.name)
+    shapes = (HERE / "part_shapes.js").read_text("utf-8").replace("</", "<\\/")
+    page = between(page, "<script>/* 자동: part_shapes.js */", "</script>", "\n" + shapes, PAGE.name)
     for key, name in PICS.items():
         page = between(page, f"<!-- 자동: {name}.svg -->", "<!-- /자동 -->", "\n" + out[SVG / f"{name}.svg"], PAGE.name)
     out[PAGE] = page

@@ -2,7 +2,7 @@
 <title>리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</title>
 <rect width="1000" height="1384" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.1 · 2026-12-29 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.2 · 2026-12-30 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
 <text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">① 닫힘</text>
 <rect x="106" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="418" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
@@ -103,21 +103,21 @@
 <path d="M636.0 958.0h-240.0A240.0 240.0 0 0 0 636.0 1198.0Z" fill="#ffe3e3" stroke="#d02b2b" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="547.2" y="1059.4" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">안쪽 문이</text>
 <text x="547.2" y="1081.9" text-anchor="middle" font-size="15" font-weight="400" fill="#d02b2b">도는 자리</text>
-<rect x="160.8" y="1073.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="159.6" y="1073.2" width="55.2" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="187.2" y="1108.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
 <rect x="96" y="1162" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="175.2" y="1162" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <path d="M175.2 1153L175.2 1289" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="135.6" y="1217.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 1</text>
 <text x="135.6" y="1239" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D27</text>
-<rect x="412.8" y="1073.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="411.6" y="1073.2" width="55.2" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="439.2" y="1108.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
 <rect x="348" y="1162" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="427.2" y="1162" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <path d="M427.2 1153L427.2 1289" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="387.6" y="1217.8" text-anchor="middle" font-size="16" font-weight="700" fill="#212529">플랩 2</text>
 <text x="387.6" y="1239" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">D38</text>
-<rect x="304.8" y="833.2" width="52.8" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="303.6" y="833.2" width="55.2" height="60" rx="0" fill="#dbe4ff" fill-opacity="1" stroke="#4263eb" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="331.2" y="868.2" text-anchor="middle" font-size="14" font-weight="700" fill="#2b46b8">SG90</text>
 <rect x="240" y="922" width="79.2" height="120" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="319.2" y="922" width="64.8" height="120" rx="0" fill="#d0ebff" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>

@@ -2,7 +2,7 @@
 <title>⑤ SRM05020: 센서 레일</title>
 <rect width="1000" height="2496" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑤ SRM05020: 센서 레일</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.1 · 2026-12-29 · 5V 센서 9개, LCD1602 2개, 접점 3개, 황색등 2개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.2 · 2026-12-29 · 5V 센서 9개, LCD1602 2개, 접점 3개, 황색등 2개</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 5번 구</text>
@@ -366,13 +366,13 @@
 <text x="88" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 차압, SDP810</text>
 <text x="340" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA (4번)</text>
 <text x="566" y="1855.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D20 S</text>
-<text x="740" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 70cm</text>
+<text x="740" y="1855.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm</text>
 <rect x="30" y="1865" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1884.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
 <text x="88" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S9 차압, SDP810</text>
 <text x="340" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCL (1번)</text>
 <text x="566" y="1884.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">쉴드 D21 S</text>
-<text x="740" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 70cm</text>
+<text x="740" y="1884.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 75cm</text>
 <text x="42" y="1913.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">10</text>
 <text x="88" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S10 사람-에어샤워실, HC-SR04</text>
 <text x="340" y="1913.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">TRIG</text>

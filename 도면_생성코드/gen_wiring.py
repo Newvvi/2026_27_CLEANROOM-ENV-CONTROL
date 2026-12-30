@@ -610,7 +610,7 @@ def servo(rev: dict) -> tuple[Page, float]:
         ("SG90, SF006C 갈색 선", "H1~H7 헤더의 1번 핀", "서보 플러그를 꽂음"),
         ("서보 보드 GND 줄", "서보 보드 GND 핀 5개 (57행)", "기판 뒷면 납땜"),
         ("서보 보드 GND 핀 1개 (57행)", "팬 보드의 공통 GND 핀 2번", "암-암 점퍼선")])
-    y = s.pins(y, [(f"{h} {lab.replace('|', ' ')} {servo_name(h)}", "주황 선 (헤더 3번 → 4번)", f"*쉴드 {pin} S", f"합쳐서 {cm}cm") for (h, pin, lab), cm in zip(SERVOS, (115, 80, 80, 65, 100, 60, 140))])
+    y = s.pins(y, [(f"{h} {lab.replace('|', ' ')} {servo_name(h)}", "주황 선 (헤더 3번 → 4번)", f"*쉴드 {pin} S", f"합쳐서 {cm}cm") for (h, pin, lab), cm in zip(SERVOS, (115, 80, 80, 60, 100, 60, 135))])
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
         "콘덴서 4개는 케이블이 들어오는 자리에 나란히 달아요 (합 1,880µF). 회색 − 띠는 모두 GND 줄 쪽이에요.",
@@ -716,8 +716,8 @@ def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
         ("S6 가스-청정, MQ-135", "AO (아날로그)", "*쉴드 A4 S", "선 105cm"),
         ("S7 먼지-청정, PM-G7", "TX", "*쉴드 D17 S (RX2)", "선 125cm, RX는 비움"),
         ("S8 먼지-외기, PPD42NS", "P1 (4번)", "*쉴드 D25 S", "선 145cm"),
-        ("S9 차압, SDP810", "SDA (4번)", "*쉴드 D20 S", "선 70cm"),
-        ("S9 차압, SDP810", "SCL (1번)", "*쉴드 D21 S", "선 70cm"),
+        ("S9 차압, SDP810", "SDA (4번)", "*쉴드 D20 S", "선 75cm"),
+        ("S9 차압, SDP810", "SCL (1번)", "*쉴드 D21 S", "선 75cm"),
         ("S10 사람-에어샤워실, HC-SR04", "TRIG", "*쉴드 D34 S", "선 95cm"),
         ("S10 사람-에어샤워실, HC-SR04", "ECHO", "*쉴드 D35 S", "선 95cm"),
         ("LCD1602 #2, 안쪽 모형 RC522 바로 위", "SDA", "*쉴드 D47 S", "선 115cm"),
