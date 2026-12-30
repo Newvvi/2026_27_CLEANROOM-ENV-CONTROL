@@ -38,7 +38,7 @@ TAP = {     # 어댑터 → 멀티탭 자리 (구 번호는 위에서 볼 때 �
     "서보용 5V 3A": "4번", "SRM05020": "5번", "W&T 5V 3A": "6번",
 }
 SHIELD = "쉴드 핀은 튀어나온 핀이라 선 끝은 암 커넥터예요. 보드에 적힌 번호와 G(GND), V(5V), S(신호)를 보고 꽂아요."
-DATE = "2026-12-29"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
+DATE = "2026-12-30"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
 PINMAP = Path(__file__).resolve().parents[1] / "전기" / "전체_핀맵.md"
 Row = tuple[str, ...]
 
