@@ -2,7 +2,7 @@
 <title>⓪ 전기 전체: 멀티탭에서 부하까지</title>
 <rect width="1000" height="1075" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⓪ 전기 전체: 멀티탭에서 부하까지</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.0 · 2026-12-29 · 어댑터마다 + 쪽과 − 쪽</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.1 · 2026-12-29 · 어댑터마다 + 쪽과 − 쪽</text>
 <text x="70" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">멀티탭</text>
 <text x="220" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">어댑터</text>
 <text x="390" y="127.4" text-anchor="middle" font-size="15" font-weight="700" fill="#5c636a">퓨즈</text>
@@ -21,13 +21,14 @@
 <text x="104" y="718.4" text-anchor="end" font-size="15" font-weight="700" fill="#212529">5번</text>
 <text x="104" y="831.4" text-anchor="end" font-size="15" font-weight="700" fill="#212529">6번</text>
 <rect x="900" y="400" width="80" height="485" rx="6" fill="#e9f6e5" fill-opacity="1" stroke="#2f7a23" stroke-width="1.3"/>
-<text x="940" y="591.8" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">PCT-214</text>
-<text x="940" y="610.3" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">4구</text>
-<text x="940" y="628.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529"></text>
-<text x="940" y="647.2" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">팬 보드 −</text>
-<text x="940" y="665.6" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">서보 보드 −</text>
-<text x="940" y="684.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">센서 레일 −</text>
-<text x="940" y="702.6" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">쉴드 G</text>
+<text x="940" y="582.6" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">수 핀</text>
+<text x="940" y="601" text-anchor="middle" font-size="13" font-weight="700" fill="#212529">4개</text>
+<text x="940" y="619.5" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">(팬 보드)</text>
+<text x="940" y="638" text-anchor="middle" font-size="13" font-weight="400" fill="#212529"></text>
+<text x="940" y="656.4" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">팬 보드 −</text>
+<text x="940" y="674.9" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">서보 보드 −</text>
+<text x="940" y="693.3" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">센서 레일 −</text>
+<text x="940" y="711.8" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">쉴드 G</text>
 <path d="M110 200L140 200" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="140" y="145" width="160" height="110" rx="6" fill="#e6effb" fill-opacity="1" stroke="#1e5bb8" stroke-width="1.3"/>
 <text x="220" y="185.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">① 12V 10A #1</text>
@@ -144,8 +145,9 @@
 <text x="515" y="717.7" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">MB-102</text>
 <text x="515" y="736.1" text-anchor="middle" font-size="13" font-weight="400" fill="#212529">100µF</text>
 <rect x="690" y="668" width="170" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
-<text x="775" y="708.3" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">5V 센서 9개</text>
-<text x="775" y="727.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">LCD1602 ×2</text>
+<text x="775" y="698.7" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">5V 센서 9개</text>
+<text x="775" y="717.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">LCD1602 ×2</text>
+<text x="775" y="737" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">황색등 ×2</text>
 <path d="M110 826L140 826" fill="none" stroke="#8d949b" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
 <rect x="140" y="781" width="160" height="90" rx="6" fill="#e3f4ef" fill-opacity="1" stroke="#0f6e56" stroke-width="1.3"/>
 <text x="220" y="811.2" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">⑥ W&amp;T 5V 3A</text>
