@@ -2,7 +2,7 @@
 <title>센서 레일 브레드보드 핀맵 (MB-102)</title>
 <rect width="1000" height="1234" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">센서 레일 브레드보드 핀맵 (MB-102)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.2 · 2026-12-30 · SRM05020 5V 2A, 멀티탭 5번</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.3 · 2026-12-30 · SRM05020 5V 2A, 멀티탭 5번</text>
 <rect x="40" y="104" width="128" height="250" rx="5" fill="#f8f9fa" fill-opacity="1" stroke="#868e96" stroke-width="1.4"/>
 <path d="M48 114L48 222" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M66 114L66 222" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -525,7 +525,9 @@
 <circle cx="208" cy="250.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="220" y="255.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">신호 선은 브레드보드를 거치지 않고 메가 쉴드의 S에 바로 꽂아요.</text>
 <circle cx="208" cy="275.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="220" y="280.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">구멍 번호는 꽂는 순서를 맞추려고 붙인 것이에요. 같은 줄 안에서는 옮겨도 회로가 같아요.</text>
+<text x="220" y="280.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S7 PM-G7은 여기에 꽂지 않아요. VCC, GND, TX를 메가 쉴드 D17의 V, G, S에 꽂아요.</text>
+<circle cx="208" cy="299.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
+<text x="220" y="305.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">구멍 번호는 꽂는 순서를 맞추려고 붙인 것이에요. 같은 줄 안에서는 옮겨도 회로가 같아요.</text>
 <text x="30" y="400.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">+ 쪽</text>
 <text x="484" y="400.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">− 쪽</text>
 <text x="720" y="400.1" text-anchor="start" font-size="17" font-weight="700" fill="#6741d9">신호 → 메가 쉴드 S</text>
@@ -705,16 +707,10 @@
 <rect x="345" y="1022" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="413" y="1022" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="482" y="1033.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
-<text x="386" y="1064.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">21</text>
-<path d="M352 1060L290 1060" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="175" y="1047.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="232.5" y="1065" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S7 PM-G7 VCC</text>
-<rect x="345" y="1053" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 1060L482 1060" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="1047.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="539.5" y="1065" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S7 PM-G7 GND</text>
-<rect x="413" y="1053" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="1065" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">TX → D17 (RX는 비움)</text>
+<text x="386" y="1064.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">21</text>
+<rect x="345" y="1053" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="1053" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="1064.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
 <text x="386" y="1095.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">22</text>
 <rect x="345" y="1084" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="413" y="1084" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
