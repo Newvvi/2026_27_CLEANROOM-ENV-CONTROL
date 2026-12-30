@@ -34,9 +34,13 @@
 | SDP810, PM-G7, PPD42NS, MQ-135 ×2 | [5V 2A 센서 레일](../../전기/5V2A_센서레일.md) |
 | 리턴 플랩 | [리턴 플랩 도면](리턴플랩.md) |
 | 센서 다는 자리 | [센서 자리와 보정](../../구조/센서_자리와_보정.md) |
+| 청정 구역 실험·제안 도면 | [개인 3D CAD 스튜디오 (실험·청정 구역)](https://ygw2357.github.io/cleanroom-cad-studio/) ([저장소](https://github.com/ygw2357/cleanroom-cad-studio)) |
+
+제작 기준 3D는 [공식 3D 설계](../../docs/3d/README.md)이고, 개인 3D CAD 스튜디오는 청정 구역 치수 실험, 배선 검토, P12 Pro 단독 시험에 써요.
 
 ## 지금 상태
 
+- 2026-12-30: 청정 구역 실험·배선 검토용 [개인 3D CAD 스튜디오](https://ygw2357.github.io/cleanroom-cad-studio/) 링크를 도면 표에 연결했어요.
 - 2026-12-29: PM-G7(`firmware/air-clean/pm-g7/`)과 ARCTIC P12 Pro PWM/TACH(`firmware/air-clean/fan-pwm/`) 시험 스케치를 메가 핀맵 기준으로 작성했어요 (메가 실기 시험 전).
 - 2026-12-21에 시작했어요.
 - 1차 목표(2027-01-15)는 청정 구역을 구성하고 차압을 재고 유지하는 거예요.
