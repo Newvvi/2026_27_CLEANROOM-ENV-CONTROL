@@ -64,7 +64,7 @@
 #define PIN_LED_R 41               // RGB #1 상태 표시 (제안 · firmware/main/README.md 10장)
 #define PIN_LED_G 42
 #define PIN_LED_B 43
-#define PIN_LCD_IN_SDA 47          // LCD1602 #2 나가기 (RC522 #2 바로 위 · 파트/통합관제/에어샤워실.md 3장)
+#define PIN_LCD_IN_SDA 47          // LCD1602 #2 나가기 (안쪽 문 옆 모형 RC522 바로 위 · 파트/통합관제/에어샤워실.md 3장)
 #define PIN_LCD_IN_SCL 48
 #define PIN_LCD_OUT_SDA 31         // LCD1602 #3 들어가기 (RC522 #1 바로 위)
 #define PIN_LCD_OUT_SCL 32
