@@ -4747,12 +4747,6 @@ var PartShapes = (function () {
     put(group, cylMesh(0.3, 0.3, 0.05, 24, '#f1f3f5', {}), x, y + 0.03, 0);
     put(group, boxMesh(0.35, 0.12, 0.45, '#15181d', {}), -item.sx * 0.24, y + 0.06, 0.45);
   };
-  MAKERS.rgbled_yf = function (item, group) {                   // YFROBOT RGBLED Module: 파란 기판 + 흰 LED, 황색광으로 켜진 모습
-    var y = pinBoard(item, group, '#1c5fb0', [[0.4, -0.36], [0.4, 0.36], [-0.12, -0.36], [-0.12, 0.36]]), x = item.sx * 0.12;
-    put(group, boxMesh(0.55, 0.16, 0.55, '#fff3d6', { emissive: '#ffb000' }), x, y + 0.08, 0);
-    put(group, cylMesh(0.2, 0.2, 0.05, 20, '#ffb000', {}), x, y + 0.18, 0);
-    [[0.5, 0.45], [0.75, 0.25], [1.05, 0.12]].forEach(function (g) { put(group, new THREE.Mesh(new THREE.SphereGeometry(g[0], 24, 16), new THREE.MeshBasicMaterial({ color: '#ffae00', transparent: true, opacity: g[1], depthWrite: false })), x, y + 0.2, 0); });
-  };
   MAKERS.ky012 = function (item, group) {                       // 액티브 부저: 짙은 초록 기판 + 검은 원통 + 흰 스티커
     var y = pinBoard(item, group, '#1f3d2b', [[0.42, -0.4], [0.42, 0.4]]), h = item.sy - 0.16;
     put(group, cylMesh(0.6, 0.6, h, 32, '#141619', { roughness: 0.4 }), 0.22, y + h / 2, 0);
@@ -4791,11 +4785,6 @@ var PartShapes = (function () {
     [-1, 1].forEach(function (k) { put(group, boxMesh(w, h * 0.22, d, '#f1f3f5', { roughness: 0.6 }), 0, k * h * 0.39, 0); });
     for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) put(group, boxMesh(w * 0.07, h * 0.56, d * 0.07, '#868e96', METAL), (i - 3.5) * w * 0.115, 0, (j - 3.5) * d * 0.115);
     [[-0.3, '#e03131'], [0.3, '#15181d']].forEach(function (p) { put(group, cylMesh(0.09, 0.09, 1.2, 10, p[1], {}), p[0] * w, 0, d / 2 + 0.5, Math.PI / 2); });
-  };
-  MAKERS.fins = function (item, group) {                        // 방열판 핀: 얇은 알루미늄 판이 줄지어 섬
-    var n = Math.max(6, Math.round(item.sx / 0.42)), i;
-    put(group, boxMesh(item.sx, item.sy * 0.14, item.sz, '#ced4da', METAL), 0, -item.sy * 0.43, 0);
-    for (i = 0; i < n; i++) put(group, boxMesh(0.12, item.sy * 0.86, item.sz, '#dee2e6', METAL), (i - (n - 1) / 2) * (item.sx - 0.12) / (n - 1), item.sy * 0.07, 0);
   };
   MAKERS.buckle = function (item, group) {                      // 버클: 걸쇠 판 + 고리 + 레버
     var w = item.sx, h = item.sy, d = item.sz, c = '#adb5bd';
@@ -4837,49 +4826,350 @@ var PartShapes = (function () {
     for (i = 0; i < 3; i++) put(group, boxMesh(w, 0.05, 0.12, '#a9c9dd', { roughness: 0.95 }), 0, item.sy / 2 + 0.02, (i - 1) * d * 0.24);
     [-1, 1].forEach(function (k) { put(group, boxMesh(w, 0.05, 0.3, '#cfe3ef', { roughness: 0.95 }), 0, item.sy / 2 + 0.02, k * (d / 2 - 0.2)); });
   };
-  MAKERS.adapter_brick = function (item, group) {               // 12V 어댑터: 모서리를 깎은 검은 몸통 + 라벨 + 표시등 + 양쪽 선
-    var w = item.sx, h = item.sy, d = item.sz;
-    put(group, boxMesh(w - 1, h, d - 0.5, '#1c1f24', { roughness: 0.6 }), 0, 0, 0);
-    put(group, boxMesh(w - 1.5, h - 0.6, d, '#1c1f24', { roughness: 0.6 }), 0, 0, 0);
-    put(group, boxMesh(w * 0.6, 0.03, d * 0.62, '#dfe3e8', {}), -w * 0.06, h / 2 + 0.01, 0);
-    for (var i = 0; i < 4; i++) put(group, boxMesh(w * (i ? 0.4 : 0.25), 0.02, 0.14, '#495057', {}), -w * (i ? 0.12 : 0.2), h / 2 + 0.035, (i - 1.5) * d * 0.13);
-    put(group, cylMesh(0.14, 0.14, 0.05, 12, '#40c057', {}), w * 0.36, h / 2 + 0.02, 0);
-    [-1, 1].forEach(function (k) { put(group, cylMesh(0.32, 0.45, 1, 14, '#15181d', {}), k * (w / 2 - 0.3), 0, 0, 0, 0, -k * Math.PI / 2); });
-  };
-  function charger(item, group, color, port) {                  // 벽에 꽂는 충전기: 모서리를 깎은 몸통 + 윗면 단자
-    var w = item.sx, h = item.sy, d = item.sz;
-    put(group, boxMesh(w - 0.3, h, d - 0.3, color, { roughness: 0.4 }), 0, 0, 0);
-    put(group, boxMesh(w, h - 0.4, d - 0.8, color, { roughness: 0.4 }), 0, 0, 0);
-    put(group, boxMesh(w - 0.8, h - 0.4, d, color, { roughness: 0.4 }), 0, 0, 0);
-    port.forEach(function (p) {
-      put(group, boxMesh(p[2] + 0.16, 0.03, p[3] + 0.16, '#ced4da', METAL), p[0], h / 2 + 0.01, p[1]);
-      put(group, boxMesh(p[2], 0.04, p[3], '#15181d', {}), p[0], h / 2 + 0.02, p[1]);
-    });
-  }
-  MAKERS.usb_charger = function (item, group) { charger(item, group, '#f1f3f5', [[0, -0.7, 1.3, 0.55], [0, 0.7, 1.3, 0.55]]); };          // USB-A 두 개
-  MAKERS.usb_charger_c = function (item, group) { charger(item, group, '#f1f3f5', [[0, 0, 0.9, 0.32]]); };                                // USB-C 한 개
-  MAKERS.wall_adapter = function (item, group) {
-    charger(item, group, '#1c1f24', []);
-    put(group, boxMesh(2.2, 0.03, 1.6, '#dfe3e8', {}), 0, item.sy / 2 + 0.01, 0);
-    put(group, cylMesh(0.25, 0.35, 0.9, 14, '#15181d', {}), 0, 0, item.sz / 2 + 0.3, Math.PI / 2);
-  };
-  MAKERS.power_strip = function (item, group) {                 // 6구 접지형 멀티탭: 흰 몸통 + 구멍 6개
-    var w = item.sx, h = item.sy, d = item.sz, i;
-    put(group, boxMesh(w - 0.6, h, d - 0.6, '#f8f9fa', { roughness: 0.5 }), 0, 0, 0);
-    put(group, boxMesh(w, h - 0.6, d, '#f8f9fa', { roughness: 0.5 }), 0, 0, 0);
-    for (i = 0; i < 6; i++) {
-      var x = (i - 2.5) * 5;                                    // 구 간격 5cm
-      put(group, cylMesh(1.9, 1.9, 0.06, 28, '#ced4da', {}), x, h / 2 + 0.02, 0);
-      put(group, cylMesh(1.75, 1.75, 0.08, 28, '#e9ecef', {}), x, h / 2 + 0.02, 0);
-      [-0.95, 0.95].forEach(function (k) { put(group, cylMesh(0.24, 0.24, 0.1, 12, '#212529', {}), x + k, h / 2 + 0.03, 0); });
-      [-1.55, 1.55].forEach(function (k) { put(group, boxMesh(0.5, 0.1, 0.2, '#adb5bd', METAL), x, h / 2 + 0.03, k); });
+
+  /* ---------- 실물 사진을 보고 다시 그린 모양과 재료 ----------
+     사진에서 본 것만 그려요. 실물을 못 본 부품은 단순한 모양 그대로 둬요 (목록: docs/3d/README.md). */
+  var RUBBER = { roughness: 0.75 }, SATIN = { roughness: 0.3 }, ALU = '#c9cdd1';
+  var tileTex = {};
+  /* 재료 무늬 한 칸. 가운데의 흰 점은 무늬 없는 면이 쓰는 자리예요 (그래야 재질 하나로 한 번에 그려요). */
+  function tile(name) {
+    if (tileTex[name]) return tileTex[name];
+    var W = 256, H = name === 'foam' ? 64 : 256, cv = document.createElement('canvas'), g = cv.getContext('2d'), seed = 7, i;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    cv.width = W; cv.height = H;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    if (name === 'foam') {                                       // 자른 면: 잔 알갱이, 위아래는 종이처럼 매끈한 겉면
+      g.fillStyle = '#f8f6f1'; g.fillRect(0, 0, W, H);
+      for (i = 0; i < 260; i++) { g.strokeStyle = 'rgba(120,112,95,' + (0.05 + rnd() * 0.13) + ')'; g.beginPath(); g.ellipse(rnd() * W, rnd() * H, 4 + rnd() * 6, 4 + rnd() * 4, rnd() * 3, 0, 6.3); g.stroke(); }
+      g.fillStyle = '#ddd8cd'; g.fillRect(0, 0, W, 2); g.fillRect(0, H - 2, W, 2);
+    } else if (name === 'sponge') {
+      for (i = 0; i < 900; i++) { g.fillStyle = 'rgba(0,0,0,' + (0.05 + rnd() * 0.2) + ')'; g.beginPath(); g.arc(rnd() * W, rnd() * H, 1 + rnd() * 3.5, 0, 6.3); g.fill(); }
+    } else if (name === 'felt') {
+      for (i = 0; i < 700; i++) { var x = rnd() * W, y = rnd() * H, a = rnd() * 6.3; g.strokeStyle = 'rgba(70,65,55,' + (0.05 + rnd() * 0.16) + ')'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + rnd() * 24 - 12, y + rnd() * 24 - 12, x + Math.cos(a) * 30, y + Math.sin(a) * 30); g.stroke(); }
+    } else if (name === 'wood') {
+      for (i = 0; i < 90; i++) { g.strokeStyle = 'rgba(110,70,25,' + (0.06 + rnd() * 0.2) + ')'; g.lineWidth = 1 + rnd() * 2; g.beginPath(); var wx = rnd() * W; g.moveTo(wx, 0); g.bezierCurveTo(wx + 5, 80, wx - 5, 170, wx, H); g.stroke(); }
+    } else if (name === 'weave') {
+      g.fillStyle = '#d8d8d8'; g.fillRect(0, 0, W, H); g.fillStyle = '#9a9a9a';
+      for (i = 0; i < 16; i++) for (var j = 0; j < 16; j++) if ((i + j) % 2) g.fillRect(i * 16, j * 16, 14, 14);
     }
+    g.fillStyle = '#fff'; g.fillRect(124, H / 2 - 4, 8, 8);
+    var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+    return (tileTex[name] = t);
+  }
+  /* 판 하나: 면마다 무늬를 cm에 맞춰 입히고, 모서리에 옅은 테를 둘러 흰 판끼리도 경계가 보이게 해요.
+     ply = 우드락처럼 두께 방향이 있는 판 (0.5cm마다 한 겹), 넓은 면은 매끈해요 */
+  function slabGeo(size, ply, per, rim) {
+    var pos = [], nor = [], uv = [], col = [], thin = size.indexOf(Math.min.apply(null, size));
+    function quad(a, s, u, v, r, shade) {
+      var c = [[r[0], r[1]], [r[2], r[1]], [r[2], r[3]], [r[0], r[3]]];
+      (s > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]).forEach(function (k) {
+        var p = [0, 0, 0], n = [0, 0, 0]; p[a] = s * size[a] / 2; p[u] = c[k][0]; p[v] = c[k][1]; n[a] = s;
+        pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); col.push(shade, shade, shade);
+        if (ply && a === thin) uv.push(0.5, 0.5);
+        else if (ply) { var up = u === thin ? 0 : 1; uv.push(c[k][1 - up] / 2, (c[k][up] + size[thin] / 2) / 0.5); }
+        else if (per) uv.push(c[k][0] / per, c[k][1] / per);
+        else uv.push(0.5, 0.5);
+      });
+    }
+    for (var a = 0; a < 3; a++) {
+      var u = (a + 1) % 3, v = (a + 2) % 3, x = size[u] / 2, y = size[v] / 2, b = Math.min(0.06, x * 0.3, y * 0.3);
+      for (var s = -1; s < 2; s += 2) {
+        quad(a, s, u, v, [-x + b, -y + b, x - b, y - b], 1);
+        quad(a, s, u, v, [-x, -y, x, -y + b], rim); quad(a, s, u, v, [-x, y - b, x, y], rim);
+        quad(a, s, u, v, [-x, -y + b, -x + b, y - b], rim); quad(a, s, u, v, [x - b, -y + b, x, y - b], rim);
+      }
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    return g;
+  }
+  /* 재료 이름 → [무늬, 겹 있음, 무늬 한 칸 cm, 기본 색, 거칠기, 금속] */
+  var STUFF = {
+    foam_tile: ['foam', 1, 0, '#f4f1ea', 0.85, 0],
+    foam: ['foam', 1, 0, '#f4f1ea', 0.85, 0], wetfoam: ['foam', 1, 0, '#dfeaf0', 0.2, 0], sponge: ['sponge', 0, 1.6, '#4a4f56', 0.95, 0],
+    felt: ['felt', 0, 3, '#f3f1ea', 1, 0], strap: ['weave', 0, 0.8, '#3a3e45', 0.9, 0], timber: ['wood', 0, 6, '#dcbf8e', 0.7, 0],
+    film_bent: ['', 0, 0, '#dcebf2', 0.12, 0], plate: ['', 0, 0, '#d5d9de', 0.55, 0], paper: ['', 0, 0, '#ffffff', 0.9, 0], alu: ['', 0, 0, ALU, 0.36, 0.8], steel: ['', 0, 0, '#d9dde1', 0.25, 0.85], ferrite: ['', 0, 0, '#3a332e', 0.9, 0]
   };
-  MAKERS.bottle = function (item, group) {
-    var r = item.sx / 2, h = item.sy, water = { opacity: 0.55, transparent: true };
-    var body = cylMesh(r, r, h * 0.78, 24, '#74c0fc', water, []); body.position.y = -h * 0.1; group.add(body);
-    var neck = cylMesh(r * 0.38, r * 0.85, h * 0.16, 24, '#74c0fc', water, []); neck.position.y = h * 0.36; group.add(neck);
-    var top = cylMesh(r * 0.4, r * 0.4, h * 0.08, 24, '#1c7ed6', {}, []); top.position.y = h * 0.46; group.add(top);
+  Object.keys(STUFF).forEach(function (k) {
+    MAKERS[k] = function (item, group) {
+      var q = STUFF[k], m = new THREE.MeshStandardMaterial({ color: q[3], roughness: q[4], metalness: q[5], vertexColors: true });
+      if (q[0]) m.map = tile(q[0]);
+      m.userData = { keep: true };
+      group.add(new THREE.Mesh(slabGeo([item.sx, item.sy, item.sz], q[1], q[2], k === 'foam_tile' ? 1 : 0.8), m));
+    };
+  });
+  function rod(color, opts, map) {
+    return function (item, group) {
+      var m = makeStandardMat(color, opts); m.userData = { keep: true }; if (map) m.map = tile(map);
+      group.add(new THREE.Mesh(new THREE.CylinderGeometry(item.sx / 2, item.sx / 2, item.sy, item.sx > 2 ? 32 : 12), m));
+    };
+  }
+  MAKERS.skewer = rod('#dcbb82', { roughness: 0.75 }, 'wood');
+  MAKERS.hose = rod('#c3d3dc', { transparent: true, opacity: 0.6, roughness: 0.2 });
+  MAKERS.disc_steel = rod('#dfe3e7', { metalness: 0.85, roughness: 0.22 });
+  MAKERS.rod_plain = rod('#868e96', { roughness: 0.6 });
+
+  /* 휘는 선 · 호스: 꺾이는 점들을 둥글게 이은 관. pts = 물체 가운데에서 잰 점 [x,y,z, x,y,z, …] */
+  MAKERS.cord = function (item, group, planes, s) {
+    var P = [], out = [], r = s.w / 2, N = s.w > 0.45 ? 10 : 7, i, j, bend = Math.max(s.w * 2.2, s.f || 0);
+    for (i = 0; i < s.p.length; i += 3) P.push(new THREE.Vector3(s.p[i], s.p[i + 1], s.p[i + 2]));
+    out.push(P[0]);
+    for (i = 1; i < P.length - 1; i++) {
+      var a = P[i - 1].clone().sub(P[i]), b = P[i + 1].clone().sub(P[i]), t = Math.min(bend, a.length() * 0.48, b.length() * 0.48);
+      a = a.normalize().multiplyScalar(t).add(P[i]); b = b.normalize().multiplyScalar(t).add(P[i]);
+      for (j = 0; j <= 6; j++) { var k = j / 6; out.push(a.clone().multiplyScalar((1 - k) * (1 - k)).addScaledVector(P[i], 2 * k * (1 - k)).addScaledVector(b, k * k)); }
+    }
+    out.push(P[P.length - 1]);
+    var pos = [], nor = [], idx = [], n = null, last = null;
+    out.forEach(function (c, q) {
+      var d = (out[q + 1] || c).clone().sub(out[q - 1] || c).normalize();
+      if (!n) n = Math.abs(d.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      else n.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(last, d));
+      n.addScaledVector(d, -n.dot(d)).normalize(); last = d;
+      var m = d.clone().cross(n);
+      for (j = 0; j < N; j++) {
+        var h = j / N * Math.PI * 2, v = n.clone().multiplyScalar(Math.cos(h)).addScaledVector(m, Math.sin(h));
+        pos.push(c.x + v.x * r, c.y + v.y * r, c.z + v.z * r); nor.push(v.x, v.y, v.z);
+        if (q) { var A = (q - 1) * N + j, B = (q - 1) * N + (j + 1) % N; idx.push(A, B, A + N, B, B + N, A + N); }
+      }
+    });
+    var g = new THREE.BufferGeometry(); g.setIndex(idx);
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    var mat = makeStandardMat(s.c || '#1b1d21', s.t ? { transparent: true, opacity: s.t, roughness: 0.15 } : { roughness: 0.55 }); mat.userData = { keep: true };
+    group.add(new THREE.Mesh(g, mat));
+  };
+
+  /* 글자 · 라벨: 위(y+)를 보는 얇은 면. draw(ctx, 폭 px, 높이 px), 1cm = 64px. bg가 없으면 글자만 보여요 */
+  function print(group, w, d, x, y, z, draw, bg) {
+    var cv = document.createElement('canvas'), k = 64; cv.width = Math.round(w * k); cv.height = Math.round(d * k);
+    var g = cv.getContext('2d'); if (bg) { g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; draw(g, cv.width, cv.height);
+    var t = new THREE.CanvasTexture(cv); t.anisotropy = 4;
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, alphaTest: bg ? 0 : 0.35 }));
+    return put(group, m, x, y, z, -Math.PI / 2);
+  }
+  function word(g, s, x, y, px, color, rot, font) { g.save(); g.translate(x, y); g.rotate(rot || 0); g.fillStyle = color; g.font = (font || 'bold ') + px + 'px sans-serif'; g.fillText(s, 0, 0); g.restore(); }
+
+  /* ----- 쿨링 키트 JK-A-CH1 (판매자 사진과 책상 위 실물 사진) ----- */
+  /* 단면(x · y)을 z로 밀어낸 띠. pts는 [x, y] 목록, th = 두께 */
+  function strip(group, pts, th, len, color, opts) {
+    var s = new THREE.Shape(), i, L = [], Rr = [];
+    pts.forEach(function (p, k) {
+      var a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], q = Math.hypot(dx, dy) || 1;
+      L.push([p[0] - dy / q * th / 2, p[1] + dx / q * th / 2]); Rr.push([p[0] + dy / q * th / 2, p[1] - dx / q * th / 2]);
+    });
+    var all = L.concat(Rr.reverse()); s.moveTo(all[0][0], all[0][1]); for (i = 1; i < all.length; i++) s.lineTo(all[i][0], all[i][1]); s.closePath();
+    var g = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false }); g.translate(0, 0, -len / 2);
+    group.add(new THREE.Mesh(g, makeStandardMat(color, opts)));
+  }
+  MAKERS.jk_fins = function (item, group) {                     // 큰 방열판 핀: 물결 모양 22장 + 끝이 안으로 굽은 두꺼운 바깥 핀. 아래(y−)가 바닥판 쪽
+    var w = item.sx, h = item.sy, n = 22, i, k, p;
+    for (i = 0; i < n; i++) {
+      var x = (i - (n - 1) / 2) * (w - 1.1) / (n - 1);
+      for (p = [], k = 0; k <= 8; k++) p.push([x + (k ? (k % 2 ? 0.055 : -0.055) : 0), -h / 2 + h * 0.97 * k / 8]);
+      strip(group, p, 0.09, item.sz, '#d3d7da', METAL);
+    }
+    [-1, 1].forEach(function (s) { strip(group, [[s * (w / 2 - 0.1), -h / 2], [s * (w / 2 - 0.1), h / 2 - 0.45], [s * (w / 2 - 0.1), h / 2 - 0.1], [s * (w / 2 - 0.45), h / 2 - 0.1]], 0.2, item.sz, ALU, METAL); });
+  };
+  MAKERS.jk_base = function (item, group) {                     // 큰 방열판 바닥: 결이 있는 알루미늄 판, 가운데 넓은 띠와 볼트 구멍 2개 (y+가 소자 쪽)
+    var w = item.sx, h = item.sy, d = item.sz, y = h / 2;
+    put(group, boxMesh(w, h, d, ALU, METAL), 0, 0, 0);
+    put(group, boxMesh(w * 0.64, 0.05, d - 0.02, '#dfe2e4', { metalness: 0.75, roughness: 0.25 }), 0, y - 0.015, 0);
+    [-1, 1].forEach(function (s) { put(group, boxMesh(0.05, 0.05, d, '#8d9398', METAL), s * w * 0.32, y - 0.01, 0); });
+  };
+  MAKERS.jk_small = function (item, group) {                    // 작은 방열판: 양 끝이 튀어나온 바닥판 + 곧은 핀 9장(2 · 8번째는 나사 홈) + 볼트. 아래(y−)가 소자 쪽
+    var w = item.sx, h = item.sy, d = item.sz, y0 = -h / 2, b = 0.4, i;
+    put(group, boxMesh(w, b, d, ALU, METAL), 0, y0 + b / 2, 0);
+    for (i = 0; i < 9; i++) {
+      var x = -2 + i * 0.5, fh = h - b, slot = i === 1 || i === 7;
+      put(group, boxMesh(0.1, slot ? fh - 0.8 : fh, d, '#d8dcdf', METAL), x, y0 + b + (slot ? fh - 0.8 : fh) / 2, 0);
+      if (slot) {
+        [-0.13, 0.13].forEach(function (k) { put(group, boxMesh(0.08, 0.8, d, '#d8dcdf', METAL), x + k, h / 2 - 0.4, 0); });
+        put(group, boxMesh(0.34, 0.08, d, '#d8dcdf', METAL), x, h / 2 - 0.8, 0);
+      }
+    }
+    [-1, 1].forEach(function (s) {
+      var bx = s * (w / 2 - 0.5);
+      put(group, cylMesh(0.42, 0.42, 0.16, 20, '#f4f4ef', {}), bx, y0 + b + 0.08, 0);
+      put(group, cylMesh(0.32, 0.32, 0.26, 6, '#c4c9cd', METAL), bx, y0 + b + 0.29, 0);
+      put(group, cylMesh(0.14, 0.14, 0.62, 10, '#b4babf', METAL), bx, y0 + b + 0.36, 0);
+    });
+  };
+  MAKERS.jk_gasket = function (item, group) {                   // 단열 스펀지: 연보라 판, 가운데 4×4 창
+    var w = item.sx, h = item.sy, d = item.sz, c = '#dcd6e6', o = { roughness: 0.95 };
+    [-1, 1].forEach(function (s) {
+      put(group, boxMesh((w - 4) / 2, h, d, c, o), s * (w + 4) / 4, 0, 0);
+      put(group, boxMesh(4, h, (d - 4) / 2, c, o), 0, 0, s * (d + 4) / 4);
+    });
+  };
+  function kitFan(item, group, planes, guard) {
+    item.kind = 'fan_axial'; buildFan(item, group, planes);
+    var y = item.sy / 2, r = item.sx * 0.165, w = item.sx;
+    print(group, r * 2, r * 2, 0, item.sy * 0.36 + 0.02, 0, function (g, W, H) {
+      g.fillStyle = '#f4f5f6'; g.beginPath(); g.arc(W / 2, H / 2, W * 0.48, 0, 6.3); g.fill();
+      g.fillStyle = '#2f86c9'; g.fillRect(W * 0.04, H * 0.42, W * 0.92, H * 0.2);
+      word(g, 'DC 12V', W / 2, H * 0.72, W * 0.13, '#333'); g.fillStyle = '#d23b3b'; g.fillRect(W * 0.3, H * 0.2, W * 0.4, H * 0.09);
+    });
+    [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { put(group, cylMesh(w * 0.034, w * 0.034, 0.16, 12, '#24272c', METAL), a * w * 0.435, y + 0.06, b * w * 0.435); }); });
+    if (!guard) return;
+    for (var i = 0; i < 5; i++) put(group, new THREE.Mesh(new THREE.TorusGeometry(w * (0.12 + i * 0.085), 0.055, 5, 36), makeStandardMat('#d9dde0', METAL)), 0, y + 0.18, 0, Math.PI / 2);
+    [-1, 1].forEach(function (s) { put(group, cylMesh(0.055, 0.055, w * 1.23, 6, '#d9dde0', METAL), 0, y + 0.26, 0, 0, s * Math.PI / 4, Math.PI / 2); });
+  }
+  MAKERS.fan_kit_big = function (item, group, planes) { kitFan(item, group, planes, true); };
+  MAKERS.fan_kit_small = function (item, group, planes) { kitFan(item, group, planes, false); };
+
+  /* ----- 220V: 멀티탭 · 플러그 · 어댑터 · 충전기 ----- */
+  /* 신성전기산업 NMP-AM0650: 골이 있는 은색 알루미늄 몸통, 회갈색 윗면, 비스듬한 둥근 구 6개, 끝에 투명 덮개를 씌운 주황 스위치.
+     s.pitch = 구 간격. x+ 끝이 스위치와 선 쪽 */
+  MAKERS.power_strip = function (item, group) {
+    var w = item.sx, h = item.sy, d = item.sz, y = h / 2, pitch = (w - 3) / 7, taupe = '#8b847d', cup = '#77716b', i;
+    var x = function (k) { return -w / 2 + 1.5 + pitch * (k + 0.5); };
+    put(group, boxMesh(w - 1.2, h - 0.35, 0.16, ALU, METAL), 0, -0.17, d / 2 - 0.1); put(group, boxMesh(w - 1.2, h - 0.35, 0.16, ALU, METAL), 0, -0.17, -d / 2 + 0.1);
+    put(group, boxMesh(w - 1.2, 0.2, d - 0.2, '#b9bec2', METAL), 0, -y + 0.1, 0);
+    for (i = 0; i < 6; i++) [-1, 1].forEach(function (s) { put(group, boxMesh(w - 1.2, 0.2, 0.12, i % 2 ? '#dfe2e4' : '#aeb3b8', METAL), 0, -y + 0.5 + i * (h - 1.1) / 5, s * (d / 2 - 0.03)); });
+    [-1, 1].forEach(function (s) { put(group, boxMesh(w - 1.2, 0.28, 0.24, '#d5d9dc', METAL), 0, y - 0.14, s * (d / 2 - 0.12)); put(group, boxMesh(0.6, h, d + 0.06, taupe, {}), s * (w / 2 - 0.3), 0, 0); });
+    var face = new THREE.Shape(), fx = w / 2 - 0.6, fz = d / 2 - 0.25;
+    face.moveTo(-fx, -fz); face.lineTo(fx, -fz); face.lineTo(fx, fz); face.lineTo(-fx, fz); face.closePath();
+    for (i = 0; i < 6; i++) { var hole = new THREE.Path(); hole.absarc(x(i), 0, 1.95, 0, Math.PI * 2, true); face.holes.push(hole); }
+    put(group, new THREE.Mesh(new THREE.ShapeGeometry(face, 20), makeStandardMat(taupe, { roughness: 0.6 })), 0, y - 0.03, 0, -Math.PI / 2);
+    for (i = 0; i <= 7; i++) put(group, boxMesh(0.05, 0.05, d - 0.5, '#4d4843', {}), -w / 2 + 1.5 + pitch * i, y - 0.03, 0);
+    for (i = 0; i < 6; i++) {
+      put(group, new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.9, 1.5, 28, 1, true), makeStandardMat(cup, {})), x(i), y - 0.78, 0);
+      put(group, cylMesh(1.9, 1.9, 0.05, 28, cup, {}), x(i), y - 1.5, 0);
+      [-1, 1].forEach(function (s) {                             // 핀 구멍(짙은 초록 막음판)과 황동 접지 집게는 45° 비스듬해요
+        put(group, cylMesh(0.27, 0.27, 0.06, 14, '#1d3d33', {}), x(i) + s * 0.67, y - 1.46, s * 0.67);
+        put(group, boxMesh(0.3, 0.9, 0.42, '#c8a24a', GOLD), x(i) + s * 1.27, y - 0.75, -s * 1.27, 0, Math.PI / 4);
+      });
+    }
+    put(group, boxMesh(pitch * 0.8, 0.08, d - 1.2, '#5b554f', {}), x(6), y, 0);
+    put(group, boxMesh(pitch * 0.5, 0.3, d * 0.42, '#f0741c', { emissive: '#7a2c00', roughness: 0.35 }), x(6), y + 0.12, 0, 0, 0, 0.1);
+    put(group, boxMesh(pitch * 0.74, 0.5, d - 1.5, '#fff2e6', { transparent: true, opacity: 0.28, roughness: 0.08 }), x(6), y + 0.22, 0);
+    put(group, boxMesh(0.12, 0.9, d * 0.8, '#d5d9dc', METAL), -w / 2 - 0.06, -y + 0.5, 0); put(group, boxMesh(1.1, 0.12, d * 0.8, '#d5d9dc', METAL), -w / 2 - 0.55, -y + 0.06, 0);
+    relief(group, w / 2, 0, 0, 1, 0.5, 1.7);
+  };
+  /* 선이 나오는 자리의 주름 고무. dir = x 방향(±1) */
+  function relief(group, x, y, z, dir, r, len) {
+    for (var i = 0; i < 5; i++) {
+      var q = r * (1 - i * 0.09);
+      put(group, cylMesh(q, q, len / 5 * 0.72, 14, '#17191c', RUBBER), x + dir * len * (i + 0.4) / 5, y, z, 0, 0, Math.PI / 2);
+    }
+    put(group, cylMesh(r * 0.55, r * 0.55, len, 12, '#17191c', RUBBER), x + dir * len / 2, y, z, 0, 0, Math.PI / 2);
+  }
+  MAKERS.mains_plug = function (item, group) {                  // 접지형 둥근 플러그: 선이 옆(z+)으로 나감
+    var r = item.sx / 2, h = item.sy, k = new THREE.Group();
+    put(group, cylMesh(r, r, h * 0.45, 30, '#17191c', { roughness: 0.55 }), 0, -h * 0.275, 0);
+    put(group, cylMesh(r * 0.62, r * 0.98, h * 0.5, 30, '#1c1e22', { roughness: 0.55 }), 0, h * 0.2, 0);
+    put(group, boxMesh(1.25, h * 0.5, r * 0.95, '#1c1e22', { roughness: 0.55 }), 0, h * 0.12, r * 0.55);
+    relief(k, 0, 0, 0, 1, 0.5, 1.5); k.rotation.y = -Math.PI / 2; k.position.set(0, h * 0.12, r); group.add(k);
+  };
+  function screws(group, w, d, y) { [-1, 1].forEach(function (a) { [-1, 1].forEach(function (b) { put(group, cylMesh(0.2, 0.2, 0.03, 12, '#0c0d0f', METAL), a * (w / 2 - 0.55), y, b * (d / 2 - 0.55)); }); }); }
+  MAKERS.brick_10a = function (item, group) {                   // 12V 10A: 가운데 비스듬한 골무늬, 초록 표시등, 한쪽은 3핀 입력 구멍 + C13 플러그, 반대쪽은 DC선. x− = 220V 쪽
+    var w = item.sx, h = item.sy, d = item.sz, y = h / 2, i, c = '#1b1d20';
+    put(group, boxMesh(w, h - 0.3, d - 0.3, c, { roughness: 0.42 }), 0, 0, 0); put(group, boxMesh(w - 0.3, h, d - 0.5, c, { roughness: 0.42 }), 0, 0, 0); put(group, boxMesh(w - 0.3, h - 0.5, d, c, { roughness: 0.42 }), 0, 0, 0);
+    for (i = 0; i < 15; i++) put(group, boxMesh(0.14, 0.06, d * 1.02, i % 2 ? '#33363b' : '#0f1012', { roughness: 0.42 }), -w * 0.02 + (i - 7) * 0.42, y + 0.005, 0, 0, 0.42);
+    put(group, boxMesh(0.4, 0.05, 0.16, '#37d67a', { emissive: '#1e9e54' }), w * 0.42, y + 0.02, d * 0.22);
+    put(group, boxMesh(0.12, 2.2, 2.9, '#08090a', {}), -w / 2, 0, 0);
+    put(group, boxMesh(2.6, 1.7, 2.4, '#17191c', { roughness: 0.6 }), -w / 2 - 1.3, 0, 0); relief(group, -w / 2 - 2.5, 0, 0, -1, 0.5, 1.2);
+    relief(group, w / 2, 0, 0, 1, 0.38, 1);
+  };
+  MAKERS.brick_5a = function (item, group) {                    // 12V 5A (DS651205C): 우둘투둘한 검은 몸통, 큰 흰 라벨, 모서리 나사, 양 끝에서 선
+    var w = item.sx, h = item.sy, d = item.sz, y = h / 2, c = '#1a1b1d';
+    put(group, boxMesh(w, h - 0.2, d - 0.2, c, { roughness: 0.8 }), 0, 0, 0); put(group, boxMesh(w - 0.25, h, d - 0.25, c, { roughness: 0.8 }), 0, 0, 0); put(group, boxMesh(w - 0.2, h - 0.2, d, c, { roughness: 0.8 }), 0, 0, 0);
+    screws(group, w, d, y);
+    print(group, w * 0.64, d * 0.74, -w * 0.02, y + 0.012, 0, function (g, W, H) {
+      word(g, 'MH', W * 0.09, H / 2, H * 0.3, '#222', -Math.PI / 2, '500 '); word(g, 'AC/DC ADAPTER', W * 0.2, H / 2, H * 0.08, '#222', -Math.PI / 2, '');
+      g.strokeStyle = '#333'; g.lineWidth = 2; g.strokeRect(W * 0.25, H * 0.05, W * 0.55, H * 0.9);
+      word(g, 'DC 12V 5A', W * 0.45, H / 2, H * 0.12, '#111', -Math.PI / 2); word(g, 'DS651205C', W * 0.34, H / 2, H * 0.1, '#111', -Math.PI / 2);
+      for (var i = 0; i < 6; i++) { g.fillStyle = '#777'; g.fillRect(W * (0.54 + i * 0.04), H * 0.12, 2, H * (0.6 + (i % 3) * 0.08)); }
+      word(g, 'MADE IN KOREA', W * 0.9, H / 2, H * 0.08, '#222', -Math.PI / 2);
+    }, '#f4f4f2');
+    relief(group, -w / 2, 0, 0, -1, 0.42, 1.3); relief(group, w / 2, 0, 0, 1, 0.36, 1.1);
+  };
+  function rounded(w, d, r) {
+    var s = new THREE.Shape(), a = w / 2, b = d / 2;
+    s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b);
+    return s;
+  }
+  function pill(group, w, d, h, r, y, color, opts) {             // 모서리가 둥근 기둥 (아랫면 높이 y)
+    var g = new THREE.ExtrudeGeometry(rounded(w, d, r), { depth: h, bevelEnabled: false, curveSegments: 6 }); g.rotateX(-Math.PI / 2);
+    return put(group, new THREE.Mesh(g, makeStandardMat(color, opts)), 0, y, 0);
+  }
+  MAKERS.cok2310 = function (item, group) {                     // COK-2310: 납작한 흰 몸통, 빨간 윗면에 USB-A 두 개, 아래는 한 단 좁음. 핀 방향을 따라 45°
+    var h = item.sy, k = new THREE.Group(), y = h / 2;
+    pill(k, 3.0, 1.7, h * 0.26, 0.6, -y, '#ececea', { roughness: 0.4 }); pill(k, 3.9, 2.1, h * 0.7, 0.9, -y + h * 0.26, '#f3f3f1', { roughness: 0.4 });
+    pill(k, 3.7, 1.9, 0.06, 0.85, y - h * 0.04, '#a5202c', { roughness: 0.5 });
+    [-0.85, 0.85].forEach(function (x) { put(k, boxMesh(1.35, 0.06, 0.6, '#c9cdd1', METAL), x, y - h * 0.04 + 0.05, 0); put(k, boxMesh(1.2, 0.06, 0.45, '#15171a', {}), x, y - h * 0.04 + 0.06, 0); });
+    put(k, boxMesh(1.25, 1.5, 0.55, '#e8e8e6', {}), -0.85, y + 0.7, 0);
+    k.rotation.y = -Math.PI / 4; group.add(k);
+  };
+  MAKERS.srm05020 = function (item, group) {                    // SRM05020: 실물을 못 봐서 검은 상자 모양만, 핀 방향을 따라 45°
+    var h = item.sy, k = new THREE.Group();
+    pill(k, 3.4, 2.5, h, 0.4, -h / 2, '#1e2023', { roughness: 0.6 }); relief(k, 1.7, h * 0.2, 0, 1, 0.3, 0.9);
+    k.rotation.y = -Math.PI / 4; group.add(k);
+  };
+  MAKERS.wt_5v3a = function (item, group) {                     // W&T-AD36B050300H: 눕는 검은 몸통, 핀 쪽이 날개처럼 넓고 반대 끝에서 선. x− = 핀 쪽
+    var w = item.sx, h = item.sy, d = item.sz, k = new THREE.Group();
+    put(group, boxMesh(w, h - 0.3, d * 0.86, '#1b1c1f', { roughness: 0.75 }), 0, 0.1, 0); put(group, boxMesh(w - 0.3, h, d * 0.8, '#1b1c1f', { roughness: 0.75 }), 0, 0, 0);
+    put(group, boxMesh(1.7, h * 0.5, d, '#222327', { roughness: 0.7 }), -w / 2 + 1.1, -h * 0.25, 0);
+    print(group, w * 0.7, d * 0.7, w * 0.06, h / 2 + 0.012, 0, function (g, W, H) { word(g, 'W&t', W * 0.14, H / 2, H * 0.24, '#8f949a', -Math.PI / 2); word(g, '5V  3A', W * 0.38, H / 2, H * 0.17, '#8f949a', -Math.PI / 2); word(g, 'W&T-AD36B050300H', W * 0.6, H / 2, H * 0.09, '#8f949a', -Math.PI / 2); });
+    relief(group, w / 2, 0, 0, 1, 0.34, 1.1);
+  };
+
+  /* ----- 사진으로 확인한 작은 기판 ----- */
+  function jst(group, x, y, z) {                                // 크림색 3핀 JST 소켓 (x−로 꽂음)
+    put(group, boxMesh(0.62, 0.58, 0.14, '#efe6cf', {}), x, y + 0.29, 0.36 + z); put(group, boxMesh(0.62, 0.58, 0.14, '#efe6cf', {}), x, y + 0.29, -0.36 + z);
+    put(group, boxMesh(0.62, 0.1, 0.8, '#efe6cf', {}), x, y + 0.05, z); put(group, boxMesh(0.14, 0.58, 0.8, '#e6dcc2', {}), x + 0.26, y + 0.29, z);
+    [-0.2, 0, 0.2].forEach(function (k) { put(group, boxMesh(0.4, 0.05, 0.05, '#dfe3e6', METAL), x, y + 0.3, z + k); });
+  }
+  function yfBoard(item, group, draw) {                         // YFROBOT 남색 기판 + 왼쪽 JST + 왼쪽 위아래 구멍
+    var w = item.sx, d = item.sz, t = 0.16, y = -item.sy / 2 + t;
+    put(group, boxMesh(w, t, d, '#1d3f8f', { roughness: 0.4 }), 0, y - t / 2, 0);
+    [-1, 1].forEach(function (s) { put(group, cylMesh(0.24, 0.24, t + 0.02, 18, '#d8c27a', GOLD), -w / 2 + 0.32, y - t / 2, s * (d / 2 - 0.32)); put(group, cylMesh(0.15, 0.15, t + 0.04, 14, '#e9ecef', {}), -w / 2 + 0.32, y - t / 2, s * (d / 2 - 0.32)); });
+    jst(group, -w / 2 + 0.45, y, 0);
+    print(group, w, d, 0, y + 0.01, 0, draw);
+    return y;
+  }
+  MAKERS.button_a2 = function (item, group) {                   // Sensor Module A2: 검은 네모 스위치 + 크고 둥근 빨간 누름 단추
+    var h = item.sy, x = item.sx * 0.1, y = yfBoard(item, group, function (g, W, H) { word(g, 'Sensor Module A2', W * 0.56, H * 0.08, H * 0.085, '#fff'); word(g, '© YFROBOT', W * 0.6, H * 0.93, H * 0.08, '#fff'); word(g, 'G V S', W * 0.3, H * 0.5, H * 0.09, '#fff', Math.PI / 2); });
+    put(group, boxMesh(1.2, 0.36, 1.2, '#17181b', {}), x + 0.15, y + 0.18, 0);
+    put(group, cylMesh(0.65, 0.65, h / 2 - y - 0.36, 30, '#c9252d', { roughness: 0.32 }), x + 0.15, (h / 2 + y + 0.36) / 2, 0);
+  };
+  MAKERS.rgbled_yf = function (item, group) {                   // RGBLED Module: 오른쪽 흰 5050 LED. 황색광으로 켜진 모습
+    var x = item.sx * 0.24, y = yfBoard(item, group, function (g, W, H) { word(g, 'RGBLED Module', W * 0.55, H * 0.1, H * 0.09, '#fff'); word(g, '© YFROBOT', W * 0.55, H * 0.92, H * 0.08, '#fff'); });
+    put(group, boxMesh(0.55, 0.16, 0.55, '#fff3d6', { emissive: '#ffb000' }), x, y + 0.08, 0);
+    put(group, cylMesh(0.2, 0.2, 0.05, 20, '#ffb000', { emissive: '#ffb000' }), x, y + 0.18, 0);
+    [[0.5, 0.45], [0.75, 0.25], [1.05, 0.12]].forEach(function (g) { put(group, new THREE.Mesh(new THREE.SphereGeometry(g[0], 20, 12), new THREE.MeshBasicMaterial({ color: '#ffae00', transparent: true, opacity: g[1], depthWrite: false })), x, y + 0.2, 0); });
+  };
+  MAKERS.aod4184 = function (item, group) {                     // AOD4184: 검은 기판, 파란 3칸 나사 단자(부하 쪽 x+), 가운데 납작한 FET, 신호 쪽 IC와 핀
+    var w = item.sx, h = item.sy, d = item.sz, t = 0.16, y = -h / 2 + t, i;
+    put(group, boxMesh(w, t, d, '#17191b', { roughness: 0.4 }), 0, y - t / 2, 0);
+    put(group, boxMesh(0.75, 0.95, d - 0.12, '#2b6cc4', {}), w / 2 - 0.42, y + 0.475, 0);
+    for (i = -1; i < 2; i++) { put(group, cylMesh(0.19, 0.19, 0.05, 14, '#cfd3d6', METAL), w / 2 - 0.45, y + 0.96, i * 0.5); put(group, boxMesh(0.05, 0.04, 0.3, '#6b7176', {}), w / 2 - 0.45, y + 1.0, i * 0.5); put(group, boxMesh(0.05, 0.36, 0.36, '#11233f', {}), w / 2 - 0.03, y + 0.36, i * 0.5); }
+    put(group, boxMesh(0.66, 0.05, 0.62, '#c9cdd0', METAL), 0.42, y + 0.03, 0); put(group, boxMesh(0.6, 0.22, 0.64, '#0d0e10', {}), 0.12, y + 0.12, 0);
+    put(group, boxMesh(0.42, 0.18, 0.5, '#0d0e10', {}), -0.75, y + 0.1, 0.28); for (i = 0; i < 4; i++) put(group, boxMesh(0.66, 0.04, 0.05, '#c9cdd0', METAL), -0.75, y + 0.03, 0.1 + i * 0.12);
+    [[-0.75, -0.42], [-0.35, -0.55], [-0.3, 0.6]].forEach(function (p) { put(group, boxMesh(0.2, 0.07, 0.12, '#2c2f33', {}), p[0], y + 0.04, p[1]); });
+    put(group, boxMesh(0.25, 0.25, 0.5, '#0d0e10', {}), -w / 2 + 0.2, y + 0.125, 0); [-0.127, 0.127].forEach(function (z) { put(group, boxMesh(0.06, 0.85, 0.06, '#d9b65a', GOLD), -w / 2 + 0.2, y + 0.45, z); });
+    [-1, 1].forEach(function (s) { put(group, cylMesh(0.15, 0.15, t + 0.03, 14, '#d5d7d9', {}), -w / 2 + 0.24, y - t / 2, s * (d / 2 - 0.24)); });
+    print(group, w, d, 0, y + 0.01, 0, function (g, W, H) { word(g, 'PWM', W * 0.2, H * 0.24, H * 0.12, '#fff', Math.PI / 2); word(g, 'GND', W * 0.2, H * 0.76, H * 0.12, '#fff', Math.PI / 2); word(g, 'LOAD', W * 0.68, H * 0.5, H * 0.12, '#fff', Math.PI / 2); word(g, '+', W * 0.7, H * 0.12, H * 0.16, '#fff'); word(g, '−', W * 0.7, H * 0.88, H * 0.16, '#fff'); });
+  };
+  MAKERS.sf006c = function (item, group, planes) {              // SF006C: 흰 몸통, 짙은 라벨에 노란 글자, 검은 축
+    var w = item.sx, h = item.sy, d = item.sz, c = '#f2f2ef', o = { roughness: 0.42 };
+    put(group, boxMesh(w, h * 0.76, d, c, o), 0, -h * 0.08, 0); addEdges(group, new THREE.BoxGeometry(w, h * 0.76, d), '#9a9a94', 0.5, 25, planes); group.children[group.children.length - 1].position.y = -h * 0.08;
+    put(group, boxMesh(w * 1.32, h * 0.1, d, '#e9e9e5', o), 0, h * 0.16, 0);
+    [-1, 1].forEach(function (s) { put(group, cylMesh(0.13, 0.13, h * 0.1 + 0.03, 12, '#3a3d42', {}), s * w * 0.59, h * 0.16, 0); });
+    var lab = new THREE.Group(); print(lab, w * 0.86, h * 0.52, 0, 0, 0, function (g, W, H) { g.fillStyle = '#e7b32c'; g.fillRect(0, H * 0.7, W, H * 0.3); word(g, 'Clutch Gear', W / 2, H * 0.36, H * 0.24, '#f0c040'); word(g, 'SunFounder', W / 2, H * 0.85, H * 0.18, '#2b2d30'); }, '#3a3d42');
+    lab.rotation.x = Math.PI / 2; lab.position.set(0, -h * 0.12, d / 2 + 0.02); group.add(lab);
+    put(group, cylMesh(d * 0.36, d * 0.4, h * 0.18, 18, '#ecece8', o), w * 0.22, h * 0.36, 0); put(group, cylMesh(d * 0.16, d * 0.16, h * 0.1, 14, '#1d1f22', {}), w * 0.22, h * 0.45, 0);
+    put(group, boxMesh(w * 0.74, h * 0.09, d * 0.28, '#fbfbf9', o), w * 0.44, h * 0.46, 0);
+    ['#6b4423', '#c92a2a', '#e8811c'].forEach(function (q, i) { put(group, cylMesh(0.06, 0.06, 0.8, 8, q, {}), -w / 2 - 0.35, -h * 0.36, (i - 1) * 0.13, 0, 0, Math.PI / 2); });
+  };
+  MAKERS.bottle = function (item, group) {                      // 투명 생수병: 허리 골, 좁은 목, 뚜껑
+    var r = item.sx / 2, h = item.sy, y = -h / 2, V2 = function (a, b) { return new THREE.Vector2(a * r, y + b * h); };
+    var prof = [[0, 0.012], [0.8, 0], [0.97, 0.03]]; for (var i = 0; i < 6; i++) prof.push([1, 0.08 + i * 0.09], [0.93, 0.125 + i * 0.09]);
+    prof = prof.concat([[1, 0.63], [0.98, 0.7], [0.75, 0.8], [0.42, 0.89], [0.4, 0.94]]);
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(prof.map(function (p) { return V2(p[0], p[1]); }), 28), makeStandardMat('#d6ecf7', { transparent: true, opacity: 0.32, roughness: 0.08 })));
+    put(group, cylMesh(r * 0.46, r * 0.46, h * 0.06, 24, '#f3f5f7', {}), 0, h * 0.46, 0);
   };
 
   /* 부품 하나가 작은 조각 수십 개라서, 그대로 그리면 휴대폰에서 느려요.
@@ -4902,36 +5192,44 @@ var PartShapes = (function () {
     out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     return out;
   }
+  /* 합칠 때 재질은 세 무리로만 나눠요: 금속 · 매끈함 · 보통 */
+  var ENV = null, SKIN = { metal: [0.36, 0.8], gloss: [0.28, 0], matte: [0.72, 0] };
+  function bucket(t) { return t.metalness >= 0.5 ? 'metal' : t.roughness <= 0.35 ? 'gloss' : 'matte'; }
+  function shiny(t) { if (ENV && t.isMeshStandardMaterial && (t.metalness >= 0.5 || t.roughness <= 0.35)) { t.envMap = ENV; t.envMapIntensity = t.metalness >= 0.5 ? 0.8 : 0.12; } return t; }
   var made = {};                                                          // 종류와 크기가 같은 부품은 모양을 함께 써요
-  function pieces(kind, w, h, d) {
-    var key = [kind, w, h, d].join(' ');
+  function pieces(kind, w, h, d, s) {
+    var key = [kind, w, h, d].concat(kind === 'cord' ? [s.p.join(','), s.w, s.c, s.t] : []).join(' ');
     if (made[key]) return made[key];
-    var group = new THREE.Group(), solid = [], lines = [], list = [];
-    MAKERS[kind]({ kind: kind, sx: w, sy: h, sz: d }, group, []);
+    var group = new THREE.Group(), solid = {}, lines = [], list = [];
+    MAKERS[kind]({ kind: kind, sx: w, sy: h, sz: d }, group, [], s);
     group.updateMatrixWorld(true);
     group.traverse(function (m) {
       if (m.isLineSegments) lines.push(m);
       else if (m.isMesh) {
         var t = m.material;
-        if (!Array.isArray(t) && !t.map && !(t.transparent && t.opacity < 0.8)) solid.push(m);
+        if (!Array.isArray(t) && !t.userData.keep && !t.map && t.isMeshStandardMaterial && !t.emissive.getHex() && !(t.transparent && t.opacity < 0.8)) (solid[bucket(t)] = solid[bucket(t)] || []).push(m);
         else list.push({ geometry: m.geometry, material: t, matrix: m.matrixWorld.clone() });
       }
     });
     var same = new THREE.Matrix4();
-    if (solid.length) list.unshift({ geometry: merge(solid), material: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.1, side: THREE.DoubleSide }), matrix: same });
+    Object.keys(solid).forEach(function (k) { list.unshift({ geometry: merge(solid[k]), material: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: SKIN[k][0], metalness: SKIN[k][1], side: THREE.DoubleSide }), matrix: same }); });
+    list.forEach(function (p) { [].concat(p.material).forEach(shiny); });
     if (lines.length) list.push({ geometry: merge(lines, true), material: new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.45 }), matrix: same, line: true });
     return made[key] = list;
   }
-  function build(kind, w, h, d) {
+  /* s = 물체의 shape 전체: c가 있으면 재료의 색을 바꾸고, cord는 p(점) · w(굵기) · t(투명도)도 써요 */
+  function build(kind, w, h, d, s) {
     var group = new THREE.Group();
-    pieces(kind, w, h, d).forEach(function (p) {
+    s = s || {};
+    pieces(kind, w, h, d, s).forEach(function (p) {
       var mat = Array.isArray(p.material) ? p.material.map(function (t) { return t.clone(); }) : p.material.clone();
       var m = p.line ? new THREE.LineSegments(p.geometry, mat) : new THREE.Mesh(p.geometry, mat);
+      if (s.c && kind !== 'cord' && p.material.userData && p.material.userData.keep) mat.color.set(s.c);
       m.matrixAutoUpdate = false; m.matrix.copy(p.matrix);
       group.add(m);
     });
     return group;
   }
-  return { has: function (kind) { return Object.prototype.hasOwnProperty.call(MAKERS, kind); }, build: build };
+  return { has: function (kind) { return Object.prototype.hasOwnProperty.call(MAKERS, kind); }, build: build, setEnv: function (t) { ENV = t; } };
 })();
 if (typeof module !== 'undefined') module.exports = PartShapes;

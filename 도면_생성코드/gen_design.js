@@ -99,6 +99,16 @@ function path(part, name, pts, d, color) {
     seg(part, name + ' ' + (++k), pts[i], pts[i + 1], d, color);
   }
 }
+/* 휘는 선 · 호스 · 케이블: 겹침 검사와 2D 도면은 곧은 토막으로 보고, 3D는 모서리를 둥글게 이은 한 줄로 그려요 (모양은 첫 토막에 실음).
+   look = { c 색, t 투명도, f 굽는 반지름 } */
+function cord(part, name, pts, d, color, look = {}, extra = {}) {
+  const from = objs.length;
+  path(part, name, pts, d, color);
+  const segs = objs.slice(from), o = segs[0], q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rad(o.rx), rad(o.ry), rad(o.rz), 'XYZ')).invert();
+  segs.forEach(drawnBy);
+  Object.assign(o, extra);
+  o.shape = Object.assign({ k: 'cord', s: [o.sx, o.sy, o.sz], r: [0, 0, 0], o: [0, 0, 0], b: [o.sx, o.sy, o.sz], w: d, p: pts.flatMap(a => V(...a).sub(V(o.x, o.y, o.z)).applyQuaternion(q).toArray().map(R)) }, look);
+}
 function ring(part, name, cx, y, cz, w, d, bar, h, color, extra) {
   add(part, name + ' 앞', 'box', cx, y, cz + d / 2 - bar / 2, w, h, bar, color, extra);
   add(part, name + ' 뒤', 'box', cx, y, cz - d / 2 + bar / 2, w, h, bar, color, extra);
@@ -229,13 +239,15 @@ function kitJK(g, yc, side, coldName, hotName, rot = false) {
   const back = (d, t) => face + side * (PAD - d - t / 2);         // 작은 방열판 쪽으로 d ~ d+t
   add(g, '벽 구멍 7.4×7.9 (실물 실측 뒤 뚫기)', 'box', WT + WALL_T / 2, yc, 0, WALL_T, ...yz(HOLE_Y, HOLE_Z), '#343a40', { op: 0.18, dim: '벽 구멍 약 7.4×7.9 = 스펀지 + 사방 1mm (스펀지 7.2×7.7은 사진 비율 추정 · 실물을 재고 뚫기)' });
   real(add(g, '펠티어 소자 TEC1-12706', 'box', back(0, TEC_T), yc, 0, TEC_T, 4, 4, '#222'), 'tec1', [4, TEC_T, 4], Z, X);
-  add(g, '키트 단열 스펀지 (포함)', 'box', back(0, TEC_T), yc, 0, TEC_T, ...yz(SP_Y, SP_Z), '#fff3bf', { op: 0.6, dim: '스펀지 바깥 약 7.2×7.7 (사진 비율 추정 · 가운데 4×4 뚫림)' });
-  add(g, '큰 방열판 바닥 (' + hotName + ')', 'box', at(0, 0.5), yc, 0, 0.5, ...yz(9.5, 10), C.hot, { dim: '큰 방열판 10×9.5×2.5 (판매자 그림)' });
-  real(add(g, '큰 방열판 핀 (' + hotName + ')', 'box', at(0.5, 2.0), yc, 0, 2.0, ...yz(9.5, 10), C.hot, { op: 0.8 }), 'fins', [10, 2.0, 9.5], across, X);
-  real(add(g, '큰 팬 90×90×25 (12V 2선)', 'box', at(2.5, 2.5), yc, 0, 2.5, 9, 9, '#495057', { dim: '큰 팬 9×9×2.5 · 12V 2선' }), 'fan_axial', [9, 2.5, 9], side > 0 ? Z : neg(Z), side > 0 ? X : neg(X));
-  add(g, '작은 방열판 바닥 (' + coldName + ')', 'box', back(TEC_T, 0.4), yc, 0, 0.4, ...yz(4.5, 6.5), C.cold, { dim: '작은 방열판 4.5×6.5×3 · 양 끝 탭에 볼트 (판매자 그림)' });
-  for (let i = 0; i < 9; i++) add(g, '작은 방열판 핀 ' + (i + 1), 'box', back(TEC_T + 0.4, 2.6), yc + (rot ? -2.0 + i * 0.5 : 0), rot ? 0 : -2.0 + i * 0.5, 2.6, ...yz(4.5, 0.1), C.cold);
-  real(add(g, '작은 팬 40×40×10 (12V 2선)', 'box', back(TEC_T + 3.0, 1.0), yc, 0, 1.0, 4, 4, '#495057', { dim: '작은 팬 4×4×1 · 12V 2선' }), 'fan_axial', [4, 1, 4], side > 0 ? neg(Z) : Z, side > 0 ? neg(X) : X);
+  const out = side > 0 ? X : neg(X), inn = neg(out);              // 벽 밖(큰 방열판) 쪽 · 작은 방열판 쪽
+  real(add(g, '키트 단열 스펀지 (포함)', 'box', back(0, TEC_T), yc, 0, TEC_T, ...yz(SP_Y, SP_Z), '#fff3bf', { op: 0.6, dim: '스펀지 바깥 약 7.2×7.7 (사진 비율 추정 · 가운데 4×4 뚫림)' }), 'jk_gasket', [SP_Z, TEC_T, SP_Y], across, X);
+  real(add(g, '큰 방열판 바닥 (' + hotName + ')', 'box', at(0, 0.5), yc, 0, 0.5, ...yz(9.5, 10), C.hot, { dim: '큰 방열판 10×9.5×2.5 (판매자 그림)' }), 'jk_base', [10, 0.5, 9.5], across, inn);
+  real(add(g, '큰 방열판 핀 (' + hotName + ')', 'box', at(0.5, 2.0), yc, 0, 2.0, ...yz(9.5, 10), C.hot, { op: 0.8 }), 'jk_fins', [10, 2.0, 9.5], across, out);
+  real(add(g, '큰 팬 90×90×25 (12V 2선)', 'box', at(2.5, 2.5), yc, 0, 2.5, 9, 9, '#495057', { dim: '큰 팬 9×9×2.5 · 12V 2선' }), 'fan_kit_big', [9, 2.5, 9], side > 0 ? Z : neg(Z), out);
+  // 작은 방열판은 바닥판에 모양 전체(핀 9장 · 볼트)를 실어요. 핀 9개는 겹침 검사와 도면용이에요
+  real(add(g, '작은 방열판 바닥 (' + coldName + ')', 'box', back(TEC_T, 0.4), yc, 0, 0.4, ...yz(4.5, 6.5), C.cold, { dim: '작은 방열판 4.5×6.5×3 · 양 끝 탭에 볼트 (판매자 그림)' }), 'jk_small', [6.5, 3, 4.5], across, inn, [inn.x * 1.3, 0, 0]);
+  for (let i = 0; i < 9; i++) drawnBy(add(g, '작은 방열판 핀 ' + (i + 1), 'box', back(TEC_T + 0.4, 2.6), yc + (rot ? -2.0 + i * 0.5 : 0), rot ? 0 : -2.0 + i * 0.5, 2.6, ...yz(4.5, 0.1), C.cold));
+  real(add(g, '작은 팬 40×40×10 (12V 2선)', 'box', back(TEC_T + 3.0, 1.0), yc, 0, 1.0, 4, 4, '#495057', { dim: '작은 팬 4×4×1 · 12V 2선' }), 'fan_kit_small', [4, 1, 4], side > 0 ? neg(Z) : Z, inn);
   /* 앵글: 큰 방열판의 위아래를 받쳐요. rot이면 핀과 나란해서 10cm 그대로, 아니면 핀 끝을 비우게 양 모서리 2cm만. */
   const half = rot ? 5 : 4.75, len = rot ? 10 : 2;
   [[-1, '아래'], [1, '위']].forEach(([s, w]) => (rot ? [[0, '']] : [[-4, ' 뒤'], [4, ' 앞']]).forEach(([z, e]) => {
@@ -288,7 +300,7 @@ add(p, '레일 (왼쪽)', 'box', xR(26.6), dyc - 0.45, dzc, 0.6, 0.5, dL, C.rail
    병에는 처음에 물을 3cm 넣고 호스 끝을 1.2cm 담가요 → 상류 챔버가 낮은 기압으로 병 쪽 공기를 빨지 못해요. */
 p = '6 응결수 병 500ml + 호스 + 쟁반';
 const nz = z0 + 2.5, ny = yAt(dz1) + 0.1, bX = WT + 12, bZ = z0 + 5, trayT = 0.5, btY = yDesk + trayT;
-path(p, '배수 호스 (계속 내리막)', [[xR(38.2), ny, nz], [bX, 30, bZ], [bX, btY + 1.8, bZ]], 0.9, C.water);
+cord(p, '배수 호스 (계속 내리막)', [[xR(38.2), ny, nz], [bX, 30, bZ], [bX, btY + 1.8, bZ]], 0.9, C.water, { c: '#c3d3dc', t: 0.45, f: 6 });
 real(add(p, '생수병 500ml', 'cyl', bX, btY + 10, bZ, 6.5, 20, 6.5, C.bottle, { op: 0.55, dim: '500ml 병 Ø6.5×21' }), 'bottle', [6.5, 21.2, 6.5], X, Y, [0, 0.6, 0]);
 add(p, '처음 넣는 물 3cm (물 막음)', 'cyl', bX, btY + 1.5, bZ, 6.1, 3, 6.1, C.water, { op: 0.5 });
 drawnBy(add(p, '뚜껑 (호스 구멍 + 공기 구멍)', 'cyl', bX, btY + 20.6, bZ, 3, 1.2, 3, '#4dabf7'));
@@ -551,7 +563,7 @@ p = '21 바닥판 (구멍 없음) + 받침 다리';
 add(p, '바닥판', 'box', WB / 2, 0.25, 0, WB - 0.4, 0.5, D - 0.4, '#adb5bd', { dim: `바닥판 ${f(WB - 0.4)}×${f(D - 0.4)}` });
 [[1, -z0 + 1], [1, z0 - 1], [WT - 1, -z0 + 1], [WT - 1, z0 - 1]].forEach((c, i) => add(p, '다리 ' + (i + 1), 'box', c[0], -1, c[1], 2, 2, 2, C.servo, i === 0 ? { dim: '다리 높이 2' } : {}));
 
-/* ---------- 22 카메라 · 23 제어부 · 24 관통부 · 27 전원 (3D에는 선을 그리지 않음 · 선 길이는 tools/harness.py) ---------- */
+/* ---------- 22 카메라 · 23 제어부 · 24 관통부 · 27 전원 (3D에는 220V 선과 어댑터에서 나오는 선만 그림 · 나머지 선과 길이는 tools/harness.py) ---------- */
 p = '22 안쪽 카메라 OV5647 (모형 · 전원과 리본 안 이음)';
 const cam = V(1.6, yB1 - 2.5, -z0 + 1.6);
 real(add(p, '카메라 보드', 'box', cam.x - 0.05, cam.y, cam.z, 0.9, 2.4, 2.5, C.cam, { badge: '카메라 (모형)' }), 'ov5647', SZ.ov, neg(Z), Y);
@@ -583,24 +595,48 @@ real(add(p, '일체형 레버 · 퓨즈 홀더 자리', 'box', cX + 16.8, -0.5, 
 real(add(p, 'RGB LED #1 (상태 표시)', 'box', 62.6, 8, -9.2 + SZ.rgb[1] / 2, 2.4, 2.0, 1.26, '#fab005', { badge: 'LED 상태', dim: 'RGB LED 2.4×2 · D41 · D42 · D43' }), 'rgb_led', SZ.rgb, X, Z);
 
 /* 6구 멀티탭 1개에 어댑터 6개를 모두 꽂아요. 1 ~ 3번 = 12V, 4 ~ 6번 = 5V 충전기와 파이 (왼쪽부터).
-   12V 어댑터 3개도 구 번호 순서로 놓아 220V 선이 서로 안 겹쳐요.
+   1 ~ 3번은 플러그를 꽂고 220V 선으로 앞쪽 어댑터에 이어요. 어댑터 3개도 구 번호 순서로 놓아 선이 서로 안 겹쳐요.
+   어댑터 사이는 C13 플러그(약 3cm)와 선이 꺾일 자리만큼 띄워요.
    물(가습실 · 응결수 병)과 반대쪽인 제어부 뒤에 두고, 물이 흘러도 안 닿게 책상에서 3 띄워요. 크기는 실측 전. */
 p = '27 6구 멀티탭 1개 · 어댑터 (제어부 뒤 · 책상에서 3 띄움 · 물과 반대쪽)';
 const lift = 3, yL = yDesk + lift, sL = 34, sZ = cZ - 14, sX = WT + 18;       // 멀티탭 가운데 x 56, z −35
-const onLift = (name, x, z, sx, sy, sz, color, extra) => {
-  const o = add(p, name, 'box', x, yL + sy / 2, z, sx, sy, sz, color, extra);
-  real(o, name.startsWith('멀티탭') ? 'power_strip' : 'adapter_brick', [sx, sy, sz]);
+const onLift = (name, kind, size, x, z, sx, sy, sz, color, extra) => {
+  real(add(p, name, 'box', x, yL + sy / 2, z, sx, sy, sz, color, extra), kind, size || [sx, sy, sz]);
   [-1, 1].forEach((s, i) => add(p, `띄움 받침 · ${name.split(' (')[0]} ${i + 1}`, 'box', x + s * (sx / 2 - 2), yDesk + lift / 2, z, 2, lift, sz - 0.5, C.wood));
 };
-onLift('멀티탭 (6구 · 어댑터 6개 모두)', sX, sZ, sL, 4.2, 6.5, '#f8f9fa', { badge: '멀티탭 (6구)', dim: '6구 멀티탭 34×6.5×4.2 (가정) · 책상에서 3 띄움' });
-const hole = i => sX - 17.5 + i * 5, yTap = yL + 4.2;                            // 구는 왼쪽부터 1 ~ 6
+/* 모양의 폭 4.6은 사진 비율이에요 (칸 하나가 거의 정사각형). 자리는 6.5로 넉넉히 둬요. */
+onLift('멀티탭 (6구 · 어댑터 6개 모두)', 'power_strip', [sL, 4.2, 4.6], sX, sZ, sL, 4.2, 6.5, '#f8f9fa', { badge: '멀티탭 (6구)', dim: '6구 멀티탭 34×6.5×4.2 (가정) · 책상에서 3 띄움' });
+const tapP = (sL - 3) / 7, hole = i => sX - sL / 2 + 1.5 + tapP * (i - 0.5), yTap = yL + 4.2;   // 구 6개 + 스위치 1칸을 같은 간격으로 · 구는 왼쪽부터 1 ~ 6
 for (let i = 1; i <= 6; i++) drawnBy(add(p, `멀티탭 ${i}번 구`, 'cyl', hole(i), yTap, sZ, 3.8, 0.1, 3.8, '#adb5bd'));
-real(add(p, '서보용 5V 3A 어댑터 COK-2310 (멀티탭 4번)', 'box', hole(4), yTap + 2, sZ, 4, 4, 4, '#343a40', { dim: '5V 어댑터 4×4×4 (가정)' }), 'usb_charger', [4, 4, 4]);
-real(add(p, 'SRM05020 (5V 2A · 센서 레일 · 멀티탭 5번)', 'box', hole(5), yTap + 2, sZ, 4, 4, 4, '#343a40'), 'wall_adapter', [4, 4, 4]);
-real(add(p, 'W&T 5V 3A (라즈베리파이 · 멀티탭 6번)', 'box', hole(6), yTap + 2, sZ, 4, 4, 4, '#343a40'), 'usb_charger_c', [4, 4, 4]);
-onLift('12V 10A 어댑터 #1 (제습 · 멀티탭 1번)', WT + 2, cZ - 6, 17, 4, 7, '#212529', { badge: '어댑터 자리', dim: '12V 10A 어댑터 17×7×4 (가정)' });
-onLift('12V 10A 어댑터 #2 (재가열 · 멀티탭 2번)', WT + 20, cZ - 6, 17, 4, 7, '#212529');
-onLift('12V 5A 어댑터 (팬 보드 · 멀티탭 3번)', WT + 35.5, cZ - 6, 12, 3.5, 5, '#212529', { dim: '12V 5A 어댑터 12×5×3.5 (가정)' });
+real(add(p, '서보용 5V 3A 어댑터 COK-2310 (멀티탭 4번)', 'box', hole(4), yTap + 2, sZ, 4, 4, 4, '#343a40', { dim: '5V 어댑터 4×4×4 (가정)' }), 'cok2310', [4, 4, 4]);
+real(add(p, 'SRM05020 (5V 2A · 센서 레일 · 멀티탭 5번)', 'box', hole(5), yTap + 2, sZ, 4, 4, 4, '#343a40'), 'srm05020', [4, 4, 4]);
+real(add(p, 'W&T 5V 3A (라즈베리파이 · 멀티탭 6번)', 'box', hole(6), yTap + 2, sZ, 4, 4, 4, '#343a40'), 'wt_5v3a', [3.9, 2.7, 2.8], V(1, 0, 1).normalize(), Y, [0, -0.65, 0]);
+const bkZ = cZ - 6, bk = [WT - 9.2, WT + 15.5, WT + 34.5], yBk = yL + 2;        // 어댑터 3개의 가운데
+onLift('12V 10A 어댑터 #1 (제습 · 멀티탭 1번)', 'brick_10a', null, bk[0], bkZ, 17, 4, 7, '#212529', { badge: '어댑터 자리', dim: '12V 10A 어댑터 17×7×4 (가정)' });
+onLift('12V 10A 어댑터 #2 (재가열 · 멀티탭 2번)', 'brick_10a', null, bk[1], bkZ, 17, 4, 7, '#212529');
+onLift('12V 5A 어댑터 (팬 보드 · 멀티탭 3번)', 'brick_5a', null, bk[2], bkZ, 12, 3.5, 5, '#212529', { dim: '12V 5A 어댑터 12×5×3.5 (가정)' });
+/* 플러그: 접지형 Ø3.9, 구 안으로 1.4 들어감. 선은 앞(어댑터 쪽)으로 나와요 */
+const plugY = yTap + 0.3, yOut = plugY + 0.4, zOut = sZ + 3.4;
+['12V 10A #1', '12V 10A #2', '12V 5A'].forEach((n, i) => real(add(p, `220V 플러그 (${n} · 멀티탭 ${i + 1}번)`, 'cyl', hole(i + 1), plugY, sZ, 3.9, 3.4, 3.9, '#212529', i ? {} : { dim: '접지형 플러그 Ø3.9 (가정)' }), 'mains_plug', [3.9, 3.4, 3.9]));
+const BLACK = '#212529', x10 = b => b - 11.8;                                    // 12V 10A의 C13 플러그 끝
+cord(p, '220V 선 (멀티탭 1번 → 12V 10A #1)', [[hole(1), yOut, zOut], [hole(1), yOut, zOut + 0.5], [x10(bk[0]) - 1.6, yOut, zOut + 0.5], [x10(bk[0]) - 1.6, yBk, bkZ], [x10(bk[0]), yBk, bkZ]], 0.75, BLACK, { c: '#17191c' });
+cord(p, '220V 선 (멀티탭 2번 → 12V 10A #2)', [[hole(2), yOut, zOut], [hole(2), yOut, zOut + 0.5], [hole(2) - 0.6, yBk - 0.6, zOut + 0.4], [x10(bk[1]) - 1.1, yBk - 0.6, zOut + 0.4], [x10(bk[1]) - 1.1, yBk, bkZ], [x10(bk[1]), yBk, bkZ]], 0.75, BLACK, { c: '#17191c' });
+const b5L = bk[2] - 6 - 1.2, b5Y = yL + 1.75;
+cord(p, '220V 선 (멀티탭 3번 → 12V 5A)', [[hole(3), yOut, zOut], [hole(3), yOut, zOut + 0.5], [b5L - 0.7, yOut, zOut + 0.5], [b5L - 0.7, b5Y, bkZ], [b5L + 0.4, b5Y, bkZ]], 0.6, BLACK, { c: '#17191c' });
+/* 멀티탭 선은 스위치가 있는 오른쪽 끝(상자 반대쪽)에서 나와 책상 뒤로 넘어가요. 벽 콘센트 자리는 정해지지 않아 책상 뒤까지만 그려요 */
+cord(p, '멀티탭 전원선 (벽 콘센트로 · 5m)', [[sX + sL / 2 + 1.6, yL + 2.1, sZ], [sX + sL / 2 + 4, yL + 2.1, sZ], [sX + sL / 2 + 4, yL + 1, sZ - 7], [sX + sL / 2 + 4, yL - 13, sZ - 7]], 0.9, BLACK, { c: '#17191c', f: 3 });
+/* 12V 선 3개: 어댑터 오른쪽 끝에서 나와 제어부 뒤로 들어가고, 보드 위를 지나 레버 · 퓨즈 홀더 자리로 내려가요 */
+const zIn1 = cZ - 1.5, yLow = 2.1, zLv = cZ + 8.6;
+const dc = (name, x0, y0, xT, x1, yH, zH) => cord(p, `12V 선 (${name} → 레버 · 퓨즈 홀더 자리)`, [[x0, y0, bkZ], [xT, y0, bkZ], [xT, yH, zH], [x1, yH, zH], [x1, yLow, zH + 1.4], [x1, yLow, zLv], [x1, 0.35, zLv]], 0.45, BLACK, { c: '#17191c' });
+dc('12V 10A #1', bk[0] + 9.4, yBk, bk[0] + 10.1, cX + 15.2, 2.6, zIn1);
+dc('12V 10A #2', bk[1] + 9.4, yBk, bk[1] + 10, cX + 16.8, 3, zIn1);
+dc('12V 5A', bk[2] + 7, b5Y, bk[2] + 7.6, cX + 18.4, 1.2, zIn1 - 0.6);
+/* 5V 선 3개: 충전기에서 나와 어댑터 위를 넘어 보드로 */
+const yUp = 8.6, USB = 0.4;
+cord(p, 'USB-A 선 (COK-2310 → 서보 보드)', [[hole(4) - 0.6, yTap + 5.2, sZ - 0.6], [hole(4) - 0.6, yTap + 6.6, sZ - 0.6], [hole(4) - 0.6, yUp, sZ + 6], [cX + 13, yUp - 1, cZ - 2.4], [cX + 13, 2, cZ - 1], [cX + 13, 2, cZ + 2], [cX + 13, 0.35, cZ + 2]], USB, '#f1f3f5', { c: '#eceff1' });
+cord(p, '5V 선 (SRM05020 → 센서 레일 MB-102)', [[hole(5) + 1.8, yTap + 2.8, sZ + 1.8], [hole(5) + 2.4, yTap + 2.8, sZ + 2.4], [hole(5) + 2.4, yUp, sZ + 7], [cX + 18.4, yUp, cZ - 1], [cX + 18.4, 5.3, cZ + 2.2], [cX + 17.3, 5.2, cZ + 2.2]], USB, BLACK, { c: '#17191c' });
+const PIY = 4.78;                                                             // 라즈베리파이 USB-C 구멍 높이
+cord(p, 'USB-C 선 (W&T → 라즈베리파이)', [[hole(6) + 2.1, yTap + 1.35, sZ + 2.1], [hole(6) + 2.7, yTap + 1.35, sZ + 2.7], [hole(6) + 2.6, yUp, sZ + 7], [cX + 22, yUp, cZ], [cX + 22, 5.2, cZ + 13], [cX + 12.45, PIY, cZ + 14.2], [cX + 12.45, PIY, cZ + 11.95]], USB, BLACK, { c: '#17191c', f: 2 });
 const yP = yB0 + 14;
 real(add('24 케이블 관통부 (B 뒷벽 · 그로밋 + 글루건)', '관통부', 'box', WB / 2, yP, -z0 - 0.3, 8, 3, 0.6, '#343a40', { dim: '케이블 관통부 8×3' }), 'grommet', [8, 3, 0.6]);
 
@@ -667,6 +703,34 @@ const EXH = '30 전시 배치 · 외부 사람 감지 카메라 HQ IMX477 (실�
   const vL = 300, across = a => 2 * vL * Math.tan(rad(a / 2));
   viewCone(p, '촬영 범위 (55.3° × 42.9°)', cp, V(0, -Math.sin(rad(tilt)), -Math.cos(rad(tilt))), vL, across(hf), across(vf), 0.1);
 }
+
+/* ---------- 재료 ----------
+   전자 부품은 위에서 real()로 실물 모양을 붙였고, 나머지는 여기서 이름을 보고 재료를 정해요 (위에서부터 처음 맞는 줄).
+   o.color는 2D 도면 · 라벨 · 부품 목록의 색이라 그대로 두고, 3D에서만 재료 색으로 그려요. [이름, 모양, 색] */
+const LOOKS = [
+  [/^(벽 구멍|선 구멍|바닥 구멍|노즐 구멍|배기 그릴|투명 필름|확인 창 필름|처음 넣는 물|물 \(|서는 자리|촬영|채움 선|빨간 동그라미|서보 \d 혼|바닥 매트|ArUco|스탠드)/, null],
+  [/^호스 세로|^포트 →/, 'hose'],
+  [/^노란 바탕판/, 'foam', '#ffd43b'],
+  [/꼬치|^그릴 살|^받침대$|^가림판 기둥/, 'skewer'],
+  [/^손잡이 왼쪽/, 'strap'], [/^찍찍이/, 'felt', '#3b3f45'],
+  [/패킹 (앞|뒤|왼쪽|오른쪽)$|^스펀지/, 'sponge'],
+  [/^외기 필터|^프리필터/, 'felt'], [/마스크 겉감/, 'felt', '#a9d3ee'],
+  [/ㄴ자 앵글/, 'alu'], [/^얇은 철/, 'steel'], [/네오디뮴 자석/, 'disc_steel'], [/^고무자석/, 'ferrite'],
+  [/^필름 처마/, 'film_bent'], [/^배수 니플/, 'rod_plain', '#e9ecef'],
+  [/^(물받이 판|옆 턱|뒤 턱|막이판|앞판 \+|받침판 = |물받이 턱|안쪽 물받이|받침 쟁반|이슬 받이|물길)/, 'wetfoam'],
+  [/^(레일|받침 기둥|기둥 \d|다리 \d|아래층 판|위층 판|미니 브레드보드 받침)/, 'plate'],
+  [/^책상/, 'timber'],
+  [/./, 'foam']
+];
+objs.filter(o => !o.shape && o.type !== 'zone' && o.type !== 'cone').forEach(o => {
+  let [, k, c] = LOOKS.find(q => q[0].test(o.name));
+  if (!k) return;
+  if (k === 'skewer' && o.type === 'box') k = 'timber';           // 눕혀 그린 꼬치
+  if (o.tile) k = 'foam_tile';                                    // 그림에서만 나눈 한 장짜리 판: 조각 사이에 테를 두르지 않음
+  real(o, k, [o.sx, o.sy, o.sz]);
+  if (o.op <= 0.6) o.shape.g = 1;                                  // 속이 보이게 옅게 그리는 것
+  if (c || k === 'plate') o.shape.c = c || o.color;
+});
 
 const out = process.argv[2] || __dirname + '/design.json';
 /* 물체 하나에 한 줄: GitHub에서 무엇이 바뀌었는지 보이게 */
