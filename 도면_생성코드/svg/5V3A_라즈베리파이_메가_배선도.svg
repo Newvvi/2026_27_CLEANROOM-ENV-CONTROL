@@ -2,7 +2,7 @@
 <title>⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</title>
 <rect width="1000" height="2606" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">⑥ W&amp;T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.0 · 2026-12-31 · S1, RC522 2개, 부저, 쉴드, RGB LED, 황색등 2개, 버튼, 터치 센서</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.1 · 2026-12-31 · S1, RC522 2개, 부저, 쉴드, RGB LED, 황색등 2개, 버튼, 터치 센서</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 6번 구</text>
@@ -51,7 +51,7 @@
 <text x="340" y="500.9" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">14</text>
 <rect x="790" y="198" width="180" height="200" rx="6" fill="#f0ecfd" fill-opacity="1" stroke="#5b47b8" stroke-width="1.3"/>
 <text x="880" y="274.1" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">RFID RC522 #1</text>
-<text x="880" y="293.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">들어가기 (조작부 오른쪽)</text>
+<text x="880" y="293.3" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">들어가기 (바깥문 옆)</text>
 <text x="880" y="312.4" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529"></text>
 <text x="880" y="331.6" text-anchor="middle" font-size="13.5" font-weight="400" fill="#212529">5V 금지</text>
 <path d="M670 216L790 216" fill="none" stroke="#d98200" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -183,11 +183,11 @@
 <text x="42" y="1233.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+5</text>
 <text x="88" y="1233.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 3.3V</text>
 <text x="400" y="1233.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2의 3.3V</text>
-<text x="740" y="1233.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3.3V, 30cm</text>
+<text x="740" y="1233.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">3.3V, 55cm</text>
 <text x="42" y="1262.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+6</text>
 <text x="88" y="1262.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D33 V (5V)</text>
 <text x="400" y="1262.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">비상 정지 시연 버튼의 V</text>
-<text x="740" y="1262.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V, 65cm</text>
+<text x="740" y="1262.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">5V, 60cm</text>
 <rect x="30" y="1272" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1291.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">+7</text>
 <text x="88" y="1291.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D37 V (5V)</text>
@@ -220,7 +220,7 @@
 <text x="42" y="1514.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−3</text>
 <text x="88" y="1514.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2의 GND</text>
 <text x="400" y="1514.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 GND</text>
-<text x="740" y="1514.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">30cm</text>
+<text x="740" y="1514.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">55cm</text>
 <text x="42" y="1543.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−4</text>
 <text x="88" y="1543.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">부저 KY-012의 −</text>
 <text x="400" y="1543.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">파이 14번 (GND)</text>
@@ -233,7 +233,7 @@
 <text x="42" y="1601.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−6</text>
 <text x="88" y="1601.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">비상 정지 시연 버튼의 G</text>
 <text x="400" y="1601.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">쉴드 D33 G</text>
-<text x="740" y="1601.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">65cm</text>
+<text x="740" y="1601.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">60cm</text>
 <rect x="30" y="1611" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="1630.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#343a40">−7</text>
 <text x="88" y="1630.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">터치 센서 SMARTKIT의 G</text>
@@ -301,13 +301,13 @@
 <text x="88" y="2027.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2</text>
 <text x="340" y="2027.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SDA (CS)</text>
 <text x="566" y="2027.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#212529">파이 26번 (GPIO7)</text>
-<text x="740" y="2027.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 70cm</text>
+<text x="740" y="2027.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 65cm</text>
 <rect x="30" y="2037" width="940" height="29" rx="0" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="42" y="2056.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">9</text>
 <text x="88" y="2056.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #2</text>
 <text x="340" y="2056.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">SCK, MOSI, MISO, RST</text>
 <text x="566" y="2056.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">RC522 #1의 같은 핀</text>
-<text x="740" y="2056.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 30cm</text>
+<text x="740" y="2056.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">선 55cm</text>
 <text x="42" y="2085.4" text-anchor="start" font-size="13.5" font-weight="700" fill="#6741d9">10</text>
 <text x="88" y="2085.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">부저 KY-012</text>
 <text x="340" y="2085.4" text-anchor="start" font-size="13.5" font-weight="400" fill="#212529">S</text>

@@ -14,7 +14,7 @@ import draw as d
 import model as m
 
 S = 8.7                                     # 1cm = 8.7px
-SKIP = {"구역", "0", "4-3", "5-1", "24", "24-2"}     # 번호를 안 붙이는 것 (겉테 · 작은 조각)
+SKIP = {"구역", "0", "4-3", "5-1", "24", "24-2", "24-3"}     # 번호를 안 붙이는 것 (겉테 · 작은 조각)
 SIDE_ONLY = ("17", "19", "20")
 # 번호표 글 (짧게)
 NAMES = {
@@ -163,7 +163,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     s.draw(sh, show)
     base2 = s.at((0, y0, 0))[1]
     lim2 = (12.0, top2 - 6, s.at((0, 0, z0))[0] + 24, base2 + 8)
-    place(sh, [(p, *s.at(m.center(biggest(show, p)))) for p in ("17", "19", "20", "28", "23", "27", "2", "6", "4", "7", "3", "1", "14", "12", "5")] + [("26", *s.at(m.center(m.one(show, "26", "LCD1602 #3"))))], lim2)
+    place(sh, [(p, *s.at(m.center(biggest(show, p)))) for p in ("17", "19", "20", "28", "23", "27", "2", "6", "4", "7", "3", "1", "14", "12", "5", "18")] + [("26", *s.at(m.center(m.one(show, "26", "LCD1602 #3"))))], lim2)
     dim_h(sh, s.at((0, 0, 10))[0], s.at((0, 0, -10))[0], base2 + 20, "깊이 20")
     # 번호표
     lx, ly = 590.0, top2 - 48
@@ -174,7 +174,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
         sh.text(lx + 44, ly, NAMES[p], 15)
         ly += 25.5
     ly += 8
-    ly = sh.para(lx, ly, ("24번과 24-2번 선 구멍은 뒷벽에 있어 여기서는 안 보여요.", "13번과 25번은 비어 있는 번호예요."), 14, d.GRAY)
+    ly = sh.para(lx, ly, ("24번과 24-2번 선 구멍은 뒷벽에 있어 여기서는 안 보여요.", "24-3번은 앞 배기 그릴 아래의 2 × 1cm 구멍이에요.", "13번과 25번은 비어 있는 번호예요."), 14, d.GRAY)
     return sh, max(base2 + 60, ly + 10)
 
 

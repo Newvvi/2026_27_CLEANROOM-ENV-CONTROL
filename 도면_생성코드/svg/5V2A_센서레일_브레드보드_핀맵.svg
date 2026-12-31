@@ -2,7 +2,7 @@
 <title>센서 레일 브레드보드 핀맵 (MB-102)</title>
 <rect width="1000" height="1234" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">센서 레일 브레드보드 핀맵 (MB-102)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.0 · 2026-12-31 · SRM05020 5V 2A, 멀티탭 5번</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.1 · 2026-12-31 · SRM05020 5V 2A, 멀티탭 5번</text>
 <rect x="40" y="104" width="128" height="250" rx="5" fill="#f8f9fa" fill-opacity="1" stroke="#868e96" stroke-width="1.4"/>
 <path d="M48 114L48 222" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M66 114L66 222" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>

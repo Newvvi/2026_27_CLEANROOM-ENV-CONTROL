@@ -215,11 +215,10 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     Z = lambda z: fy + (z + dep / 2) * s        # noqa: E731
     sh.text(X(12), fy - 16, "뒷벽", 14, d.GRAY, "middle")
     sh.rect(X(0), Z(-10), 24 * s, dep * s, "#f7f4ea", d.INK, 2.6)
-    door = m.one(objs, "15", "문틀 턱 (위)")
-    hz = door["z"] - door["sz"] / 2
-    r = 10 * s
-    sh.raw(f'<path d="M{X(24):.1f} {Z(hz):.1f}h{-r:.1f}A{r:.1f} {r:.1f} 0 0 0 {X(24):.1f} {Z(hz + 10):.1f}Z" fill="#ffe3e3" stroke="{d.RED}" stroke-width="1.5" stroke-dasharray="7 5"/>')
-    sh.para(X(20.3), Z(-0.5), ("안쪽 문이", "도는 자리"), 15, d.RED, "middle")
+    hz, he, _, _ = m.door_hole(objs, "15")
+    r = (he - hz) * s
+    sh.raw(f'<path d="M{X(24):.1f} {Z(hz):.1f}h{-r:.1f}A{r:.1f} {r:.1f} 0 0 0 {X(24):.1f} {Z(he):.1f}Z" fill="#ffe3e3" stroke="{d.RED}" stroke-width="1.5" stroke-dasharray="7 5"/>')
+    sh.para(X(21.9), Z((hz + he) / 2) - 14, ("안쪽 문이", "도는 자리"), 15, d.RED, "middle")
     for i, (q, pin) in enumerate(zip(fl, ("D27", "D38", "D39")), 1):
         sv = m.one(objs, "16", f"서보 {i} SG90")
         sh.rect(X(sv["x"] - sv["sx"] / 2), Z(sv["z"] - sv["sz"] / 2), sv["sx"] * s, sv["sz"] * s, "#dbe4ff", "#4263eb", 1.6, 0, "5 4")

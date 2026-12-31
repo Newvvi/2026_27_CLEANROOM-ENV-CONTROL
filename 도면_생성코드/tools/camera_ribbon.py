@@ -62,11 +62,11 @@ def seen(objs: list[dict], b: harness.Box, cam: Vec, aim: Vec, door_open: bool) 
     r = m.norm(m.cross(f, (0.0, 1.0, 0.0)))
     u = m.cross(r, f)
     solids = [m.aabb(o) for o in objs if m.part_id(o) in ("S1", "S6", "S7", "S10")] + [m.aabb(m.one(objs, k, "서보")) for k in ("15", "17")]
-    door = m.aabb(m.one(objs, "17", "문"))[1][1]
+    z0, z1, _, door = m.door_hole(objs, "15")
     cells = lambda a, z: [a + 0.5 + i for i in range(int(z - a))]  # noqa: E731
     faces = {
         "청정 구역 바닥": [((x, b.yb0, z), (0.0, 1.0, 0.0)) for x in cells(0, b.wb) for z in cells(-10, 10)],
-        "안쪽 문": [((b.wb, y, z), (-1.0 if cam[0] < b.wb else 1.0, 0.0, 0.0)) for y in cells(b.yb0, door) for z in cells(-4.5, 5.5)],
+        "안쪽 문": [((b.wb, y, z), (-1.0 if cam[0] < b.wb else 1.0, 0.0, 0.0)) for y in cells(b.yb0, door) for z in cells(z0, z1)],
         "에어샤워실 바닥": [((x, b.yb0, z), (0.0, 1.0, 0.0)) for x in cells(b.wb, b.wt) for z in cells(-10, 10)],
     }
 
@@ -79,7 +79,7 @@ def seen(objs: list[dict], b: harness.Box, cam: Vec, aim: Vec, door_open: bool) 
             return False
         if (cam[0] - b.wb) * (p[0] - b.wb) < 0:                           # 칸막이를 지남 → 열린 문 구멍으로만
             q = m.add(cam, m.mul(d, (b.wb - cam[0]) / d[0]))
-            if not (door_open and b.yb0 <= q[1] <= door and -4.5 <= q[2] <= 5.5):
+            if not (door_open and b.yb0 <= q[1] <= door and z0 <= q[2] <= z1):
                 return False
         steps = [m.add(cam, m.mul(d, i / 60)) for i in range(4, 59)]
         return not any(all(lo[i] <= q[i] <= hi[i] for i in range(3)) for q in steps for lo, hi in solids)
@@ -91,7 +91,7 @@ def report(objs: list[dict]) -> str:
     b = harness.Box(objs)
     board = m.one(objs, "22", "카메라 보드")
     lens: Vec = (board["x"] + 0.3, *m.center(board)[1:])
-    aim: Vec = (b.wb, b.yb0 + 7, 2.0)                                     # 안쪽 문 쪽을 내려다봄
+    aim: Vec = (b.wb, b.yb0 + 4, 0.5)                                     # 안쪽 문 쪽을 내려다봄
     n, r = pi_by_gate(objs, b)
     shut, opened = seen(objs, b, lens, aim, False), seen(objs, b, lens, aim, True)
     view = ", ".join(f"{k} {v:.0f}%" + (f" (문이 열리면 {opened[k]:.0f}%)" if opened[k] - v > 1 else "") for k, v in shut.items())

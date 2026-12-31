@@ -24,8 +24,8 @@ def walls(objs: list[dict]) -> list[dict]:
         return [round(k, 2) for k in (lo[u], lo[v], hi[u], hi[v])]
 
     def door(pid: str) -> list[float]:
-        top, d = m.one(objs, pid, "문틀 턱 (위)"), m.one(objs, pid, "문")
-        return [round(k, 2) for k in (top["z"] - top["sz"] / 2, d["y"] - d["sy"] / 2, top["z"] + top["sz"] / 2, d["y"] + d["sy"] / 2)]
+        za, zb, ya, yb = m.door_hole(objs, pid)
+        return [round(k, 2) for k in (za, ya, zb, yb)]
 
     def named(pid: str, start: str, p: str) -> list[list[float]]:
         return [hole(o, p) for o in m.by_part(objs, pid) if o["name"].startswith(start)]
@@ -37,7 +37,7 @@ def walls(objs: list[dict]) -> list[dict]:
 
     for tag, lo, hi in (("L", y0, y1), ("M", y1, y3), ("T", y3, y4)):
         left = {"L": named("2", "벽 구멍 14×4", "x"), "T": named("2", "벽 구멍 14×2.8", "x")}.get(tag, [])
-        right = {"L": [door("17"), *named("19", "배기 그릴", "x")], "T": named("4", "벽 구멍", "x") + named("7", "벽 구멍", "x")}.get(tag, [])
+        right = {"L": [door("17"), *named("19", "배기 그릴", "x"), *named("24-3", "선 구멍", "x")], "T": named("4", "벽 구멍", "x") + named("7", "벽 구멍", "x")}.get(tag, [])
         back = named("24", "관통부", "z") + named("24-2", "선 구멍", "z") + named("20", "노즐 구멍", "z") if tag == "L" else []
         board(f"{tag} 왼판", "x", x0, -1, (z0, lo, z1, hi), left)
         board(f"{tag} 오른판", "x", x1, 1, (z0, lo, z1, hi), right)
