@@ -88,6 +88,7 @@ h3{margin:12px 0 6px;font-size:11px;color:var(--muted);font-weight:600;letter-sp
 .dimlbl{padding:0 5px;border-radius:5px;font-size:10px;background:var(--panel);color:var(--muted);border:1px dashed var(--line)}
 #keys{font-size:12px;line-height:1.7;margin-top:6px}
 #keys b{display:inline-block;min-width:54px}
+#repoMsg.bad{border-left:3px solid #e03131;padding-left:8px;font-weight:600}
 #err{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 60px);padding:10px;background:#fdecec;color:#8a1c1c;border:1px solid #d64545;border-radius:10px;z-index:9}
 .team{display:none}body.has-db .team{display:flex}
 #fold{display:none}
@@ -164,10 +165,12 @@ body.view-only #right,body.view-only .edit-only{display:none}
   <h3>선택한 것</h3>
   <div id="props"></div>
   <h3>저장</h3>
-  <p class="muted">작업은 이 컴퓨터에 자동 저장돼요. 팀과 나눌 때는 JSON으로 내려받아 저장소에 올려요.</p>
+  <p class="muted">열 때마다 지금 설계가 나와요. 고친 배치는 이 컴퓨터에 자동 저장돼요. 팀과 나눌 때는 JSON으로 내려받아 저장소에 올려요.</p>
   <div class="row team"><button id="teamSave">팀 저장본으로 올리기</button><button id="teamLoad">팀 저장본 불러오기</button></div>
   <p class="muted team" id="teamInfo"></p>
   <div class="row"><button id="repoLoad" hidden>저장소 최신본 불러오기</button><button id="export" hidden>JSON 내려받기</button><button id="import">JSON 불러오기</button><button id="reset">처음 배치로</button></div>
+  <p id="repoMsg" class="muted" role="status" style="margin:6px 0 0" hidden></p>
+  <div id="kept" hidden></div>
   <input id="importFile" type="file" accept=".json,application/json" hidden>
   <h3><button id="help">단축키 보기</button></h3>
   <div id="keys" hidden><b>클릭</b> 부품 고르기 · <b>Alt+클릭</b> 조각 고르기<br><b>W E R</b> 이동 · 크기 · 회전<br><b>Ctrl+Z</b> 되돌리기 · <b>Ctrl+Y</b> 다시<br><b>Ctrl+D</b> 복제 · <b>Delete</b> 삭제<br><b>치수</b> 가로×깊이×높이 cm · 원통은 지름×길이<br><b>F</b> 선택 보기 · <b>Esc</b> 선택 해제<br><b>드래그</b> 회전 · <b>휠</b> 확대 · <b>오른쪽 드래그</b> 이동</div>
@@ -9469,8 +9472,27 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var SEED = JSON.parse($('seed').textContent);
-  /* 자동 저장 칸은 버전과 날짜마다 따로: 예전에 만진 배치가 새 설계를 가리지 않게 함 */
-  var KEY = 'cleanroom3d.design.' + SEED.rev.ver + '.' + SEED.rev.date.replace(/\D/g, '');
+  /* 저장 칸은 설계 내용마다 따로예요. 부품이 하나라도 바뀌면 칸이 달라져서 새 설계가 열리고, 버전이나 날짜를 올리지 않아도 돼요.
+     BASE = 지금 설계 (저장소 최신본, 못 받으면 이 파일에 든 SEED) · slot = 지금 화면의 배치를 저장하는 칸 */
+  var WORK = 'cleanroom3d.work.', OLD = 'cleanroom3d.design.';
+  var BASE = SEED, baseFp = designId(SEED), slot = WORK + baseFp, slotMine = false;
+  /* 예전 페이지(OLD)는 고치지 않은 설계도 저장했어요. 그때까지 올린 설계 30개의 번호로, 고치지 않은 사본을 가려내요.
+     지금은 고친 배치만 저장하므로 이 목록에 새 설계를 더하지 않아요. */
+  var KNOWN = ('jcwuqm8a6t 2lfh1dbix1 1sirrx4qfbt 1tk2rfb6nwd 2fkk0jka15h 2f1y51z868o o8fw1rjgz 28xdrk2h9nd 13w5osey2q6 jnlo9hwzbp ' +
+    '1acbol6ouk2 1cdp81rx6nu ok7vpdiem7 d6uopuq64s 20et6eh8bqi 2b34pem95rm bmqedim82j 1tdkmr2z9tp 3hrkwcf0ca 1rpgce59dbu ' +
+    'qg7r2922f7 1b8tqo9j1ej qqxmewrcqn 13pcbbdmw5c z7lb863sh6 1iv0pgffsrg 1u7oy4w76ud 247k0sf0s0r pqllis7x3e 14yx95r7xa4').split(' ');
+  function canon(v) {
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  function designId(d) {                                    // 부품 전체를 글자로 펴서 만든 번호 (cyrb53)
+    var s = canon(d.objects), a = 0xdeadbeef, b = 0x41c6ce57;
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+    b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  }
   var VIEW_ONLY = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   document.body.classList.add(VIEW_ONLY ? 'view-only' : 'edit');
   document.title = '클린룸 3D 설계 ' + SEED.rev.ver;
@@ -9726,9 +9748,9 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   var leadPath = null;
   function updateRev() {
     var el = $('rev'); if (!el || !doc) return;
-    var same = doc.rev && doc.rev.ver === SEED.rev.ver && doc.rev.date === SEED.rev.date;
+    var same = !isKept() && doc.rev && doc.rev.ver === BASE.rev.ver && doc.rev.date === BASE.rev.date;
     el.className = same ? '' : 'old';
-    el.textContent = same ? SEED.rev.ver + ' · ' + SEED.rev.date : '예전 배치를 불러왔어요 (' + (doc.rev ? doc.rev.ver + ' · ' + doc.rev.date : 'v' + (doc.v ? doc.v / 10 : '?')) + ')';
+    el.textContent = same ? BASE.rev.ver + ' · ' + BASE.rev.date : '예전 배치를 불러왔어요 (' + (doc.rev ? doc.rev.ver + ' · ' + doc.rev.date : 'v' + (doc.v ? doc.v / 10 : '?')) + ')';
   }
   function rebuildLabels() {
     labelsBox.innerHTML = '<svg id="leadBox" aria-hidden="true"><path fill="none" stroke-width="1.5"/></svg>';
@@ -9802,12 +9824,27 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   }
   var saveTimer = null;
   function autosave() {
+    if (VIEW_ONLY) return;
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      try { localStorage.setItem(KEY, JSON.stringify({ savedAt: Date.now(), doc: doc })); setStatus('자동 저장됨 (이 컴퓨터)'); }
-      catch (e) { /* 저장 공간을 쓸 수 없으면 무시 */ }
-    }, 400);
+    saveTimer = setTimeout(saveNow, 400);
   }
+  function hiddenKey(d) { return canon((d.hidden || []).slice().sort()); }
+  /* 지금 설계와 다를 때만 저장해요. 그래서 저장된 배치는 모두 이 컴퓨터에서 바꾼 것이에요 */
+  function saveNow() {
+    clearTimeout(saveTimer); saveTimer = null;
+    var moved = designId(doc) !== baseFp;
+    try {
+      if (isKept() || moved || hiddenKey(doc) !== hiddenKey(BASE)) {
+        localStorage.setItem(slot, JSON.stringify({ savedAt: Date.now(), moved: moved, doc: doc })); slotMine = true;
+        setStatus('자동 저장됨 (이 컴퓨터)');
+      } else if (slotMine) {                                // 다른 창이 저장한 것은 지우지 않음
+        localStorage.removeItem(slot); slotMine = false;
+        if ($('status').textContent === '자동 저장됨 (이 컴퓨터)') setStatus(baseNote());
+      }
+    } catch (e) { setStatus('이 컴퓨터에 저장하지 못했어요. 고친 것은 「JSON 내려받기」로 받아 두세요.'); }
+  }
+  function flush() { if (saveTimer) saveNow(); }
+  window.addEventListener('pagehide', flush);
   function undo() {
     if (!history.length) return;
     future.push(JSON.stringify(doc));
@@ -10377,9 +10414,83 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   function loadDoc(d, note) {
     if (!validDoc(d)) { setStatus('불러올 수 없는 파일이에요.'); return; }
     if (!Array.isArray(d.hidden)) d.hidden = [];
-    if (doc) snapshot();
-    doc = d; sel = null; frame = null; rebuildAll(); autosave();
+    if (isKept()) { leaveSlot(); slot = WORK + baseFp; slotMine = true; }
+    else if (doc) snapshot();
+    doc = d; sel = null; frame = null; rebuildAll(); autosave(); renderKept();
     if (note) setStatus(note);
+  }
+
+  /* ---------- 이 컴퓨터에 저장된 배치 ---------- */
+  function copyOf(d) { d = JSON.parse(JSON.stringify(d)); if (!Array.isArray(d.hidden)) d.hidden = []; return d; }
+  function readSlot(k) {
+    try { var s = JSON.parse(localStorage.getItem(k) || 'null'); return s && validDoc(s.doc) ? s : null; } catch (e) { return null; }
+  }
+  function isKept() { return slot !== WORK + baseFp; }      // 지금 설계가 아니라 남겨 둔 예전 배치를 보는 중
+  function revText(d) { return d.rev ? d.rev.ver + ' · ' + d.rev.date : '버전 표시 없음'; }
+  function baseNote() { return '지금 설계 (' + revText(BASE) + ')'; }
+  function leaveSlot() { flush(); history = []; future = []; }   // 되돌리기가 다른 칸의 배치를 덮지 않게
+  /* 지금 설계를 열어요. 이 설계에서 고친 배치가 있으면 그것을 열어요 */
+  function openBase() {
+    var s = VIEW_ONLY ? null : readSlot(WORK + baseFp);
+    slot = WORK + baseFp; slotMine = !!s;
+    doc = copyOf(s ? s.doc : BASE);
+    return s;
+  }
+  function openNote(s) {
+    return (s ? (s.moved ? '이 컴퓨터에서 고친 배치를 열었어요 · ' : '이 컴퓨터에서 숨긴 부품대로 열었어요 · ') + fmtTime(s.savedAt) : baseNote()) +
+      (keptKeys().length ? ' · 예전에 저장한 배치는 「저장」 아래에 남아 있어요' : '');
+  }
+  function showBase() { leaveSlot(); var s = openBase(); sel = null; frame = null; rebuildAll(); renderKept(); setStatus(openNote(s)); return s; }
+  /* 지금 설계의 것이 아닌 저장본. 고치지 않은 것은 지우고, 고쳤을 수 있는 것은 남겨요 */
+  function keptKeys() {
+    if (VIEW_ONLY) return [];
+    var keys = [];
+    try { for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i)); } catch (e) { return []; }
+    return keys.filter(function (k) {
+      if (k === WORK + baseFp || k.indexOf(WORK) !== 0 && k.indexOf(OLD) !== 0) return false;
+      var s = readSlot(k);
+      if (!s) return false;
+      if (k !== slot && (k.indexOf(WORK) === 0 ? !s.moved : KNOWN.indexOf(designId(s.doc)) >= 0)) { localStorage.removeItem(k); return false; }
+      return true;
+    }).sort(function (a, b) { return readSlot(b).savedAt - readSlot(a).savedAt; });
+  }
+  function renderKept() {
+    var box = $('kept'), keys = keptKeys();
+    if (!box) return;
+    box.innerHTML = ''; box.hidden = !keys.length;
+    if (!keys.length) return;
+    var line = function (text, buttons) {
+      var row = document.createElement('div'); row.className = 'row'; row.style.marginTop = '6px';
+      var s = document.createElement('span'); s.textContent = text; row.appendChild(s);
+      buttons.forEach(function (b) { var n = document.createElement('button'); n.textContent = b[0]; n.addEventListener('click', b[1]); row.appendChild(n); });
+      box.appendChild(row);
+    };
+    var p = document.createElement('p'); p.className = 'muted'; p.style.margin = '8px 0 0';
+    p.textContent = '예전 설계에서 저장한 배치예요. 직접 고친 것일 수 있어서 남겨 뒀어요.';
+    box.appendChild(p);
+    keys.forEach(function (k) {
+      var s = readSlot(k), name = (s.doc.rev ? s.doc.rev.ver + ' · ' : '') + fmtTime(s.savedAt) + ' 저장';
+      if (k === slot) { line(name + ' (보는 중)', [['지금 설계로', showBase]]); return; }
+      line(name, [['열기', function () {
+        var c = readSlot(k); if (!c) { renderKept(); return; }
+        leaveSlot(); slot = k; slotMine = true; doc = copyOf(c.doc); sel = null; frame = null; rebuildAll(); renderKept();
+        setStatus('예전 배치를 열었어요 · ' + fmtTime(c.savedAt) + ' · 다시 열면 지금 설계가 나와요');
+      }], ['지우기', function () {
+        if (!window.confirm(name + ' 배치를 이 컴퓨터에서 지울까요? 되돌릴 수 없어요.')) return;
+        try { localStorage.removeItem(k); } catch (e) { /* 저장 공간을 못 쓰면 그대로 둠 */ }
+        renderKept(); setStatus('예전 배치를 지웠어요.');
+      }]]);
+    });
+  }
+  /* 새 설계를 받았을 때: 내용이 다르면 지금 설계를 바꿔요 */
+  function setBase(d) {
+    if (!Array.isArray(d.hidden)) d.hidden = [];
+    var id = designId(d);
+    if (id === baseFp) { BASE = d; return false; }
+    flush();
+    var kept = isKept(); BASE = d; baseFp = id;
+    if (!kept) { history = []; future = []; }
+    return !kept;
   }
   var downloads = null, db = null, teamDoc = null;
   function exportJson() {
@@ -10433,7 +10544,13 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   on('search', 'input', renderOutliner);
   on('export', 'click', exportJson);
   on('import', 'click', function () { $('importFile').click(); });
-  on('reset', 'click', function () { if (window.confirm('처음 배치(' + SEED.rev.ver + ')로 되돌릴까요? 실행 취소로 되돌릴 수 있어요.')) loadDoc(JSON.parse(JSON.stringify(SEED)), '처음 배치로 되돌렸어요.'); });
+  on('reset', 'click', function () { if (askReset('처음 배치')) loadDoc(copyOf(BASE), '처음 배치로 되돌렸어요 · ' + revText(BASE)); });
+  /* 고친 것이 없으면 묻지 않아요 */
+  function askReset(what) {
+    flush();
+    var s = isKept() ? readSlot(WORK + baseFp) : { moved: designId(doc) !== baseFp };
+    return !s || !s.moved || window.confirm(what + '(' + BASE.rev.ver + ')로 바꿀까요? 지금 설계에서 고친 배치는 없어져요.' + (isKept() ? '' : ' 바로 「되돌리기」를 누르면 돌아와요.'));
+  }
   on('teamSave', 'click', teamSave);
   on('teamLoad', 'click', teamLoad);
   on('fold', 'click', function () {
@@ -10516,32 +10633,51 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* ---------- 시작 ---------- */
-  var local = null;
-  try { local = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { local = null; }
-  doc = (!VIEW_ONLY && local && validDoc(local.doc)) ? local.doc : JSON.parse(JSON.stringify(SEED));
-  if (!Array.isArray(doc.hidden)) doc.hidden = [];
+  var local = openBase();                                   // 이 설계에서 고친 배치 (없으면 null)
   resize();
   applyTheme();
   rebuildAll();
   applySnap();
   setTour('all');
-  setStatus(local && !VIEW_ONLY ? '이 컴퓨터에 저장된 작업을 열었어요 · ' + fmtTime(local.savedAt) : '처음 배치 (' + SEED.rev.ver + ' · ' + SEED.rev.date + ')');
+  renderKept();
+  setStatus(openNote(local));
 
-  /* 저장소(GitHub Pages)에서 열었을 때: 같은 폴더의 design_latest.json을 최신본으로 사용 */
+  /* 저장소(GitHub Pages)에서 열었을 때: 같은 폴더의 design_latest.json이 지금 설계예요. 열 때마다 받아서 견줘요 */
   var canFetch = /^https?:$/.test(location.protocol);
-  function fetchLatest(cb) {
-    fetch('design_latest.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { if (validDoc(d)) cb(d); })
-      .catch(function () { /* 파일이 없으면 내장 처음 배치를 그대로 사용 */ });
+  function fetchLatest(ok, fail) {
+    var stop = window.AbortController ? new AbortController() : null, why = '';
+    var timer = setTimeout(function () { why = '20초 동안 답이 없음'; if (stop) stop.abort(); }, 20000);
+    fetch('design_latest.json?t=' + Date.now(), { cache: 'no-store', signal: stop ? stop.signal : undefined })
+      .then(function (r) { if (!r.ok) { why = '서버 답 ' + r.status; throw new Error(why); } return r.json(); })
+      .then(function (d) { if (!validDoc(d) || !d.rev) { why = '설계 파일의 형식이 다름'; throw new Error(why); } clearTimeout(timer); return d; })
+      .then(ok, function (e) { clearTimeout(timer); fail(why || (e instanceof SyntaxError ? '설계 파일을 읽을 수 없음' : '인터넷 연결 안 됨')); });
   }
   if (canFetch) {
-    var rb = $('repoLoad');
-    if (rb) {
-      rb.hidden = false;
-      rb.addEventListener('click', function () { fetchLatest(function (d) { loadDoc(d, '저장소 최신본을 불러왔어요.'); }); });
-    }
-    if (VIEW_ONLY || !local) fetchLatest(function (d) { loadDoc(d, '저장소 최신본 (design_latest.json)'); });
+    var rb = $('repoLoad'), repoMsg = $('repoMsg');
+    var tell = function (text, bad) { repoMsg.hidden = !text; repoMsg.textContent = text; repoMsg.className = bad ? 'bad' : 'muted'; };
+    rb.hidden = false;
+    rb.addEventListener('click', function () {
+      rb.disabled = true; tell('저장소 최신본을 받고 있어요.');
+      fetchLatest(function (d) {
+        rb.disabled = false; tell('');
+        var fresh = setBase(d);
+        if (fresh) { var s = openBase(); sel = null; frame = null; rebuildAll(); renderKept(); if (!s) { setStatus('저장소 최신본을 불러왔어요 · ' + revText(BASE)); return; } }
+        if (askReset('저장소 최신본')) loadDoc(copyOf(BASE), '저장소 최신본을 불러왔어요 · ' + revText(BASE));
+      }, function (why) {
+        rb.disabled = false;
+        var m = '저장소 최신본을 불러오지 못했어요 (' + why + '). 화면은 그대로예요. 인터넷을 확인하고 다시 눌러 주세요.';
+        tell(m, true); setStatus(m);
+      });
+    });
+    fetchLatest(function (d) {
+      if (setBase(d)) { local = openBase(); sel = null; frame = null; rebuildAll(); }
+      renderKept();
+      if (!isKept() && !saveTimer) setStatus(local ? openNote(local) : openNote(null).replace('지금 설계', '저장소 최신본'));
+    }, function (why) {
+      if (window.claude) return;                            // 클로드 안에서 열면 같은 폴더에 파일이 없음
+      var m = '저장소 최신본을 확인하지 못했어요 (' + why + '). 이 페이지에 든 설계 ' + revText(SEED) + '이에요.';
+      tell(m, true); setStatus(m);
+    });
   }
 
   if (window.claude && typeof window.claude.use === 'function') {
