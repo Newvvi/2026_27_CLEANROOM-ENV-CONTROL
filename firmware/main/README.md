@@ -34,7 +34,7 @@ flowchart TB
     SAFE["safety<br/>안전 감시, reset"]
     SERVO["servos<br/>서보 줄, 한 번에 1개"]
     READY["ready<br/>팬 먼저, 준비됨"]
-    ENV["temp_humid_reference<br/>S1, 끊기면 S2"]
+    ENV["temp_humid_reference<br/>S1, 끊기면 없음"]
     KIT["cooling_kit_protection<br/>TEC1-12706 보호"]
     LEAK["leak<br/>누수 감지"]
     SH["air_shower<br/>에어샤워 출입 순서"]
@@ -62,7 +62,7 @@ flowchart TB
 | 하는 일 | 언제 |
 |---|---|
 | `comm_poll()`: 쌓인 줄을 조금 내보내고, 받은 글자를 줄로 모아 명령 처리 | `loop`마다 |
-| `env_tick`: 제어에 쓸 온습도 값 고르기 (S1, S2, 없음) | 0.1초마다 |
+| `env_tick`: 제어에 쓸 온습도 값 고르기 (S1, 없음) | 0.1초마다 |
 | 각 모듈의 `update(now)` | 0.1초마다 |
 | `ready_tick`: 팬 먼저 30초, 준비됨 판단 | 0.1초마다 |
 | `mode`, `safety` 검사 (시간 제한, 연결 끊김, 위험) | 0.1초마다 |
@@ -112,7 +112,7 @@ bool air_can_reset();                     // 위험 원인이 사라졌는지 (r
 | 함수 | 뜻 |
 |---|---|
 | `env_get(now, &t, &rh)` | 제어에 쓸 온습도. `ENV_NONE`이면 제습, 재가열, 가습실 팬을 끔 |
-| `env_set_backup(now, t, rh)` | S2 DHT11을 읽을 때마다 넘기기. S1과의 차이를 배워 둠 |
+| `env_set_backup(now, t, rh)` | 안 씀. S2 DHT11을 빼서 부르는 곳이 없음 (결정 123, 코드에서 지울 것) |
 | `kit_request(KIT_DEHUM, pct)`, `kit_request(KIT_REHEAT, pct)` | 원하는 세기 %. 제습은 80, 재가열은 30에서 자름. D3와 D5에 직접 쓰지 않기 |
 | `kit_out_pct(k)`, `kit_ntc_c(k)`, `kit_lock_why(k)` | 지금 나가는 세기, S11과 S12 온도, 꺼진 이유 |
 | `leak_wet()` | 참이면 가습실 12V 팬을 끄고 가습실 문을 닫기 |
@@ -137,7 +137,6 @@ const Module MODULES[] = {
 | 규칙 | 이유 |
 |---|---|
 | `delay()` 금지 (`setup` 제외). `update` 한 번은 5ms 목표, 30ms 이하 | 메가가 50ms 넘게 멈추면 수신 버퍼(63바이트)가 넘칠 수 있음 ([시간 예산](../../docs/메가_라즈베리파이_메시지_형식.md#10-시간-예산)) |
-| DHT11은 한 박자에 센서 하나, 서보가 움직이는 동안은 읽지 않기 | 한 번 읽는 데 약 25ms이고 그동안 인터럽트를 끔. 서보가 떨 수 있음 (확인 필요) |
 | `pulseIn`은 시간 제한 10ms 이하 | 기본 1초라 센서 선이 빠지면 루프가 1초 멈춤 |
 | `Serial`을 직접 쓰지 않기. 확인용 글은 `evt_send` | 파이 연결 줄에 다른 글자가 섞이면 메시지가 깨짐 |
 | `String`, `new` 금지. 고정 크기 버퍼 | SRAM이 8KB라 조각나면 오래 돌다가 멈춤 |
@@ -178,7 +177,7 @@ stateDiagram-v2
 | 워치독 2초 | 틀 | 통합 |
 | TEC1-12706 과열과 얼음: NTC S11(A0), S12(A1) 값으로 그 키트만 끄기. 비상 정지가 아님 ([기준](../../파트/온습도/온습도_제어.md#tec1-12706을-끄는-기준)) | [`cooling_kit_protection`](src/integration/cooling_kit_protection.h) | 온습도 |
 | 재가열 TEC1-12706은 최대 30% | `cooling_kit_protection` | 온습도 |
-| 누수 감지선 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | 감지는 `leak`, 팬과 문은 `th` 모듈 | 통합 |
+| 누수 센서 S13(A3)이 젖으면 가습실 12V 팬을 끄고 가습실 문을 닫음. 비상 정지가 아님 | 감지는 `leak`, 팬과 문은 `th` 모듈 | 통합 |
 | 가습실 12V 팬은 가습실 문이 열려 있을 때만 켬 (결정 100). 지금 가짜 `th`는 팬을 늘 끈 값으로 보냄 | `th` 모듈 | 온습도 |
 
 쿨링 키트 JK-A-CH1의 팬은 전원이 들어오면 늘 돌아요. 메가가 켜고 끄지 않으니 "팬이 도는지"는 방열판 온도(S11, S12)로 알아봐요.
@@ -219,7 +218,7 @@ flowchart LR
 | Serial1 | D18, D19 | 회전수 핀이라 못 씀 |
 | Serial2 | D17 RX2 = PM-G7 | D16 TX2는 PM-G7 명령용으로 비워 둠 (확인 필요) |
 | Serial3, SPI | D14, D15, D50~D53 | 비어 있음 (RFID는 파이에 붙음) |
-| 남는 핀 | PWM D4, D7~D10, D13(보드 LED). 디지털 D37, D44~D46, D49. 아날로그 A5~A15 | |
+| 남는 핀 | PWM D7~D10, D13(보드 LED), D44~D46. 디지털 D14~D16, D23, D36, D40, D50~D53. 아날로그 A5~A15 | |
 
 ## 10. 상태 LED
 

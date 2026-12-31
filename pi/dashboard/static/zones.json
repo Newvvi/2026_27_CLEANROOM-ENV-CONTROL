@@ -11,14 +11,14 @@
     {"id": "A", "name": "A 상류 챔버", "short": "A 상류",
      "summary": {},
      "tags": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "th.ntc_cold_c", "th.ntc_hot_c",
-              "th.t_sup", "th.rh_sup", "air.fan_ch_pct", "air.rpm_ch1", "air.rpm_ch2"],
+              "air.fan_ch_pct", "air.rpm_ch1", "air.rpm_ch2"],
      "equip": ["th.pel_dehum_pct", "th.pel_reheat_pct", "th.hum_fan", "air.fan_ch_pct"],
      "sp": [
        {"k": "th.kit_ok", "label": "쿨링 키트 잠금 풀기 (팬을 고친 뒤 1)", "unit": "", "min": 1, "max": 1, "default": 1}
      ]},
     {"id": "B", "name": "B 청정 구역", "short": "B 청정",
      "summary": {"dp": "air.dp_pa", "t": "th.t_main", "rh": "th.rh_main", "pm": "air.pm25"},
-     "tags": ["air.dp_pa", "air.cnt05", "air.pm25", "th.t_main", "th.rh_main", "th.p_main", "th.t_work", "th.rh_work", "air.gas_room"],
+     "tags": ["air.dp_pa", "air.cnt05", "air.pm25", "th.t_main", "th.rh_main", "th.p_main", "air.gas_room"],
      "equip": ["air.rpm_ch1", "air.rpm_ch2", "th.p_main"],
      "sp": []},
     {"id": "C", "name": "C 하부 리턴", "short": "C 리턴",
@@ -46,8 +46,8 @@
        {"k": "sh.blow", "label": "분사", "on": "켜기", "off": "끄기"}
      ]},
     {"id": "X", "name": "외부 (모형 밖)", "short": "외부",
-     "summary": {"t": "th.t_out", "rh": "th.rh_out"},
-     "tags": ["th.t_out", "th.rh_out", "air.ppd_pct", "air.gas_in"],
+     "summary": {},
+     "tags": ["air.ppd_pct", "air.gas_in"],
      "equip": ["air.ppd_pct"],
      "sp": []}
   ],
@@ -55,8 +55,7 @@
     "Pa": [0, 30], "C": [10, 40], "%": [0, 100], "ug/m3": [0, 35], "hPa": [980, 1040], "rpm": [0, 2000], "cm": [0, 40], "adc": [0, 1023], "s": [0, 60]
   },
   "tag_ranges": {
-    "th.ntc_cold_c": [-10, 40], "th.ntc_hot_c": [0, 80], "th.rh_work": [20, 80], "th.rh_main": [20, 80],
-    "th.rh_sup": [20, 80], "th.rh_out": [20, 80], "air.ppd_pct": [0, 20]
+    "th.ntc_cold_c": [-10, 40], "th.ntc_hot_c": [0, 80], "th.rh_main": [20, 80], "air.ppd_pct": [0, 20]
   },
   "trend_default": ["air.dp_pa", "air.pm25", "th.t_main", "th.rh_main"]
 }

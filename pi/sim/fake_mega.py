@@ -916,8 +916,6 @@ class MegaModel:
             "air.cnt05": round(self.phys["cnt05"] + self.rng.gauss(0, 1)),
             "th.rh_main": self._num("th.rh_main", self.sp["th.rh"]),
             "th.t_main": self._num("th.t_main", self.sp["th.t"]),
-            "th.rh_work": self._num("th.rh_work", self.sp["th.rh"] + 1),
-            "th.t_work": self._num("th.t_work", self.sp["th.t"] + 0.2),
             "th.pel_dehum_pct": round(self.out["th.dehum"], 2),
             "th.pel_reheat_pct": round(self.out["th.reheat"], 2),
             "th.hum_fan": bool(self.out["th.hum_fan"]),

@@ -38,7 +38,7 @@ TAP = {     # 어댑터 → 멀티탭 자리 (구 번호는 위에서 볼 때 �
     "서보용 5V 3A": "4번", "SRM05020": "5번", "W&T 5V 3A": "6번",
 }
 SHIELD = "쉴드 핀은 튀어나온 핀이라 선 끝은 암 커넥터예요. 보드에 적힌 번호와 G(GND), V(5V), S(신호)를 보고 꽂아요."
-DATE = "2026-12-30"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
+DATE = "2026-12-31"     # 전기 도면을 고친 날. 설계 버전은 design.json의 rev
 PINMAP = Path(__file__).resolve().parents[1] / "전기" / "전체_핀맵.md"
 Row = tuple[str, ...]
 
@@ -184,7 +184,7 @@ def overview(rev: dict) -> tuple[Wires, float]:
     y += 154
     # 5V
     for n, ad, bd, ld in (("④", ("서보용 5V 3A", "COK-2310"), ("*서보 보드", "만능기판", "1,880µF"), ("*서보 7개", "SG90 5 · SF006C 2")),
-                          ("⑤", ("SRM05020", "5V 2A"), ("*센서 레일", "MB-102", "100µF"), ("*5V 센서 8개", "LCD1602 ×2", "황색등 ×2")),
+                          ("⑤", ("SRM05020", "5V 2A"), ("*센서 레일", "MB-102", "100µF"), ("*5V 센서 5개", "LCD1602 ×2")),
                           ("⑥", ("W&T 5V 3A", "USB-C"), ("*Raspberry", "*Pi 4"), ("*Mega 2560 +", "*Mega Sensor Shield", "파이 USB로 전원, 통신"))):
         yp, yn = y + 24, y + 66
         s.wire([(110, y + 45), (140, y + 45)], "a")
@@ -635,12 +635,12 @@ def servo_name(h: str) -> str:
 
 
 SERVOS = (("H1", "D26", "외기 문"), ("H2", "D27", "리턴|플랩 1"), ("H3", "D38", "리턴|플랩 2"), ("H4", "D39", "리턴|플랩 3"), ("H5", "D28", "안쪽 문"), ("H6", "D29", "바깥문"), ("H7", "D30", "가습실|문"))
-RAIL = {"S2": ("DHT11", "D23"), "S3": ("DHT11", "D36"), "S4": ("DHT11", "D40"), "S5": ("MQ-135", "A2"), "S6": ("MQ-135", "A4"), "S8": ("PPD42NS", "D25"), "S9": ("SDP810", "D20, D21"), "S10": ("HC-SR04", "D34, D35"), "LCD #2": ("나가기", "D47, D48"), "LCD #3": ("들어가기", "D31, D32"), "황색등": ("LED-RGB", "×2")}
+RAIL = {"S5": ("MQ-135", "A2"), "S6": ("MQ-135", "A4"), "S8": ("PPD42NS", "D25"), "S9": ("SDP810", "D20, D21"), "S10": ("HC-SR04", "D34, D35"), "LCD #2": ("나가기", "D47, D48"), "LCD #3": ("들어가기", "D31, D32")}
 
 
 def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
-    s = Page("5V2A_센서레일_배선도", 1000, "⑤ SRM05020: 센서 레일", d.caption(rev, "5V 센서 8개, LCD1602 2개, 접점 3개, 황색등 2개, 쉴드에 꽂는 PM-G7"))
-    s.facts("SRM05020", "없음 (충전기가 막음)", "약 0.6A (계산)", "레일 −를 이어요", True)
+    s = Page("5V2A_센서레일_배선도", 1000, "⑤ SRM05020: 센서 레일", d.caption(rev, "5V 센서 5개, LCD1602 2개, 쉴드에 꽂는 PM-G7, S13, S14, S15"))
+    s.facts("SRM05020", "없음 (충전기가 막음)", "약 0.5A (계산)", "레일 −를 이어요", True)
     yp, yn = 150.0, 310.0
     s.part(30, 124, 108, 212, TEAL, ("*SRM05020", "5V 2A", "", "USB-A", "탈피 케이블", "빨강, 검정"), 13.5)
     s.sign(150, yp - 14, "p", yn - 14)
@@ -651,30 +651,30 @@ def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
     s.cap(184, yp, yn, ("100µF", "50V"))
     s.cap(238, yp, yn, ("0.1µF", "(104)"), False)
     for i, (sid, (part, pin)) in enumerate(RAIL.items()):
-        x = 266 + i * 60
-        s.wire([(x + 30, yp), (x + 30, yp + 28)], "p")
-        s.wire([(x + 30, yn - 28), (x + 30, yn)], "n")
-        s.dot(x + 30, yp, "p")
-        s.dot(x + 30, yn, "n")
-        s.part(x, yp + 28, 57, 104, WHITE, (f"*{sid}", part, *(f"*{t}" for t in pin.split(", "))), 12.5)
-        s.rect(x, yp + 28, 57, 7, sensors[sid]["color"] if sid in sensors else "#f59f00" if sid == "황색등" else "#1c7ed6", "none")
+        x = 272 + i * 88
+        s.wire([(x + 37, yp), (x + 37, yp + 28)], "p")
+        s.wire([(x + 37, yn - 28), (x + 37, yn)], "n")
+        s.dot(x + 37, yp, "p")
+        s.dot(x + 37, yn, "n")
+        s.part(x, yp + 28, 74, 104, WHITE, (f"*{sid}", part, *(f"*{t}" for t in pin.split(", "))), 12.5)
+        s.rect(x, yp + 28, 74, 7, sensors[sid]["color"] if sid in sensors else "#1c7ed6", "none")
     s.wire([(925, yn), (925, 346)], "n")
     s.dot(925, yn, "n")
     s.part(870, 346, 110, 44, GREEN, ("*공통 GND", "핀 3번"), 13.5)
-    # 접점
+    # 쉴드에 바로 꽂는 작은 기판
     y0 = 414.0
     s.rule(y0 - 10)
-    s.head(30, y0 + 16, "문 접점 S14, S15와 누수 감지선 S13 (저항 없음)")
-    y = y0 + 78
-    s.part(30, y - 34, 130, 68, PURPLE, ("*S13은 A3의 S", "*S14는 D22의 S", "*S15는 D24의 S"), 13.5)
-    s.wire([(160, y), (250, y)], "s")
-    s.rect(250, y - 15, 60, 30, "#ced4da", "#6b6a65")
-    s.rect(326, y - 15, 60, 30, "#ced4da", "#6b6a65")
-    s.text(280, y, "조각 1", 13, d.INK, "middle")
-    s.text(356, y, "조각 2", 13, d.INK, "middle")
-    s.wire([(386, y), (470, y)], "n")
-    s.text(478, y, "같은 핀의 G", 14, STY["n"][0], "start", 700)
-    s.para(570, y - 24, ("문: 문틀의 은박지 두 조각. 문이 닫히면 이어져요.", "누수: 물받이 바닥의 구리선 2가닥. 물이 닿으면", "이어져요. 저항은 Mega 안쪽 풀업을 써요."), 14)
+    s.head(30, y0 + 16, "문 닫힘 S14, S15와 누수 S13: 전원과 신호를 모두 쉴드에서")
+    y = y0 + 84
+    for x, pins, part, legs in ((30, ("*쉴드", "S14는 D22", "S15는 D24"), ("*S14, S15", "KY-021", "리드 스위치"), ("V → 가운데", "G → −", "S ← S")),
+                                (520, ("*쉴드", "S13은 A3"), ("*S13", "Water Sensor", "빨간 기판"), ("V → +", "G → −", "S ← S"))):
+        s.part(x, y - 46, 110, 92, PURPLE, pins, 13.5)
+        s.part(x + 260, y - 46, 120, 92, WHITE, part, 13.5)
+        for dy, k, t in zip((-30, 0, 30), "pns", legs):
+            s.wire([(x + 110, y + dy), (x + 260, y + dy)], k)
+            s.text(x + 185, y + dy - 10, t, 13, STY[k][0], "middle", 700)
+    s.para(30, y + 72, ("문에 붙인 네오디뮴 자석이 가까워지면 KY-021 안의 두 쇠판이 붙어 LOW가 돼요 (확인 필요).", "S13은 바깥 물받이 바닥에서 줄무늬 쪽만 아래로 가게 놓아요."), 14)
+    y += 60
     # PM-G7 전원 (레일이 아니라 쉴드)
     s.rule(y + 50)
     s.head(30, y + 76, "S7 PM-G7: 전원과 신호를 모두 쉴드 D17에서")
@@ -694,35 +694,31 @@ def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
         a, b,
         ("레일 + (케이블이 들어오는 자리)", "100µF 50V 콘덴서의 긴 다리 (+)", "콘덴서 다리"),
         ("레일 + (케이블이 들어오는 자리)", "0.1µF(104) 콘덴서 한쪽 다리", "앞뒤 구분 없음"),
-        ("레일 +", "S2, S3, S4 DHT11의 VCC", v),
         ("레일 +", "S5, S6 MQ-135의 VCC", v),
         ("레일 +", "S8 PPD42NS의 +5V (3번)", v),
         ("레일 +", "S9 SDP810의 VDD (2번)", v),
         ("레일 +", "S10 HC-SR04의 VCC", v),
         ("레일 +", "LCD1602 #2, #3 I2C 백팩의 VCC", v),
-        ("레일 +", "황색등 LED-RGB 2개의 V", v),
-        ("쉴드 D17 V (5V)", "S7 PM-G7의 VCC", "선 125cm")])
+        ("쉴드 D17 V (5V)", "S7 PM-G7의 VCC", "선 125cm"),
+        ("쉴드 A3 V (5V)", "S13 Water Sensor의 +", "선 130cm"),
+        ("쉴드 D22 V (5V)", "S14 KY-021의 가운데 핀", "선 75cm"),
+        ("쉴드 D24 V (5V)", "S15 KY-021의 가운데 핀", "선 95cm")])
     g = "점퍼선 검정"
     y = s.minus(y, [
         c,
         ("100µF 50V 콘덴서의 − 띠 쪽 다리", "레일 −", "콘덴서 다리"),
         ("0.1µF(104) 콘덴서 다른 쪽 다리", "레일 −", "앞뒤 구분 없음"),
-        ("S2, S3, S4 DHT11의 GND", "레일 −", g),
         ("S5, S6 MQ-135의 GND", "레일 −", g),
         ("S8 PPD42NS의 GND (1번)", "레일 −", g),
         ("S9 SDP810의 GND (3번)", "레일 −", g),
         ("S10 HC-SR04의 GND", "레일 −", g),
         ("LCD1602 #2, #3 I2C 백팩의 GND", "레일 −", g),
-        ("황색등 LED-RGB 2개의 R과 G", "레일 −", g),
         ("센서 레일 −", "팬 보드의 공통 GND 핀 3번", "암-수 점퍼선"),
         ("S7 PM-G7의 GND", "쉴드 D17 G", "선 125cm"),
-        ("S13 구리선 2", "쉴드 A3 G", "선 130cm"),
-        ("S14 문틀 은박지 조각 2", "쉴드 D22 G", "선 75cm"),
-        ("S15 문틀 은박지 조각 2", "쉴드 D24 G", "선 90cm")])
+        ("S13 Water Sensor의 −", "쉴드 A3 G", "선 130cm"),
+        ("S14 KY-021의 −", "쉴드 D22 G", "선 75cm"),
+        ("S15 KY-021의 −", "쉴드 D24 G", "선 95cm")])
     y = s.pins(y, [
-        ("S2 온습도-청정 예비, DHT11", "신호", "*쉴드 D23 S", "선 90cm"),
-        ("S3 온습도-HEPA 앞, DHT11", "신호", "*쉴드 D36 S", "선 175cm"),
-        ("S4 온습도-외기, DHT11", "신호", "*쉴드 D40 S", "선 145cm"),
         ("S5 가스-외기, MQ-135", "AO (아날로그)", "*쉴드 A2 S", "선 130cm"),
         ("S6 가스-청정, MQ-135", "AO (아날로그)", "*쉴드 A4 S", "선 105cm"),
         ("S7 먼지-청정, PM-G7", "TX", "*쉴드 D17 S (RX2)", "선 125cm, RX는 비움"),
@@ -731,26 +727,26 @@ def sensor_rail(rev: dict, sensors: dict[str, dict]) -> tuple[Page, float]:
         ("S9 차압, SDP810", "SCL (1번)", "*쉴드 D21 S", "선 75cm"),
         ("S10 사람-에어샤워실, HC-SR04", "TRIG", "*쉴드 D34 S", "선 95cm"),
         ("S10 사람-에어샤워실, HC-SR04", "ECHO", "*쉴드 D35 S", "선 95cm"),
-        ("LCD1602 #2, 안쪽 모형 RC522 바로 위", "SDA", "*쉴드 D47 S", "선 115cm"),
-        ("LCD1602 #2, 안쪽 모형 RC522 바로 위", "SCL", "*쉴드 D48 S", "선 115cm"),
-        ("LCD1602 #3, RC522 #1 바로 위", "SDA", "*쉴드 D31 S", "선 65cm"),
-        ("LCD1602 #3, RC522 #1 바로 위", "SCL", "*쉴드 D32 S", "선 65cm"),
-        ("S13 누수-가습실", "구리선 1", "*쉴드 A3 S", "선 130cm, 젖으면 내려감"),
-        ("S14 문 닫힘-바깥문", "문틀 은박지 조각 1", "*쉴드 D22 S", "선 75cm, LOW = 닫힘"),
-        ("S15 문 닫힘-안쪽 문", "문틀 은박지 조각 1", "*쉴드 D24 S", "선 90cm, LOW = 닫힘")])
+        ("LCD1602 #2, 안쪽 모형 RC522 바로 위", "SDA", "*쉴드 D47 S", "선 110cm"),
+        ("LCD1602 #2, 안쪽 모형 RC522 바로 위", "SCL", "*쉴드 D48 S", "선 110cm"),
+        ("LCD1602 #3, 바깥문 옆 바깥면", "SDA", "*쉴드 D31 S", "선 65cm"),
+        ("LCD1602 #3, 바깥문 옆 바깥면", "SCL", "*쉴드 D32 S", "선 65cm"),
+        ("S13 누수-가습실, Water Sensor", "S", "*쉴드 A3 S", "선 130cm, 젖을 때 값은 재서 정함"),
+        ("S14 문 닫힘-바깥문, KY-021", "S", "*쉴드 D22 S", "선 75cm, LOW = 닫힘"),
+        ("S15 문 닫힘-안쪽 문, KY-021", "S", "*쉴드 D24 S", "선 95cm, LOW = 닫힘")])
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
-        "레일에 꽂은 센서 8개와 LCD1602 2개는 신호 선만 쉴드 S로 가요. 쉴드의 V와 G에는 VCC와 GND를 꽂지 않아요.",
-        "S7 PM-G7만 VCC, GND, TX를 모두 쉴드 D17에 꽂아요. 메가 쉴드 자리로는 아직 재지 않았어요 (확인 필요).",
+        "레일에 꽂은 센서 5개와 LCD1602 2개는 신호 선만 쉴드 S로 가요. 쉴드의 V와 G에는 VCC와 GND를 꽂지 않아요.",
+        "S7 PM-G7, S13, S14, S15는 전원도 쉴드에서 받아요. 메가 쉴드 자리로는 아직 재지 않았어요 (확인 필요).",
+        "KY-021은 S, 가운데, − 순서예요. 자석이 오기 전에는 문틀의 은박지 두 조각을 S와 −에 이어 써요.",
+        "Water Sensor는 물 높이를 재는 데 쓰지 않아요. 물에 닿았는지만 봐요. 부품이 있는 위쪽은 젖지 않게 해요.",
         SHIELD,
         "PM-G7은 신호가 3.3V예요. PM-G7의 RX에는 5V를 넣지 않아요.",
-        "SDP810과 PPD42NS의 핀 번호는 제조사 문서의 번호예요. DHT11, MQ-135, HC-SR04는 기판에 적힌 글자를 보고 꽂아요.",
+        "SDP810과 PPD42NS의 핀 번호는 제조사 문서의 번호예요. MQ-135, HC-SR04는 기판에 적힌 글자를 보고 꽂아요.",
         "SDP810 값이 끊기면 4.7kΩ이나 10kΩ을 쉴드 D20의 S와 V 사이, D21의 S와 V 사이에 하나씩 더 달아요.",
         "LCD1602 2개는 주소가 같아도 돼요. 핀을 따로 써서 서로 섞이지 않아요. SDP810의 D20, D21에는 잇지 않아요.",
         "LCD1602 I2C 백팩의 핀은 기판에 적힌 GND, VCC, SDA, SCL 글자를 보고 한 가닥씩 꽂아요.",
         "S1 AHT20+BMP280은 3.3V 센서라 이 레일에 꽂지 않아요. Raspberry Pi 4에 이어요 (그림 ⑥).",
-        "황색등은 신호 선이 없고 레일에 전기가 오면 켜져요. R과 G만 −에 이어 빨강과 초록을 섞고, B는 비워 둬요.",
-        "황색등의 저항은 LED-RGB 기판에 있는 220Ω이에요. 초록이 도드라지면 G 선에 330Ω을 하나 더 넣어요 (확인 필요).",
         "MB-102의 레일이 가운데에서 끊겨 있으면 +끼리, −끼리 점퍼선으로 이어요."), 14.5)
     return s, y + 8
 
@@ -759,14 +755,14 @@ LEDS = (("RGB LED #1 상태 표시", "D41, D42, D43", ""),)
 
 
 def pi_mega(rev: dict) -> tuple[Page, float]:
-    s = Page("5V3A_라즈베리파이_메가_배선도", 1000, "⑥ W&T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560", d.caption(rev, "S1, RC522 2개, 쉴드, RGB LED 1개, 비상 정지 시연 버튼 1개"))
+    s = Page("5V3A_라즈베리파이_메가_배선도", 1000, "⑥ W&T 5V 3A: Raspberry Pi 4와 Arduino Mega 2560", d.caption(rev, "S1, RC522 2개, 부저, 쉴드, RGB LED, 황색등 2개, 버튼, 터치 센서"))
     s.facts("W&T 5V 3A", "없음", "최대 3A", "쉴드 D13의 G를 이어요", True)
     y0 = 108.0
     s.part(30, y0 + 12, 150, 76, TEAL, ("*W&T 5V 3A", "USB-C 충전기"))
     s.arrow([(180, y0 + 50), (330, y0 + 50)], STY["p"][0], 4)
     s.text(252, y0 + 32, "USB-C", 14, d.INK, "middle", 700)
     s.text(252, y0 + 70, "+와 −가 한 줄", 13, d.GRAY, "middle")
-    s.rect(330, y0, 340, 296, "#fff4e6", "#c25e00", 1.5, 8)
+    s.rect(330, y0, 340, 350, "#fff4e6", "#c25e00", 1.5, 8)
     s.text(500, y0 + 20, "Raspberry Pi 4 (물리 핀 번호)", 15, "#c25e00", "middle", 700)
     s.part(30, y0 + 130, 190, 138, ("#e3f4f7", d.TEAL), ("*S1 메인 센서", "AHT20+BMP280", "5V 금지"))
     for i, (t, p, k) in enumerate((("VIN", "1 (3.3V)", "v"), ("GND", "9", "n"), ("SDA", "3 (GPIO2)", "s"), ("SCL", "5 (GPIO3)", "s"))):
@@ -774,23 +770,29 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         s.wire([(220, y), (330, y)], k)
         s.text(275, y - 11, t, 13, STY[k][0], "middle", 700)
         s.text(340, y, p, 13.5)
-    s.part(790, y0 + 30, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (바깥문 옆)", "", "5V 금지"), 13.5)
+    s.part(30, y0 + 284, 190, 58, WHITE, ("*부저 KY-012", "가운데 핀은 비움"), 13.5)
+    for i, (t, p, k) in enumerate((("S", "11 (GPIO17)", "s"), ("−", "14", "n"))):
+        y = y0 + 300 + i * 28
+        s.wire([(220, y), (330, y)], k)
+        s.text(275, y - 10, t, 13, STY[k][0], "middle", 700)
+        s.text(340, y, p, 13.5)
+    s.part(790, y0 + 30, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (조작부 오른쪽)", "", "5V 금지"), 13.5)
     for i, (t, p, k) in enumerate((("3.3V", "17", "v"), ("GND", "20", "n"), ("SDA", "24 (GPIO8)", "s"), ("SCK", "23 (GPIO11)", "s"), ("MOSI", "19 (GPIO10)", "s"), ("MISO", "21 (GPIO9)", "s"), ("RST", "22 (GPIO25)", "s"))):
         y = y0 + 48 + i * 27
         s.wire([(670, y), (790, y)], k)
         s.text(730, y - 10, t, 13, STY[k][0], "middle", 700)
         s.text(660, y, p, 13.5, d.INK, "end")
-    s.part(790, y0 + 268, 180, 62, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #2", "나가기 (정면 바깥면)"), 13.5)
+    s.part(790, y0 + 268, 180, 62, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #2", "나가기 (조작부 왼쪽)"), 13.5)
     s.wire([(880, y0 + 230), (880, y0 + 268)], "s")
     s.text(872, y0 + 249, "SDA 뺀 6선", 13, d.INK, "end", 600)
     s.wire([(670, y0 + 284), (790, y0 + 284)], "s")
     s.text(730, y0 + 273, "SDA", 13, STY["s"][0], "middle", 700)
     s.text(660, y0 + 284, "26 (GPIO7)", 13.5, d.INK, "end")
     # Mega
-    y1 = y0 + 356
-    s.arrow([(500, y0 + 296), (500, y1)], d.INK, 4)
-    s.text(514, y0 + 324, "USB A-B: 전원과 통신", 14, d.INK, "start", 700)
-    s.part(330, y1, 340, 214, PURPLE, ())
+    y1 = y0 + 410
+    s.arrow([(500, y0 + 350), (500, y1)], d.INK, 4)
+    s.text(514, y0 + 378, "USB A-B: 전원과 통신", 14, d.INK, "start", 700)
+    s.part(330, y1, 340, 400, PURPLE, ())
     s.text(500, y1 + 20, "Mega 2560 + Mega Sensor Shield V2.0", 15, PURPLE[1], "middle", 700)
     for i, (n, pins, _) in enumerate(LEDS):
         y = y1 + 62 + i * 56
@@ -802,32 +804,42 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         s.text(660, y + 14, f"{pins.split(',')[0]}의 G", 13.5, d.INK, "end", 700)
         s.part(702, y - 25, 56, 35, AMBER, ("*330Ω", "×3"), 12.5)
         s.part(790, y - 22, 180, 44, WHITE, (f"*{n.split()[0]} {n.split()[1]} {n.split()[2]}", " ".join(n.split()[3:])), 13.5)
-    for j, (t, k) in enumerate((("V", "p"), ("G", "n"), ("S", "s"))):
-        yy = y1 + 138 + j * 27
-        s.wire([(670, yy), (790, yy)], k)
-        s.text(730, yy - 10, t, 13, STY[k][0], "middle", 700)
-        s.text(660, yy, f"D33의 {t}", 13.5, d.INK, "end", 700)
-    s.part(790, y1 + 124, 180, 82, ("#ffe3e3", d.RED), ("*비상 정지 시연 버튼", "YFROBOT", "Sensor Module A2"), 13.5)
+    for q, (pin, fill, lines) in enumerate((("D33", ("#ffe3e3", d.RED), ("*비상 정지 시연 버튼", "YFROBOT", "Sensor Module A2")),
+                                            ("D37", WHITE, ("*터치 센서", "SMARTKIT", "황색등을 켜고 끔")),
+                                            ("D49, D4", ("#fff3bf", "#e67700"), ("*황색등 1, 2", "YFROBOT", "RGBLED Module")))):
+        for j, (t, k) in enumerate((("V", "p"), ("G", "n"), ("S", "s"))):
+            yy = y1 + 138 + q * 92 + j * 27
+            s.wire([(670, yy), (790, yy)], k)
+            s.text(730, yy - 10, t, 13, STY[k][0], "middle", 700)
+            s.text(660, yy, f"{pin}의 {t}", 13.5, d.INK, "end", 700)
+        s.part(790, y1 + 124 + q * 92, 180, 82, fill, lines, 13.5)
     s.part(30, y1 + 40, 190, 52, GREEN, ("*팬 보드의", "*공통 GND 핀 1번"))
     s.wire([(220, y1 + 66), (330, y1 + 66)], "n")
     s.text(340, y1 + 66, "D13의 G", 13.5, d.INK, "start", 700)
     s.para(30, y1 + 118, ("핀 4개: 1번 쉴드 D13의 G,", "2번 서보 보드 GND,", "3번 센서 레일 −, 4번 비움"), 13.5)
     s.text(880, y1 + 104, "검은 선 = LED의 공통 핀 (−)", 13.5, STY["n"][0], "middle", 700)
-    s.legend(y1 + 262, "pnsv")
+    s.legend(y1 + 440, "pnsv")
     s.dy = 0
-    y = s.plus(y1 + 344, [
+    y = s.plus(y1 + 522, [
         ("W&T 5V 3A의 USB-C 플러그", "Raspberry Pi 4의 USB-C 전원 단자", "+와 −가 한 줄"),
         ("Raspberry Pi 4의 USB-A 단자", "Mega 2560의 USB-B 단자", "USB A-B, 통신도 함께"),
-        ("파이 1번 (3.3V)", "S1 AHT20+BMP280의 VIN", "3.3V, 85cm"),
+        ("파이 1번 (3.3V)", "S1 AHT20+BMP280의 VIN", "3.3V, 90cm"),
         ("파이 17번 (3.3V)", "RC522 #1의 3.3V", "3.3V, 60cm"),
-        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 40cm"),
-        ("쉴드 D33 V (5V)", "비상 정지 시연 버튼의 V", "5V, 40cm")])
+        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 30cm"),
+        ("쉴드 D33 V (5V)", "비상 정지 시연 버튼의 V", "5V, 65cm"),
+        ("쉴드 D37 V (5V)", "터치 센서 SMARTKIT의 V", "5V, 60cm"),
+        ("쉴드 D49 V (5V)", "황색등 1의 V", "5V, 85cm"),
+        ("쉴드 D4 V (5V)", "황색등 2의 V", "5V, 85cm")])
     y = s.minus(y, [
-        ("S1 AHT20+BMP280의 GND", "파이 9번 (GND)", "85cm"),
+        ("S1 AHT20+BMP280의 GND", "파이 9번 (GND)", "90cm"),
         ("RC522 #1의 GND", "파이 20번 (GND)", "60cm"),
-        ("RC522 #2의 GND", "RC522 #1의 GND", "40cm"),
+        ("RC522 #2의 GND", "RC522 #1의 GND", "30cm"),
+        ("부저 KY-012의 −", "파이 14번 (GND)", "80cm"),
         *((f"{n[:10]}의 공통 핀 (공통 음극)", f"쉴드 {p.split(',')[0]} G", c or "신호선") for n, p, c in LEDS),
-        ("비상 정지 시연 버튼의 G", "쉴드 D33 G", "40cm"),
+        ("비상 정지 시연 버튼의 G", "쉴드 D33 G", "65cm"),
+        ("터치 센서 SMARTKIT의 G", "쉴드 D37 G", "60cm"),
+        ("황색등 1의 G", "쉴드 D49 G", "85cm"),
+        ("황색등 2의 G", "쉴드 D4 G", "85cm"),
         ("쉴드 D13 G", "팬 보드의 공통 GND 핀 1번", "암-암 점퍼선")])
     y = s.pins(y, [
         ("S1 AHT20+BMP280", "SDA", "*파이 3번 (GPIO2)", ""),
@@ -837,22 +849,28 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         ("RC522 #1", "MOSI", "*파이 19번 (GPIO10)", ""),
         ("RC522 #1", "MISO", "*파이 21번 (GPIO9)", ""),
         ("RC522 #1", "RST", "*파이 22번 (GPIO25)", "IRQ는 비움"),
-        ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 75cm"),
-        ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 40cm"),
+        ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 70cm"),
+        ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 30cm"),
+        ("부저 KY-012", "S", "*파이 11번 (GPIO17)", "선 80cm, 가운데 핀은 비움"),
         *((n, "R, G, B (330Ω을 하나씩 지남)", f"*쉴드 {p} S", c) for n, p, c in LEDS),
-        ("비상 정지 시연 버튼", "S", "*쉴드 D33 S", "LOW = 누름")])
+        ("비상 정지 시연 버튼", "S", "*쉴드 D33 S", "LOW = 누름"),
+        ("터치 센서, SMARTKIT", "S", "*쉴드 D37 S", "선 60cm"),
+        ("황색등 1, YFROBOT RGBLED Module", "S", "*쉴드 D49 S", "선 85cm"),
+        ("황색등 2, YFROBOT RGBLED Module", "S", "*쉴드 D4 S", "선 85cm")])
     s.head(30, y + 12, "알아 둘 것", 18)
     y = s.dots(34, y + 42, (
         "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
         "안쪽 문 옆의 RC522 하나는 모형이라 선을 잇지 않아요.",
         "Mega는 파이의 USB로 켜져요. 파이 GND와 Mega GND는 이 USB로 이미 이어져 있어요.",
-        "쉴드의 V는 Mega의 5V예요. NTC용 10kΩ 2개(①, ②), 회전수 풀업 10kΩ 3개(③), S7 PM-G7(⑤), 비상 정지 시연 버튼에만 써요.",
+        "쉴드의 V는 Mega의 5V예요. NTC용 10kΩ 2개(①, ②), 회전수 풀업(③), PM-G7과 S13 ~ S15(⑤), 버튼, 터치 센서, 황색등에만 써요.",
         "비상 정지 시연 버튼은 쉴드 D33에서 V, G, S를 모두 받아요. 센서 레일에는 잇지 않아요. 안쪽 버튼 2개는 모형이라 선이 없어요.",
         "이 버튼은 메가 코드가 멈추는 시연용이에요. 전원을 끊을 때는 멀티탭 전체 스위치를 꺼요.",
+        "황색등은 저항 없이 V, G, S를 바로 꽂아요. 신호 한 가닥으로 색을 받는 것으로 보여요 (확인 필요). 시작 색은 R 255, G 100, B 0이에요.",
+        "부저는 조치 경보가 났을 때만 울려요. 파이 핀이 3.3V라 소리가 작으면 자리를 다시 봐요 (확인 필요).",
         SHIELD,
         "쉴드의 파란 2구 단자와 Bluetooth, LCD, SD 자리는 비워 두고, 단자 옆 점퍼는 꽂힌 채로 둬요 (확인 필요).",
         "공통 양극 RGB LED라면 공통 핀을 G 대신 같은 핀의 V에 이어요.",
-        "쉴드 D37, D49는 비어 있어요. 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
+        "안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
     return s, y + 8
 
 

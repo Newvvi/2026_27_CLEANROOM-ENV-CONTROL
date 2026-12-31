@@ -237,7 +237,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     sh.text(X(s6["x"]) - 42, Z(s6["z"]) - 34, "MQ-135", 14, "#b35c00", "middle")
     for q in (arm, brd):
         sh.rect(X(q["x"] - q["sx"] / 2), Z(q["z"] - q["sz"] / 2), q["sx"] * s, max(q["sz"] * s, 6), "#0b5563", "none")
-    sh.text(X(brd["x"]) + 54, Z(brd["z"]) + 2, "S1 · S2", 14, d.TEAL, weight=600)
+    sh.text(X(brd["x"]) + 54, Z(brd["z"]) + 2, "S1", 14, d.TEAL, weight=600)
     sh.circle(X(pm["x"]), Z(pm["z"]), 7, d.PURPLE)
     sh.text(X(pm["x"]) - 12, Z(pm["z"]) + 1, "S7 PM-G7 받침대", 14, d.PURPLE, "end", 600)
     sh.circle(X(port[0]), Z(-10), 5, d.PINK)

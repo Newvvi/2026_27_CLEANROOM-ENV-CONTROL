@@ -56,7 +56,7 @@
 
     {"id": "stale_main", "type": "stale", "tag": "th.t_main", "stale_s": 10, "priority": 2, "group": "th",
      "suppress": [{"tag": "sys.link_online", "op": "eq", "value": false}],
-     "msg": "메인 센서 S1(AHT20) 값이 10초 넘게 안 옴 — 온습도 경보가 판단을 못 해요 · 예비 S2를 보세요"},
+     "msg": "메인 센서 S1(AHT20) 값이 10초 넘게 안 옴 — 온습도 경보가 판단을 못 해요 · S1 배선을 보세요"},
     {"id": "rh_high_alert", "type": "hi", "tag": "th.rh_main", "limit": 50, "deadband": 1, "on_delay_s": 60,
      "priority": 3, "group": "th", "assumed": true, "suppress": [{"tag": "th.rh_main", "op": "gt", "value": 55}],
      "msg": "주의 · 청정 구역 습도 높음 (50% 위 · 목표 45±5%)"},
@@ -88,7 +88,7 @@
      "priority": 2, "group": "sh", "msg": "안쪽 문이 60초 넘게 열림 (가정)", "assumed": true},
 
     {"id": "leak", "type": "event", "match": {"src": "th", "name": "leak"}, "hold_s": 30, "priority": 1, "group": "th",
-     "msg": "누수 센서에 물이 닿음 — 급수병을 빼고 닦아요 · 가습실 12V 팬이 꺼졌는지 확인"},
+     "msg": "누수 센서에 물이 닿음 — 가습실 물통과 안쪽 물받이를 보고 닦아요 · 가습실 12V 팬이 꺼졌는지 확인"},
     {"id": "kit_dehum_off", "type": "event", "match": {"src": "th", "name": "kit_dehum_off"}, "hold_s": 30,
      "priority": 1, "group": "th", "msg": "제습 TEC1-12706을 메가가 껐음 — 제습 쿨링 키트 팬이 도는지 확인"},
     {"id": "kit_reheat_off", "type": "event", "match": {"src": "th", "name": "kit_reheat_off"}, "hold_s": 30,
