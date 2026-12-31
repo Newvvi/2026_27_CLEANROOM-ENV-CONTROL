@@ -3,7 +3,7 @@
 <rect width="1200" height="538" fill="#ffffff"/>
 <text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">센서에서 화면까지</text>
 <rect x="30" y="96" width="220" height="300" rx="12" fill="#f1f8f4" fill-opacity="1" stroke="#2b8a3e" stroke-width="2"/>
-<text x="140" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">센서 15개</text>
+<text x="140" y="135.2" text-anchor="middle" font-size="20" font-weight="700" fill="#212529">센서 12개</text>
 <text x="140" y="161.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">재기</text>
 <path d="M48 178L232 178" fill="none" stroke="#2b8a3e" stroke-width="1" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="50" y="212.1" text-anchor="start" font-size="17" font-weight="400" fill="#212529">온도, 습도, 기압</text>
@@ -40,7 +40,7 @@
 <text x="1050" y="241.9" text-anchor="start" font-size="17" font-weight="400" fill="#212529">휴대폰</text>
 <path d="M254 286L332.4 286" fill="none" stroke="#2b8a3e" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
 <polygon points="346,286 330.5,279.1 330.5,292.9" fill="#2b8a3e"/>
-<text x="300" y="269.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">14개</text>
+<text x="300" y="269.8" text-anchor="middle" font-size="16" font-weight="700" fill="#2b8a3e">11개</text>
 <path d="M140 396L140 418L825 418" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M825 418L825 408.5" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
 <polygon points="825,399 819,412.3 831,412.3" fill="#2b8a3e"/>

@@ -3,7 +3,7 @@
 
 돌아간 물체는 돌아간 상자로, 원통은 둘러싼 상자로 봐요. 그래서 원통끼리는 실제보다 조금 넓게 잡혀요.
 0.1cm 이하로 닿는 것은 붙어 있는 것으로 봐요. 구역과 시야(투명), 일부러 겹친 자리(MEANT)는 빼요.
-문 2개는 닫힘부터 90°까지 돌려 보고, 안쪽 카메라 자리에서 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요 (나중에 켤 수 있게).
+문 2개는 문에 붙은 자석과 함께 닫힘부터 90°까지 돌려 보고 문틀 턱에 안 걸리는지도 보고, 안쪽 카메라 자리에서 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요 (나중에 켤 수 있게).
 실행: python3 도면_생성코드/tools/clash.py   (문제가 있으면 종료 코드 1)
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ MEANT = [
     ("4-1", "4-3", "입구 조절판"),      # 조절판이 칼라의 틈으로 지나감
     ("5", "6", "니플"),               # 호스가 니플에 끼워짐
 ]
+SOFT = ("스펀지 띠", "고무자석 조각")          # 닫힌 문이 일부러 누르거나 닿는 것
 
 
 def axes(o: dict) -> list[m.Vec]:
@@ -67,18 +68,22 @@ def clashes(doc: dict) -> list[tuple[str, str, str, float]]:
 
 
 def door_sweep(doc: dict, pid: str, hinge: tuple[float, float]) -> list[tuple[str, str, str, float]]:
-    """문을 닫힘 0°부터 90°까지 5°씩 돌려 보며 걸리는 물체 (−x 쪽으로 열림)."""
-    objs, door = solid(doc), dict(m.one(doc["objects"], pid, "문"))
+    """문을 닫힘 0°부터 90°까지 5°씩 돌려 보며 걸리는 물체 (−x 쪽으로 열림). 문에 붙은 자석과 철 조각도 같이 돌아요."""
+    objs, leaf = solid(doc), m.one(doc["objects"], pid, "문")
+    moving = [leaf] + [o for o in objs if "문 쪽" in o["name"] and abs(o["x"] - leaf["x"]) < leaf["sz"]]
+    base = -leaf["ry"]                                  # 그림에서 열려 있는 각도
+    fixed = [o for o in objs if all(o is not v for v in moving) and not o["name"].startswith(SOFT)
+             and (m.part_id(o) != pid or "문틀 턱" in o["name"])]
     out: dict[str, tuple[str, str, str, float]] = {}
     for deg in range(0, 91, 5):
-        t, w = math.radians(deg), door["sz"]
-        door.update(x=hinge[0] - w / 2 * math.sin(t), z=hinge[1] + w / 2 * math.cos(t), ry=-deg)
-        for o in objs:
-            if m.part_id(o) in (pid, "S14", "S15"):      # 문틀 턱과 은박지는 닿으라고 둔 것
-                continue
-            v = depth(door, o)
-            if v > TOUCH and v > out.get(o["name"], ("", "", "", 0.0))[3]:
-                out[o["name"]] = (f"{pid} 문 {deg}° ↔ {m.part_id(o)}", door["name"], o["name"], v)
+        t = math.radians(deg - base)
+        for o in moving:
+            dx, dz = o["x"] - hinge[0], o["z"] - hinge[1]
+            at = dict(o, x=hinge[0] + dx * math.cos(t) - dz * math.sin(t), z=hinge[1] + dx * math.sin(t) + dz * math.cos(t), ry=o["ry"] - (deg - base))
+            for f in fixed:
+                v = depth(at, f)
+                if v > TOUCH and v > out.get(f["name"], ("", "", "", 0.0))[3]:
+                    out[f["name"]] = (f"{pid} 문 {deg}° ↔ {m.part_id(f)}", o["name"], f["name"], v)
     return list(out.values())
 
 

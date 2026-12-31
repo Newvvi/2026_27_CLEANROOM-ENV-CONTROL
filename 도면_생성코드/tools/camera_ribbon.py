@@ -61,7 +61,7 @@ def seen(objs: list[dict], b: harness.Box, cam: Vec, aim: Vec, door_open: bool) 
     f = m.norm(m.sub(aim, cam))
     r = m.norm(m.cross(f, (0.0, 1.0, 0.0)))
     u = m.cross(r, f)
-    solids = [m.aabb(o) for o in objs if m.part_id(o) in ("S1", "S2", "S6", "S7", "S10")] + [m.aabb(m.one(objs, k, "서보")) for k in ("15", "17")]
+    solids = [m.aabb(o) for o in objs if m.part_id(o) in ("S1", "S6", "S7", "S10")] + [m.aabb(m.one(objs, k, "서보")) for k in ("15", "17")]
     door = m.aabb(m.one(objs, "17", "문"))[1][1]
     cells = lambda a, z: [a + 0.5 + i for i in range(int(z - a))]  # noqa: E731
     faces = {

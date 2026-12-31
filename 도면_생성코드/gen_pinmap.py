@@ -28,6 +28,7 @@ Pin = tuple[str, str, str, int, str]
 MEGA: dict[str, Pin] = {
     "D2": ("에어샤워 P12 Pro #3 TACH", "에어샤워 P12 Pro #3 (F3)", "3번 TACH", 3, "직렬 10kΩ을 지남"),
     "D3": ("AOD4184 #1 PWM (제습)", "AOD4184 #1, 제습 TEC1-12706", "초록 단자 PWM", 1, "약 490Hz"),
+    "D4": ("황색등 2 S (오른쪽)", "황색등 2, YFROBOT RGBLED Module", "S", 6, "데이터 선 한 가닥 (확인 필요)"),
     "D5": ("AOD4184 #2 PWM (재가열)", "AOD4184 #2, 재가열 TEC1-12706", "초록 단자 PWM", 2, "약 490Hz, 최대 30%"),
     "D6": ("AOD4184 #3 PWM (가습실 팬)", "AOD4184 #3, 가습실 팬 12V", "초록 단자 PWM", 3, ""),
     "D11": ("챔버 P12 Pro #1, #2 PWM", "챔버 P12 Pro #1, #2 (F1, F2)", "4번 PWM", 3, "25kHz, 두 팬이 같은 핀"),
@@ -37,33 +38,32 @@ MEGA: dict[str, Pin] = {
     "D19": ("챔버 P12 Pro #2 TACH", "챔버 P12 Pro #2 (F2)", "3번 TACH", 3, "직렬 10kΩ을 지남"),
     "D20": ("S9 SDP810 SDA (차압)", "S9 차압, SDP810", "SDA (4번)", 5, "I2C"),
     "D21": ("S9 SDP810 SCL (차압)", "S9 차압, SDP810", "SCL (1번)", 5, "I2C"),
-    "D22": ("S14 바깥문 접점, 은박지 조각 1", "S14 문 닫힘-바깥문", "문틀 은박지 조각 1", 5, "LOW = 닫힘"),
-    "D23": ("S2 DHT11 신호 (청정 예비)", "S2 온습도-청정 예비, DHT11", "신호", 5, ""),
-    "D24": ("S15 안쪽 문 접점, 은박지 조각 1", "S15 문 닫힘-안쪽 문", "문틀 은박지 조각 1", 5, "LOW = 닫힘"),
+    "D22": ("S14 바깥문, KY-021 S", "S14 문 닫힘-바깥문, KY-021", "S", 5, "LOW = 닫힘 (확인 필요)"),
+    "D24": ("S15 안쪽 문, KY-021 S", "S15 문 닫힘-안쪽 문, KY-021", "S", 5, "LOW = 닫힘 (확인 필요)"),
     "D25": ("S8 PPD42NS P1 (먼지-외기)", "S8 먼지-외기, PPD42NS", "P1 (4번)", 5, ""),
     "D26": ("SG90 H1 외기 문", "SG90 H1 외기 문", "주황 선", 4, ""),
     "D27": ("SG90 H2 리턴 플랩 1 (앞 왼쪽)", "SG90 H2 리턴 플랩 1 (앞 왼쪽)", "주황 선", 4, ""),
     "D28": ("SF006C H5 안쪽 문", "SF006C H5 안쪽 문", "주황 선", 4, ""),
     "D29": ("SF006C H6 바깥문", "SF006C H6 바깥문", "주황 선", 4, ""),
     "D30": ("SG90 H7 가습실 문", "SG90 H7 가습실 문", "주황 선", 4, ""),
-    "D31": ("LCD1602 #3 들어가기, SDA", "LCD1602 #3, RC522 #1 바로 위", "SDA", 5, "소프트웨어 I2C"),
-    "D32": ("LCD1602 #3 들어가기, SCL", "LCD1602 #3, RC522 #1 바로 위", "SCL", 5, "소프트웨어 I2C"),
+    "D31": ("LCD1602 #3 들어가기, SDA", "LCD1602 #3, 바깥문 옆 바깥면", "SDA", 5, "소프트웨어 I2C"),
+    "D32": ("LCD1602 #3 들어가기, SCL", "LCD1602 #3, 바깥문 옆 바깥면", "SCL", 5, "소프트웨어 I2C"),
     "D33": ("비상 정지 시연 버튼", "비상 정지 시연 버튼, Sensor Module A2", "S", 6, "LOW = 누름"),
     "D34": ("S10 HC-SR04 TRIG", "S10 사람-에어샤워실, HC-SR04", "TRIG", 5, ""),
     "D35": ("S10 HC-SR04 ECHO", "S10 사람-에어샤워실, HC-SR04", "ECHO", 5, ""),
-    "D36": ("S3 DHT11 신호 (HEPA 앞)", "S3 온습도-HEPA 앞, DHT11", "신호", 5, ""),
+    "D37": ("황색등 터치 센서 S", "터치 센서, SMARTKIT", "S", 6, "황색등을 켜고 끔"),
     "D38": ("SG90 H3 리턴 플랩 2 (앞 오른쪽)", "SG90 H3 리턴 플랩 2 (앞 오른쪽)", "주황 선", 4, ""),
     "D39": ("SG90 H4 리턴 플랩 3 (뒤)", "SG90 H4 리턴 플랩 3 (뒤)", "주황 선", 4, ""),
-    "D40": ("S4 DHT11 신호 (외기)", "S4 온습도-외기, DHT11", "신호", 5, ""),
     "D41": ("RGB LED #1 상태 표시, R", "RGB LED #1 상태 표시", "R", 6, "330Ω을 지남"),
     "D42": ("RGB LED #1 상태 표시, G", "RGB LED #1 상태 표시", "G", 6, "330Ω을 지남"),
     "D43": ("RGB LED #1 상태 표시, B", "RGB LED #1 상태 표시", "B", 6, "330Ω을 지남"),
     "D47": ("LCD1602 #2 나가기, SDA", "LCD1602 #2, 안쪽 모형 RC522 위", "SDA", 5, "소프트웨어 I2C"),
     "D48": ("LCD1602 #2 나가기, SCL", "LCD1602 #2, 안쪽 모형 RC522 위", "SCL", 5, "소프트웨어 I2C"),
+    "D49": ("황색등 1 S (왼쪽)", "황색등 1, YFROBOT RGBLED Module", "S", 6, "데이터 선 한 가닥 (확인 필요)"),
     "A0": ("S11 NTC (제습 방열판)", "S11 NTC MF5A-3 10K, 제습 작은 방열판", "미니 브레드보드 5행", 1, ""),
     "A1": ("S12 NTC (재가열 방열판)", "S12 NTC MF5A-3 10K, 재가열 큰 방열판", "미니 브레드보드 14행", 2, ""),
     "A2": ("S5 MQ-135 AO (외기)", "S5 가스-외기, MQ-135", "AO (아날로그)", 5, ""),
-    "A3": ("S13 누수, 구리선 1", "S13 누수-가습실", "구리선 1", 5, "젖으면 내려감"),
+    "A3": ("S13 누수 Water Sensor S", "S13 누수-가습실, Water Sensor", "S", 5, "젖을 때의 값은 재서 정함"),
     "A4": ("S6 MQ-135 AO (청정)", "S6 가스-청정, MQ-135", "AO (아날로그)", 5, ""),
 }
 # 쉴드에서 S 말고 V(5V)와 G(GND)도 쓰는 핀: (이어지는 부품, 부품 쪽, 비고, 어댑터 도면)
@@ -74,20 +74,29 @@ VOLT: dict[str, Leg] = {
     "D18": ("TACH 풀업 10kΩ 저항 3개", "끝을 이은 줄", "+12V에 잇지 않음", 3),
     "D17": ("S7 먼지-청정, PM-G7", "VCC", "", 5),
     "D33": ("비상 정지 시연 버튼", "V", "", 6),
+    "D22": ("S14 문 닫힘-바깥문, KY-021", "가운데 핀", "", 5),
+    "D24": ("S15 문 닫힘-안쪽 문, KY-021", "가운데 핀", "", 5),
+    "A3": ("S13 누수-가습실, Water Sensor", "+", "", 5),
+    "D49": ("황색등 1, YFROBOT RGBLED Module", "V", "", 6),
+    "D4": ("황색등 2, YFROBOT RGBLED Module", "V", "", 6),
+    "D37": ("터치 센서, SMARTKIT", "V", "", 6),
 }
 GROUND: dict[str, Leg] = {
     "D3": ("AOD4184 #1", "초록 단자 GND", "", 1),
     "D5": ("AOD4184 #2", "초록 단자 GND", "", 2),
     "D6": ("AOD4184 #3", "초록 단자 GND", "", 3),
     "D13": ("공통 GND 핀 (팬 보드)", "1번 핀", "S와 V는 비움", 6),
-    "D22": ("S14 바깥문", "문틀 은박지 조각 2", "", 5),
-    "D24": ("S15 안쪽 문", "문틀 은박지 조각 2", "", 5),
+    "D22": ("S14 문 닫힘-바깥문, KY-021", "−", "", 5),
+    "D24": ("S15 문 닫힘-안쪽 문, KY-021", "−", "", 5),
     "D17": ("S7 먼지-청정, PM-G7", "GND", "", 5),
     "D33": ("비상 정지 시연 버튼", "G", "", 6),
     "D41": ("RGB LED #1", "공통 핀", "공통 음극일 때", 6),
     "A0": ("S11 NTC MF5A-3 10K", "미니 브레드보드 8행", "", 1),
     "A1": ("S12 NTC MF5A-3 10K", "미니 브레드보드 17행", "", 2),
-    "A3": ("S13 누수", "구리선 2", "", 5),
+    "A3": ("S13 누수-가습실, Water Sensor", "−", "", 5),
+    "D49": ("황색등 1, YFROBOT RGBLED Module", "G", "", 6),
+    "D4": ("황색등 2, YFROBOT RGBLED Module", "G", "", 6),
+    "D37": ("터치 센서, SMARTKIT", "G", "", 6),
 }
 # 쉴드 그림: 4핀 묶음 18개를 3줄로. 제품 사진에서 A 묶음은 아날로그 쪽 줄에 있어요. 나머지는 번호 순서로 놓았어요
 ALL = [f"D{i}" for i in range(54)] + [f"A{i}" for i in range(16)]
@@ -97,18 +106,20 @@ NOTE = {"D0": "비움 (USB 통신이 씀)", "D1": "비움 (USB 통신이 씀)", 
 # 물리 핀: (이름, 그림에 쓰는 짧은 이름, 부품, 부품 쪽 핀, 비고)
 RC = "RC522 #1과 #2"
 PI: dict[int, tuple[str, str, str, str, str]] = {
-    1: ("3.3V", "S1 VIN", "S1 AHT20+BMP280", "VIN", "85cm"),
-    3: ("GPIO2 (SDA)", "S1 SDA", "S1 AHT20+BMP280", "SDA", "85cm"),
-    5: ("GPIO3 (SCL)", "S1 SCL", "S1 AHT20+BMP280", "SCL", "85cm"),
-    9: ("GND", "S1 GND", "S1 AHT20+BMP280", "GND", "85cm"),
+    1: ("3.3V", "S1 VIN", "S1 AHT20+BMP280", "VIN", "90cm"),
+    3: ("GPIO2 (SDA)", "S1 SDA", "S1 AHT20+BMP280", "SDA", "90cm"),
+    5: ("GPIO3 (SCL)", "S1 SCL", "S1 AHT20+BMP280", "SCL", "90cm"),
+    9: ("GND", "S1 GND", "S1 AHT20+BMP280", "GND", "90cm"),
+    11: ("GPIO17", "부저 KY-012 S", "부저 KY-012", "S", "80cm"),
+    14: ("GND", "부저 KY-012 −", "부저 KY-012", "−", "80cm, 가운데 핀은 비움"),
     17: ("3.3V", f"{RC} 3.3V", RC, "3.3V", "함께 씀"),
     19: ("GPIO10 (MOSI)", f"{RC} MOSI", RC, "MOSI", "함께 씀"),
     20: ("GND", f"{RC} GND", RC, "GND", "함께 씀"),
     21: ("GPIO9 (MISO)", f"{RC} MISO", RC, "MISO", "함께 씀"),
     22: ("GPIO25", f"{RC} RST", RC, "RST", "함께 씀"),
     23: ("GPIO11 (SCLK)", f"{RC} SCK", RC, "SCK", "함께 씀"),
-    24: ("GPIO8 (CE0)", "RC522 #1 SDA (CS)", "RC522 #1, 들어가기 (바깥문 옆)", "SDA (CS)", "#1만, 60cm"),
-    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (정면 바깥면)", "SDA (CS)", "#2만, 75cm"),
+    24: ("GPIO8 (CE0)", "RC522 #1 SDA (CS)", "RC522 #1, 들어가기 (조작부 오른쪽)", "SDA (CS)", "#1만, 60cm"),
+    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (조작부 왼쪽)", "SDA (CS)", "#2만, 70cm"),
 }
 BCM = {1: "3.3V", 2: "5V", 3: "GPIO2 (SDA)", 4: "5V", 5: "GPIO3 (SCL)", 6: "GND", 7: "GPIO4", 8: "GPIO14 (TXD)", 9: "GND", 10: "GPIO15 (RXD)",
        11: "GPIO17", 12: "GPIO18", 13: "GPIO27", 14: "GND", 15: "GPIO22", 16: "GPIO23", 17: "3.3V", 18: "GPIO24", 19: "GPIO10 (MOSI)", 20: "GND",
@@ -124,7 +135,7 @@ KIND: dict[str, list[str]] = {
     "I2C": ["D20", "D21"],
     "시리얼 받기": ["D17"],
     "아날로그 입력": [f"A{i}" for i in range(5)],
-    "일반 디지털": [f"D{i}" for i in (*range(22, 37), 38, 39, 40, 41, 42, 43, 47, 48)],
+    "일반 디지털": [f"D{i}" for i in (4, 22, *range(24, 36), *range(37, 40), 41, 42, 43, 47, 48, 49)],
 }
 Count = tuple[str, str, str, str, str]      # 무엇, 필요, 보드에 있는 것, 남는 것, 비고
 
@@ -146,9 +157,9 @@ def count_mega() -> list[Count]:
         ("I2C", n["I2C"], "2", "0", "SDP810 혼자 씀"),
         ("시리얼 받기", n["시리얼 받기"], "4", "1", "PM-G7. 남는 것 Serial3 (D14, D15)"),
         ("아날로그 입력", n["아날로그 입력"], "16", str(len(ana)), f"남는 것 {runs(ana)}"),
-        ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 5, SF006C 2, LCD 4, LED 3, DHT11 3, HC-SR04 2, 접점 2, PPD42NS 1, 버튼 1"),
-        ("쉴드 V (5V)", str(len(VOLT)), "핀마다 1", "넉넉함", "S11, S12의 10kΩ, 팬 보드의 TACH 풀업 줄, S7 PM-G7, 비상 정지 시연 버튼"),
-        ("쉴드 G (GND)", str(len(GROUND)), "핀마다 1", "넉넉함", "AOD4184 3, LED 1, NTC 2, 문 접점 2, 누수 1, PM-G7 1, 시연 버튼 1, 공통 GND 1"),
+        ("일반 디지털", n["일반 디지털"], "—", str(len(etc)), "SG90 5, SF006C 2, LCD 4, RGB LED 3, 황색등 2, HC-SR04 2, KY-021 2, 나머지 3"),
+        ("쉴드 V (5V)", str(len(VOLT)), "핀마다 1", "넉넉함", "NTC 2, TACH 풀업 1, PM-G7, KY-021 2, 누수, 황색등 2, 버튼, 터치"),
+        ("쉴드 G (GND)", str(len(GROUND)), "핀마다 1", "넉넉함", "V와 같은 부품 10, AOD4184 3, RGB LED 1, 공통 GND 1"),
     ]
 
 
@@ -161,10 +172,10 @@ def count_pi() -> list[Count]:
         u = [n for n in al if n in PI]
         return str(len(u)), str(len(al)), str(len(al) - len(u))
     return [
-        ("GPIO", str(len(used)), str(len(gpio)), str(len(gpio) - len(used)), "S1 2개, RC522 6개. 27번과 28번은 뺌"),
+        ("GPIO", str(len(used)), str(len(gpio)), str(len(gpio) - len(used)), "S1 2개, RC522 6개, 부저 1개. 27번과 28번은 뺌"),
         ("3.3V 핀", *of("3.3V"), "RC522 #2는 #1에서 이어서 2개로 됨"),
         ("5V 핀", *of("5V"), "꽂지 않음"),
-        ("GND 핀", *of("GND"), "S1과 RC522"),
+        ("GND 핀", *of("GND"), "S1, RC522, 부저"),
         ("SPI 선택 (CE)", "2", "2", "0", "RC522 #1과 #2가 하나씩"),
         ("USB-A 단자", "1", "4", "3", "Mega 2560"),
         ("카메라 단자 (CSI)", "0", "1", "1", "안쪽 카메라 OV5647은 모형이라 비움"),
@@ -172,7 +183,7 @@ def count_pi() -> list[Count]:
 
 
 BOARDS = [      # 어디에, 몇 대, 하는 일, 헤더 핀, 전원
-    ("제어부", "1대", "관제 화면, 기록, 경보, 카드 읽기, S1, 메가 연결", str(len(PI)), "W&T 5V 3A (멀티탭 6번)"),
+    ("제어부", "1대", "관제 화면, 기록, 경보, 카드 읽기, S1, 부저, 메가 연결", str(len(PI)), "W&T 5V 3A (멀티탭 6번)"),
     ("비전 (전시할 때)", "1대", "외부 HQ 카메라 IMX477. 제어부와는 와이파이", "0", "5V 3A 1개 더, 자리 미정"),
     ("안쪽 카메라용", "0대", "OV5647은 지금은 모형. 켤 때 1대 더", "0", "켤 때 5V 3A 1개 더"),
 ]
@@ -216,7 +227,7 @@ def runs(pins: list[str]) -> str:
 def label(p: str, room: float, size: float) -> str:
     """쉴드 그림의 부품 이름. 자리가 모자라면 괄호와 쉼표 뒤를 빼요 (표에 모두 있어요)."""
     t = MEGA[p][0]
-    for cut in (t, re.sub(r" \([^)]*\)$", "", t), t.split(", 은박지")[0], t.replace("RGB ", "")):
+    for cut in (t, re.sub(r" \([^)]*\)$", "", t), t.split(", KY")[0], t.replace("RGB ", "")):
         if d.tw(cut, size) * 1.04 <= room:
             return cut
     return t
@@ -294,10 +305,10 @@ def mega(rev: dict) -> tuple[Board, float]:
     y = s.dots(34, y + 42, (
         "쉴드 핀은 튀어나온 핀이에요. 쉴드에 꽂는 선 끝은 모두 암 커넥터예요.",
         "G, V, S 글자는 켜기 전에 도통으로 봐요. V는 Mega의 5V 핀, G는 Mega의 GND 핀과 소리가 나야 해요.",
-        "서보, 팬, 센서의 전원은 S7 PM-G7만 빼고 쉴드에서 뽑지 않아요. + 와 − 는 서보 보드, 팬 보드, 센서 레일로 가고 S만 꽂아요.",
+        "서보와 팬, 센서 레일에 꽂은 부품은 + 와 − 를 쉴드에서 뽑지 않아요. + 와 − 는 서보 보드, 팬 보드, 센서 레일로 가고 S만 꽂아요.",
         "서보나 센서의 3핀 플러그를 쉴드에 통째로 꽂으면 전원 두 개가 부딪쳐요. 신호 선만 뽑아 꽂아요.",
-        "D17의 S7 PM-G7과 D33의 비상 정지 시연 버튼만 V, G, S를 다 꽂아요. D17 자리로는 아직 재지 않았어요 (확인 필요).",
-        "V에 이은 10kΩ 저항은 모두 합쳐 약 2.5mA예요 (계산). 비상 정지 시연 버튼은 저항값을 몰라서 재면 적어요. Mega의 5V는 약 0.4A까지예요.",
+        "V, G, S를 다 꽂는 자리: D17 PM-G7, D22와 D24 KY-021, A3 Water Sensor, D49와 D4 황색등, D33 버튼, D37 터치 센서.",
+        "V에 이은 10kΩ 저항은 모두 합쳐 약 2.5mA예요 (계산). 쉴드 V에 꽂은 부품을 다 더하면 약 0.25A예요 (추정). Mega의 5V는 약 0.4A까지예요.",
         "쉴드를 메가에 끼울 때는 핀을 모두 맞춘 다음 끝까지 눌러요. 끼운 뒤 쉴드 V와 G 사이가 약 5V인지 재요 (12월 24일 4.95V).",
         "쉴드 밑면의 단자 납땜이 메가의 USB 쇠껍데기에 닿지 않게 그 사이에 절연 테이프를 붙여요.",
         "D20, D21 묶음이 없으면 IIC 자리의 SDA(D20), SCL(D21)에 꽂아요. 글자를 보고 한 가닥씩 꽂아요.",
@@ -317,9 +328,9 @@ def pi(rev: dict) -> tuple[Board, float]:
     T, P, Q = "#0b7285", "#6741d9", "#c2255c"
 
     def color(n: int) -> str:
-        return T if PI[n][2].startswith("S1") else P if PI[n][2] == RC else Q if "#2" in PI[n][2] else "#1e5bb8"
+        return T if PI[n][2].startswith("S1") else "#e67700" if PI[n][2].startswith("부저") else P if PI[n][2] == RC else Q if "#2" in PI[n][2] else "#1e5bb8"
     x = 30.0
-    for c, t in ((T, "S1 AHT20+BMP280"), (P, "RC522 #1과 #2가 함께 쓰는 핀"), ("#1e5bb8", "RC522 #1만"), (Q, "RC522 #2만")):
+    for c, t in ((T, "S1 AHT20+BMP280"), (P, "RC522 #1과 #2가 함께 쓰는 핀"), ("#1e5bb8", "RC522 #1만"), (Q, "RC522 #2만"), ("#e67700", "부저")):
         s.rect(x, 97, 14, 14, c, "none", rx=2)
         s.text(x + 20, 104, t, 13.5)
         x += 44 + d.tw(t, 13.5)
@@ -399,9 +410,10 @@ def pi(rev: dict) -> tuple[Board, float]:
     y = s.dots(34, y + 42, (
         "2번과 4번은 5V예요. 1번 바로 옆이라 한 줄 밀려 꽂으면 S1에 5V가 들어가요. 켜기 전에 1번 자리를 다시 봐요.",
         "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
-        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (40cm). 파이까지 따로 오는 선은 SDA 하나예요.",
+        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (30cm). 파이까지 따로 오는 선은 SDA 하나예요.",
         "RC522의 SDA는 I2C가 아니라 카드 리더를 고르는 선(CS)이에요. #1은 24번, #2는 26번이에요.",
-        "RC522의 IRQ는 비워 둬요. 안쪽 문 옆의 RC522와 안쪽 카메라 OV5647은 모형이라 잇지 않아요."), 14.5)
+        "RC522의 IRQ는 비워 둬요. 안쪽 문 옆의 RC522와 안쪽 카메라 OV5647은 모형이라 잇지 않아요.",
+        "부저 KY-012는 S와 −만 꽂아요. 켜면 스스로 소리를 내는 액티브 부저예요. 3.3V라 소리가 작을 수 있어요 (확인 필요)."), 14.5)
     s.small += check_pi() + check_count(count_pi()) + check_count([(*b[:2], b[3], "", "") for b in BOARDS], 2)
     return s, y + 8
 
@@ -414,7 +426,7 @@ def adapter_rows() -> dict[int, list[g.Row]]:
 
 def words(t: str) -> set[str]:
     """부품을 가리는 말: S7, #2, H3, 부품 이름."""
-    return set(re.findall(r"S\d+|#\d|H\d|AOD4184|P12 Pro|DHT11|MQ-135|SDP810|PM-G7|PPD42NS|HC-SR04|SG90|SF006C|LCD1602|RGB LED|NTC|TRIG|ECHO|TACH|PWM|SDA|SCL|SCK|MOSI|MISO|RST|VIN", t))
+    return set(re.findall(r"S\d+|#\d|H\d|AOD4184|P12 Pro|KY-012|KY-021|Water Sensor|RGBLED|SMARTKIT|MQ-135|SDP810|PM-G7|PPD42NS|HC-SR04|SG90|SF006C|LCD1602|RGB LED|NTC|TRIG|ECHO|TACH|PWM|SDA|SCL|SCK|MOSI|MISO|RST|VIN", t))
 
 
 def check_count(rows: list[Count], n: int = 4) -> list[str]:
@@ -466,7 +478,7 @@ def check_pi() -> list[str]:
         if len(c) > 5 and re.match(r"\d+", c[3]):
             n = int(re.match(r"\d+", c[3])[0])
             seen.add(n)
-            dev, sig, bcm = re.match(r"S1|RC522 #\d", c[1])[0], c[2], re.match(r"GPIO\d+|—", c[4])[0]
+            dev, sig, bcm = re.match(r"S1|RC522 #\d|부저 KY-012", c[1])[0], c[2], re.match(r"GPIO\d+|—", c[4])[0]
             if n not in PI:
                 out.append(f"전체_핀맵.md의 파이 {n}번이 핀맵에 없음")
             elif dev.split(" #")[0] not in PI[n][2] or (" #" in dev and "#" + dev[-1] not in PI[n][2]) or sig != PI[n][3] or (bcm != "—" and BCM[n].split()[0] != bcm):

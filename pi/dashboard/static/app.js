@@ -321,7 +321,7 @@ function renderPlan() {
     g.push(`</g>`);
   };
   zoneRect("A", PLAN.A, [["A 상류 챔버", "zn"], [`제습 ${v("th.pel_dehum_pct")} · 재가열 ${v("th.pel_reheat_pct")}`],
-    [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`], [`HEPA 앞 ${v("th.t_sup")} · ${v("th.rh_sup")}`]]);
+    [`가습 팬 ${v("th.hum_fan")}`], [`냉각판 ${v("th.ntc_cold_c")}`], [`방열판 ${v("th.ntc_hot_c")}`]]);
   g.push(`<g><rect x="0" y="350" width="240" height="95" fill="#dedede" stroke="#8c8c8c" stroke-width="2"/>`);
   g.push(planText(12, 378, "팬 · 분배 · HEPA", "zn"), planText(12, 406, `출력 ${v("air.fan_ch_pct")}`), planText(12, 434, `${fmtVal("air.rpm_ch1", val("air.rpm_ch1").v, false)} / ${fmtVal("air.rpm_ch2", val("air.rpm_ch2").v)}`), `</g>`);
   g.push(`<rect x="240" y="350" width="140" height="95" fill="#cfcfcf" stroke="#8c8c8c" stroke-width="2"/>`);

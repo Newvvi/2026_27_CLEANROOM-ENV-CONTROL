@@ -4727,15 +4727,160 @@ var PartShapes = (function () {
     buildServo(item, group, planes);
     [group.children[6], group.children[7]].forEach(function (m) { group.remove(m); });
   };
-  MAKERS.bottle = function (item, group) { bottle(item, group, true); };
-  MAKERS.bottle_open = function (item, group) { bottle(item, group, false); };      // 뚜껑을 뺀 넘침 병
-  function bottle(item, group, cap) {
+
+  /* 아래는 사진과 제품 모양을 보고 그린 단순한 모양이에요. 크기는 gen_design.js에 있어요. */
+  function put(group, mesh, x, y, z, rx, ry, rz) { mesh.position.set(x, y, z); mesh.rotation.set(rx || 0, ry || 0, rz || 0); group.add(mesh); return mesh; }
+  var GOLD = { metalness: 0.85, roughness: 0.25 }, METAL = { metalness: 0.75, roughness: 0.35 };
+  /* 핀 세 개짜리 작은 기판 (x−가 핀 쪽, y+가 부품 면): 기판 + 핀 머리 + 나사 구멍. 돌려주는 값 = 기판 윗면 높이 */
+  function pinBoard(item, group, color, holes) {
+    var w = item.sx, h = item.sy, d = item.sz, t = 0.16, y = -h / 2 + t;
+    put(group, boxMesh(w, t, d, color, { roughness: 0.45 }), 0, y - t / 2, 0);
+    put(group, boxMesh(0.25, 0.25, 0.8, '#15181d', {}), -w / 2 + 0.2, y + 0.125, 0);
+    [-0.254, 0, 0.254].forEach(function (z) { put(group, boxMesh(0.55, 0.06, 0.06, '#e2c15d', GOLD), -w / 2 + 0.05, y + 0.13, z); });
+    (holes || []).forEach(function (p) { put(group, cylMesh(0.16, 0.16, t + 0.02, 16, '#e9ecef', {}), p[0] * w, y - t / 2, p[1] * d); });
+    return y;
+  }
+  MAKERS.touch = function (item, group) {                       // SMARTKIT 터치 센서: 파란 기판 + 둥근 터치 자리
+    var y = pinBoard(item, group, '#1c5fb0', [[-0.36, -0.38], [-0.36, 0.38]]), x = item.sx * 0.14;
+    put(group, cylMesh(0.72, 0.72, 0.03, 32, '#f1f3f5', {}), x, y + 0.015, 0);
+    put(group, cylMesh(0.62, 0.62, 0.04, 32, '#1c5fb0', {}), x, y + 0.025, 0);
+    put(group, cylMesh(0.3, 0.3, 0.05, 24, '#f1f3f5', {}), x, y + 0.03, 0);
+    put(group, boxMesh(0.35, 0.12, 0.45, '#15181d', {}), -item.sx * 0.24, y + 0.06, 0.45);
+  };
+  MAKERS.rgbled_yf = function (item, group) {                   // YFROBOT RGBLED Module: 파란 기판 + 흰 LED, 황색광으로 켜진 모습
+    var y = pinBoard(item, group, '#1c5fb0', [[0.4, -0.36], [0.4, 0.36], [-0.12, -0.36], [-0.12, 0.36]]), x = item.sx * 0.12;
+    put(group, boxMesh(0.55, 0.16, 0.55, '#fff3d6', { emissive: '#ffb000' }), x, y + 0.08, 0);
+    put(group, cylMesh(0.2, 0.2, 0.05, 20, '#ffb000', {}), x, y + 0.18, 0);
+    [[0.5, 0.45], [0.75, 0.25], [1.05, 0.12]].forEach(function (g) { put(group, new THREE.Mesh(new THREE.SphereGeometry(g[0], 24, 16), new THREE.MeshBasicMaterial({ color: '#ffae00', transparent: true, opacity: g[1], depthWrite: false })), x, y + 0.2, 0); });
+  };
+  MAKERS.ky012 = function (item, group) {                       // 액티브 부저: 짙은 초록 기판 + 검은 원통 + 흰 스티커
+    var y = pinBoard(item, group, '#1f3d2b', [[0.42, -0.4], [0.42, 0.4]]), h = item.sy - 0.16;
+    put(group, cylMesh(0.6, 0.6, h, 32, '#141619', { roughness: 0.4 }), 0.22, y + h / 2, 0);
+    put(group, cylMesh(0.5, 0.5, 0.02, 32, '#f8f9fa', {}), 0.22, y + h + 0.01, 0);
+    put(group, cylMesh(0.1, 0.1, 0.03, 16, '#343a40', {}), 0.22, y + h + 0.015, 0);
+  };
+  MAKERS.ky021 = function (item, group) {                       // 미니 리드 스위치: 짧은 변 바깥에 뜬 유리관, 금색 다리 2개, 저항 103
+    var w = item.sx, y = pinBoard(item, group, '#17191e', [[-0.05, -0.38], [-0.05, 0.38], [0.2, -0.38], [0.2, 0.38]]), x = w / 2 + 0.12;
+    put(group, boxMesh(0.16, 0.06, 0.32, '#2b2f36', {}), -0.28, y + 0.03, 0);
+    put(group, cylMesh(0.12, 0.12, 1.0, 20, '#c9f2e4', { transparent: true, opacity: 0.6 }), x, y + 0.1, 0, Math.PI / 2);
+    put(group, boxMesh(0.03, 0.05, 1.3, '#dee2e6', METAL), x, y + 0.1, 0);
+    [-1, 1].forEach(function (k) {
+      put(group, boxMesh(0.6, 0.05, 0.05, '#c79a3a', GOLD), x - 0.3, y + 0.1, k * 0.65);
+      put(group, boxMesh(0.05, 0.12, 0.35, '#c79a3a', GOLD), x - 0.6, y + 0.06, k * 0.48);
+    });
+  };
+  MAKERS.water_sensor = function (item, group) {                // Water Sensor: 빨간 기판, 은색 줄 10개가 아래, 핀이 위
+    var w = item.sx, h = item.sy, t = 0.16, z = -item.sz / 2 + t, red = '#c2182b', i;
+    put(group, boxMesh(w, h * 0.7, t, red, { roughness: 0.4 }), 0, -h * 0.15, z - t / 2);
+    put(group, boxMesh(w * 0.72, h * 0.18, t, red, { roughness: 0.4 }), 0, h * 0.29, z - t / 2);
+    put(group, boxMesh(w, h * 0.12, t, red, { roughness: 0.4 }), 0, h * 0.44, z - t / 2);
+    for (i = 0; i < 10; i++) put(group, boxMesh(0.06, h * 0.66, 0.05, '#dee2e6', METAL), (i - 4.5) * w * 0.103, -h * 0.17, z + 0.01);
+    [-0.4, 0.4].forEach(function (x) { put(group, cylMesh(0.14, 0.14, t + 0.02, 16, '#e9ecef', {}), x * w, h * 0.45, z - t / 2, Math.PI / 2); });
+    put(group, boxMesh(0.8, 0.25, 0.25, '#15181d', {}), 0, h * 0.44, z + 0.12);
+    [-0.254, 0, 0.254].forEach(function (x) { put(group, boxMesh(0.06, 0.55, 0.06, '#e2c15d', GOLD), x, h * 0.44 + 0.3, z + 0.12); });
+    [[-0.45, '#212529'], [0, '#15181d'], [0.35, '#212529'], [0.6, '#f1f3f5']].forEach(function (p) { put(group, boxMesh(0.14, 0.28, 0.08, p[1], {}), p[0], h * 0.28, z + 0.04); });
+  };
+  MAKERS.ntc = function (item, group) {                         // NTC: 검은 물방울 머리 + 다리 두 개
+    var s = item.sx;
+    var bead = new THREE.Mesh(new THREE.SphereGeometry(s * 0.34, 20, 14), new THREE.MeshStandardMaterial({ color: '#1b1e23', roughness: 0.35 }));
+    put(group, bead, 0, -s * 0.16, 0);
+    [-0.08, 0.08].forEach(function (x) { put(group, cylMesh(0.03, 0.03, s * 0.7, 8, '#e9ecef', METAL), x, s * 0.35, 0); });
+  };
+  MAKERS.tec1 = function (item, group) {                        // TEC1-12706: 흰 세라믹 판 두 장 사이에 소자 기둥, 빨강 · 검정 선
+    var w = item.sx, h = item.sy, d = item.sz, i, j;
+    [-1, 1].forEach(function (k) { put(group, boxMesh(w, h * 0.22, d, '#f1f3f5', { roughness: 0.6 }), 0, k * h * 0.39, 0); });
+    for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) put(group, boxMesh(w * 0.07, h * 0.56, d * 0.07, '#868e96', METAL), (i - 3.5) * w * 0.115, 0, (j - 3.5) * d * 0.115);
+    [[-0.3, '#e03131'], [0.3, '#15181d']].forEach(function (p) { put(group, cylMesh(0.09, 0.09, 1.2, 10, p[1], {}), p[0] * w, 0, d / 2 + 0.5, Math.PI / 2); });
+  };
+  MAKERS.fins = function (item, group) {                        // 방열판 핀: 얇은 알루미늄 판이 줄지어 섬
+    var n = Math.max(6, Math.round(item.sx / 0.42)), i;
+    put(group, boxMesh(item.sx, item.sy * 0.14, item.sz, '#ced4da', METAL), 0, -item.sy * 0.43, 0);
+    for (i = 0; i < n; i++) put(group, boxMesh(0.12, item.sy * 0.86, item.sz, '#dee2e6', METAL), (i - (n - 1) / 2) * (item.sx - 0.12) / (n - 1), item.sy * 0.07, 0);
+  };
+  MAKERS.buckle = function (item, group) {                      // 버클: 걸쇠 판 + 고리 + 레버
+    var w = item.sx, h = item.sy, d = item.sz, c = '#adb5bd';
+    put(group, boxMesh(w * 0.8, h * 0.42, d * 0.25, c, METAL), 0, -h * 0.29, -d * 0.37);
+    put(group, boxMesh(w * 0.8, h * 0.3, d * 0.25, c, METAL), 0, h * 0.35, -d * 0.37);
+    [-1, 1].forEach(function (k) { put(group, boxMesh(0.1, h * 0.75, 0.1, '#e9ecef', METAL), k * w * 0.33, h * 0.05, d * 0.05); });
+    put(group, boxMesh(w * 0.76, 0.1, 0.1, '#e9ecef', METAL), 0, h * 0.42, d * 0.05);
+    put(group, boxMesh(w * 0.62, h * 0.55, d * 0.16, '#868e96', METAL), 0, -h * 0.18, d * 0.2, 0.18);
+  };
+  MAKERS.handle = function (item, group) {                      // ㄷ자 손잡이
+    var w = item.sx, h = item.sy, d = item.sz, r = Math.min(h, d) * 0.28;
+    [-1, 1].forEach(function (k) {
+      put(group, boxMesh(w * 0.16, h * 0.18, d, '#343a40', {}), k * w * 0.42, -h * 0.41, 0);
+      put(group, cylMesh(r, r, h * 0.75, 14, '#212529', {}), k * w * 0.4, -h * 0.05, 0);
+    });
+    put(group, cylMesh(r, r, w * 0.86, 14, '#212529', {}), 0, h / 2 - r, 0, 0, 0, Math.PI / 2);
+  };
+  MAKERS.grommet = function (item, group) {                     // 케이블 관통부: 고무 테두리 + 가운데 갈라진 막
+    var w = item.sx, h = item.sy, d = item.sz, b = 0.4;
+    [-1, 1].forEach(function (k) {
+      put(group, boxMesh(w, b, d, '#212529', {}), 0, k * (h - b) / 2, 0);
+      put(group, boxMesh(b, h - 2 * b, d, '#212529', {}), k * (w - b) / 2, 0, 0);
+      put(group, boxMesh(w - 2 * b, (h - 2 * b) / 2 - 0.06, d * 0.3, '#495057', {}), 0, k * (h - 2 * b) / 4, 0);
+    });
+  };
+  MAKERS.tub = function (item, group) {                         // 이음매 없는 플라스틱 통: 위가 열린 통 + 둥근 테두리
+    var w = item.sx, h = item.sy, d = item.sz, t = 0.12, o = { transparent: true, opacity: 0.6 }, c = '#cfe8ff';
+    put(group, boxMesh(w - 0.5, t, d - 0.5, c, o), 0, -h / 2 + t / 2, 0);
+    [-1, 1].forEach(function (k) {
+      put(group, boxMesh(w - 0.4, h, t, c, o), 0, 0, k * (d / 2 - 0.2));
+      put(group, boxMesh(t, h, d - 0.4, c, o), k * (w / 2 - 0.2), 0, 0);
+      put(group, boxMesh(w, 0.1, 0.3, '#a5d0f5', {}), 0, h / 2 - 0.05, k * (d / 2 - 0.15));
+      put(group, boxMesh(0.3, 0.1, d - 0.6, '#a5d0f5', {}), k * (w / 2 - 0.15), h / 2 - 0.05, 0);
+    });
+  };
+  MAKERS.mask_sheet = function (item, group) {                  // 덴탈 마스크 한 장: 얇은 천 + 가로 주름 세 줄
+    var w = item.sx, d = item.sz, i;
+    put(group, boxMesh(w, item.sy, d, '#eef6fb', { roughness: 0.95 }), 0, 0, 0);
+    for (i = 0; i < 3; i++) put(group, boxMesh(w, 0.05, 0.12, '#a9c9dd', { roughness: 0.95 }), 0, item.sy / 2 + 0.02, (i - 1) * d * 0.24);
+    [-1, 1].forEach(function (k) { put(group, boxMesh(w, 0.05, 0.3, '#cfe3ef', { roughness: 0.95 }), 0, item.sy / 2 + 0.02, k * (d / 2 - 0.2)); });
+  };
+  MAKERS.adapter_brick = function (item, group) {               // 12V 어댑터: 모서리를 깎은 검은 몸통 + 라벨 + 표시등 + 양쪽 선
+    var w = item.sx, h = item.sy, d = item.sz;
+    put(group, boxMesh(w - 1, h, d - 0.5, '#1c1f24', { roughness: 0.6 }), 0, 0, 0);
+    put(group, boxMesh(w - 1.5, h - 0.6, d, '#1c1f24', { roughness: 0.6 }), 0, 0, 0);
+    put(group, boxMesh(w * 0.6, 0.03, d * 0.62, '#dfe3e8', {}), -w * 0.06, h / 2 + 0.01, 0);
+    for (var i = 0; i < 4; i++) put(group, boxMesh(w * (i ? 0.4 : 0.25), 0.02, 0.14, '#495057', {}), -w * (i ? 0.12 : 0.2), h / 2 + 0.035, (i - 1.5) * d * 0.13);
+    put(group, cylMesh(0.14, 0.14, 0.05, 12, '#40c057', {}), w * 0.36, h / 2 + 0.02, 0);
+    [-1, 1].forEach(function (k) { put(group, cylMesh(0.32, 0.45, 1, 14, '#15181d', {}), k * (w / 2 - 0.3), 0, 0, 0, 0, -k * Math.PI / 2); });
+  };
+  function charger(item, group, color, port) {                  // 벽에 꽂는 충전기: 모서리를 깎은 몸통 + 윗면 단자
+    var w = item.sx, h = item.sy, d = item.sz;
+    put(group, boxMesh(w - 0.3, h, d - 0.3, color, { roughness: 0.4 }), 0, 0, 0);
+    put(group, boxMesh(w, h - 0.4, d - 0.8, color, { roughness: 0.4 }), 0, 0, 0);
+    put(group, boxMesh(w - 0.8, h - 0.4, d, color, { roughness: 0.4 }), 0, 0, 0);
+    port.forEach(function (p) {
+      put(group, boxMesh(p[2] + 0.16, 0.03, p[3] + 0.16, '#ced4da', METAL), p[0], h / 2 + 0.01, p[1]);
+      put(group, boxMesh(p[2], 0.04, p[3], '#15181d', {}), p[0], h / 2 + 0.02, p[1]);
+    });
+  }
+  MAKERS.usb_charger = function (item, group) { charger(item, group, '#f1f3f5', [[0, -0.7, 1.3, 0.55], [0, 0.7, 1.3, 0.55]]); };          // USB-A 두 개
+  MAKERS.usb_charger_c = function (item, group) { charger(item, group, '#f1f3f5', [[0, 0, 0.9, 0.32]]); };                                // USB-C 한 개
+  MAKERS.wall_adapter = function (item, group) {
+    charger(item, group, '#1c1f24', []);
+    put(group, boxMesh(2.2, 0.03, 1.6, '#dfe3e8', {}), 0, item.sy / 2 + 0.01, 0);
+    put(group, cylMesh(0.25, 0.35, 0.9, 14, '#15181d', {}), 0, 0, item.sz / 2 + 0.3, Math.PI / 2);
+  };
+  MAKERS.power_strip = function (item, group) {                 // 6구 접지형 멀티탭: 흰 몸통 + 구멍 6개
+    var w = item.sx, h = item.sy, d = item.sz, i;
+    put(group, boxMesh(w - 0.6, h, d - 0.6, '#f8f9fa', { roughness: 0.5 }), 0, 0, 0);
+    put(group, boxMesh(w, h - 0.6, d, '#f8f9fa', { roughness: 0.5 }), 0, 0, 0);
+    for (i = 0; i < 6; i++) {
+      var x = (i - 2.5) * 5;                                    // 구 간격 5cm
+      put(group, cylMesh(1.9, 1.9, 0.06, 28, '#ced4da', {}), x, h / 2 + 0.02, 0);
+      put(group, cylMesh(1.75, 1.75, 0.08, 28, '#e9ecef', {}), x, h / 2 + 0.02, 0);
+      [-0.95, 0.95].forEach(function (k) { put(group, cylMesh(0.24, 0.24, 0.1, 12, '#212529', {}), x + k, h / 2 + 0.03, 0); });
+      [-1.55, 1.55].forEach(function (k) { put(group, boxMesh(0.5, 0.1, 0.2, '#adb5bd', METAL), x, h / 2 + 0.03, k); });
+    }
+  };
+  MAKERS.bottle = function (item, group) {
     var r = item.sx / 2, h = item.sy, water = { opacity: 0.55, transparent: true };
     var body = cylMesh(r, r, h * 0.78, 24, '#74c0fc', water, []); body.position.y = -h * 0.1; group.add(body);
     var neck = cylMesh(r * 0.38, r * 0.85, h * 0.16, 24, '#74c0fc', water, []); neck.position.y = h * 0.36; group.add(neck);
-    if (!cap) return;
     var top = cylMesh(r * 0.4, r * 0.4, h * 0.08, 24, '#1c7ed6', {}, []); top.position.y = h * 0.46; group.add(top);
-  }
+  };
 
   /* 부품 하나가 작은 조각 수십 개라서, 그대로 그리면 휴대폰에서 느려요.
      무늬가 없고 불투명한 조각은 색을 점에 넣어 한 덩어리로, 선은 선끼리 한 덩어리로 합쳐요. */

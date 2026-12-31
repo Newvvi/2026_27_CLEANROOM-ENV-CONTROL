@@ -4,7 +4,7 @@
 계산 규칙 (직접 재지 않은 값이라 실물을 재면 다시 뽑아요)
   1 메가 · 파이 · 기판은 모두 제어부(23) 안 → 선은 제어부 왼쪽 옆면의 선 구멍 T0에서 나감
   2 상자 밖에서는 벽에서 1.2cm 떨어져 벽을 따라 감
-  3 안으로는 관통부(벽에 뚫은 선 구멍)로만 들어감 · 24번 말고는 자리를 가정
+  3 안으로는 관통부(벽에 뚫은 선 구멍)로만 들어감 · 24번과 24-2번 말고는 자리를 가정
   4 문이 도는 자리와 문 구멍은 위나 아래로 돌아감
   5 경로 = 가로 · 세로 · 앞뒤 구간의 합 · 필요 = (경로 + 제어부 안 10cm) × 1.2를 5cm 단위로 올림
 실행: python3 도면_생성코드/tools/harness.py   → 전기/선_길이.md의 자동 표 (make_all.py가 끼워 넣어요)
@@ -66,7 +66,7 @@ class Box:
         ya0, ya1 = (p[1] for p in m.aabb(m.zone(objs, "A 상류 챔버")))
         yd1 = m.aabb(m.zone(objs, "분배 공간"))[1][1]
         self.yc = m.center(m.zone(objs, "C 하부 리턴"))[1]
-        gate = m.center(m.one(objs, "24"))
+        gate, pit = m.center(m.one(objs, "24")), m.center(m.one(objs, "24-2"))
         self.yp, self.ytop = gate[1], ya1 + 1.2
         self.zb, self.zin, self.xr = zb - 1.2, zb + 0.3, self.wt + 1.2       # 뒷벽 밖 · 뒷벽 안 · 오른벽 밖
         self.xri, self.xpi = self.wt - 0.7, self.wb - 0.7                    # D 오른벽 안 · B 칸막이 쪽
@@ -75,6 +75,7 @@ class Box:
         self.ypa, self.ypm = ya0 + 14.5, yd1 + 1.3
         self.gates: dict[str, tuple[str, float, float]] = {
             "24": ("B 뒷벽 8 × 3 (3D 24번)", gate[0], gate[1]),
+            "24-2": ("D 바닥 아래 뒷벽 3 × 2 (3D 24-2번)", pit[0], pit[1]),
             "P-D": ("D 뒷벽 (가정)", self.wt - 3.0, gate[1]),
             "P-A": ("A 뒷벽, 가습실 뒤 (가정)", 8.0, self.ypa),
             "P-M": ("중단 뒷벽, 팬 판 위 (가정)", self.wb / 2, self.ypm),
@@ -136,13 +137,6 @@ def build_runs(objs: list[dict]) -> list[Run]:
     a = c("S1", "AHT20")
     arm = b.through("24") + [(a[0], b.yp, b.zin), (a[0], a[1], b.zin)]
     add("파이 GPIO2 · 3", "S1 온습도·기압-청정 (메인), AHT20+BMP280 (3.3V · GND · SDA · SCL)", sens, "S1", "B 뒷벽 팔", "24", arm + [a], 4, "pin", tags=["I2C"])
-    a = c("S2")
-    add("D23", "S2 온습도-청정 (예비), DHT11", sens, "S2", "B 뒷벽 팔", "24", b.through("24") + [(a[0], b.yp, b.zin), (a[0], a[1], b.zin), a], 3, "pin")
-    a, xw = c("S3"), b.wb - 0.2
-    add("D36", "S3 온습도-HEPA 앞, DHT11", sens, "S3", "A", "P-A",
-        b.through("P-A") + [(8.0, a[1], b.zin), (xw, a[1], b.zin), (xw, a[1], a[2]), (a[0] + 0.8, a[1], a[2])], 3, "pin")
-    a = c("S4")
-    add("D40", "S4 온습도-외기, DHT11", sens, "S4", "A 윗면", "밖", b.top(a[0], a[2]), 3, "pin")
     a = c("S5")
     add("A2", "S5 가스-외기, MQ-135", sens, "S5", "A 윗면", "밖", b.top(a[0], a[2]), 3, "pin")
     a, fl = c("S6"), b.yb0 + 0.2
@@ -157,41 +151,47 @@ def build_runs(objs: list[dict]) -> list[Run]:
     a = c("S9", "SDP810")                            # 에어샤워 팬 상자 위로 돌아감
     add("D20 · D21", "S9 차압-청정↔외기, SDP810 (5V · GND · SDA · SCL)", sens, "S9", "B 뒷벽 밖", "밖",
         [b.t0, (b.t0[0], b.yp, b.zb), (a[0], b.yp, b.zb), a], 4, "own", tags=["I2C"])
-    a, y = c("S10"), b.yp - 1                        # 바깥문 서보 위로
+    a, y = c("S10", "HC-SR04"), b.yp - 1                        # 바깥문 서보 위로
     add("D34 · D35", "S10 사람-에어샤워실, HC-SR04", sens, "S10", "D 정면 쪽", "P-D",
         b.through("P-D") + [(b.xri, y, b.zin), (b.xri, y, a[2] + 0.1), (a[0], y, a[2] + 0.1), (a[0], a[1] + 1.0, a[2] + 0.1)], 4, "pin")
     for pin, sid, label, yk, z in (("A0", "S11", "S11 방열판-제습, NTC (작은 방열판)", b.yk4, -7.0), ("A1", "S12", "S12 방열판-재가열, NTC (큰 방열판)", b.yk7, -6.0)):
         a, xi, drop = c(sid), b.wt - 0.6, 2.5 if sid == "S11" else 5.0
         gate = "P-K4" if sid == "S11" else "P-K7"
         add(pin, label, sens, sid, "A 오른벽 안", gate, b.right(yk, z) + [(xi, yk, z), (xi, yk - drop, z), (xi, yk - drop, a[2]), a], 2, "own")
-    a = c("S13")                                    # 가습실과 뒷벽 사이로 내려가 물받이 턱을 넘음
-    add("A3", "S13 누수-가습실, 맨 구리선 2가닥 (A3 · GND)", sens, "S13", "가습실 물받이", "P-A",
-        b.through("P-A") + [(a[0], b.ypa, b.zin), (a[0], a[1] + 1.8, b.zin), (a[0], a[1] + 1.8, b.zin + 0.7), (a[0], a[1], b.zin + 0.7), a], 2, "pin")
+    a = c("S13")                                    # 가습실과 뒷벽 사이로 내려가 기판 위쪽 핀까지
+    pin13 = (a[0], a[1] + m.one(objs, "S13")["sy"] / 2, a[2])
+    add("A3", "S13 누수-가습실, Water Sensor 기판 (V · G · S)", sens, "S13", "가습실 바깥 물받이", "P-A",
+        b.through("P-A") + [(a[0], b.ypa, b.zin), (a[0], pin13[1], b.zin), pin13], 3, "pin")
     top = m.aabb(m.one(objs, "17", "문"))[1][1] + 2.5                   # 문 구멍 위로 돌아감
-    a = c("S14", "조각 1")
-    add("D22", "S14 문 닫힘-바깥문, 은박지 접점 (D22 · GND)", sens, "S14", "D 오른벽 밖, 문틀 턱", "밖",
-        b.right(top, a[2]) + [(b.xr, a[1], a[2]), a], 2, "pin")
-    a = c("S15", "조각 1")
-    add("D24", "S15 문 닫힘-안쪽 문, 은박지 접점 (D24 · GND)", sens, "S15", "D 칸막이 쪽, 문틀 턱", "P-D",
-        b.through("P-D") + [(b.wt - 3.0, top, b.zin), (a[0], top, b.zin), (a[0], top, a[2]), a], 2, "pin")
+    a = c("S14", "리드 스위치")
+    add("D22", "S14 문 닫힘-바깥문, KY-021 (V · G · S)", sens, "S14", "D 오른벽 밖, 문틀 턱", "밖",
+        b.right(top, a[2]) + [(b.xr, a[1], a[2]), a], 3, "pin")
+    a = c("S15", "리드 스위치")
+    add("D24", "S15 문 닫힘-안쪽 문, KY-021 (V · G · S)", sens, "S15", "D 칸막이 쪽, 문틀 턱", "P-D",
+        b.through("P-D") + [(b.wt - 3.0, top, b.zin), (a[0], top, b.zin), (a[0], top, a[2]), a], 3, "pin")
     # 표시등 · 파이
-    a, zf = c("26", "LCD1602 #2 (나가기"), -b.zb       # B 안쪽 칸막이 위로 가서 받침 팔까지
+    a = c("26", "LCD1602 #2 (나가기")                 # B 안쪽 칸막이 위로
     add("D47 · D48", "LCD1602 #2, 나가기 안내, 모형 RC522 위 (5V · GND · SDA · SCL)", sens, "26", "B 안쪽, 안쪽 문 옆", "24",
         b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, a[2]), (b.xpi, a[1], a[2]), a], 4, "pin")
     a = c("26", "LCD1602 #3")
-    add("D31 · D32", "LCD1602 #3, 들어가기 RC522 #1 위 (5V · GND · SDA · SCL)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
-    y1, y2 = c("32", "황색등 1"), c("32", "황색등 2")       # B 안쪽 칸막이 위로 앞까지 가서 두 기판을 차례로
-    add("센서 레일 5V", "황색등 2개, YwRobot LED-RGB (V · G와 R), 메가 핀 없음", sens, "32", "B 천장 앞쪽", "24",
-        b.through("24") + [(b.xpi, b.yp, b.zin), (b.xpi, b.yp, y2[2]), (b.xpi, y2[1], y2[2]), y2, y1], 2, "pin")
-    a = c("31", "YFROBOT")
-    add("D33", "비상 정지 시연 버튼, YFROBOT Sensor Module A2 (V · G · S)", sens, "31", "D 오른벽 밖, 바깥문 옆", "밖", b.right(a[1], a[2]) + [a], 3, "own")
-    a = m.center(m.one(objs, "18"))                 # 바깥문과 계단 뒤, 벽 아래로 돌아감
-    under = b.right(b.yc, a[2])
-    add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", "D 오른벽 밖", "밖", under + [(b.xr, a[1], a[2]), (a[0] + 0.2, a[1], a[2])], 7, "pin", tags=["SPI"])
-    r2 = m.center(m.one(objs, "18-2"))
-    tail = [(b.xr, b.yc, zf), (r2[0], b.yc, zf), (r2[0], r2[1], zf)]
-    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND)", sens, "18-2", "정면 바깥, 안쪽 문 앞", "밖", [(b.xr, b.yc, a[2])] + tail, 6, "pin")
-    add("파이 GPIO7 (CE1)", "RC522 #2의 SDA (CS)", sens, "18-2", "정면 바깥, 안쪽 문 앞", "밖", b.right(b.yc, zf) + tail, 1, "pin", tags=["SPI"])
+    add("D31 · D32", "LCD1602 #3, 들어가기 안내, 바깥문 옆 (5V · GND · SDA · SCL)", sens, "26", "D 오른벽 밖", "밖", b.right(a[1], a[2]) + [a], 4, "pin")
+    for i, pin in ((1, "D49"), (2, "D4")):          # 관통부에서 뒷벽을 따라 올라가 옆으로
+        a = c("32", f"황색등 {i}")
+        add(pin, f"황색등 {i}, YFROBOT RGBLED Module (V · G · S)", sens, "32", "B 뒷벽 위쪽", "24",
+            b.through("24") + [(b.gates["24"][1], a[1], b.zin), (a[0], a[1], b.zin), a], 3, "pin")
+    a = c("34", "액티브 부저")
+    add("파이 GPIO17", "부저 KY-012 (S · −, 가운데 핀은 안 씀)", sens, "34", "B 뒷벽 위쪽", "24", b.through("24") + [(b.gates["24"][1], a[1], b.zin), (a[0], a[1], b.zin), a], 2, "pin")
+    # 조작부: 뒷벽 구멍으로 들어가 에어샤워실 바닥 아래를 지나 정면 우드락 뒤까지
+    zp = -b.zin                                     # 정면 우드락 안쪽
+    gx, gy = b.gates["24-2"][1:]
+    front = lambda e: b.through("24-2") + [(gx, gy, zp), (e[0], gy, zp), (e[0], e[1], zp)]  # noqa: E731
+    panel, r1, r2 = "조작부 (정면 아래 오른쪽)", c("18"), c("18-2")
+    add("D33", "비상 정지 시연 버튼, YFROBOT Sensor Module A2 (V · G · S)", sens, "31", panel, "24-2", front(c("31", "YFROBOT")), 3, "own")
+    add("D37", "황색등을 켜고 끄는 SMARTKIT 터치 센서 (V · G · S)", sens, "33", panel, "24-2", front(c("33")), 3, "pin")
+    add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", panel, "24-2", front(r1), 7, "pin", tags=["SPI"])
+    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND)", sens, "18-2", panel, "24-2",
+        [(r1[0], r1[1], zp), (r1[0], gy, zp), (r2[0], gy, zp), (r2[0], r2[1], zp)], 6, "pin")
+    add("파이 GPIO7 (CE1)", "RC522 #2의 SDA (CS)", sens, "18-2", panel, "24-2", front(r2), 1, "pin", tags=["SPI"])
 
     # 12V 부하
     load = "12V 부하"
@@ -244,7 +244,7 @@ def summary(runs: list[Run]) -> str:
         f"- 서보 {len(servo)}개 모두 연장, 합 {m.f1(math.fsum(r.ext or 0 for r in servo))}cm (3가닥 한 줄 기준).",
         f"- 16AWG: 표의 합 {m.f1(math.fsum(r.need for r in awg))}cm + 어댑터와 제어부 안 약 {m.f1(fixed)}cm (가정) = 한 색에 약 {(math.fsum(r.need for r in awg) + fixed) / 100:.1f}m.",
         f"- 얇은 신호선: 약 {sig / 100:.0f}m (연장 × 가닥 수, 부품 선을 재야 하는 연결은 뺌).",
-        "- 관통부 7곳 가운데 24번만 3D에 있고, 나머지 6곳은 자리를 가정했어요.",
+        "- 관통부 8곳 가운데 24번과 24-2번만 3D에 있고, 나머지 6곳은 자리를 가정했어요.",
     ])
 
 

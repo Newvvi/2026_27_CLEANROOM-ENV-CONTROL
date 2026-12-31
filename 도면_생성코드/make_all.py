@@ -31,6 +31,7 @@ sys.dont_write_bytecode = True
 
 import air_shower  # noqa: E402
 import cut_sheet  # noqa: E402
+import foam_walls  # noqa: E402
 import exhibition  # noqa: E402
 import gen_breadboard  # noqa: E402
 import gen_pinmap  # noqa: E402
@@ -131,6 +132,8 @@ def texts(raw: str) -> dict[Path, str]:
     page = between(page, '<script type="application/json" id="seed">', "</script>", raw.replace("</", "<\\/"), PAGE.name)
     frames = json.dumps(cut_sheet.Design(doc["objects"], THICK).frames(), ensure_ascii=False)
     page = between(page, '<script type="application/json" id="frames">', "</script>", frames, PAGE.name)
+    walls = json.dumps(foam_walls.walls(doc["objects"]), ensure_ascii=False)
+    page = between(page, '<script type="application/json" id="walls">', "</script>", walls, PAGE.name)
     shapes = (HERE / "part_shapes.js").read_text("utf-8").replace("</", "<\\/")
     page = between(page, "<script>/* 자동: part_shapes.js */", "</script>", "\n" + shapes, PAGE.name)
     for key, name in PICS.items():

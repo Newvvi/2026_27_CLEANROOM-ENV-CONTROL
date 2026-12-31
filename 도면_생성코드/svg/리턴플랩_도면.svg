@@ -2,7 +2,7 @@
 <title>리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</title>
 <rect width="1000" height="1384" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">리턴 플랩 3개: 청정 구역 바닥에서 공기를 내보내는 문</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.3 · 2026-12-30 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.0 · 2026-12-31 · 단위 cm · 이 문을 열고 닫아 차압을 맞춰요</text>
 <text x="30" y="130.8" text-anchor="start" font-size="19" font-weight="700" fill="#212529">① 닫힘</text>
 <rect x="106" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
 <rect x="418" y="294" width="24" height="57.6" rx="0" fill="#d9b98a" fill-opacity="1" stroke="#212529" stroke-width="1.2"/>
@@ -128,8 +128,8 @@
 <text x="184.8" y="987" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">S6</text>
 <text x="142.8" y="953" text-anchor="middle" font-size="14" font-weight="400" fill="#b35c00">MQ-135</text>
 <rect x="445.2" y="826" width="12" height="40.8" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<rect x="403.2" y="866.8" width="96" height="12" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="505.2" y="879.8" text-anchor="start" font-size="14" font-weight="600" fill="#0b7285">S1 · S2</text>
+<rect x="415.2" y="866.8" width="72" height="12" rx="0" fill="#0b5563" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="505.2" y="879.8" text-anchor="start" font-size="14" font-weight="600" fill="#0b7285">S1</text>
 <circle cx="348" cy="1090" r="7" fill="#6741d9" stroke="none" stroke-width="1.2"/>
 <text x="336" y="1096" text-anchor="end" font-size="14" font-weight="600" fill="#6741d9">S7 PM-G7 받침대</text>
 <circle cx="516" cy="826" r="5" fill="#c2255c" stroke="none" stroke-width="1.2"/>

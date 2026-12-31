@@ -2,7 +2,7 @@
 <title>센서 레일 브레드보드 핀맵 (MB-102)</title>
 <rect width="1000" height="1234" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">센서 레일 브레드보드 핀맵 (MB-102)</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v5.3 · 2026-12-30 · SRM05020 5V 2A, 멀티탭 5번</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.0 · 2026-12-31 · SRM05020 5V 2A, 멀티탭 5번</text>
 <rect x="40" y="104" width="128" height="250" rx="5" fill="#f8f9fa" fill-opacity="1" stroke="#868e96" stroke-width="1.4"/>
 <path d="M48 114L48 222" fill="none" stroke="#d02b2b" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
 <path d="M66 114L66 222" fill="none" stroke="#1864ab" stroke-width="2" stroke-linejoin="round" stroke-linecap="butt"/>
@@ -525,7 +525,7 @@
 <circle cx="208" cy="250.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="220" y="255.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">신호 선은 브레드보드를 거치지 않고 메가 쉴드의 S에 바로 꽂아요.</text>
 <circle cx="208" cy="275.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="220" y="280.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S7 PM-G7은 여기에 꽂지 않아요. VCC, GND, TX를 메가 쉴드 D17의 V, G, S에 꽂아요.</text>
+<text x="220" y="280.5" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">S7 PM-G7, S13 ~ S15, 황색등, 터치 센서는 여기에 꽂지 않아요. 메가 쉴드의 V, G, S에 꽂아요.</text>
 <circle cx="208" cy="299.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="220" y="305.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">구멍 번호는 꽂는 순서를 맞추려고 붙인 것이에요. 같은 줄 안에서는 옮겨도 회로가 같아요.</text>
 <text x="30" y="400.1" text-anchor="start" font-size="17" font-weight="700" fill="#212529">+ 쪽</text>
@@ -579,130 +579,96 @@
 <text x="720" y="569" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">P1 (4번) → D25</text>
 <text x="386" y="599.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">6</text>
 <path d="M352 595L290 595" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="175" y="582.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="232.5" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S2 DHT11 VCC</text>
+<rect x="166.3" y="582.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="228.1" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S5 MQ-135 VCC</text>
 <rect x="345" y="588" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 595L482 595" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="582.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="539.5" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S2 DHT11 GND</text>
+<rect x="482" y="582.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="543.9" y="600" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S5 MQ-135 GND</text>
 <rect x="413" y="588" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="600" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">신호 → D23</text>
+<text x="720" y="600" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">AO → A2</text>
 <text x="386" y="630.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">7</text>
 <path d="M352 626L290 626" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="175" y="613.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="232.5" y="631" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S3 DHT11 VCC</text>
+<rect x="166.3" y="613.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="228.1" y="631" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S6 MQ-135 VCC</text>
 <rect x="345" y="619" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 626L482 626" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="613.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="539.5" y="631" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S3 DHT11 GND</text>
+<rect x="482" y="613.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="543.9" y="631" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S6 MQ-135 GND</text>
 <rect x="413" y="619" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="631" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">신호 → D36</text>
+<text x="720" y="631" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">AO → A4</text>
 <text x="386" y="661.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">8</text>
 <path d="M352 657L290 657" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="175" y="644.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="232.5" y="662" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S4 DHT11 VCC</text>
+<rect x="125.5" y="644.5" width="164.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="207.7" y="662" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S9 SDP810 VDD (2번)</text>
 <rect x="345" y="650" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 657L482 657" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="644.5" width="115" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="539.5" y="662" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S4 DHT11 GND</text>
+<rect x="482" y="644.5" width="164.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="564.3" y="662" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S9 SDP810 GND (3번)</text>
 <rect x="413" y="650" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="662" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">신호 → D40</text>
+<text x="720" y="662" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA (4번) → D20, SCL (1번) → D21</text>
 <text x="386" y="692.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">9</text>
 <path d="M352 688L290 688" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="166.3" y="675.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="228.1" y="693" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S5 MQ-135 VCC</text>
+<rect x="148.8" y="675.5" width="141.2" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="219.4" y="693" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S10 HC-SR04 VCC</text>
 <rect x="345" y="681" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 688L482 688" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="675.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="543.9" y="693" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S5 MQ-135 GND</text>
+<rect x="482" y="675.5" width="141.2" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="552.6" y="693" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S10 HC-SR04 GND</text>
 <rect x="413" y="681" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="693" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">AO → A2</text>
-<text x="386" y="723.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">10</text>
-<path d="M352 719L290 719" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="166.3" y="706.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="228.1" y="724" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S6 MQ-135 VCC</text>
-<rect x="345" y="712" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 719L482 719" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="706.5" width="123.7" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="543.9" y="724" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S6 MQ-135 GND</text>
-<rect x="413" y="712" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="724" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">AO → A4</text>
+<text x="720" y="693" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">TRIG → D34, ECHO → D35</text>
+<text x="386" y="723.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">10</text>
+<rect x="345" y="712" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="712" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="723.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
 <text x="386" y="754.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">11</text>
 <path d="M352 750L290 750" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="125.5" y="737.5" width="164.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="207.7" y="755" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S9 SDP810 VDD (2번)</text>
+<rect x="157.5" y="737.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="223.8" y="755" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">LCD1602 #2 VCC</text>
 <rect x="345" y="743" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 750L482 750" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="737.5" width="164.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="564.3" y="755" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S9 SDP810 GND (3번)</text>
+<rect x="482" y="737.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="548.2" y="755" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">LCD1602 #2 GND</text>
 <rect x="413" y="743" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="755" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA (4번) → D20, SCL (1번) → D21</text>
+<text x="720" y="755" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA → D47, SCL → D48</text>
 <text x="386" y="785.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">12</text>
 <path d="M352 781L290 781" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="148.8" y="768.5" width="141.2" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="219.4" y="786" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">S10 HC-SR04 VCC</text>
+<rect x="157.5" y="768.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
+<text x="223.8" y="786" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">LCD1602 #3 VCC</text>
 <rect x="345" y="774" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <path d="M420 781L482 781" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="768.5" width="141.2" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="552.6" y="786" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">S10 HC-SR04 GND</text>
+<rect x="482" y="768.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
+<text x="548.2" y="786" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">LCD1602 #3 GND</text>
 <rect x="413" y="774" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="786" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">TRIG → D34, ECHO → D35</text>
-<text x="386" y="816.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">13</text>
-<path d="M352 812L290 812" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="157.5" y="799.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="223.8" y="817" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">LCD1602 #2 VCC</text>
-<rect x="345" y="805" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 812L482 812" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="799.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="548.2" y="817" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">LCD1602 #2 GND</text>
-<rect x="413" y="805" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="817" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA → D47, SCL → D48</text>
-<text x="386" y="847.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">14</text>
-<path d="M352 843L290 843" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="157.5" y="830.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="223.8" y="848" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">LCD1602 #3 VCC</text>
-<rect x="345" y="836" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 843L482 843" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="830.5" width="132.5" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="548.2" y="848" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">LCD1602 #3 GND</text>
-<rect x="413" y="836" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="848" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA → D31, SCL → D32</text>
+<text x="720" y="786" text-anchor="start" font-size="14" font-weight="600" fill="#6741d9">SDA → D31, SCL → D32</text>
+<text x="386" y="816.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">13</text>
+<rect x="345" y="805" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="805" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="816.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
+<text x="386" y="847.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">14</text>
+<rect x="345" y="836" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="836" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="847.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
 <text x="386" y="878.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">15</text>
 <rect x="345" y="867" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="413" y="867" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="482" y="878.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
-<text x="386" y="909.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">16</text>
-<path d="M352 905L290 905" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="201.2" y="892.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="245.6" y="910" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">황색등 1 V</text>
-<rect x="345" y="898" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 905L482 905" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="892.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="526.4" y="910" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">황색등 1 R</text>
-<rect x="413" y="898" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="910" text-anchor="start" font-size="14" font-weight="600" fill="#5c636a">없음 (B는 비움)</text>
-<text x="386" y="940.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">17</text>
+<text x="386" y="909.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">16</text>
+<rect x="345" y="898" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="898" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="909.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
+<text x="386" y="940.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">17</text>
 <rect x="345" y="929" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 936L482 936" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="923.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="526.4" y="941" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">황색등 1 G</text>
-<rect x="413" y="929" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="386" y="971.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">18</text>
-<path d="M352 967L290 967" fill="none" stroke="#d02b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="201.2" y="954.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#d02b2b" stroke-width="1.4"/>
-<text x="245.6" y="972" text-anchor="middle" font-size="14" font-weight="600" fill="#d02b2b">황색등 2 V</text>
-<rect x="345" y="960" width="14" height="14" rx="2" fill="#d02b2b" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 967L482 967" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="954.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="526.4" y="972" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">황색등 2 R</text>
-<rect x="413" y="960" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<text x="720" y="972" text-anchor="start" font-size="14" font-weight="600" fill="#5c636a">없음 (B는 비움)</text>
-<text x="386" y="1002.9" text-anchor="middle" font-size="13.5" font-weight="700" fill="#212529">19</text>
+<rect x="413" y="929" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="940.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
+<text x="386" y="971.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">18</text>
+<rect x="345" y="960" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="960" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="971.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
+<text x="386" y="1002.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">19</text>
 <rect x="345" y="991" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
-<path d="M420 998L482 998" fill="none" stroke="#212529" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="482" y="985.5" width="88.8" height="25" rx="5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.4"/>
-<text x="526.4" y="1003" text-anchor="middle" font-size="14" font-weight="600" fill="#212529">황색등 2 G</text>
-<rect x="413" y="991" width="14" height="14" rx="2" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="413" y="991" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<text x="482" y="1002.7" text-anchor="start" font-size="13" font-weight="400" fill="#5c636a">비움</text>
 <text x="386" y="1033.9" text-anchor="middle" font-size="13.5" font-weight="400" fill="#5c636a">20</text>
 <rect x="345" y="1022" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <rect x="413" y="1022" width="14" height="14" rx="2" fill="#ced4da" fill-opacity="1" stroke="none" stroke-width="1.2"/>

@@ -20,7 +20,7 @@ import model as m
 
 W = 1200
 AIR = "#1c6fb8"
-CLEAN, UP, LOW, SHOWER = "#e3f2fd", "#eef3f8", "#dfe8f1", "#fff1dc"
+CLEAN, UP, LOW, SHOWER, PANEL = "#e3f2fd", "#eef3f8", "#dfe8f1", "#fff1dc", "#f1e9d6"
 # 파트 색 (진한 색, 옅은 색): 공기·청정 · 온습도 · 통합·관제
 P_AIR, P_TH, P_INT = (AIR, "#d0e6fa"), ("#2b8a3e", "#d3f0d9"), ("#c25e00", "#ffe3c2")
 
@@ -233,13 +233,13 @@ def system(doc: dict) -> tuple[d.Sheet, float]:
         sh.text(x + w / 2, top + 60, sub, 16, line, "middle", 700)
         sh.path([(x + 18, top + 82), (x + w - 18, top + 82)], line, 1)
         sh.para(x + 20, top + 110, lines, 17, d.INK, gap=1.75)
-    col(30, 220, "센서 15개", "재기", ("온도, 습도, 기압", "차압", "먼지, 가스", "방열판 온도", "사람, 문 닫힘", "물 샘"), "#f1f8f4", "#2b8a3e")
+    col(30, 220, "센서 12개", "재기", ("온도, 습도, 기압", "차압", "먼지, 가스", "방열판 온도", "사람, 문 닫힘", "물 샘"), "#f1f8f4", "#2b8a3e")
     col(350, 250, "Arduino Mega 2560", "바로 제어", ("0.1초마다 판단", "출입문 2개, 공기 문 5개", "P12 Pro 팬 3개", "펠티어 소자 2개", "가습실 팬, 문 안내 화면 2개", "이상하면 스스로 끔"), "#f3f0ff", "#6741d9")
     col(700, 250, "Raspberry Pi 4", "모으고 보여 주기", ("1초마다 기록", "경보", "관제 화면", "RFID 카드", "S1 온습도·기압 읽기", "사람 위치 (외부 카메라)"), "#fff4e6", "#c25e00")
     col(1030, 140, "브라우저", "보기", ("노트북", "휴대폰"), "#e7f5ff", "#1864ab")
     mid = top + 190
     sh.arrow([(254, mid), (346, mid)], "#2b8a3e", 5)
-    sh.text(300, mid - 22, "14개", 16, "#2b8a3e", "middle", 700)
+    sh.text(300, mid - 22, "11개", 16, "#2b8a3e", "middle", 700)
     yb = top + h + 22
     sh.path([(140, top + h), (140, yb), (825, yb)], "#2b8a3e", 4)
     sh.arrow([(825, yb), (825, top + h + 3)], "#2b8a3e", 4)
@@ -260,10 +260,10 @@ def system(doc: dict) -> tuple[d.Sheet, float]:
 def airlock(doc: dict) -> tuple[d.Sheet, float]:
     """들어가는 순서 6칸 + 나가는 순서 3칸 · 정면에서 본 모습이라 바깥문이 오른쪽."""
     sh = d.Sheet("에어샤워실_출입순서", W, "청정 구역에 들어가고 나가는 순서", "", 30)
-    pw, ph, gx, gy, ox = 366.0, 236.0, 21.0, 22.0, 30.0
-    enter = (("바깥 카드를 대요", "바깥문 옆 RC522 #1", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
+    pw, ph, gx, gy, ox = 366.0, 250.0, 21.0, 22.0, 30.0
+    enter = (("바깥 카드를 대요", "바닥 아래 조작부 RC522 #1", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
              ("바람을 쐬어요", "뒷벽 구멍에서 앞으로 10초, 쉬기 3초", 0, 0, 1, 1), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 1, 0), ("청정 구역에 들어가요", "안쪽 문도 닫혀요", 0, 0, 2, 0))
-    leave = (("정면 카드를 대요", "정면 바깥면 RC522 #2", 0, 0, 2, 0), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 2, 0), ("바깥문이 열려요", "안쪽 문이 닫힌 뒤, 바람 없이", 1, 0, 1, 0))
+    leave = (("나가기 카드를 대요", "바닥 아래 조작부 RC522 #2", 0, 0, 2, 0), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 2, 0), ("바깥문이 열려요", "안쪽 문이 닫힌 뒤, 바람 없이", 1, 0, 1, 0))
     words = {"in": (("WAIT", "ENTER"), ("WAIT", "ENTER")) + (("WAIT", "WAIT"),) * 4, "out": (("ENTER", "WAIT"), ("ENTER", "WAIT"), ("WAIT", "WAIT"))}
     y0 = 84.0
     for kind, head, frames in (("in", "들어갈 때", enter), ("out", "나갈 때", leave)):
@@ -299,14 +299,16 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
             px = (a + wo / 2 + 6, b + wd / 2 + (12 if inn or out else 0), fx + wb / 2 - (16 if inn else 6))[who]
             sh.circle(px, fy + 44, 10, "#495057")
             sh.rect(px - 10, fy + 57, 20, fh - 59, "#495057", "none", rx=8)
-            # 카드 자리: 실제 2개는 색을 채우고, 안쪽 모형은 테두리만
-            sh.rect(a + 9, fy + 50, 11, 18, d.PURPLE, "none", rx=2)
-            sh.rect(b - 20, fy + 50, 11, 18, "#fff", d.PURPLE, 1.5, 2)
-            sh.rect(b - 27, fy + fh - 22, 18, 12, d.PURPLE, "none", rx=2)
+            # 카드 자리: 실제 2개는 바닥 아래 조작부에 색을 채워서, 안쪽 모형은 테두리만
+            sh.rect(b + 2, fy + fh + 2, wd - 4, 24, PANEL, d.INK, 1.2)
+            r1, r2 = a - 22, b + 11                                  # RC522 #1 들어가기 · #2 나가기
+            for rx in (r1, r2):
+                sh.rect(rx, fy + fh + 5, 11, 18, d.PURPLE, "none", rx=2)
+            sh.rect(b - 20, fy + 34, 11, 18, "#fff", d.PURPLE, 1.5, 2)
             if i == 0:
-                sh.circle(*((a + 14.5, fy + 59) if kind == "in" else (b - 18, fy + fh - 16)), 15, "none", d.ORANGE, 3)
+                sh.circle((r1 if kind == "in" else r2) + 5.5, fy + fh + 14, 15, "none", d.ORANGE, 3)
             for cx, name in ((a + wo / 2, "바깥"), (b + wd / 2, "에어샤워실"), (fx + wb / 2, "청정 구역")):
-                sh.text(cx, fy + fh + 20, name, 15, d.GRAY, "middle")
+                sh.text(cx, fy + fh + 40, name, 15, d.GRAY, "middle")
         rows = (len(frames) + 2) // 3
         y0 += rows * ph + (rows - 1) * gy + 36
     y = y0
@@ -321,7 +323,7 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
     sh.rect(ox + 482, y - 10, 50, 20, "#1c7ed6", d.INK, 1, 3)
     sh.text(ox + 540, y, "문 안내 LCD1602", 16, "#1864ab", "start", 700)
     y += 34
-    sh.text(ox, y, "앞에서 본 모습이에요. 두 문은 절대 같이 열리지 않아요. 문이 닫힌 것은 은박지 접점으로 확인해요.", 18, d.INK, "start", 700)
+    sh.text(ox, y, "앞에서 본 모습이에요. 두 문은 절대 같이 열리지 않아요. 문이 닫힌 것은 리드 스위치(KY-021)로 확인해요.", 18, d.INK, "start", 700)
     return sh, y + 32
 
 
