@@ -72,11 +72,11 @@
 <text x="453.7" y="734" text-anchor="start" font-size="14" font-weight="600" fill="#d02b2b">버튼 모형 (선 없음)</text>
 <text x="208" y="671.6" text-anchor="end" font-size="14" font-weight="600" fill="#d02b2b">직접 만든 버튼 모형</text>
 <path d="M212.2 662.4L367.6 725.4" fill="none" stroke="#d02b2b" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="butt"/>
-<rect x="819" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
-<rect x="861" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
-<rect x="903" y="465" width="42" height="210" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
-<text x="882" y="453.2" text-anchor="middle" font-size="14" font-weight="600" fill="#8a6d1f">바깥 계단</text>
-<text x="882" y="700.7" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">(10단 중 3단만)</text>
+<rect x="819" y="496.5" width="42" height="147" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<rect x="861" y="496.5" width="42" height="147" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<rect x="903" y="496.5" width="42" height="147" rx="0" fill="#f1e3bd" fill-opacity="1" stroke="#a08040" stroke-width="1.2"/>
+<text x="882" y="484.7" text-anchor="middle" font-size="14" font-weight="600" fill="#8a6d1f">바깥 계단</text>
+<text x="882" y="669.2" text-anchor="middle" font-size="13" font-weight="400" fill="#5c636a">(10단 중 3단만)</text>
 <path d="M30 846.6L970 846.6" fill="none" stroke="#ced4da" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="butt"/>
 <text x="30" y="885.4" text-anchor="start" font-size="19" font-weight="700" fill="#212529">조작부: 손대는 것 4개를 한 줄로 (정면에서 본 모습)</text>
 <rect x="40" y="912.6" width="476" height="272" rx="0" fill="#f1e9d6" fill-opacity="1" stroke="#212529" stroke-width="1.5"/>

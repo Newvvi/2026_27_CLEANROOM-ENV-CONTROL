@@ -90,10 +90,11 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
     sh.text(X(15), Z(4.6), "직접 만든 버튼 모형", 14, d.RED, "end", 600)
     sh.path([(X(15.2), Z(4.4)), (X(22.6), Z(b3["z"] - 0.4))], d.RED, 1.2)
     # 계단 (위에서 본 모습 · 앞 세 단)
+    sw = m.one(objs, "28", "1단")["sz"]
     for i in range(3):
-        sh.rect(X(38) + 128 + i * 2 * s, Z(-5), 2 * s, 10 * s, "#f1e3bd", "#a08040")
-    sh.text(X(38) + 128 + 3 * s, Z(-5.8), "바깥 계단", 14, "#8a6d1f", "middle", 600)
-    sh.text(X(38) + 128 + 3 * s, Z(6), "(10단 중 3단만)", 13, d.GRAY, "middle")
+        sh.rect(X(38) + 128 + i * 2 * s, Z(-sw / 2), 2 * s, sw * s, "#f1e3bd", "#a08040")
+    sh.text(X(38) + 128 + 3 * s, Z(-sw / 2 - 0.8), "바깥 계단", 14, "#8a6d1f", "middle", 600)
+    sh.text(X(38) + 128 + 3 * s, Z(sw / 2 + 1), "(10단 중 3단만)", 13, d.GRAY, "middle")
 
 
 def panel(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float:
