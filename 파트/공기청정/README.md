@@ -41,6 +41,7 @@
 
 ## 지금 상태
 
+- 2026-12-31: Uno R3에서 S9 SDP810-125Pa 단독 시험(I2C `BUS_LOW` 진단 후 배선 수정, 대기 개방 `dp=±0.01 Pa`·`temp=25.4 °C` 정상 확인) 및 메가용 SDP810 시험 스케치(`firmware/air-clean/sdp810/`)를 작성했어요 (메가 실기 시험 전).
 - 2026-12-30: Uno R3에서 S7 PM-G7·S8 PPD42NS 동시 시험(5V 2A 센서 레일 분리로 20% 간섭 해소, 세로 장착·전면 차광 시 30초 평균 `2.80% → 0.97%` 안정 확인) 및 메가용 PPD42NS 시험 스케치(`firmware/air-clean/ppd42ns/`)를 작성했어요 (메가 실기 시험 전).
 - 2026-12-30: 청정 구역 실험·배선 검토용 [개인 3D CAD 스튜디오](https://ygw2357.github.io/cleanroom-cad-studio/) 링크를 도면 표에 연결했어요.
 - 2026-12-29: PM-G7(`firmware/air-clean/pm-g7/`)과 ARCTIC P12 Pro PWM/TACH(`firmware/air-clean/fan-pwm/`) 시험 스케치를 메가 핀맵 기준으로 작성했어요 (메가 실기 시험 전).
@@ -49,8 +50,8 @@
 
 ## 다음 할 일
 
-- PM-G7, PPD42NS, P12 Pro 시험 스케치를 실제 메가에서 돌려 보기
-- SDP810, MQ-135 시험 스케치
+- PM-G7, PPD42NS, SDP810, P12 Pro 시험 스케치를 실제 메가에서 돌려 보기
+- MQ-135 시험 스케치
 - 청정 구역 구성
 - 차압을 재고 리턴 플랩으로 유지하기
 
