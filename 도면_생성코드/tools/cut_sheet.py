@@ -103,6 +103,7 @@ def panels(d: Design) -> list[Piece]:
     k4, k7 = d.one("4", "벽 구멍"), d.one("7", "벽 구멍")
     il, ih = d.box("1", "외기 필터")
     lid, pit = d.box("11", "뚜껑 ("), d.one("24-2", "선 구멍")
+    link = d.one("24-3", "선 구멍")
     films: dict[str, str] = {}
     for tag, names in (("L", ("청정 구역", "하부 리턴", "에어샤워실")), ("M", ("분배 공간", "중단 오른쪽")), ("T", ("가습실 아래", "가습실 옆", "가습실 위", "재가열", "제습"))):
         ws = []
@@ -113,11 +114,11 @@ def panels(d: Design) -> list[Piece]:
     leaf, film, edge = d.one("15", "문"), d.one("15", "투명 필름 (문 쪽"), d.one("15", "투명 필름 (경첩 쪽")
     P = Piece
     return [
-        P("하단", "L1 앞판", 1, d.w_out, d.h_low, note=f"{films['L']} · 오른쪽 아래 x {rng(d.wb, wt)}, y {rng(0, d.hc)}은 조작부라 안 뚫고, 핀이 닿는 네 곳에 선 구멍만 2 × 0.5"),
+        P("하단", "L1 앞판", 1, d.w_out, d.h_low, note=f"{films['L']} · 오른쪽 아래 x {rng(d.wb, wt)}, y {rng(0, d.hc)}은 조작부라 안 뚫고, 핀이 닿는 세 곳에 선 구멍만 2 × 0.5"),
         P("하단", "L2 뒤판", 1, d.w_out, d.h_low, note=f"관통부 24: {m.f1(gh[0] - gl[0])} × {m.f1(gh[1] - gl[1])} (x {rng(gl[0], gh[0])}, y {rng(gl[1], gh[1])}) · SDP810 포트 Ø0.5 (x {m.f1(sdp[0])}, y {m.f1(sdp[1])}) · "
           f"노즐 구멍 Ø{m.f1(noz[0]['sx'])} ×{len(noz)} (x {rng(nx[0], nx[-1])} 간격 {m.f1(nx[1] - nx[0])}, y {rng(ny[0], ny[-1])} 간격 {m.f1(ny[1] - ny[0])}) · 조작부 선 구멍 {m.f1(pit['sx'])} × {m.f1(pit['sy'])} (x {rng(pit['x'] - pit['sx'] / 2, pit['x'] + pit['sx'] / 2)}, y {rng(pit['y'] - pit['sy'] / 2, pit['y'] + pit['sy'] / 2)}) · 선 구멍 P-D, P-C"),
         P("하단", "L3 왼판", 1, d.dep, d.h_low, note=f"재순환 구멍 {m.f1(lo['sz'])} × {m.f1(lo['sy'])} (z {rng(lo['z'] - lo['sz'] / 2, lo['z'] + lo['sz'] / 2)}, y {rng(lo['y'] - lo['sy'] / 2, lo['y'] + lo['sy'] / 2)})"),
-        P("하단", "L4 오른판", 1, d.dep, d.h_low, note=f"바깥문 {m.f1(wo)} × {m.f1(ho)} (z {rng(zo, zo + wo)}, y {rng(yo, yo + ho)}) · 배기 그릴 {grills}"),
+        P("하단", "L4 오른판", 1, d.dep, d.h_low, note=f"바깥문 {m.f1(wo)} × {m.f1(ho)} (z {rng(zo, zo + wo)}, y {rng(yo, yo + ho)}) · 배기 그릴 {grills} · RC522 이음 선 구멍 {m.f1(link['sz'])} × {m.f1(link['sy'])} (z {rng(link['z'] - link['sz'] / 2, link['z'] + link['sz'] / 2)}, y {rng(link['y'] - link['sy'] / 2, link['y'] + link['sy'] / 2)})"),
         P("하단", "L5 칸막이 (B · D 사이)", 1, d.dep, d.h_low, note=f"안쪽 문 {m.f1(wi)} × {m.f1(hi)} (z {rng(zi, zi + wi)}, y {rng(yi, yi + hi)})"),
         P("하단", "L6 B 바닥", 1, d.wb, d.dep, note=f"리턴 플랩 구멍 {m.f1(x1 - x0)} × {m.f1(le['sz'])} ×3: " + " / ".join(fl)),
         P("하단", "L7 D 천장", 1, d.wd, d.dep, note="구멍 없음"),
@@ -218,17 +219,25 @@ def small(d: Design) -> list[Piece]:
     # 상류 챔버 안과 관
     g = "상류 챔버 안과 재순환 관 (1 ~ 7)"
     up2 = 3 * t
-    dry, big, side, cap, tr, fp, baf = m.zone(d.o, "제습 통로"), one("2", "앞판"), one("2", "옆판 뒤"), one("2", "막는 판 아래"), one("5", "물받이 판"), one("5", "앞판"), one("5", "막이판")
+    wl = one("2", "투명 필름 · 관 왼쪽 아래")
+    tubes = [w for w in d.o if w["name"].startswith("투명 필름 · 관")]
+
+    def win(face: str, k: str) -> str:
+        """바람 천이 보이는 창 (필름에서 겹치는 폭을 뺀 구멍)."""
+        ws = [w for w in tubes if f"관 {face}" in w["name"]]
+        ys = ", ".join(rng(w["y"] - w["sy"] / 2 + FILM_EDGE, w["y"] + w["sy"] / 2 - FILM_EDGE) for w in ws)
+        return f"창 {m.f1(ws[0][k] - 2 * FILM_EDGE)} × {m.f1(ws[0]['sy'] - 2 * FILM_EDGE)} {len(ws)}개, 아래에서 {ys}"
+    dry, big, side, cap, tr, fp, baf = m.zone(d.o, "제습 통로"), one("2", "벽 쪽 판"), one("2", "옆판 뒤"), one("2", "막는 판 아래"), one("5", "물받이 판"), one("5", "앞판"), one("5", "막이판")
     out += [
         P(g, "제습 통로 (4-1), 앞뒤", 2, dry["sx"], dry["sy"]), P(g, "제습 통로 (4-1), 왼쪽", 1, dry["sz"], dry["sy"]),
         P(g, "막이판 서랍 (5), 바닥", 1, tr["sx"], tr["sz"], note="안쪽에 필름 한 장"), P(g, "막이판 서랍 (5), 앞판", 1, fp["sx"], fp["sy"]), P(g, "막이판 서랍 (5), 막이판", 1, baf["sz"], baf["sy"]),
         P(g, "막이판 서랍 (5), 옆 턱", 2, tr["sz"], 1.2), P(g, "막이판 서랍 (5), 뒤 턱", 1, tr["sx"], 1.2),
         P(g, "프리필터 서랍 틀 (3), 앞뒤", 2, d.wb + d.wd - 1, 1, 4), P(g, "프리필터 서랍 틀 (3), 옆", 2, d.dep - 3, 1, 4, "네 겹으로 두께 2"),
         P(g, "외기 필터 틀 (1), 앞뒤", 2, 12, 1, 4), P(g, "외기 필터 틀 (1), 옆", 2, 10, 1, 4, "네 겹으로 두께 2"),
-        P(g, "재순환 관 (2), 바깥 판", 1, big["sy"] + up2, big["sz"], note=f"3D 높이 {m.f1(big['sy'])} + 판 3장 두께 {m.f1(up2)} · 상자를 조립한 뒤 재서 자름"),
+        P(g, "재순환 관 (2), 바깥 판", 1, big["sy"] + up2, big["sz"], note=f"3D 높이 {m.f1(big['sy'])} + 판 3장 두께 {m.f1(up2)} · 상자를 조립한 뒤 재서 자름 · {win('왼쪽', 'sz')} · 앞 모서리에서 {m.f1(big['z'] + big['sz'] / 2 - wl['z'] - wl['sz'] / 2 + FILM_EDGE)}"),
         P(g, "재순환 관 (2), 벽 쪽 판", 1, big["sy"] + up2, big["sz"], note="아래 14 × 4, 위 14 × 2.8 구멍 · L3, T3의 구멍에 대고 그려서 뚫음 · 구멍 둘레에 스펀지 띠 6mm 폭 × 3mm"),
-        P(g, "재순환 관 (2), 옆판", 2, side["sy"] + up2, side["sx"]), P(g, "재순환 관 (2), 위아래 막는 판", 2, cap["sz"], cap["sx"], note="옆판 사이에 끼움"),
-        P(g, "재순환 관 (2), 속 버팀", 2, 4, 4, note="높이 1/3, 2/3 자리에 세로로 세워 바깥 판이 눌리지 않게 함"),
+        P(g, "재순환 관 (2), 옆판 뒤", 1, side["sy"] + up2, side["sx"]), P(g, "재순환 관 (2), 옆판 앞", 1, side["sy"] + up2, side["sx"], note=f"{win('앞', 'sx')} · 폭 가운데"), P(g, "재순환 관 (2), 위아래 막는 판", 2, cap["sz"], cap["sx"], note="옆판 사이에 끼움"),
+        P(g, "재순환 관 (2), 속 버팀", 2, 4, 4, note="높이 1/3, 2/3 자리에 세로로 세워 바깥 판이 눌리지 않게 함 · 창 사이에 옴"),
         P(g, "이슬 받이 (7) 바닥", 1, 4.5, 8, note="재가열 키트의 바깥 작은 방열판 아래, 필름 한 장"), P(g, "이슬 받이 (7) 턱, 긴 쪽", 2, 8, 0.5), P(g, "이슬 받이 (7) 턱, 짧은 쪽", 2, 3.5, 0.5),
         P("책상 위 받침 (6 · 21 · 27)", "상자 받침 다리 (21)", 4, 2, 2, 4, "네 겹으로 높이 2"),
     ]

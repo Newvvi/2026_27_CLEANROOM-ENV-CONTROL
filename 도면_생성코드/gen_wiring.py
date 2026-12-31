@@ -776,7 +776,7 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         s.wire([(220, y), (330, y)], k)
         s.text(275, y - 10, t, 13, STY[k][0], "middle", 700)
         s.text(340, y, p, 13.5)
-    s.part(790, y0 + 30, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (조작부 오른쪽)", "", "5V 금지"), 13.5)
+    s.part(790, y0 + 30, 180, 200, ("#f0ecfd", PURPLE[1]), ("*RFID RC522 #1", "들어가기 (바깥문 옆)", "", "5V 금지"), 13.5)
     for i, (t, p, k) in enumerate((("3.3V", "17", "v"), ("GND", "20", "n"), ("SDA", "24 (GPIO8)", "s"), ("SCK", "23 (GPIO11)", "s"), ("MOSI", "19 (GPIO10)", "s"), ("MISO", "21 (GPIO9)", "s"), ("RST", "22 (GPIO25)", "s"))):
         y = y0 + 48 + i * 27
         s.wire([(670, y), (790, y)], k)
@@ -825,18 +825,18 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         ("Raspberry Pi 4의 USB-A 단자", "Mega 2560의 USB-B 단자", "USB A-B, 통신도 함께"),
         ("파이 1번 (3.3V)", "S1 AHT20+BMP280의 VIN", "3.3V, 90cm"),
         ("파이 17번 (3.3V)", "RC522 #1의 3.3V", "3.3V, 60cm"),
-        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 30cm"),
-        ("쉴드 D33 V (5V)", "비상 정지 시연 버튼의 V", "5V, 65cm"),
+        ("RC522 #1의 3.3V", "RC522 #2의 3.3V", "3.3V, 55cm"),
+        ("쉴드 D33 V (5V)", "비상 정지 시연 버튼의 V", "5V, 60cm"),
         ("쉴드 D37 V (5V)", "터치 센서 SMARTKIT의 V", "5V, 60cm"),
         ("쉴드 D49 V (5V)", "황색등 1의 V", "5V, 85cm"),
         ("쉴드 D4 V (5V)", "황색등 2의 V", "5V, 85cm")])
     y = s.minus(y, [
         ("S1 AHT20+BMP280의 GND", "파이 9번 (GND)", "90cm"),
         ("RC522 #1의 GND", "파이 20번 (GND)", "60cm"),
-        ("RC522 #2의 GND", "RC522 #1의 GND", "30cm"),
+        ("RC522 #2의 GND", "RC522 #1의 GND", "55cm"),
         ("부저 KY-012의 −", "파이 14번 (GND)", "80cm"),
         *((f"{n[:10]}의 공통 핀 (공통 음극)", f"쉴드 {p.split(',')[0]} G", c or "신호선") for n, p, c in LEDS),
-        ("비상 정지 시연 버튼의 G", "쉴드 D33 G", "65cm"),
+        ("비상 정지 시연 버튼의 G", "쉴드 D33 G", "60cm"),
         ("터치 센서 SMARTKIT의 G", "쉴드 D37 G", "60cm"),
         ("황색등 1의 G", "쉴드 D49 G", "85cm"),
         ("황색등 2의 G", "쉴드 D4 G", "85cm"),
@@ -849,8 +849,8 @@ def pi_mega(rev: dict) -> tuple[Page, float]:
         ("RC522 #1", "MOSI", "*파이 19번 (GPIO10)", ""),
         ("RC522 #1", "MISO", "*파이 21번 (GPIO9)", ""),
         ("RC522 #1", "RST", "*파이 22번 (GPIO25)", "IRQ는 비움"),
-        ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 70cm"),
-        ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 30cm"),
+        ("RC522 #2", "SDA (CS)", "*파이 26번 (GPIO7)", "선 65cm"),
+        ("RC522 #2", "SCK, MOSI, MISO, RST", "RC522 #1의 같은 핀", "선 55cm"),
         ("부저 KY-012", "S", "*파이 11번 (GPIO17)", "선 80cm, 가운데 핀은 비움"),
         *((n, "R, G, B (330Ω을 하나씩 지남)", f"*쉴드 {p} S", c) for n, p, c in LEDS),
         ("비상 정지 시연 버튼", "S", "*쉴드 D33 S", "LOW = 누름"),
