@@ -75,10 +75,11 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
     l3 = m.one(objs, "26", "LCD1602 #3")
     rect(l3, "#1c7ed6")
     sh.text(X(l3["x"] + l3["sx"] / 2) + 8, Z(9.4), "LCD #3 (바깥): ENTER", 14, d.GREEN, "start", 700)
+    sh.text(X(l3["x"] + l3["sx"] / 2) + 8, Z(7.4), "RC522 #1 (LCD 바로 아래)", 14, d.PURPLE, "start", 600)
     # 조작부 (정면 바깥면, 바닥 아래)
     f = m.one(objs, "29", "조작부 우드락")
     rect(f, PANEL)
-    for pid, nm, c in (("18", "RC522 #1", d.PURPLE), ("18-2", "RC522 #2", d.PURPLE), ("31", "YFROBOT", "#1864ab"), ("33", "SMARTKIT", "#1864ab")):
+    for pid, nm, c in (("18-2", "RC522 #2", d.PURPLE), ("31", "YFROBOT", "#1864ab"), ("33", "SMARTKIT", "#1864ab")):
         rect(m.one(objs, pid, nm), c, "none")
     sh.text(X(31), Z(11.2) + 16, "조작부: 바닥 아래 정면 (아래 그림)", 14, d.INK, "middle", 700)
     # 비상 정지 버튼 모형 2개 (누를 수 있는 것은 조작부의 1개)
@@ -98,7 +99,7 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
 
 
 def panel(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float:
-    """조작부를 정면에서 본 모습 · 손대는 것 4개를 한 줄로."""
+    """조작부를 정면에서 본 모습 · 손대는 것 3개를 한 줄로."""
     f = m.one(objs, "29", "조작부 우드락")
     x0, y1 = f["x"] - f["sx"] / 2, f["y"] + f["sy"] / 2
     X = lambda x: ox + (x - x0) * s     # noqa: E731
@@ -106,8 +107,7 @@ def panel(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> floa
     sh.rect(X(x0), Y(y1), f["sx"] * s, f["sy"] * s, PANEL, d.INK, 1.5)
     rows = (("18-2", "RC522 #2", ("RC522 #2", "나가기"), "#5f3dc4", "카드를 대면 나가는 순서가 시작돼요."),
             ("31", "YFROBOT", ("빨간", "버튼"), "#1864ab", "누르면 비상 정지예요. 관제 화면에서 풀어요."),
-            ("33", "SMARTKIT", ("터치",), "#1c7ed6", "손대면 황색등을 켜고 꺼요."),
-            ("18", "RC522 #1", ("RC522 #1", "들어가기"), "#5f3dc4", "카드를 대면 들어가는 순서가 시작돼요."))
+            ("33", "SMARTKIT", ("터치",), "#1c7ed6", "손대면 황색등을 켜고 꺼요."))
     base = Y(y1 - f["sy"])
     for pid, nm, t, c, _ in rows:
         b = m.one(objs, pid, nm)
@@ -123,13 +123,51 @@ def panel(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> floa
     sh.text(X(x0), base + 44, "분홍 숫자 = 우드락 왼쪽 끝에서 부품 왼쪽까지 (cm)", 13, d.PINK)
     x = X(x0 + f["sx"]) + 34
     y = oy + 14
-    names = ("RC522 #2 나가기 (파이)", "빨간 버튼 (메가 D33)", "SMARTKIT 터치 센서 (메가 D37)", "RC522 #1 들어가기 (파이)")
+    names = ("RC522 #2 나가기 (파이)", "빨간 버튼 (메가 D33)", "SMARTKIT 터치 센서 (메가 D37)")
     for n, (_, _, _, _, u) in zip(names, rows):
         sh.text(x, y, n, 15.5, weight=700)
         sh.text(x, y + 22, u, 14, d.GRAY)
         y += 58
     sh.text(x, y, f"우드락 {m.f1(f['sx'])} × {m.f1(f['sy'])}cm. 선은 뒤쪽으로 빼요.", 14)
     return base + 58
+
+
+def outer(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float:
+    """바깥문이 있는 오른벽을 밖에서 본 모습 · 왼쪽이 정면."""
+    Z = lambda z: ox + (10 - z) * s     # noqa: E731
+    Y = lambda y: oy + (28 - y) * s     # noqa: E731
+
+    def rect(b: dict, fill: str, stroke: str = d.INK, rx: float = 0) -> None:
+        sh.rect(Z(b["z"] + b["sz"] / 2), Y(b["y"] + b["sy"] / 2), b["sz"] * s, b["sy"] * s, fill, stroke, 1.2, rx)
+    sh.rect(Z(10), Y(28), 20 * s, 28 * s, PANEL, d.INK, 1.5)
+    sh.path([(Z(10), Y(8)), (Z(-10), Y(8))], d.GRAY, 1.2)
+    za, zb, ya, yb = m.door_hole(objs, "17")
+    sh.rect(Z(zb), Y(yb), (zb - za) * s, (yb - ya) * s, "#fff", d.RED, 2)
+    sh.text(Z((za + zb) / 2), Y((ya + yb) / 2), "바깥문", 15, d.RED, "middle", 700)
+    for b in of(objs, "19", "배기 그릴"):
+        rect(b, "#ffd8a8", d.ORANGE)
+        sh.text(Z(b["z"]), Y(b["y"]), "그릴", 13, d.INK, "middle")
+    lcd, rf, sw, hole = m.one(objs, "26", "LCD1602 #3"), m.one(objs, "18"), m.one(objs, "S14", "리드 스위치"), m.one(objs, "24-3")
+    rect(lcd, "#1c7ed6", rx=4)
+    sh.text(Z(lcd["z"]), Y(lcd["y"]), "LCD1602 #3", 14, "#fff", "middle", 700)
+    rect(rf, "#5f3dc4", rx=4)
+    for i, u in enumerate(("RC522", "#1", "들어가기")):
+        sh.text(Z(rf["z"]), Y(rf["y"]) + (i - 1) * 19, u, 14, "#fff", "middle", 700)
+    rect(sw, "#1864ab")
+    rect(hole, "#343a40")
+    x = Z(-10) + 34
+    low = lambda b: m.f1(b["y"] - b["sy"] / 2 - 8)     # noqa: E731
+    rows = (("LCD1602 #3 (메가 D31, D32)", f"아래쪽이 에어샤워실 바닥에서 {low(lcd)}cm예요."),
+            ("RC522 #1 들어가기 (파이)", f"LCD 바로 아래 {m.f1(lcd['y'] - lcd['sy'] / 2 - rf['y'] - rf['sy'] / 2)}cm. 카드를 대면 들어가는 순서가 시작돼요."),
+            ("KY-021 (메가 D22)", "문이 닫혔는지 확인해요. 그림의 파란 네모예요."),
+            (f"선 구멍 {m.f1(hole['sz'])} × {m.f1(hole['sy'])}cm", "RC522 #1에서 조작부의 #2로 가는 6가닥이 지나요."))
+    y = Y(27)
+    for t, u in rows:
+        sh.text(x, y, t, 15.5, weight=700)
+        sh.text(x, y + 22, u, 14, d.GRAY)
+        y += 58
+    sh.text(x, y, "바깥 계단은 그리지 않았어요. 왼쪽이 정면이에요.", 14)
+    return Y(0) + 30
 
 
 def side(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float:
@@ -185,8 +223,11 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     plan(sh, objs, 250, 150, 21)
     y = 150 + 32.6 * 21 + 12
     sh.rule(y)
-    sh.head(30, y + 32, "조작부: 손대는 것 4개를 한 줄로 (정면에서 본 모습)")
+    sh.head(30, y + 32, "조작부: 손대는 것 3개를 한 줄로 (정면에서 본 모습)")
     y = panel(sh, objs, 40, y + 66, 34)
+    sh.rule(y)
+    sh.head(30, y + 32, "바깥문 옆: 들어가기 카드와 안내 LCD (오른쪽에서 본 모습)")
+    y = outer(sh, objs, 60, y + 62, 17)
     sh.rule(y)
     sh.head(30, y + 32, "바람이 지나가는 길 (옆에서 자른 모습)")
     end = side(sh, objs, 100, y + 96, 13.5)
@@ -194,7 +235,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     for n, t, lines in (("1", "P12 Pro (메가 D12)", ("뒷벽 밖에서 바깥 공기를 밀어 넣어요.",)),
                         ("2", "마스크 필터", ("바깥 먼지를 걸러요. 덴탈 마스크를 펼친", "한 장이에요. 틀 둘레는 글루건으로 막아요.")),
                         ("3", "구멍 25개 (Ø1)", ("바람이 고르게 나와 사람에게 닿아요.",)),
-                        ("4", "배기 그릴 2개", ("바깥문 양옆 벽 아래에서 밖으로 나가요.",))):
+                        ("4", "배기 그릴 2개", ("바깥문 양옆 벽 아래에서 밖으로 나가요.", "덴탈 마스크의 겉감 한 겹만 붙여요."))):
         sh.num(x, yy, n, 12)
         sh.text(x + 24, yy, t, 16, weight=700)
         yy = sh.para(x + 24, yy + 24, lines, 14.5, d.GRAY) + 14
@@ -207,7 +248,7 @@ def draw(doc: dict) -> tuple[d.Sheet, float]:
     low = lambda o: m.f1(o["y"] - o["sy"] / 2 - fl)     # noqa: E731
     mk = m.one(objs, "18-3")
     l2, l3 = m.one(objs, "26", "LCD1602 #2 (나가기"), m.one(objs, "26", "LCD1602 #3")
-    rows = ((f"LCD1602 #3: {low(l3)}", "바깥문 옆 바깥면"), (f"RC522 모형: {low(mk)}", "안쪽 문 옆 안쪽 면"),
+    rows = ((f"LCD1602 #3: {low(l3)}", "바깥문 옆 바깥면"), (f"RC522 #1: {low(m.one(objs, '18'))}", "LCD1602 #3 바로 아래"), (f"RC522 모형: {low(mk)}", "안쪽 문 옆 안쪽 면"),
             (f"LCD1602 #2: {low(l2)}", "모형 바로 위"), (f"SF006C 2개: {low(m.one(objs, '15', '서보'))}", "두 문 위, 경첩 쪽"),
             (f"버튼 모형 (에어샤워실): {low(m.one(objs, '31-2', 'YFROBOT'))}", "안쪽 문 옆, S10 초음파 위"),
             (f"버튼 모형 (청정 구역): {low(m.one(objs, '31-3', '노란'))}", "안쪽 문 옆, 모형 RC522 아래"))

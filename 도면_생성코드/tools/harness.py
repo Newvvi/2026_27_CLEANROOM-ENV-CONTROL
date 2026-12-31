@@ -4,7 +4,7 @@
 계산 규칙 (직접 재지 않은 값이라 실물을 재면 다시 뽑아요)
   1 메가 · 파이 · 기판은 모두 제어부(23) 안 → 선은 제어부 왼쪽 옆면의 선 구멍 T0에서 나감
   2 상자 밖에서는 벽에서 1.2cm 떨어져 벽을 따라 감
-  3 안으로는 관통부(벽에 뚫은 선 구멍)로만 들어감 · 24번과 24-2번 말고는 자리를 가정
+  3 안으로는 관통부(벽에 뚫은 선 구멍)로만 들어감 · 24번, 24-2번, 24-3번 말고는 자리를 가정
   4 문이 도는 자리와 문 구멍은 위나 아래로 돌아감
   5 경로 = 가로 · 세로 · 앞뒤 구간의 합 · 필요 = (경로 + 제어부 안 10cm) × 1.2를 5cm 단위로 올림
 실행: python3 도면_생성코드/tools/harness.py   → 전기/선_길이.md의 자동 표 (make_all.py가 끼워 넣어요)
@@ -66,7 +66,7 @@ class Box:
         ya0, ya1 = (p[1] for p in m.aabb(m.zone(objs, "A 상류 챔버")))
         yd1 = m.aabb(m.zone(objs, "분배 공간"))[1][1]
         self.yc = m.center(m.zone(objs, "C 하부 리턴"))[1]
-        gate, pit = m.center(m.one(objs, "24")), m.center(m.one(objs, "24-2"))
+        gate, pit, link = (m.center(m.one(objs, k)) for k in ("24", "24-2", "24-3"))
         self.yp, self.ytop = gate[1], ya1 + 1.2
         self.zb, self.zin, self.xr = zb - 1.2, zb + 0.3, self.wt + 1.2       # 뒷벽 밖 · 뒷벽 안 · 오른벽 밖
         self.xri, self.xpi = self.wt - 0.7, self.wb - 0.7                    # D 오른벽 안 · B 칸막이 쪽
@@ -76,6 +76,7 @@ class Box:
         self.gates: dict[str, tuple[str, float, float]] = {
             "24": ("B 뒷벽 8 × 3 (3D 24번)", gate[0], gate[1]),
             "24-2": ("D 바닥 아래 뒷벽 3 × 2 (3D 24-2번)", pit[0], pit[1]),
+            "24-3": ("D 바닥 아래 오른벽 2 × 1 (3D 24-3번)", link[2], link[1]),      # 오른벽이라 z · y
             "P-D": ("D 뒷벽 (가정)", self.wt - 3.0, gate[1]),
             "P-A": ("A 뒷벽, 가습실 뒤 (가정)", 8.0, self.ypa),
             "P-M": ("중단 뒷벽, 팬 판 위 (가정)", self.wb / 2, self.ypm),
@@ -184,13 +185,14 @@ def build_runs(objs: list[dict]) -> list[Run]:
     # 조작부: 뒷벽 구멍으로 들어가 에어샤워실 바닥 아래를 지나 정면 우드락 뒤까지
     zp = -b.zin                                     # 정면 우드락 안쪽
     gx, gy = b.gates["24-2"][1:]
+    lz, ly = b.gates["24-3"][1:]
     front = lambda e: b.through("24-2") + [(gx, gy, zp), (e[0], gy, zp), (e[0], e[1], zp)]  # noqa: E731
     panel, r1, r2 = "조작부 (정면 아래 오른쪽)", c("18"), c("18-2")
     add("D33", "비상 정지 시연 버튼, YFROBOT Sensor Module A2 (V · G · S)", sens, "31", panel, "24-2", front(c("31", "YFROBOT")), 3, "own")
     add("D37", "황색등을 켜고 끄는 SMARTKIT 터치 센서 (V · G · S)", sens, "33", panel, "24-2", front(c("33")), 3, "pin")
-    add("파이 SPI (CE0)", "RC522 #1, 들어가기 (7가닥)", sens, "18", panel, "24-2", front(r1), 7, "pin", tags=["SPI"])
-    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND)", sens, "18-2", panel, "24-2",
-        [(r1[0], r1[1], zp), (r1[0], gy, zp), (r2[0], gy, zp), (r2[0], r2[1], zp)], 6, "pin")
+    add("파이 SPI (CE0)", "RC522 #1, 들어가기, LCD1602 #3 아래 (7가닥)", sens, "18", "D 오른벽 밖", "밖", b.right(r1[1], r1[2]) + [r1], 7, "pin", tags=["SPI"])
+    add("RC522 #1에서 이음", "RC522 #2, 나가기 (SCK · MOSI · MISO · RST · 3.3V · GND)", sens, "18-2", panel, "24-3",      # 오른벽 밖으로 내려와 바닥 아래로
+        [r1, (b.xr, r1[1], lz), (b.xr, ly, lz), (b.xri, ly, lz), (b.xri, ly, zp), (r2[0], ly, zp), (r2[0], r2[1], zp)], 6, "pin", tags=["SPI"])
     add("파이 GPIO7 (CE1)", "RC522 #2의 SDA (CS)", sens, "18-2", panel, "24-2", front(r2), 1, "pin", tags=["SPI"])
 
     # 12V 부하
@@ -248,7 +250,7 @@ def summary(runs: list[Run]) -> str:
         f"- 서보 {len(servo)}개 모두 연장, 합 {m.f1(math.fsum(r.ext or 0 for r in servo))}cm (3가닥 한 줄 기준).",
         f"- 16AWG: 표의 합 {m.f1(math.fsum(r.need for r in awg))}cm + 어댑터와 제어부 안 약 {m.f1(fixed)}cm (가정) = 한 색에 약 {(math.fsum(r.need for r in awg) + fixed) / 100:.1f}m.",
         f"- 얇은 신호선: 약 {sig / 100:.0f}m (연장 × 가닥 수, 부품 선을 재야 하는 연결은 뺌).",
-        "- 관통부 8곳 가운데 24번과 24-2번만 3D에 있고, 나머지 6곳은 자리를 가정했어요.",
+        "- 관통부 9곳 가운데 24번, 24-2번, 24-3번만 3D에 있고, 나머지 6곳은 자리를 가정했어요.",
     ])
 
 

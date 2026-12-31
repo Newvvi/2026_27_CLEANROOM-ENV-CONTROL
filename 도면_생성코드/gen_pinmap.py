@@ -120,8 +120,8 @@ PI: dict[int, tuple[str, str, str, str, str]] = {
     21: ("GPIO9 (MISO)", f"{RC} MISO", RC, "MISO", "함께 씀"),
     22: ("GPIO25", f"{RC} RST", RC, "RST", "함께 씀"),
     23: ("GPIO11 (SCLK)", f"{RC} SCK", RC, "SCK", "함께 씀"),
-    24: ("GPIO8 (CE0)", "RC522 #1 SDA (CS)", "RC522 #1, 들어가기 (조작부 오른쪽)", "SDA (CS)", "#1만, 60cm"),
-    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (조작부 왼쪽)", "SDA (CS)", "#2만, 70cm"),
+    24: ("GPIO8 (CE0)", "RC522 #1 SDA (CS)", "RC522 #1, 들어가기 (바깥문 옆)", "SDA (CS)", "#1만, 60cm"),
+    26: ("GPIO7 (CE1)", "RC522 #2 SDA (CS)", "RC522 #2, 나가기 (조작부 왼쪽)", "SDA (CS)", "#2만, 65cm"),
 }
 BCM = {1: "3.3V", 2: "5V", 3: "GPIO2 (SDA)", 4: "5V", 5: "GPIO3 (SCL)", 6: "GND", 7: "GPIO4", 8: "GPIO14 (TXD)", 9: "GND", 10: "GPIO15 (RXD)",
        11: "GPIO17", 12: "GPIO18", 13: "GPIO27", 14: "GND", 15: "GPIO22", 16: "GPIO23", 17: "3.3V", 18: "GPIO24", 19: "GPIO10 (MOSI)", 20: "GND",
@@ -412,7 +412,7 @@ def pi(rev: dict) -> tuple[Board, float]:
     y = s.dots(34, y + 42, (
         "2번과 4번은 5V예요. 1번 바로 옆이라 한 줄 밀려 꽂으면 S1에 5V가 들어가요. 켜기 전에 1번 자리를 다시 봐요.",
         "S1과 RC522에는 3.3V만 넣어요. 5V를 넣으면 파이 핀이 망가져요.",
-        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (30cm). 파이까지 따로 오는 선은 SDA 하나예요.",
+        "RC522 #2의 3.3V, GND, SCK, MOSI, MISO, RST는 RC522 #1의 같은 핀에서 이어요 (55cm). 파이까지 따로 오는 선은 SDA 하나예요.",
         "RC522의 SDA는 I2C가 아니라 카드 리더를 고르는 선(CS)이에요. #1은 24번, #2는 26번이에요.",
         "RC522의 IRQ는 비워 둬요. 안쪽 문 옆의 RC522와 안쪽 카메라 OV5647은 모형이라 잇지 않아요.",
         "부저 KY-012는 S와 −만 꽂아요. 켜면 스스로 소리를 내는 액티브 부저예요. 3.3V라 소리가 작을 수 있어요 (확인 필요)."), 14.5)

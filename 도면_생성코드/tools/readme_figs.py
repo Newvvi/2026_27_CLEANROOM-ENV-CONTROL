@@ -261,7 +261,7 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
     """들어가는 순서 6칸 + 나가는 순서 3칸 · 정면에서 본 모습이라 바깥문이 오른쪽."""
     sh = d.Sheet("에어샤워실_출입순서", W, "청정 구역에 들어가고 나가는 순서", "", 30)
     pw, ph, gx, gy, ox = 366.0, 250.0, 21.0, 22.0, 30.0
-    enter = (("바깥 카드를 대요", "바닥 아래 조작부 RC522 #1", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
+    enter = (("바깥 카드를 대요", "바깥문 옆 RC522 #1 (LCD 바로 아래)", 0, 0, 0, 0), ("바깥문이 열려요", "안쪽 문은 닫힌 채", 1, 0, 0, 0), ("들어가면 닫혀요", "초음파로 사람을 확인", 0, 0, 1, 0),
              ("바람을 쐬어요", "뒷벽 구멍에서 앞으로 10초, 쉬기 3초", 0, 0, 1, 1), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 1, 0), ("청정 구역에 들어가요", "안쪽 문도 닫혀요", 0, 0, 2, 0))
     leave = (("나가기 카드를 대요", "바닥 아래 조작부 RC522 #2", 0, 0, 2, 0), ("안쪽 문이 열려요", "바깥문은 닫힌 채", 0, 1, 2, 0), ("바깥문이 열려요", "안쪽 문이 닫힌 뒤, 바람 없이", 1, 0, 1, 0))
     words = {"in": (("WAIT", "ENTER"), ("WAIT", "ENTER")) + (("WAIT", "WAIT"),) * 4, "out": (("ENTER", "WAIT"), ("ENTER", "WAIT"), ("WAIT", "WAIT"))}
@@ -299,14 +299,14 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
             px = (a + wo / 2 + 6, b + wd / 2 + (12 if inn or out else 0), fx + wb / 2 - (16 if inn else 6))[who]
             sh.circle(px, fy + 44, 10, "#495057")
             sh.rect(px - 10, fy + 57, 20, fh - 59, "#495057", "none", rx=8)
-            # 카드 자리: 실제 2개는 바닥 아래 조작부에 색을 채워서, 안쪽 모형은 테두리만
+            # 카드 자리: 실제는 바깥문 옆(#1)과 바닥 아래 조작부(#2)에 색을 채워서, 안쪽 모형은 테두리만
             sh.rect(b + 2, fy + fh + 2, wd - 4, 24, PANEL, d.INK, 1.2)
-            r1, r2 = a - 22, b + 11                                  # RC522 #1 들어가기 · #2 나가기
-            for rx in (r1, r2):
-                sh.rect(rx, fy + fh + 5, 11, 18, d.PURPLE, "none", rx=2)
+            (r1, q1), (r2, q2) = (a + 8, fy + 34), (b + 11, fy + fh + 5)                                  # RC522 #1 들어가기 · #2 나가기
+            for rx, ry in ((r1, q1), (r2, q2)):
+                sh.rect(rx, ry, 11, 18, d.PURPLE, "none", rx=2)
             sh.rect(b - 20, fy + 34, 11, 18, "#fff", d.PURPLE, 1.5, 2)
             if i == 0:
-                sh.circle((r1 if kind == "in" else r2) + 5.5, fy + fh + 14, 15, "none", d.ORANGE, 3)
+                sh.circle((r1 if kind == "in" else r2) + 5.5, (q1 if kind == "in" else q2) + 9, 15, "none", d.ORANGE, 3)
             for cx, name in ((a + wo / 2, "바깥"), (b + wd / 2, "에어샤워실"), (fx + wb / 2, "청정 구역")):
                 sh.text(cx, fy + fh + 40, name, 15, d.GRAY, "middle")
         rows = (len(frames) + 2) // 3

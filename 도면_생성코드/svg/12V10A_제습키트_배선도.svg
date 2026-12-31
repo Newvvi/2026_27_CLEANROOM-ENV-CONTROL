@@ -386,7 +386,7 @@
 <circle cx="38" cy="2379.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2385.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">큰 팬은 어댑터를 켜면 바로 돌아요. TEC1-12706(D3)과 작은 팬(D7)은 Mega가 켜고 꺼요.</text>
 <circle cx="38" cy="2404.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2409.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">작은 팬을 끄면 이슬이 맺히고, 켜면 공기를 식혀요. 큰 팬은 끄지 않아요 (결정 136).</text>
+<text x="50" y="2409.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">작은 팬을 끄면 이슬이 맺히고, 켜면 공기를 식혀요. 큰 팬은 끄지 않아요 (결정 140).</text>
 <circle cx="38" cy="2429.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2434.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">AOD4184 #4 ①은 팬 2A 퓨즈 앞에서 받아요. 게이트를 켜는 작은 전류만 흘러요.</text>
 <circle cx="38" cy="2453.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
