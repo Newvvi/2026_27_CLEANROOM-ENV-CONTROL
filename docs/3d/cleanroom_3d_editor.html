@@ -36,7 +36,7 @@ h3{margin:12px 0 6px;font-size:11px;color:var(--muted);font-weight:600;letter-sp
 #top strong{font-size:15px;white-space:nowrap}
 #top p{margin:0}
 #tours button[data-tour]{font-weight:600;padding:5px 14px}
-#tourText:empty,#moreBtn{display:none}
+#tourText:empty,#moreBtn{display:none}#more{display:contents}
 #left{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:250px;padding:10px;display:flex;flex-direction:column}
 #outliner{list-style:none;margin:6px 0 0;padding:0;overflow:auto;flex:1}
 #outliner li{padding:3px 6px;border-radius:6px;cursor:pointer}
@@ -94,20 +94,26 @@ h3{margin:12px 0 6px;font-size:11px;color:var(--muted);font-weight:600;letter-sp
 body.view-only #right,body.view-only .edit-only{display:none}
 @media (max-width:760px),(pointer:coarse){
   button{touch-action:manipulation}
-  #top{left:8px;right:8px;max-width:none;padding:7px 8px;gap:7px}
+  #top{left:8px;right:8px;max-width:none;padding:7px 8px;gap:7px;max-height:66%;overflow-y:auto}
   #intro,#tours .muted{display:none}
-  #tours{flex-wrap:nowrap;gap:5px}
-  #tours button{flex:1 1 auto;padding:0 4px!important;min-height:38px;white-space:nowrap}
+  #tours,#more{display:flex;flex-wrap:wrap;gap:5px}                /* 단추는 한 줄에 네 개(더 보기는 다섯 개)씩, 글자가 커지면 다음 줄로 */
+  #tours button,#top .more button{flex:1 1 22%;padding:0 3px!important;line-height:1.2;white-space:normal;word-break:keep-all}
+  #tours button{min-height:38px}
+  #top .more button{flex-basis:17%}
+  #top .more{display:contents}
   #top .more button,#moreBtn,#fold{min-height:36px}
+  #rev{flex:1 1 0;min-width:60px;text-wrap:balance}
   #moreBtn{margin-left:auto}
   #tourText{font-size:12px}
   body.size-open.sizing #top .ttl{display:none}
   .znm{padding:4px 9px}
   #moreBtn{display:inline-block}
-  body:not(.more-open) #top .more{display:none}
+  body:not(.more-open) #more,body.more-open #tourText,body.more-open #size{display:none}
   #size{left:8px;right:8px;max-width:none;max-height:44vh;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
   #size .head button{min-height:36px;padding:4px 12px}
   #size .piece button{min-height:36px}
+  #size th,#size td{padding-left:4px;padding-right:4px}
+  #size td button,#size .nums span{word-break:keep-all}
   #bottom,body.size-open #left{display:none}
   #expBody{overflow-x:auto}
   #expBody svg{width:820px;max-width:none}
@@ -117,10 +123,14 @@ body.view-only #right,body.view-only .edit-only{display:none}
   #fold{display:inline-block}
 }
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){       /* 휴대폰을 눕혔을 때: 치수 카드를 오른쪽에 세움 */
-  #top{right:auto;width:min(52vw,440px)}
+  #top{right:auto;width:min(52vw,440px);max-height:calc(100% - 16px);top:calc(env(safe-area-inset-top,0px) + 8px)}
   #size,#size.mini{left:auto;width:min(44vw,400px);top:calc(env(safe-area-inset-top,0px) + 8px);max-height:none}
   #left{width:min(44vw,400px);left:auto;height:80%}
   #tourText{display:none}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:330px){       /* 눕힌 화면이 더 낮으면 단추 줄을 촘촘하게 */
+  #top{padding:5px 8px;gap:5px}
+  #tours button,#top .more button,#moreBtn{min-height:32px}
 }
 </style>
 </head>
@@ -132,8 +142,8 @@ body.view-only #right,body.view-only .edit-only{display:none}
   <p id="intro">공기를 거르고 온도, 습도, 압력을 스스로 맞추는 작은 클린룸이에요. 끌면 돌아가고, 휠이나 두 손가락으로 크기를 바꿔요.</p>
   <div class="row" id="tours"><span class="muted">처음 보면 이렇게</span><button data-tour="all">전체</button><button data-tour="air">공기 길</button><button data-tour="flap">리턴 플랩 서보</button><button data-tour="shower">에어샤워</button><button data-tour="sensor">센서</button><button id="tSize" style="font-weight:600;padding:5px 14px">구역 치수</button><span class="muted">벽</span><button data-wall="clear" title="벽을 비치게 그려 안이 다 보여요">투명 보기</button><button data-wall="foam" title="벽을 실제 우드락 판으로 그려요">우드락 보기</button></div>
   <p id="tourText" class="muted" aria-live="polite"></p>
-  <div class="row more"><button data-view="iso">기본</button><button data-view="front">정면</button><button data-view="side">측면</button><button data-view="top">위</button><button data-view="focus" class="edit-only">선택 보기</button><button id="tBadge">센서 라벨</button><button id="tDim">치수</button><button id="tFocus">센서 강조</button><button id="tMain">메인 센서 보기</button></div>
-  <div class="row more"><button data-exp="sensor">센서 설명</button><button data-exp="flap">리턴 플랩 설명</button><button data-exp="door">에어샤워 설명</button><button data-exp="exh">외부 카메라 설명</button><button id="tExh">전시 배치 보기</button></div>
+  <div id="more"><div class="row more"><button data-view="iso">기본</button><button data-view="front">정면</button><button data-view="side">측면</button><button data-view="top">위</button><button data-view="focus" class="edit-only">선택 보기</button><button id="tBadge">센서 라벨</button><button id="tDim">치수</button><button id="tFocus">센서 강조</button><button id="tMain">메인 센서 보기</button></div>
+  <div class="row more"><button data-exp="sensor">센서 설명</button><button data-exp="flap">리턴 플랩 설명</button><button data-exp="door">에어샤워 설명</button><button data-exp="exh">외부 카메라 설명</button><button id="tExh">전시 배치 보기</button></div></div>
 </div>
 <section id="size" class="card" aria-label="치수" hidden></section>
 <aside id="left" class="card" aria-label="부품 목록">
@@ -9635,7 +9645,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     syncTour();
     var t = TOURS[name], b = new THREE.Box3();
     doc.objects.forEach(function (o) {
-      var on = t.zones ? o.part === '구역' && t.zones.test(o.name) || (name === 'air' && /^2 /.test(o.part)) : name === 'sensor' ? o.part === '구역' || /^S\d/.test(o.part) : !(VIEW_ONLY ? /^(23|27|30) / : /^(27|30) /).test(o.part);      // 휴대폰은 폭이 좁아 상자와 계단에 맞춤
+      var on = t.zones ? o.part === '구역' && t.zones.test(o.name) || (name === 'air' && /^2 /.test(o.part)) : name === 'sensor' ? o.part === '구역' || /^S\d/.test(o.part) : !(VIEW_ONLY ? /^30 / : /^(27|30) /).test(o.part);      // 휴대폰은 끌지 않아도 멀티탭까지 다 보이게
       if (on && meshes[o.id].visible) b.expandByObject(meshes[o.id]);
     });
     if (name === 'air') b.max.y += 6;                       // 위에서 들어오는 화살표 자리
@@ -9887,6 +9897,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     select(null);
     doc.objects.forEach(applyObj); syncTour();
   }
+  function closeMenu() { document.body.classList.remove('more-open'); $('moreBtn').textContent = '버튼 더 보기'; }
   function closeSheet() { document.body.classList.add('sheet-closed'); $('fold').textContent = '목록 펼치기'; }
   function showSizeList() {                // 구역 표를 열고 상자 전체가 보이게
     openSize();
@@ -9962,7 +9973,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     setFocus(); updateMeasure();
     box.hidden = !show; box.classList.toggle('mini', !sizeOpen);
     document.body.classList.toggle('size-open', show); document.body.classList.toggle('sizing', sizeOpen);
-    if (show && VIEW_ONLY) closeSheet();
+    if (show && VIEW_ONLY) { closeSheet(); closeMenu(); }
     if (!show) { sizeKey = ''; return; }
     var key = frame ? 'f' + frame.name : sel ? sel.kind + (sel.id || sel.part) : 'list', old = box.querySelector('.body'), top = old && key === sizeKey ? old.scrollTop : 0;
     sizeKey = key; box.innerHTML = '';
@@ -10028,7 +10039,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
       var px = Math.hypot((p.x - q.x) * w, (p.y - q.y) * h) / 2;
       if (p.z > 1 || q.z > 1 || px < 6) { el.style.display = 'none'; return; }     // 정면에서 볼 때의 세로처럼 눌려 보이는 선은 글자를 뺌
       el.style.display = '';
-      var W = el.offsetWidth, H = el.offsetHeight, r = placeLabel({ w: W, h: H, rank: 0 }, ((p.x + q.x) / 4 + 0.5) * w, (0.5 - (p.y + q.y) / 4) * h, placed);
+      var W = el.offsetWidth, H = el.offsetHeight, r = placeLabel({ w: W, h: H, rank: 0 }, inside(((p.x + q.x) / 4 + 0.5) * w, W, w), (0.5 - (p.y + q.y) / 4) * h, placed);
       placed.push([r[0] - W / 2, r[1] - H / 2, r[0] + W / 2, r[1] + H / 2]);
       el.style.transform = 'translate(' + r[0].toFixed(1) + 'px,' + r[1].toFixed(1) + 'px) translate(-50%,-50%)';
     });
@@ -10322,14 +10333,23 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     var b = name === 'focus' && sel ? selBounds() : sceneCenter();
     fitView(b, { iso: [0.62, 0.34, 0.95], front: [0, 0, 1], side: [1, 0, 0], top: [0, 1, 0.001], focus: [0.62, 0.34, 0.95] }[name], name === 'focus' ? 2 : 1.05);
   }
+  /* 휴대폰에서 단추나 목록을 여닫거나 화면을 돌리면, 보던 방향 그대로 남은 자리에 다시 맞춤 */
+  var lastFit = null;
+  function refit() {
+    if (lastFit) fitView(lastFit.box, camera.position.clone().sub(orbit.target).toArray(), lastFit.room);
+  }
   /* 상자 b가 단추와 목록에 가리지 않는 자리에 꽉 차게 · room = 여유 배수 */
   function fitView(b, dir, room) {
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight, wide = !VIEW_ONLY && w > 1000;
-    var L = wide ? 270 : 10, R = wide ? 320 : 10, T = Math.min($('top').getBoundingClientRect().bottom + 16, h * 0.5), B = VIEW_ONLY ? 74 : 60;
-    if (!$('size').hidden) {                // 치수 카드가 가리는 쪽을 비움 (눕힌 휴대폰은 오른쪽, 나머지는 아래)
-      var card = $('size').getBoundingClientRect();
-      if (VIEW_ONLY && card.left > w * 0.4) { R = w - card.left + 10; B = 14; } else B = h - card.top + 24;
-    }
+    var head = $('top').getBoundingClientRect(), L = wide ? 270 : 10, R = wide ? 320 : 10, T = Math.min(head.bottom + 16, h * 0.5), B = 60;
+    if (VIEW_ONLY) {                        // 휴대폰: 단추 카드와 아래 카드(치수 또는 부품 목록)가 가리지 않는 자리
+      var low = $('size').getBoundingClientRect(), gap = 24;
+      if (!low.height) { low = $('left').getBoundingClientRect(); gap = 8; }
+      if (head.right > w * 0.7) { T = Math.min(head.bottom + 16, h * 0.68); B = Math.min(h - low.top + gap, h * 0.85 - T); }   // 세움: 위아래 카드 사이
+      else if (low.height > h * 0.5) { T = Math.min(head.bottom + 10, h * 0.6); R = w - low.left + 10; B = 14; }              // 눕힘, 오른쪽 카드가 열림: 단추 아래
+      else { L = head.right + 10; T = 14; B = h - low.top + gap; }                                                          // 눕힘: 단추 오른쪽
+      lastFit = { box: b.clone(), room: room, w: w };
+    } else if (!$('size').hidden) B = h - $('size').getBoundingClientRect().top + 24;   // 치수 카드가 가리는 아래를 비움
     var c = new THREE.Vector3(), n = new THREE.Vector3().fromArray(dir).normalize(), v = new THREE.Vector3(), tan = Math.tan(camera.fov * D2R / 2), d = 150, x0, x1, y0, y1;
     b.getCenter(c);
     for (var k = 0; k < 6; k++) {
@@ -10419,6 +10439,8 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   on('fold', 'click', function () {
     var closed = document.body.classList.toggle('sheet-closed');
     $('fold').textContent = closed ? '목록 펼치기' : '목록 접기';
+    if (!closed) closeMenu();
+    refit();
   });
   function setToggle(id, val) { var b = $(id); if (b) b.classList.toggle('on', val); }
   on('tBadge', 'click', function () { leaveTour(); showBadge = !showBadge; setToggle('tBadge', showBadge); });
@@ -10437,7 +10459,12 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
   window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('explain').hidden) { e.stopImmediatePropagation(); showExplain(null); } }, true);
   document.querySelectorAll('[data-tour]').forEach(function (b) { b.addEventListener('click', function () { setTour(b.getAttribute('data-tour')); }); });
   on('tSize', 'click', function () { if (sizeOpen && !sel && !frame) closeSize(); else showSizeList(); });
-  on('moreBtn', 'click', function () { $('moreBtn').textContent = document.body.classList.toggle('more-open') ? '버튼 접기' : '버튼 더 보기'; });
+  on('moreBtn', 'click', function () {
+    var open = document.body.classList.toggle('more-open');
+    $('moreBtn').textContent = open ? '버튼 접기' : '버튼 더 보기';
+    if (open) closeSheet();
+    refit();
+  });
   on('tMain', 'click', function () {
     leaveTour();
     var o = doc.objects.filter(function (x) { return x.main; })[0];
@@ -10478,6 +10505,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     wake();
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
     renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    if (lastFit && lastFit.w !== w) refit();
   }
   window.addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
@@ -10548,6 +10576,7 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     renderer.render(scene, camera);
     var w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
     var placed = [], lead = '';
+    cards = VIEW_ONLY ? ['top', 'left', 'size'].map(function (id) { return $(id).getBoundingClientRect(); }).filter(function (c) { return c.width; }) : [];
     drawMeasure(w, h, placed);
     labelEls.forEach(function (L) {
       var o = find(L.id), m = meshes[L.id];
@@ -10562,7 +10591,8 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
       if (lv.z > 1 || lv.z < -1) { L.el.style.display = 'none'; return; }
       L.el.style.display = '';
       if (!L.w) { L.w = L.el.offsetWidth || 60; L.h = L.el.offsetHeight || 18; }
-      var ax = (lv.x * 0.5 + 0.5) * w, ay = (-lv.y * 0.5 + 0.5) * h, p = placeLabel(L, ax, ay, placed);
+      var ax = (lv.x * 0.5 + 0.5) * w, ay = (-lv.y * 0.5 + 0.5) * h, p = placeLabel(L, inside(ax, L.w, w), ay, placed);
+      if (!p) { L.el.style.display = 'none'; return; }
       placed.push([p[0] - L.w / 2, p[1] - L.h / 2, p[0] + L.w / 2, p[1] + L.h / 2]);
       if (L.kind === 'badge' && Math.abs(p[0] - ax) + Math.abs(p[1] - ay) > 14) {
         lv.set(o.x, o.y, o.z).project(camera);
@@ -10572,17 +10602,26 @@ if (typeof module !== 'undefined') module.exports = PartShapes;
     });
     if (leadPath && leadPath.getAttribute('d') !== lead) leadPath.setAttribute('d', lead);
   }
+  /* 휴대폰: 너비 n인 이름표가 화면 옆으로 잘리지 않는 가로 자리 (가리키는 곳이 화면 밖이면 그대로) */
+  function inside(x, n, w) { return VIEW_ONLY && x > 0 && x < w ? Math.max(n / 2 + 4, Math.min(w - n / 2 - 4, x)) : x; }
   /* 이름표가 서로 가리지 않게: 제자리부터 위 · 아래 · 옆으로 한 칸씩 옮겨 보며 첫 빈자리에 놓음 */
   var STEPS = [[0, 0]];
   for (var q = 1; q <= 7; q++) STEPS.push([0, -q], [0, q], [0.55, -q], [-0.55, -q], [0.55, q], [-0.55, q], [1.05, -q + 1], [-1.05, -q + 1]);
+  /* 휴대폰: 버튼 상자와 아래 상자 밑으로 들어가거나 화면 옆으로 나가는 자리는 건너뜀.
+     구역 이름은 가까운 빈자리가 없으면 숨김 (겹치거나 다른 구역 옆에 붙지 않게, 확대하면 나옴) */
+  var cards = [];
   function placeLabel(L, x, y, placed) {
-    var n = L.rank === 3 ? 9 : STEPS.length;
+    var n = L.rank === 3 ? 9 : STEPS.length, W = stage.clientWidth || window.innerWidth, on = VIEW_ONLY && x > 0 && x < W;
+    if (on && L.kind === 'zone') n = 17;
+    var keep = on ? cards.filter(function (c) { return !(x > c.left && x < c.right && y > c.top && y < c.bottom); }) : [];
     for (var i = 0; i < n; i++) {
       var cx = x + STEPS[i][0] * L.w, cy = y + STEPS[i][1] * (L.h + 3), l = cx - L.w / 2 - 2, r = cx + L.w / 2 + 2, u = cy - L.h / 2 - 1, d = cy + L.h / 2 + 1, hit = false;
       for (var j = 0; j < placed.length && !hit; j++) hit = l < placed[j][2] && r > placed[j][0] && u < placed[j][3] && d > placed[j][1];
+      if (on && (l < 0 || r > W)) hit = true;
+      for (j = 0; j < keep.length && !hit; j++) hit = l < keep[j].right && r > keep[j].left && u < keep[j].bottom && d > keep[j].top;
       if (!hit) return [cx, cy];
     }
-    return [x, y];
+    return on && L.kind === 'zone' ? null : [x, y];
   }
   tick();
 })();
