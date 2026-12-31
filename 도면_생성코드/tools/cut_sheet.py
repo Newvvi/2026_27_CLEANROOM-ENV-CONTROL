@@ -131,7 +131,7 @@ def panels(d: Design) -> list[Piece]:
         P("상단", "T1 앞판", 1, d.w_out, d.h_top, note=f"프리필터 서랍 {m.f1(pf[1][0] - pf[0][0])} × 2 (y {rng(pf[0][1], pf[1][1])}) · 막이판 서랍 {m.f1(dr[1][0] - dr[0][0] - 1)} × {m.f1(dr[1][1] - dr[0][1] - 0.9)} (서랍 앞판보다 사방 약 0.5 작게, x {rng(dr[0][0] + 0.5, dr[1][0] - 0.5)}, y {rng(dr[0][1] + 0.45, dr[1][1] - 0.45)}) · 물 채우는 구멍 {m.f1(lid[1][0] - lid[0][0] - 1.4)} × {m.f1(lid[1][1] - lid[0][1] - 1.4)} (x {rng(lid[0][0] + 0.7, lid[1][0] - 0.7)}, y {rng(lid[0][1] + 0.7, lid[1][1] - 0.7)}) · {films['T']}"),
         P("상단", "T2 뒤판", 1, d.w_out, d.h_top, note="선 구멍 P-A (가습실 뒤)"),
         P("상단", "T3 왼판", 1, d.dep, d.h_top, note=f"재순환 구멍 {m.f1(slot['sz'])} × {m.f1(slot['sy'])} (z {rng(slot['z'] - slot['sz'] / 2, slot['z'] + slot['sz'] / 2)}, y {rng(slot['y'] - slot['sy'] / 2, slot['y'] + slot['sy'] / 2)})"),
-        P("상단", "T4 오른판 (쿨링 키트 벽)", 1, d.dep, d.h_top, 2, f"JK-A-CH1 구멍 약 {m.f1(k4['sy'])} × {m.f1(k4['sz'])} ×2 (제습 y {m.f1(k4['y'])}, 재가열 y {m.f1(k7['y'])}, z 0) · 스펀지 실물을 재고 뚫음 · 선 구멍 P-K4, P-K7 · ㄴ자 앵글 볼트 구멍"),
+        P("상단", "T4 오른판 (쿨링 키트 벽)", 1, d.dep, d.h_top, 2, f"JK-A-CH1 구멍 2개, 세로 × 앞뒤: 제습 약 {m.f1(k4['sy'])} × {m.f1(k4['sz'])} (y {m.f1(k4['y'])}), 재가열 약 {m.f1(k7['sy'])} × {m.f1(k7['sz'])} (y {m.f1(k7['y'])}, 키트를 90° 돌림), z 0 · 스펀지 실물을 재고 뚫음 · 선 구멍 P-K4, P-K7 · ㄴ자 앵글 볼트 구멍"),
         P("상단", "T5 천장", 1, d.w_out, d.d_out, note=f"외기 흡입구 {m.f1(ih[0] - il[0])} × {m.f1(ih[2] - il[2])} (x {rng(il[0], ih[0])}, z {rng(il[2], ih[2])})"),
         P("상단", f"T6 A 오른쪽 바닥 (x {m.f1(d.wb)}~{m.f1(wt)})", 1, d.wd, d.dep, note="막이판 서랍 기둥 2개가 섬"),
         P("문", "G1 안쪽 문, G2 바깥문", 2, leaf["sz"], leaf["sy"], note=f"L5, L4에서 뚫어 낸 {m.f1(wi)} × {m.f1(hi)} 조각을 다듬어 씀 · 투명 필름 {m.f1(film['sz'] + edge['sz'])} × {m.f1(film['sy'])} 한 장씩"),
@@ -227,9 +227,10 @@ def small(d: Design) -> list[Piece]:
         ws = [w for w in tubes if f"관 {face}" in w["name"]]
         ys = ", ".join(rng(w["y"] - w["sy"] / 2 + FILM_EDGE, w["y"] + w["sy"] / 2 - FILM_EDGE) for w in ws)
         return f"창 {m.f1(ws[0][k] - 2 * FILM_EDGE)} × {m.f1(ws[0]['sy'] - 2 * FILM_EDGE)} {len(ws)}개, 아래에서 {ys}"
-    dry, big, side, cap, tr, fp, baf = m.zone(d.o, "제습 통로"), one("2", "벽 쪽 판"), one("2", "옆판 뒤"), one("2", "막는 판 아래"), one("5", "물받이 판"), one("5", "앞판"), one("5", "막이판")
+    ds, dl, hs, hb, big, side, cap, tr, fp, baf = one("4-1", "통로 판 앞"), one("4-1", "통로 판 왼쪽"), one("4-2", "가림판"), one("4-2", "가림판 받침 앞"), one("2", "벽 쪽 판"), one("2", "옆판 뒤"), one("2", "막는 판 아래"), one("5", "물받이 판"), one("5", "앞판"), one("5", "막이판")
     out += [
-        P(g, "제습 통로 (4-1), 앞뒤", 2, dry["sx"], dry["sy"]), P(g, "제습 통로 (4-1), 왼쪽", 1, dry["sz"], dry["sy"]),
+        P(g, "제습 통로 (4-1), 앞뒤", 2, ds["sx"], ds["sy"], note="핀 양옆에 붙여 세움 · 핀과 틈 약 0.5mm · 실물 핀을 재고 자름"), P(g, "제습 통로 (4-1), 왼쪽", 1, dl["sz"], dl["sy"], note="작은 팬 바로 위"),
+        P(g, "더운 바람 가림판 (4-2)", 1, hs["sx"], hs["sz"], note="벽 밖, 제습 키트 위"), P(g, "더운 바람 가림판 받침 (4-2)", 2, hb["sx"], hb["sy"]),
         P(g, "막이판 서랍 (5), 바닥", 1, tr["sx"], tr["sz"], note="안쪽에 필름 한 장"), P(g, "막이판 서랍 (5), 앞판", 1, fp["sx"], fp["sy"]), P(g, "막이판 서랍 (5), 막이판", 1, baf["sz"], baf["sy"]),
         P(g, "막이판 서랍 (5), 옆 턱", 2, tr["sz"], 1.2), P(g, "막이판 서랍 (5), 뒤 턱", 1, tr["sx"], 1.2),
         P(g, "프리필터 서랍 틀 (3), 앞뒤", 2, d.wb + d.wd - 1, 1, 4), P(g, "프리필터 서랍 틀 (3), 옆", 2, d.dep - 3, 1, 4, "네 겹으로 두께 2"),
