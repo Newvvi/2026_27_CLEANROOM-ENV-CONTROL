@@ -54,6 +54,13 @@ def has(objs: Iterable[dict], pid: str, name: str = "") -> bool:
     return any(name in o["name"] for o in by_part(objs, pid))
 
 
+def door_hole(objs: list[dict], pid: str) -> tuple[float, float, float, float]:
+    """사람이 지나는 문(15 안쪽 · 17 바깥)의 벽 구멍: z0 · z1 · y0 · y1. 문턱 0.5는 이 구멍 안 아래에 있어요."""
+    sill, film = one(objs, pid, "문턱"), one(objs, pid, "투명 필름 (경첩 쪽")
+    z0, z1 = sill["z"] - sill["sz"] / 2, sill["z"] + sill["sz"] / 2
+    return (z0, z1, sill["y"] - sill["sy"] / 2, film["y"] + film["sy"] / 2 - film["sz"])     # 필름은 위로 옆과 같은 만큼 넓음
+
+
 def zone(objs: Iterable[dict], name: str) -> dict:
     for o in objs:
         if o["type"] == "zone" and o["name"] == name:

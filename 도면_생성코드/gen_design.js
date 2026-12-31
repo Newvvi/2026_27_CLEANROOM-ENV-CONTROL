@@ -8,7 +8,7 @@
 const fs = require('fs');
 const THREE = require('three');
 
-const REV = { ver: 'v6.0', date: '2026-12-31' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
+const REV = { ver: 'v6.1', date: '2026-12-31' };   // 3D 페이지와 모든 그림의 제목이 이 값을 읽어요
 
 const objs = [];
 let n = 0;
@@ -49,39 +49,38 @@ const SZ = {
 };
 const zone = (part, name, x0, y0, z0, x1, y1, z1, color, op, extra) =>
   add(part, name, 'zone', (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, color || '#aac4e0', Object.assign({ op: op || 0.05 }, extra || {}));
-/* 벽 문: 벽 x=xw · 경첩 z=z0 · 폭 w(z) · 높이 h · 열리는 쪽 dir(−1: −x) */
-const DOOR_OPEN = 25;
-function wallDoor(part, name, xw, yc, z0, w, h, dir, extra) {
+const DOOR_OPEN = 25;   // 그림에서 문을 열어 둔 각도
+/* 사람이 지나는 문 2개 (안쪽 문 · 바깥문): 벽 구멍 5×8, 턱은 아래에만 우드락 0.5 → 지나는 자리 5×7.5.
+   문짝(우드락 5T)은 구멍보다 사방 0.05~0.1 작아서 구멍 안에 쏙 들어가고, 열리는 쪽 면에 붙인 투명 필름이 옆과 위로 0.5 넓어서
+   닫히면 벽에 닿아 멈추고 틈을 덮어요. 경첩 쪽 0.5는 벽에 붙여 경첩을 겸해요 (제안).
+   자석을 둘레에 다 붙이지 않는 까닭: 서보 SF006C의 클러치가 0.9kgf·cm부터 미끄러져서, 경첩에서 5.3cm 떨어진 자석 자리는 약 170gf까지만 당길 수 있어요.
+   조각 하나를 20gf로 잡으면 2개에 40gf · 0.21kgf·cm → 클러치 값의 23% (계산). 비상 정지로 서보 힘이 풀려도 손으로 쉽게 열려요. */
+const WALK = { w: 5, h: 8, sill: 0.5, leafW: 4.8, leafH: 7.4, lap: 0.5 };
+const turned = (xw, z0, r, k, extra) => {                  // 열린 문에 붙은 것: 경첩에서 r, 문 면에서 k(+x 쪽이 +)
   const t = rad(DOOR_OPEN);
-  return add(part, name, 'box', xw + dir * (w / 2) * Math.sin(t), yc, z0 + (w / 2) * Math.cos(t), 0.5, h, w, C.door, Object.assign({ ry: dir * DOOR_OPEN }, extra || {}));
-}
-/* 문틀 턱 4면 + 스펀지 띠 + 약한 자석: 닫힌 문이 둘레 스펀지를 눌러 틈을 막고, 자유단 위아래의 고무자석 2조각이 문을 붙잡아요.
-   자석을 둘레에 다 붙이지 않는 까닭: 서보 SF006C의 클러치가 0.9kgf·cm부터 미끄러져서, 경첩에서 9.7cm 떨어진 자유단은 약 93gf까지만 당길 수 있어요.
-   조각 하나를 20gf로 잡으면 2개에 40gf · 0.39kgf·cm → 클러치 값의 43% (계산). 비상 정지로 서보 힘이 풀려도 손으로 쉽게 열려요. */
-const LIP = { gap: 0.15, t: 0.4, w: 0.8 };                 // 스펀지가 눌린 두께 · 턱 두께(x) · 자유단 턱 폭(z)
-function doorLip(part, xw, side, z0, w, yb, h) {
-  const x = xw + side * (0.25 + LIP.gap + LIP.t / 2), xs = xw + side * (0.25 + LIP.gap / 2);
-  add(part, '문틀 턱 (자유단)', 'box', x, yb + h / 2, z0 + w - 0.3, LIP.t, h, LIP.w, C.stop);
-  add(part, '문틀 턱 (위)', 'box', x, yb + h - 0.3, z0 + w / 2, LIP.t, 0.6, w, C.stop);
-  add(part, '문틀 턱 (아래)', 'box', x, yb + 0.25, z0 + w / 2 - 0.35, LIP.t, 0.5, w - 0.7, C.stop);
-  add(part, '문틀 턱 (경첩 쪽)', 'box', x, yb + h / 2, z0 + 0.3, LIP.t, h - 1.1, 0.6, C.stop);
-  add(part, '스펀지 띠 (자유단)', 'box', xs, yb + h / 2, z0 + w - 0.3, LIP.gap, h - 3.4, 0.6, C.gasket, { dim: '무른 스펀지 띠 폭 0.6 · 문 둘레 4면' });
-  add(part, '스펀지 띠 (위)', 'box', xs, yb + h - 0.3, z0 + w / 2 - 0.4, LIP.gap, 0.6, w - 0.8, C.gasket);
-  add(part, '스펀지 띠 (아래)', 'box', xs, yb + 0.25, z0 + w / 2 - 0.4, LIP.gap, 0.5, w - 0.8, C.gasket);
-  add(part, '스펀지 띠 (경첩 쪽)', 'box', xs, yb + h / 2, z0 + 0.3, LIP.gap, h - 1.2, 0.6, C.gasket);
-  const t = rad(DOOR_OPEN) * -1, r = w - 0.5, k = side * 0.27;
-  [[yb + h - 1.1, '위'], [yb + 1.1, '아래']].forEach(([y, n], i) => {
-    add(part, `고무자석 조각 ${n} (문틀 턱 · 당기는 힘 20gf까지)`, 'box', xs, y, z0 + w - 0.4, LIP.gap, 1, 0.8, '#5c3d2e', i ? {} : { dim: '고무자석 1×0.8 ×2 · 합쳐 40gf까지 (계산)' });
-    add(part, `얇은 철 조각 ${n} (문 쪽)`, 'box', xw + r * Math.sin(t) + k * Math.cos(t), y, z0 + r * Math.cos(t) - k * Math.sin(t), 0.04, 1, 0.8, '#dee2e6', { ry: -DOOR_OPEN });
+  return { x: xw - r * Math.sin(t) + k * Math.cos(t), z: z0 + r * Math.cos(t) + k * Math.sin(t), e: Object.assign({ ry: -DOOR_OPEN }, extra || {}) };
+};
+function walkDoor(part, xw, z0, yb) {
+  const { w, h, sill, leafW, leafH, lap } = WALK, y0 = yb + sill, yc = y0 + (h - sill) / 2, top = yb + h + lap;
+  let q = turned(xw, z0, w / 2, 0, { dim: `문짝 ${leafW}×${leafH} · 벽 구멍 ${w}×${h}` });
+  add(part, '문', 'box', q.x, yc, q.z, 0.5, leafH, leafW, C.door, q.e);
+  add(part, '문턱 (아래에만 · 우드락 5T)', 'box', xw, yb + sill / 2, z0 + w / 2, 0.5, sill, w, C.stop, { dim: `문턱 ${w}×${sill} · 지나는 자리 ${w}×${h - sill}` });
+  q = turned(xw, z0, (w + lap) / 2, -0.26, { op: 0.35, dim: `투명 필름 0.2mm ${w + 2 * lap}×${f(top - y0)} · 옆과 위로 ${lap} 넓게` });
+  add(part, '투명 필름 (문 쪽 · 멈춤과 틈 막기)', 'box', q.x, (y0 + top) / 2, q.z, 0.02, top - y0, w + lap, '#74c0fc', q.e);
+  add(part, '투명 필름 (경첩 쪽 · 벽에 붙임)', 'box', xw - 0.26, (y0 + top) / 2, z0 - lap / 2, 0.02, top - y0, lap, '#74c0fc', { op: 0.35 });
+  [[yb + h - 0.8, '위'], [y0 + 0.8, '아래']].forEach(([y, n], i) => {
+    add(part, `고무자석 조각 ${n} (벽을 파서 면과 같게 · 당기는 힘 20gf까지)`, 'box', xw - 0.15, y, z0 + w + 0.27, 0.2, 1, 0.4, '#5c3d2e', i ? {} : { dim: '고무자석 1×0.4 ×2 · 합쳐 40gf까지 (계산)' });
+    q = turned(xw, z0, w + 0.27, -0.29);
+    add(part, `얇은 철 조각 ${n} (문 쪽)`, 'box', q.x, y, q.z, 0.04, 1, 0.4, '#dee2e6', q.e);
   });
 }
-/* 문 닫힘 스위치: 리드 스위치 KY-021은 문틀 턱에, 네오디뮴 자석은 문에 붙여요 → 문이 닫히면 자석이 약 1cm까지 다가와 스위치가 붙어요.
-   문을 붙잡는 고무자석 조각은 5.9cm 위아래에 있고 훨씬 약해서 KY-021에 닿지 않게 했어요 (시험 전).
-   선은 문틀 쪽 KY-021에만 있어서, 움직이는 문에는 선이 없어요. 자석은 턱 안쪽 옆이라 문이 닫힐 때 턱에 안 걸려요. */
-function doorSwitch(part, xw, side, dir, z0, w, y, pin, badge) {
-  const t = rad(dir * DOOR_OPEN), r = w - 1.3, k = side * (0.25 + 0.125);
-  real(add(part, `리드 스위치 KY-021 (문틀 턱 · 쉴드 ${pin})`, 'box', xw + side * (0.25 + LIP.gap + LIP.t + SZ.reed[1] / 2), y - 1.07, z0 + w - 0.6, SZ.reed[1], SZ.reed[0], SZ.reed[2], '#2b2f36', { badge, dim: `KY-021 1.9×1.5 (추정) · ${pin}` }), 'ky021', SZ.reed, Y, side > 0 ? X : neg(X));
-  add(part, '네오디뮴 자석 Ø10 (문 쪽 · 선 없음)', 'cyl', xw + r * Math.sin(t) + k * Math.cos(t), y, z0 + r * Math.cos(t) - k * Math.sin(t), 1, 0.25, 1, '#e9ecef', { rz: 90, ry: dir * DOOR_OPEN, dim: '자석 Ø10 × 2~3mm' });
+/* 문 닫힘 스위치: 리드 스위치 KY-021은 문이 열리는 쪽의 반대 면에서 구멍 바로 옆 벽에, 네오디뮴 자석은 문짝의 같은 면 끝에 붙여요.
+   문이 닫히면 자석 가운데와 기판 가운데가 약 1.8cm예요. 고무자석 조각과는 위아래로 약 3cm라, 고무자석에 붙지 않는지 봐야 해요 (확인 필요).
+   선은 벽 쪽 KY-021에만 있어서, 움직이는 문에는 선이 없어요. */
+function doorSwitch(part, xw, z0, y, pin, badge) {
+  const { w } = WALK, q = turned(xw, z0, w - 0.8, 0.375);
+  real(add(part, `리드 스위치 KY-021 (문 구멍 옆 벽 · 쉴드 ${pin})`, 'box', xw + 0.25 + SZ.reed[1] / 2, y, z0 + w + 0.2 + SZ.reed[2] / 2, SZ.reed[1], SZ.reed[0], SZ.reed[2], '#2b2f36', { badge, dim: `KY-021 1.9×1.5 (추정) · ${pin}` }), 'ky021', SZ.reed, Y, X);
+  add(part, '네오디뮴 자석 Ø10 (문 쪽 · 선 없음)', 'cyl', q.x, y, q.z, 1, 0.25, 1, '#e9ecef', { rz: 90, ry: -DOOR_OPEN, dim: '자석 Ø10 × 2~3mm' });
 }
 function flap(part, name, x0, y, zc, w, d, a, extra) {
   const t = rad(a);
@@ -340,9 +339,8 @@ ring(p, '위 틀 + 패킹', WB / 2, yH1 - 0.25, 0, WB, D, 1, 0.5, C.wood);
 
 /* ---------- 15 ~ 17 문과 리턴 플랩 ---------- */
 p = '15 안쪽 자동문 (청정 구역 쪽으로 · 서보 SF006C D28)';
-const dH = 14, dW = 10, dZ = -4.5, dY = yB0 + dH / 2;
-wallDoor(p, '문', WB, dY, dZ, dW, dH, -1, { dim: `문 ${dW}×${dH}` });
-doorLip(p, WB, +1, dZ, dW, yB0, dH);
+const dH = WALK.h, dW = WALK.w, dZ = -2, dY = yB0 + WALK.sill + (dH - WALK.sill) / 2;   // 구멍 높이 · 폭 · 경첩 z · 지나는 자리 가운데 높이
+walkDoor(p, WB, dZ, yB0);
 // SF006C: 32.5×16.3×27.3mm (판매처 규격 · 실물 확인 필요)
 real(add(p, '서보', 'box', WB - 1.2, yB0 + dH + 1.75, dZ + 1, 1.63, 2.73, 3.25, C.servo, { dim: 'SF006C 3.3×1.6×2.7 (실물 확인 필요)' }), 'sf006c', SZ.sf, neg(Z), neg(Y));   // 축은 아래(문 쪽), 경첩 가까이
 
@@ -394,8 +392,7 @@ FL.at.forEach(([hx, hz], i) => {
 });
 
 p = '17 바깥문 (에어샤워실 쪽으로 · 서보 SF006C D29)';
-wallDoor(p, '문', WT, dY, dZ, dW, dH, -1, { dim: `문 ${dW}×${dH}` });
-doorLip(p, WT, +1, dZ, dW, yB0, dH);
+walkDoor(p, WT, dZ, yB0);
 real(add(p, '서보', 'box', WT - 1.2, yB0 + dH + 1.75, dZ + 1, 1.63, 2.73, 3.25, C.servo, { dim: 'SF006C 3.3×1.6×2.7 (실물 확인 필요)' }), 'sf006c', SZ.sf, neg(Z), neg(Y));   // 축은 아래(문 쪽), 경첩 가까이
 /* ---------- 조작부 ----------
    관람객이 누르는 것은 에어샤워실 바닥 아래 빈 공간의 정면 한 줄에 모아요. 선은 우드락 뒤 빈 공간을 지나 뒷벽 구멍으로 나가요.
@@ -410,7 +407,7 @@ p = '24-2 조작부 선 구멍 (D 바닥 아래 뒷벽)';
 add(p, '선 구멍 3×2', 'box', 34, 2.5, -z0 - 0.15, 3, 2, 0.32, '#343a40', { dim: '선 구멍 3×2 · 스펀지로 막음' });
 p = '26 문 안내 LCD1602 (#2 나가기 · #3 들어가기)';
 const [LCD_W, LCD_H, LCD_T] = SZ.lcd;   // LCD1602 + I2C 백팩 (두께는 백팩까지 · 실물 확인 필요)
-// #2는 모형 RC522와 같은 칸막이 면, 바로 위 1.3cm. 안쪽 문이 도는 자리(y 22까지)를 넘겨 달고, 문 서보(z −1.9까지)보다 앞이에요. #3은 바깥문 문틀 턱(y 22까지)을 넘겨 달아요
+// #2는 모형 RC522와 같은 칸막이 면, 바로 위 1.3cm. 안쪽 문(z 3까지)과 문 서보보다 앞이에요. #3은 바깥문 옆 바깥면이에요
 real(add(p, 'LCD1602 #2 (나가기 · 모형 RFID 바로 위 · 안쪽 문 칸막이)', 'box', WB - LCD_T / 2, yMk + 3 + 1.3 + LCD_H / 2, z0 - 0.2 - LCD_W / 2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { badge: 'LCD 나가기', dim: 'LCD1602 8×3.6 (확인 필요) · D47 · D48' }), 'lcd1602', SZ.lcd, Z, Y);
 /* 정면: 하단 · 중단 · 상단 앞판을 모두 테두리만 남기고 안쪽 면에 투명 필름을 붙여요. 우드락은 테두리와 가운데 살, 서랍 구멍 둘레, 조작부에만 남아요.
    L1의 살은 B 바닥(y 7.5 ~ 8)과 칸막이(x 24)가 앞판에 붙는 자리예요. T1의 넓은 살은 막이판 서랍과 물 채우는 구멍을 잡아 줘요. */
@@ -432,12 +429,12 @@ FRONT.forEach(b => {
 });
 add(p, '조작부 우드락 (에어샤워실 바닥 아래 정면)', 'box', WB + WD / 2, yB0 / 2, zFr, WD, yB0, 0.08, '#f1f3f5', { op: 0.45, badge: '조작부', dim: `조작부 ${WD}×${yB0} · 우드락 5T` });
 p = '26 문 안내 LCD1602 (#2 나가기 · #3 들어가기)';
-real(add(p, 'LCD1602 #3 (들어가기 · 바깥문 옆 오른쪽 바깥)', 'box', WT + LCD_T / 2, yB0 + dH + 2.6, z0 - LCD_W / 2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { badge: 'LCD 들어가기', dim: 'LCD1602 8×3.6 (확인 필요) · D31 · D32' }), 'lcd1602', SZ.lcd, neg(Z), Y);
+real(add(p, 'LCD1602 #3 (들어가기 · 바깥문 옆 오른쪽 바깥)', 'box', WT + LCD_T / 2, yB0 + 16.6, z0 - LCD_W / 2, LCD_T, LCD_H, LCD_W, '#1c7ed6', { badge: 'LCD 들어가기', dim: 'LCD1602 8×3.6 (확인 필요) · D31 · D32' }), 'lcd1602', SZ.lcd, neg(Z), Y);
 
 /* ---------- 31 비상 정지 시연 버튼 · 32 황색등 · 33 터치 센서 · 34 부저 ----------
    누를 수 있는 버튼은 조작부 1개뿐이고, 안쪽 2개는 실제 에어샤워의 버튼 자리를 보여 주는 모형이에요 (선 없음).
-   에어샤워실 안: 안쪽 문 자유단 옆, 초음파 S10(y 16까지)보다 위. 노즐 바람과 바깥문이 도는 자리(x 28부터) 밖이에요.
-   청정 구역 안: 모형 RFID(y 15부터) 바로 아래. 안쪽 문이 도는 자리(z 5.5까지)보다 앞이에요. */
+   에어샤워실 안: 안쪽 문 자유단 옆, 초음파 S10(y 13까지)보다 위. 노즐 바람과 바깥문이 도는 자리(x 33부터) 밖이에요.
+   청정 구역 안: 모형 RFID(y 15부터) 바로 아래. 안쪽 문이 도는 자리(z 3까지)보다 앞이에요. */
 const SB = { w: 3, h: 2.2, t: 0.8, cap: 1.3, capH: 0.7, y: yB0 + 10.2 };   // YFROBOT Sensor Module A2 (사진 비율로 본 추정 · 실물 확인 필요). t = 기판부터 스위치 몸통까지
 p = '31 비상 정지 시연 버튼 (조작부 · 누를 수 있음 · D33)';
 real(add(p, 'YFROBOT 빨간 버튼 기판 (Sensor Module A2)', 'box', 29.85, yCt, zCt + SB.t / 2, SB.h, SB.w, SB.t, '#1864ab', { badge: '비상 정지 버튼', dim: '버튼 기판 3×2.2 (추정) · D33' }), 'button_a2', SZ.btn, Y, Z, [0, 0, SB.capH / 2]);
@@ -471,8 +468,8 @@ add(p, '바닥 받침 가운데', 'box', xs, yB0 / 2 - 0.25, -1.4, 1, yB0 - 0.5,
   add(p, `그릴 부직포 ${w}`, 'box', WT + 0.2, yB0 + 0.4 + gh / 2, gz + gw / 2, 0.2, gh + 0.6, gw + 0.6, '#e9d8a6', { op: 0.7 });
   for (let i = 1; i <= bars; i++) add(p, `그릴 살 ${w} ${i} (꼬치 Ø3mm)`, 'cyl', WT - 0.2, yB0 + 0.4 + gh / 2, gz + i * gw / (bars + 1), 0.3, gh, 0.3, '#f8f9fa');
 });
-/* 바깥문이 x 28까지 들어와서 사람(모형)은 안쪽 문 쪽에 서요. 초음파(S10)와 노즐 왼쪽 두 줄이 이 자리를 봐요. */
-add(p, '서는 자리 표시', 'box', WB + 2.45, yB0 + 0.05, dZ + dW / 2, 2.9, 0.1, 6.6, '#ffd43b', { op: 0.8, dim: '서는 자리 2.9×6.6 · 바깥문이 안 닿는 곳' });
+/* 바깥문이 x 33까지 들어와서 사람(모형 · 키 7, 폭 4까지)은 안쪽 문 쪽에 서요. 초음파(S10)와 노즐 왼쪽 두 줄이 이 자리를 봐요. */
+add(p, '서는 자리 표시', 'box', WB + 2.6, yB0 + 0.05, dZ + dW / 2, 4, 0.1, 4.5, '#ffd43b', { op: 0.8, dim: '서는 자리 4×4.5 · 바깥문이 안 닿는 곳' });
 
 /* 팬 상자: 바깥 → P12 Pro 2.5 → 틈 2 → 필터 틀 0.5 → 틈 2 → 구멍 벽 (모두 7)
    필터는 덴탈 마스크를 펼친 얇은 천 한 장이라, 우드락 5T 한 장으로 만든 테두리에 붙여요.
@@ -501,7 +498,7 @@ add(p, '팬 상자 다리 가로대', 'box', xs, 1, legC, 10.2, 3, 1, '#dee2e6')
 
 /* ---------- 28 바깥 계단 ----------
    에어샤워실 바닥(y 8)이 책상(y −2)보다 10cm 높아요. 네모 판 10장을 긴 것부터 쌓아 목공 풀로 붙이고, 상자와는 찍찍이로만 붙여 옮길 때 떼요.
-   한 단 1cm × 10단 = 실제 문 2.1m의 1/15로 줄이면 한 단 15cm. 배기 그릴(z −5.4까지 · 6부터) 앞은 비워요. */
+   한 단 1cm × 10단. 배기 그릴(z −5.4까지 · 6부터) 앞은 비워요. */
 p = '28 바깥 계단 (10단 · 우드락 5T 2겹 · 찍찍이로 떼는 방식)';
 const ST = { n: 10, rise: 1, tread: 2, top: 4, w: 10, x0: WT + 0.5 };
 for (let k = 1; k <= ST.n; k++) {
@@ -571,7 +568,7 @@ real(add('24 케이블 관통부 (B 뒷벽 · 그로밋 + 글루건)', '관통�
    청정 구역 센서는 B 바닥에서 약 10cm 같은 높이: HEPA 바로 아래보다 고르고, 바닥의 플랩 구멍 바람도 피해요. */
 const S = (part, name, x, y, z, sx, sy, sz, color, badge, extra) => add(part, name, 'box', x, y, z, sx, sy, sz, color, Object.assign({ badge: part.split(' ')[0] + ' ' + badge }, extra || {}));
 /* S1 팔: 뒷벽에서 2.8cm. x 14.3 ~ 18.3은 플랩 3(x 13.5까지)과 SDP810 호스(x 19) 사이,
-   안쪽 문이 도는 자리(z −4.75)보다 뒤, 안쪽 카메라 자리에서 문을 보는 줄(이 x에서 z −5.8보다 앞)보다 뒤예요. */
+   안쪽 문이 도는 자리(z −2)보다 뒤, 안쪽 카메라 자리에서 문을 보는 줄(이 x에서 z −5.8보다 앞)보다 뒤예요. */
 const yS1 = yB0 + 10, armX = 16.3, zArm = -z0 + 1.7, zPl = zArm + 0.5;     // 팔 끝 = 받침판 뒷면 · zPl = 받침판 앞면
 p = 'S1 온습도·기압-청정 (메인 · 기준) — AHT20+BMP280 온도 · 습도 · 기압 (파이 3.3V I2C)';
 real(S(p, 'AHT20+BMP280 기판', armX, yS1, zPl + SZ.aht[1] / 2, 2, 1.6, 0.45, C.thMain, '온습도·기압-청정 (메인)', { main: true, dim: 'AHT20+BMP280 2.0×1.6' }), 'aht20_bmp280', SZ.aht, X, Z);
@@ -584,7 +581,7 @@ real(S('S6 가스-청정 (비교) — MQ-135 (메가 A4 · 리턴 플랩 3 옆)'
 p = 'S7 먼지-청정 (메인) — PM-G7 (메가 D17 · 작업 높이)';
 real(S(p, 'PM-G7', 12, yB0 + 11, 1, 4.7, 1.2, 3.6, C.pm, '먼지-청정 (메인)', { dim: 'PM-G7 4.7×3.6×1.2' }), 'pm_g7', SZ.pmg7, neg(X), Y);
 add(p, '받침대', 'cyl', 12, yB0 + 5.2, 1, 0.5, 10.4, 0.5, '#888');
-/* 가림판: HEPA에서 내려오는 바람이 PM-G7 흡입구에 바로 닿지 않게 1.5cm 위에. 5×4보다 크면 안쪽 문(반경 10)이 스쳐요. */
+/* 가림판: HEPA에서 내려오는 바람이 PM-G7 흡입구에 바로 닿지 않게 1.5cm 위에. 5×4보다 크면 HEPA 바람을 더 가려요. */
 add(p, '가림판 (우드락 5T)', 'box', 12, yB0 + 13.35, 1, 5, 0.5, 4, C.wood, { op: 0.8, dim: '가림판 5×4 · PM-G7 위 1.5' });
 [-1, 1].forEach((k, i) => add(p, `가림판 기둥 ${i + 1} (꼬치 Ø3mm · 판 옆면에 붙임)`, 'cyl', 12 + k * 2.6, yB0 + 12, 1, 0.3, 3.2, 0.3, '#888'));
 real(S('S8 먼지-외기 (비교) — PPD42NS (메가 D25 · 세워서 · 윗면)', 'PPD42NS', 8, yA1 + 2.95, -8, 4.4, 5.9, 1.6, C.pm, '먼지-외기 (비교)', { dim: 'PPD42NS 5.9×4.4×1.6' }), 'ppd42ns', SZ.ppd);
@@ -597,18 +594,19 @@ seg(p, '포트 → 청정 구역 (뒷벽 중간 높이)', [xS9, yS9, zN], [xS9, 
 seg(p, '호스 세로 (청정 쪽 노즐)', [xS9, yN - 0.5, zN], [xS9, yS9, zN], 0.5, C.dp);
 seg(p, '호스 세로 (실내 쪽 노즐)', [xS9 - 1, yN - 0.5, zN], [xS9 - 1, yS9, zN], 0.5, C.dp);
 seg(p, '포트 → 실내', [xS9 - 1, yS9, zN], [xS9 - 1, yS9, -z0 - 5], 0.5, C.dp);
-add('S10 사람-에어샤워실 — HC-SR04 초음파 (메가 D34 · D35 · 서는 자리 앞)', '초음파 선반 (칸막이와 L1 살에 붙임 · 우드락 5T)', 'box', WB + 2.5, dY - 1.25, z0 - 0.95, 4.8, 0.5, 1.7, C.wood, { dim: '초음파 선반 4.8×1.7' });
-/* 바깥문이 지나가는 자리(x 28 ~ 38)를 피해 안쪽 문 쪽에: 열린 문을 사람으로 보지 않게 */
-real(S('S10 사람-에어샤워실 — HC-SR04 초음파 (메가 D34 · D35 · 서는 자리 앞)', 'HC-SR04', WB + 2.6, dY, z0 - 0.8, 4.5, 2, 1.5, C.us, '사람-에어샤워실'), 'hcsr04', SZ.hc, neg(X), Y);
+const yS10 = yB0 + 4;                                                            // 사람 모형 키 7의 가운데쯤
+add('S10 사람-에어샤워실 — HC-SR04 초음파 (메가 D34 · D35 · 서는 자리 앞)', '초음파 선반 (칸막이와 L1 살에 붙임 · 우드락 5T)', 'box', WB + 2.5, yS10 - 1.25, z0 - 0.95, 4.8, 0.5, 1.7, C.wood, { dim: '초음파 선반 4.8×1.7' });
+/* 바깥문이 지나가는 자리(x 33 ~ 38)를 피해 안쪽 문 쪽에: 열린 문을 사람으로 보지 않게 */
+real(S('S10 사람-에어샤워실 — HC-SR04 초음파 (메가 D34 · D35 · 서는 자리 앞)', 'HC-SR04', WB + 2.6, yS10, z0 - 0.8, 4.5, 2, 1.5, C.us, '사람-에어샤워실'), 'hcsr04', SZ.hc, neg(X), Y);
 real(S('S11 방열판-제습 (얼음 막기) — NTC (메가 A0 · 작은 방열판 탭)', 'NTC', WT - 0.05, yk4 - 1.6, 2.7, 0.6, 0.6, 0.6, C.ntc, '방열판-제습'), 'ntc', [0.6, 0.6, 0.6], X, Y);
 real(S('S12 방열판-재가열 (과열 막기) — NTC (메가 A1 · 큰 방열판 옆)', 'NTC', WT - 0.35, yk7 - 3.0, 5.3, 0.6, 0.6, 0.6, C.ntc, '방열판-재가열'), 'ntc', [0.6, 0.6, 0.6], X, Y);
 
 /* 물 센서 기판은 늘 말라 있는 바깥 물받이에 세워요. 은색 줄이 있는 아래쪽만 물에 닿고, 핀과 부품은 4.3cm 위에 있어요. 가습실 팬(z ±4)을 피해 뒤쪽 구석이에요. */
 real(add('S13 누수-가습실 (물 막기) — Water Sensor 기판 (메가 A3 · 바깥 물받이 왼쪽 뒤)', 'Water Sensor (줄무늬가 아래)', 'box', 0.92, wtY1 + 0.05 + SZ.water[1] / 2, -7, SZ.water[2], SZ.water[1], SZ.water[0], '#c92a2a', { badge: 'S13 누수-가습실', dim: 'Water Sensor 2×6 (추정) · A3' }), 'water_sensor', SZ.water, neg(Z), Y);
-p = 'S14 문 닫힘-바깥문 — 리드 스위치 KY-021 + 자석 (메가 D22 · 문틀 턱 자유단)';
-doorSwitch(p, WT, +1, -1, dZ, dW, dY, 'D22', 'S14 문 닫힘-바깥문');
-p = 'S15 문 닫힘-안쪽 문 — 리드 스위치 KY-021 + 자석 (메가 D24 · 문틀 턱 자유단)';
-doorSwitch(p, WB, +1, -1, dZ, dW, dY, 'D24', 'S15 문 닫힘-안쪽 문');
+p = 'S14 문 닫힘-바깥문 — 리드 스위치 KY-021 + 자석 (메가 D22 · 문 구멍 옆 벽)';
+doorSwitch(p, WT, dZ, dY, 'D22', 'S14 문 닫힘-바깥문');
+p = 'S15 문 닫힘-안쪽 문 — 리드 스위치 KY-021 + 자석 (메가 D24 · 문 구멍 옆 벽)';
+doorSwitch(p, WB, dZ, dY, 'D24', 'S15 문 닫힘-안쪽 문');
 
 /* ---------- 30 전시 배치: 외부 사람 감지 카메라 ----------
    실제 크기(cm)라 모형보다 훨씬 커서 처음에는 숨겨요. 숫자는 pi/vision/rig-plan.py (6mm 렌즈 · 5배 매트). 책상 높이 72와 매트까지 30은 가정. */

@@ -164,10 +164,10 @@ def build_runs(objs: list[dict]) -> list[Run]:
         b.through("P-A") + [(a[0], b.ypa, b.zin), (a[0], pin13[1], b.zin), pin13], 3, "pin")
     top = m.aabb(m.one(objs, "17", "문"))[1][1] + 2.5                   # 문 구멍 위로 돌아감
     a = c("S14", "리드 스위치")
-    add("D22", "S14 문 닫힘-바깥문, KY-021 (V · G · S)", sens, "S14", "D 오른벽 밖, 문틀 턱", "밖",
+    add("D22", "S14 문 닫힘-바깥문, KY-021 (V · G · S)", sens, "S14", "D 오른벽 밖, 문 구멍 옆", "밖",
         b.right(top, a[2]) + [(b.xr, a[1], a[2]), a], 3, "pin")
     a = c("S15", "리드 스위치")
-    add("D24", "S15 문 닫힘-안쪽 문, KY-021 (V · G · S)", sens, "S15", "D 칸막이 쪽, 문틀 턱", "P-D",
+    add("D24", "S15 문 닫힘-안쪽 문, KY-021 (V · G · S)", sens, "S15", "D 칸막이 쪽, 문 구멍 옆", "P-D",
         b.through("P-D") + [(b.wt - 3.0, top, b.zin), (a[0], top, b.zin), (a[0], top, a[2]), a], 3, "pin")
     # 표시등 · 파이
     a = c("26", "LCD1602 #2 (나가기")                 # B 안쪽 칸막이 위로

@@ -50,12 +50,13 @@ def plan(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> None:
         if b["z"] < 0:
             sh.text(X(38) + 16, Z(b["z"] + 2.3), "배기 그릴 ×2", 14, d.ORANGE, weight=600)
     # 문 · 도는 자리 (경첩은 뒤쪽)
-    r = 10 * s
+    hz, he, _, _ = m.door_hole(objs, "15")
+    r = (he - hz) * s
     for x in (24, 38):
-        sh.raw(f'<path d="M{X(x):.1f} {Z(5.5):.1f}A{r:.1f} {r:.1f} 0 0 1 {X(x) - r * (0.7 if x == 24 else 1):.1f} {Z(-4.5) + r * (0.714 if x == 24 else 0):.1f}" fill="none" stroke="{d.RED}" stroke-width="1.5" stroke-dasharray="6 5"/>')
-        sh.path([(X(x), Z(-4.5)), (X(x), Z(5.5))], d.RED, 7)
-    sh.text(X(23.5), Z(-5.6), "안쪽 문", 16, d.RED, "end", 700)
-    sh.text(X(38) + 16, Z(-3.4), "바깥문", 16, d.RED, weight=700)
+        sh.raw(f'<path d="M{X(x):.1f} {Z(he):.1f}A{r:.1f} {r:.1f} 0 0 1 {X(x) - r * (0.7 if x == 24 else 1):.1f} {Z(hz) + r * (0.714 if x == 24 else 0):.1f}" fill="none" stroke="{d.RED}" stroke-width="1.5" stroke-dasharray="6 5"/>')
+        sh.path([(X(x), Z(hz)), (X(x), Z(he))], d.RED, 7)
+    sh.text(X(23.5), Z(hz - 1.1), "안쪽 문", 16, d.RED, "end", 700)
+    sh.text(X(38) + 16, Z(0.5), "바깥문", 16, d.RED, weight=700)
     sh.text(X(20.4), Z(-8.6), "B 청정 구역", 15, d.BLUE, "middle", 700)
     # 서는 자리 · 센서 · RFID · LED
     st = m.one(objs, "19", "서는 자리")
@@ -161,8 +162,8 @@ def side(sh: d.Sheet, objs: list[dict], ox: float, oy: float, s: float) -> float
     mid = Y(ys[len(ys) // 2])
     sh.arrow([(Z(-20) - 46, mid), (Z(-20) - 2, mid)], d.BLUE, 4)
     st = m.one(objs, "19", "서는 자리")
-    sh.rect(Z(st["z"] - 1.6), Y(20), 3.2 * s, 12 * s, "#ffd43b", "#f08c00", 1.5, 14, "6 5", 0.6)
-    sh.text(Z(st["z"]), Y(14), "사람", 15, d.INK, "middle", 700)
+    sh.rect(Z(st["z"] - 1.6), Y(15), 3.2 * s, 7 * s, "#ffd43b", "#f08c00", 1.5, 14, "6 5", 0.6)
+    sh.text(Z(st["z"]), Y(11.5), "사람", 15, d.INK, "middle", 700)
     g1, g2 = of(objs, "19", "배기 그릴")[:2]
     fr = max((g1, g2), key=lambda b: b["z"])
     sh.arrow([(Z(3.2), Y(18)), (Z(fr["z"]), Y(18)), (Z(fr["z"]), Y(fr["y"] + fr["sy"] / 2) - 3)], d.ORANGE, 2.6, round_=20)

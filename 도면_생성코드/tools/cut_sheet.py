@@ -77,9 +77,9 @@ class Design:
         return m.aabb(self.one(pid, name))
 
     def door(self, pid: str) -> tuple[float, float, float, float]:
-        """문 폭 · 높이 · 경첩 z · 바닥 y."""
-        top, d = self.one(pid, "문틀 턱 (위)"), self.one(pid, "문")
-        return top["sz"], d["sy"], top["z"] - top["sz"] / 2, d["y"] - d["sy"] / 2
+        """벽 구멍 폭 · 높이 · 경첩 z · 바닥 y."""
+        z0, z1, y0, y1 = m.door_hole(self.o, pid)
+        return z1 - z0, y1 - y0, z0, y0
 
 
 def panels(d: Design) -> list[Piece]:
@@ -110,6 +110,7 @@ def panels(d: Design) -> list[Piece]:
             f, r = d.one("29", f"투명 필름 · {name}"), FILM_EDGE
             ws.append(f"{name} {m.f1(f['sx'] - 2 * r)} × {m.f1(f['sy'] - 2 * r)} (x {rng(f['x'] - f['sx'] / 2 + r, f['x'] + f['sx'] / 2 - r)}, y {rng(f['y'] - f['sy'] / 2 + r, f['y'] + f['sy'] / 2 - r)})")
         films[tag] = "창 " + " / ".join(ws) + f" · 안쪽 면에 사방 {m.f1(FILM_EDGE)} 넓은 필름을 한 장씩"
+    leaf, film, edge = d.one("15", "문"), d.one("15", "투명 필름 (문 쪽"), d.one("15", "투명 필름 (경첩 쪽")
     P = Piece
     return [
         P("하단", "L1 앞판", 1, d.w_out, d.h_low, note=f"{films['L']} · 오른쪽 아래 x {rng(d.wb, wt)}, y {rng(0, d.hc)}은 조작부라 안 뚫고, 핀이 닿는 네 곳에 선 구멍만 2 × 0.5"),
@@ -132,7 +133,7 @@ def panels(d: Design) -> list[Piece]:
         P("상단", "T4 오른판 (쿨링 키트 벽)", 1, d.dep, d.h_top, 2, f"JK-A-CH1 구멍 약 {m.f1(k4['sy'])} × {m.f1(k4['sz'])} ×2 (제습 y {m.f1(k4['y'])}, 재가열 y {m.f1(k7['y'])}, z 0) · 스펀지 실물을 재고 뚫음 · 선 구멍 P-K4, P-K7 · ㄴ자 앵글 볼트 구멍"),
         P("상단", "T5 천장", 1, d.w_out, d.d_out, note=f"외기 흡입구 {m.f1(ih[0] - il[0])} × {m.f1(ih[2] - il[2])} (x {rng(il[0], ih[0])}, z {rng(il[2], ih[2])})"),
         P("상단", f"T6 A 오른쪽 바닥 (x {m.f1(d.wb)}~{m.f1(wt)})", 1, d.wd, d.dep, note="막이판 서랍 기둥 2개가 섬"),
-        P("문", "G1 안쪽 문, G2 바깥문", 2, wi, hi, note="L5, L4에서 뚫어 낸 조각을 쓰면 됨"),
+        P("문", "G1 안쪽 문, G2 바깥문", 2, leaf["sz"], leaf["sy"], note=f"L5, L4에서 뚫어 낸 {m.f1(wi)} × {m.f1(hi)} 조각을 다듬어 씀 · 투명 필름 {m.f1(film['sz'] + edge['sz'])} × {m.f1(film['sy'])} 한 장씩"),
         P("문", "G3 가습실 문", 1, 12, 10, note="위쪽 경첩"),
         P("문", "G4 외기 문", 1, 12, 12),
         P("문", "G5 리턴 플랩", 3, d.one("16", "플랩 1")["sx"], d.one("16", "플랩 1")["sz"], note="L6에서 뚫어 낸 조각 · 축 홈 Ø3mm (가운데에서 3mm)"),
@@ -196,9 +197,7 @@ def small(d: Design) -> list[Piece]:
     # 문과 바람 길
     g = "문틀, 리턴 플랩, HEPA 틀"
     out += [
-        P(g, "문틀 턱 (15 · 17), 자유단", 2, *s("15", "문틀 턱 (자유단)", "sz", "sy"), note="KY-021(S14 · S15)과 고무자석 조각 2개를 붙이는 자리 · 자석이 오기 전에는 은박지 접점"),
-        P(g, "문틀 턱 (15 · 17), 위", 2, *s("15", "문틀 턱 (위)", "sz", "sy")), P(g, "문틀 턱 (15 · 17), 아래", 2, *s("15", "문틀 턱 (아래)", "sz", "sy")),
-        P(g, "문틀 턱 (15 · 17), 경첩 쪽", 2, *s("15", "문틀 턱 (경첩 쪽)", "sz", "sy"), note="네 변 모두 문이 닿는 면에 스펀지 띠"), P(g, "외기 문 턱 (1)", 1, 10, 0.8),
+        P(g, "문턱 (15 · 17), 아래에만", 2, *s("15", "문턱", "sz", "sy"), note="문 구멍 안 아래쪽에 붙임 · 지나는 자리는 높이 7.5"), P(g, "외기 문 턱 (1)", 1, 10, 0.8),
         P(g, "플랩 문틀, 옆", 6, *s("16", "문틀 1 왼쪽", "sz", "sy")), P(g, "플랩 문틀, 앞뒤", 6, *s("16", "문틀 1 앞", "sx", "sy"), note="축 구멍 Ø3mm"),
         P(g, "플랩 스토퍼, 끝", 3, *s("16", "스토퍼 1 끝", "sz", "sx")), P(g, "플랩 스토퍼, 앞뒤", 6, *s("16", "스토퍼 1 앞", "sx", "sz")),
         P(g, "HEPA 틀, 앞뒤", 4, d.wb, 1), P(g, "HEPA 틀, 옆", 4, d.dep - 2, 1),

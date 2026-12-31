@@ -24,8 +24,8 @@ def walls(objs: list[dict]) -> list[dict]:
         return [round(k, 2) for k in (lo[u], lo[v], hi[u], hi[v])]
 
     def door(pid: str) -> list[float]:
-        top, d = m.one(objs, pid, "문틀 턱 (위)"), m.one(objs, pid, "문")
-        return [round(k, 2) for k in (top["z"] - top["sz"] / 2, d["y"] - d["sy"] / 2, top["z"] + top["sz"] / 2, d["y"] + d["sy"] / 2)]
+        za, zb, ya, yb = m.door_hole(objs, pid)
+        return [round(k, 2) for k in (za, ya, zb, yb)]
 
     def named(pid: str, start: str, p: str) -> list[list[float]]:
         return [hole(o, p) for o in m.by_part(objs, pid) if o["name"].startswith(start)]

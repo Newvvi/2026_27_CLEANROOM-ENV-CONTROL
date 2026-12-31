@@ -81,7 +81,7 @@ void air_begin();                         // 핀 설정, 안전 상태, 서보 �
 void air_update(uint32_t now);            // 0.1초마다. 막지 않기 (5ms 목표, 30ms 이하)
 void air_tel(JsonObject v);               // 1초마다. 내 묶음 값 채우기 (값 이름과 단위는 파트가 정함)
 bool air_apply(const Cmd& c, Reply& r);   // 내 키(air.*)면 처리하고 true, 아니면 false
-void air_safe();                          // 비상 정지 때 내 구동부 (P12 Pro ×2는 정한 출력으로 계속, P12 Pro #3은 끔)
+void air_safe();                          // 비상 정지 때 내 구동부 (P12 Pro ×2는 정한 출력으로 계속). 에어샤워 P12 Pro #3은 sh_safe()가 끔
 bool air_can_reset();                     // 위험 원인이 사라졌는지 (reset 허락)
 ```
 
@@ -105,7 +105,8 @@ bool air_can_reset();                     // 위험 원인이 사라졌는지 (r
 |---|---|
 | `ready_fans(now, rpm1, rpm2)` | P12 Pro ×2 회전수. 켠 지 30초 뒤 이 값으로 시작해도 되는지 봄 |
 | `ready_feed(now, dp_pa, dust_n05)` | S9 차압과 S7의 0.5µm 이상 먼지 수. 준비됨을 판단 |
-| `sh_blow()` | 참이면 P12 Pro #3(D12)을 돌리기 |
+
+에어샤워 P12 Pro #3(D12, D2)은 공기 모듈이 아니라 통합의 에어샤워 코드 `air_shower`가 `sh_blow()`를 보고 돌려요 (박지원, 결정 134, 코드는 아직). D12는 공기 모듈의 D11과 Timer1을 함께 써요.
 
 온습도 모듈이 쓸 것:
 

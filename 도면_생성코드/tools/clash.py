@@ -3,7 +3,7 @@
 
 돌아간 물체는 돌아간 상자로, 원통은 둘러싼 상자로 봐요. 그래서 원통끼리는 실제보다 조금 넓게 잡혀요.
 0.1cm 이하로 닿는 것은 붙어 있는 것으로 봐요. 구역과 시야(투명), 일부러 겹친 자리(MEANT)는 빼요.
-문 2개는 문에 붙은 자석과 함께 닫힘부터 90°까지 돌려 보고 문틀 턱에 안 걸리는지도 보고, 안쪽 카메라 자리에서 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요 (나중에 켤 수 있게).
+문 2개는 문에 붙은 자석과 함께 닫힘부터 90°까지 돌려 보고 문턱에 안 걸리는지도 보고, 안쪽 카메라 자리에서 안쪽 문을 보는 줄도 막힌 곳이 없는지 봐요 (나중에 켤 수 있게).
 실행: python3 도면_생성코드/tools/clash.py   (문제가 있으면 종료 코드 1)
 """
 from __future__ import annotations
@@ -73,7 +73,7 @@ def door_sweep(doc: dict, pid: str, hinge: tuple[float, float]) -> list[tuple[st
     moving = [leaf] + [o for o in objs if "문 쪽" in o["name"] and abs(o["x"] - leaf["x"]) < leaf["sz"]]
     base = -leaf["ry"]                                  # 그림에서 열려 있는 각도
     fixed = [o for o in objs if all(o is not v for v in moving) and not o["name"].startswith(SOFT)
-             and (m.part_id(o) != pid or "문틀 턱" in o["name"])]
+             and (m.part_id(o) != pid or "문턱" in o["name"])]
     out: dict[str, tuple[str, str, str, float]] = {}
     for deg in range(0, 91, 5):
         t = math.radians(deg - base)
@@ -91,8 +91,9 @@ def camera_blocked(doc: dict) -> list[tuple[str, str, str, float]]:
     """안쪽 카메라 → 안쪽 문 자리(네 모서리와 가운데) 줄을 막는 물체."""
     objs = solid(doc)
     cam, door = m.center(m.one(objs, "22", "카메라 보드")), m.one(objs, "15", "문")
-    x, y, h = 24.0, door["y"], door["sy"] / 2
-    pts = [(x, y, 0.5)] + [(x, y + a * (h - 0.5), 0.5 + b * 4.5) for a in (-1, 1) for b in (-1, 1)]
+    z0, z1, _, _ = m.door_hole(doc["objects"], "15")
+    x, y, h, z, w = 24.0, door["y"], door["sy"] / 2, (z0 + z1) / 2, (z1 - z0) / 2
+    pts = [(x, y, z)] + [(x, y + a * (h - 0.5), z + b * (w - 0.5)) for a in (-1, 1) for b in (-1, 1)]
     out = {}
     for pt in pts:
         n = 200
@@ -108,7 +109,8 @@ def camera_blocked(doc: dict) -> list[tuple[str, str, str, float]]:
 
 
 def problems(doc: dict) -> list[tuple[str, str, str, float]]:
-    return clashes(doc) + door_sweep(doc, "15", (24, -4.5)) + door_sweep(doc, "17", (38, -4.5)) + camera_blocked(doc)
+    hinge = {pid: (x, m.door_hole(doc["objects"], pid)[0]) for pid, x in (("15", 24.0), ("17", 38.0))}
+    return clashes(doc) + door_sweep(doc, "15", hinge["15"]) + door_sweep(doc, "17", hinge["17"]) + camera_blocked(doc)
 
 
 def main() -> int:

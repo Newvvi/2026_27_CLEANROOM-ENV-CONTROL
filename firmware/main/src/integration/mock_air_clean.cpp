@@ -49,6 +49,6 @@ bool mock_air_apply(const Cmd& c, Reply& r) {
   return false;
 }
 
-void mock_air_safe() {}  // 진짜 air_safe(): 에어샤워 팬(D12)만 끄고 P12 Pro ×2(D11)는 정한 출력 그대로
+void mock_air_safe() {}  // 진짜 air_safe(): P12 Pro ×2(D11)는 정한 출력 그대로. 에어샤워 팬(D12)은 sh_safe()가 끔
 bool mock_air_can_reset() { return true; }
 #endif
