@@ -2,7 +2,7 @@
 <title>② 12V 10A #2: 재가열 쿨링 키트</title>
 <rect width="1000" height="2172" fill="#ffffff"/>
 <text x="30" y="47.4" text-anchor="start" font-size="26" font-weight="700" fill="#212529">② 12V 10A #2: 재가열 쿨링 키트</text>
-<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.1 · 2026-12-31 · JK-A-CH1 1벌과 TEC1-12706 1개</text>
+<text x="30" y="73.4" text-anchor="start" font-size="15" font-weight="400" fill="#5c636a">v6.2 · 2026-12-31 · JK-A-CH1 1벌과 TEC1-12706 1개</text>
 <rect x="30" y="92" width="172" height="50" rx="5" fill="#f6f7f8" fill-opacity="1" stroke="none" stroke-width="1.2"/>
 <text x="40" y="110.5" text-anchor="start" font-size="12.5" font-weight="400" fill="#5c636a">멀티탭 자리</text>
 <text x="40" y="133.2" text-anchor="start" font-size="14.5" font-weight="700" fill="#212529">멀티탭 2번 구</text>
@@ -337,7 +337,7 @@
 <circle cx="38" cy="2089.6" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2094.8" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">TEC1-12706의 빨간 선에는 꺼져 있을 때도 12V가 있어요. 켠 채 만지지 않아요.</text>
 <circle cx="38" cy="2114.2" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
-<text x="50" y="2119.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">끌 때는 TEC1-12706을 먼저 끄고, 팬을 30초 넘게 더 돌린 뒤 어댑터를 꺼요.</text>
+<text x="50" y="2119.4" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">끌 때는 TEC1-12706을 먼저 끄고, 큰 팬을 30초 넘게 더 돌린 뒤 어댑터를 꺼요.</text>
 <circle cx="38" cy="2138.9" r="3" fill="#212529" stroke="none" stroke-width="1.2"/>
 <text x="50" y="2144.1" text-anchor="start" font-size="14.5" font-weight="400" fill="#212529">재가열은 최대 30%로만 켜요. 더 세면 벽 밖 방열판에 물이 맺혀요 (계산).</text>
 </svg>

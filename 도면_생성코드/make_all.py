@@ -38,6 +38,7 @@ import gen_pinmap  # noqa: E402
 import gen_solder  # noqa: E402
 import gen_wiring  # noqa: E402
 import harness  # noqa: E402
+import kit_air  # noqa: E402
 import overview  # noqa: E402
 import readme_figs  # noqa: E402
 import return_flap  # noqa: E402
@@ -60,7 +61,7 @@ PNGS = {        # PNG를 두는 폴더 → 그림 이름
     "구조/그림": ("상자_전체_도면", "센서_자리_도면", "에어샤워실_도면", "리턴플랩_도면", "전시카메라_배치도"),
     "docs/그림": ("공기가_도는_길", "온도_습도_기압_제어"),
     "파트/공기청정/그림": ("공기청정_동작",),
-    "파트/온습도/그림": ("온습도_동작",),
+    "파트/온습도/그림": ("온습도_동작", "쿨링키트_바람_도면"),
     "파트/통합관제/그림": ("센서에서_화면까지", "에어샤워실_출입순서")}
 FOLDER = {name: folder for folder, names in PNGS.items() for name in names}
 PNG_W = 1600                                    # PNG 폭 (px)
@@ -118,7 +119,7 @@ def png_path(svg: Path) -> Path:
 def texts(raw: str) -> dict[Path, str]:
     doc = json.loads(raw)
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
-    draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition)]
+    draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition, kit_air)]
     draws += [f(doc) for f in readme_figs.FIGS]
     draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc) + gen_solder.sheets(doc) + gen_breadboard.sheets(doc)
     for sh, h in draws:

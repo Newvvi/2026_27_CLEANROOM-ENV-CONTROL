@@ -42,7 +42,7 @@ SVG는 `svg/`에, PNG는 쓰는 문서 옆의 `그림/`에 같은 이름으로 �
 | `tools/cut_sheet.py` | 우드락 재단표와 판 수. 판 크기가 다르면 `--board 가로 세로`, 두께가 다르면 `--thick` |
 | `tools/camera_ribbon.py` | 안쪽 카메라를 나중에 켤 때의 리본 길이와 보이는 범위 계산 |
 | `tools/return_flap.py --table` | 리턴 플랩의 넓이와 힘 계산 |
-| `tools/overview.py`, `sensor_table.py`, `air_shower.py`, `exhibition.py` | 그림 한 장씩. 겹치거나 작은 글자를 찾으면 `[확인]`으로 알려 줘요 |
+| `tools/overview.py`, `sensor_table.py`, `air_shower.py`, `exhibition.py`, `kit_air.py` | 그림 한 장씩. 겹치거나 작은 글자를 찾으면 `[확인]`으로 알려 줘요 |
 
 ## 부품을 재면 고칠 값
 

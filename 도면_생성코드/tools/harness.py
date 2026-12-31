@@ -200,12 +200,16 @@ def build_runs(objs: list[dict]) -> list[Run]:
             b.right(yk, -5.2), 2, "own", tags=["16AWG"])
         o = m.one(objs, pid, "큰 팬" if big else "작은 팬")
         e = (o["x"], o["y"] - o["sy"] / 2 + 0.2, o["z"] - o["sz"] / 2 + (0.2 if big else 0))
-        add(f"12V 10A #{n}", f"{name} 키트 팬 (늘 켬): + ← 팬 2A 퓨즈 뒤 PCT-212 · − → PCT-213(−) · 끝에 키트 쪽 PCT-213 2개", load, pid, "A 오른벽 밖", "밖",
-            [b.t0, (e[0], b.t0[1], b.zb), (e[0], e[1], b.zb), e], 2, "own", tags=["16AWG"])
+        run = [b.t0, (e[0], b.t0[1], b.zb), (e[0], e[1], b.zb), e]
+        text = ("제습 키트 큰 팬 (늘 켬): + ← 팬 2A 퓨즈 뒤 PCT-212 (작은 팬 +도 함께) · − → PCT-214(−) · 끝에 키트 쪽 PCT-213(팬 +), PCT-212(큰 팬 −)" if big else
+                "재가열 키트 팬 (늘 켬): + ← 팬 2A 퓨즈 뒤 PCT-212 · − → PCT-213(−) · 끝에 키트 쪽 PCT-213 2개")
+        add(f"12V 10A #{n}", text, load, pid, "A 오른벽 밖", "밖", run, 2, "own", tags=["16AWG"])
+        if big:
+            add("AOD4184 #4 (D7)", "제습 키트 작은 팬 −: 키트 쪽 PCT-212(작은 팬 −) → AOD4184 ② 부하 − (학교 얇은 선 1가닥)", load, pid, "A 오른벽 밖", "밖", run, 1, "own")
         inner = m.one(objs, pid, "작은 팬" if big else "큰 팬")
         z, xi = (-7.0, b.wt - 0.6) if big else (-6.0, b.wt - 0.6)
         i_end = (inner["x"], inner["y"] - inner["sy"] / 2 + 0.2, inner["z"] - inner["sz"] / 2) if big else (inner["x"] + inner["sx"] / 2, inner["y"], inner["z"] - inner["sz"] / 2)
-        add(f"{name} 키트 {'작은' if big else '큰'} 팬", f"벽 안쪽 {'작은' if big else '큰'} 팬의 선 → 벽을 지나 키트 쪽 PCT-213", load, pid, "A 안", "P-K4" if big else "P-K7",
+        add(f"{name} 키트 {'작은' if big else '큰'} 팬", f"벽 안쪽 {'작은' if big else '큰'} 팬의 선 → 벽을 지나 키트 쪽 {'PCT-213(팬 +)과 PCT-212(작은 팬 −)' if big else 'PCT-213'}", load, pid, "A 안", "P-K4" if big else "P-K7",
             [e, (e[0], e[1], z), (b.xr, e[1], z), (b.xr, yk, z), (xi, yk, z), (xi, i_end[1], z), (i_end[0], i_end[1], z), i_end], 2, "own", tags=["팬 선"])
     f, y = m.one(objs, "10", "12V 팬"), b.ypa + 4.5
     e = (f["x"] + f["sx"] / 2, f["y"] + f["sy"] / 2, f["z"] - f["sz"] / 2)
@@ -236,7 +240,7 @@ def summary(runs: list[Run]) -> str:
     servo = [r for r in runs if r.kind == "servo"]
     awg = [r for r in runs if "16AWG" in r.tags]
     sig = math.fsum((r.ext or 0) * r.wires for r in runs if r.kind != "own")
-    fixed = 2 * (ADAPTER_CM + LINKS_CM)
+    fixed = 2 * (ADAPTER_CM + LINKS_CM) + 10      # 10 = AOD4184 #4로 가는 짧은 선
     longest = sorted(runs, key=lambda r: -r.need)[:4]
     return "\n".join([
         f"- 연결 {len(runs)}개, 그 가운데 1m 이상 {sum(r.need >= LONG for r in runs)}개.",
@@ -251,11 +255,13 @@ def summary(runs: list[Run]) -> str:
 def power_table(runs: list[Run]) -> str:
     need = {r.key: m.f1(r.need) for r in runs}
     rows = [
-        ["1번", "12V 10A 어댑터 #1", "+ 파랑 → PCT-212, − 검정 → PCT-213", "16AWG", "45 이상"],
+        ["1번", "12V 10A 어댑터 #1", "+ 파랑 → PCT-212, − 검정 → PCT-214", "16AWG", "45 이상"],
         ["1번", "PCT-212 → ATO 7.5A 퓨즈 → PCT-214", "+ 쪽에만", "퓨즈 홀더 선 16AWG", "약 10~20 (가정)"],
         ["1번", "PCT-214 → 팬 2A 퓨즈 (홀더 없이) → PCT-212", "+ 쪽에만", "16AWG 파랑", "10 + 10"],
         ["1번", "제습 키트", "TEC1-12706 한 쌍 · 키트 팬 한 쌍", "16AWG", f"{need['AOD4184 #1 (D3)']} · {need['12V 10A #1']}"],
-        ["2번", "12V 10A 어댑터 #2", "#1과 같은 구성", "16AWG", "30 이상"],
+        ["1번", "PCT-214(+), PCT-214(−) → AOD4184 #4", "+ ①, − ③", "16AWG", "약 10 (가정)"],
+        ["1번", "제습 키트 작은 팬 − → AOD4184 #4 ②", "− 쪽에만", "학교 얇은 선 검정", need["AOD4184 #4 (D7)"]],
+        ["2번", "12V 10A 어댑터 #2", "+ 파랑 → PCT-212, − 검정 → PCT-213. 그 뒤는 #1과 같고 AOD4184 #4가 없음", "16AWG", "30 이상"],
         ["2번", "재가열 키트", "TEC1-12706 한 쌍 · 키트 팬 한 쌍", "16AWG", f"{need['AOD4184 #2 (D5)']} · {need['12V 10A #2']}"],
         ["3번", "12V 5A 어댑터 → 만능기판 #2 팬 보드", "+ 는 PCT-212 → ATO 2A 퓨즈, − 는 PCT-212를 지남", "DC 암-탈피선 22AWG", "제어부 안, 재기"],
         ["3번", "팬 보드 → PCT-213(+) → 팬 쪽 PCT-212 ×2 → 가습실 12V 팬", "− 는 AOD4184 #3을 지나 팬 보드 −로", "16AWG (+ 파랑, − 검정)", f"제어부 안 약 10~20 + {need['AOD4184 #3 (D6)']}"],
