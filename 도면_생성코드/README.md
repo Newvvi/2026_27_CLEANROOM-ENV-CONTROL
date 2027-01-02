@@ -14,7 +14,7 @@ python3 도면_생성코드/tools/clash.py         # 부품끼리 겹치거나 �
 
 | 고치는 파일 | 바뀌는 것 |
 |---|---|
-| `gen_design.js` | `design.json`, [3D 페이지](../docs/3d)와 그 안의 구역 치수 표, 구조 · 센서 · 플랩 · 에어샤워 · 전시 그림, [선 길이 표](../전기/선_길이.md), [재단표](../구조/재단표.md) |
+| `gen_design.js` | `design.json`, [3D 페이지](../docs/3d)와 그 안의 구역 치수 표, 구조 · 센서 · 플랩 · 에어샤워 · 전시 · 노광 복장 그림, [선 길이 표](../전기/선_길이.md), [재단표](../구조/재단표.md) |
 | `part_shapes.js` | 3D 페이지에 보이는 부품의 모양만. 임건우의 [cleanroom-cad-studio](https://github.com/ygw2357/cleanroom-cad-studio) `js/geometry.js`를 옮긴 것이고 출처는 파일 맨 위에 있어요. 자리와 크기는 `gen_design.js`가 정하고, 겹침 검사와 그림도 그 값을 봐요 |
 | `gen_wiring.py` | 전기 도면 7장과 `전기/배선도_모음_인쇄용.pdf`, 어댑터 문서의 핀맵 표. 배선 내용의 기준은 [전원과 배선](../전기/전원과_배선.md)과 [핀맵](../전기/전체_핀맵.md)라서 그쪽을 먼저 고쳐요 |
 | `gen_pinmap.py` | 보드 핀맵 2장(메가, 파이)과 `전기/핀맵_모음_인쇄용.pdf`의 1, 2쪽. 핀이 `전체_핀맵.md`나 어댑터 도면과 다르면 `make_all.py`가 알려요 |
@@ -42,7 +42,7 @@ SVG는 `svg/`에, PNG는 쓰는 문서 옆의 `그림/`에 같은 이름으로 �
 | `tools/cut_sheet.py` | 우드락 재단표와 판 수. 판 크기가 다르면 `--board 가로 세로`, 두께가 다르면 `--thick` |
 | `tools/camera_ribbon.py` | 안쪽 카메라를 나중에 켤 때의 리본 길이와 보이는 범위 계산 |
 | `tools/return_flap.py --table` | 리턴 플랩의 넓이와 힘 계산 |
-| `tools/overview.py`, `sensor_table.py`, `air_shower.py`, `exhibition.py`, `kit_air.py` | 그림 한 장씩. 겹치거나 작은 글자를 찾으면 `[확인]`으로 알려 줘요 |
+| `tools/overview.py`, `sensor_table.py`, `air_shower.py`, `exhibition.py`, `gowning.py`, `kit_air.py` | 그림 한 장씩. 겹치거나 작은 글자를 찾으면 `[확인]`으로 알려 줘요 |
 
 ## 부품을 재면 고칠 값
 

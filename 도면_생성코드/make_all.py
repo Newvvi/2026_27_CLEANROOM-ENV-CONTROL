@@ -33,6 +33,7 @@ import air_shower  # noqa: E402
 import cut_sheet  # noqa: E402
 import foam_walls  # noqa: E402
 import exhibition  # noqa: E402
+import gowning  # noqa: E402
 import gen_breadboard  # noqa: E402
 import gen_pinmap  # noqa: E402
 import gen_solder  # noqa: E402
@@ -59,14 +60,14 @@ PDFS = {        # PDF → 제목, 쪽 순서대로 그림 이름
 PNGS = {        # PNG를 두는 폴더 → 그림 이름
     "전기/그림": tuple(n for _, names in PDFS.values() for n in names),
     "구조/그림": ("상자_전체_도면", "센서_자리_도면", "에어샤워실_도면", "리턴플랩_도면", "전시카메라_배치도"),
-    "docs/그림": ("공기가_도는_길", "온도_습도_기압_제어"),
+    "docs/그림": ("공기가_도는_길", "온도_습도_기압_제어", "노광구역_복장"),
     "파트/공기청정/그림": ("공기청정_동작",),
     "파트/온습도/그림": ("온습도_동작", "쿨링키트_바람_도면"),
     "파트/통합관제/그림": ("센서에서_화면까지", "에어샤워실_출입순서")}
 FOLDER = {name: folder for folder, names in PNGS.items() for name in names}
 PNG_W = 1600                                    # PNG 폭 (px)
 BOARD, THICK = (90, 60), 0.5                    # 우드락 판 크기와 두께 (cm)
-PICS = {"sensor": "센서_자리_도면", "flap": "리턴플랩_도면", "door": "에어샤워실_도면", "exh": "전시카메라_배치도"}    # 3D 페이지 버튼 → 그림
+PICS = {"sensor": "센서_자리_도면", "flap": "리턴플랩_도면", "door": "에어샤워실_도면", "exh": "전시카메라_배치도", "gown": "노광구역_복장"}    # 3D 페이지 버튼 → 그림
 FONTS = ("Noto Sans CJK KR", "Noto Sans KR", "NanumGothic", "Apple SD Gothic Neo", "Malgun Gothic", "WenQuanYi Zen Hei")
 notes: list[str] = []
 
@@ -119,7 +120,7 @@ def png_path(svg: Path) -> Path:
 def texts(raw: str) -> dict[Path, str]:
     doc = json.loads(raw)
     out: dict[Path, str] = {DESIGN: raw, LATEST: raw}
-    draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition, kit_air)]
+    draws = [t.draw(doc) for t in (overview, sensor_table, return_flap, air_shower, exhibition, gowning, kit_air)]
     draws += [f(doc) for f in readme_figs.FIGS]
     draws += gen_wiring.sheets(doc) + gen_pinmap.sheets(doc) + gen_solder.sheets(doc) + gen_breadboard.sheets(doc)
     for sh, h in draws:
