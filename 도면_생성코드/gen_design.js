@@ -704,11 +704,99 @@ const EXH = '30 전시 배치 · 외부 사람 감지 카메라 HQ IMX477 (실�
   viewCone(p, '촬영 범위 (55.3° × 42.9°)', cp, V(0, -Math.sin(rad(tilt)), -Math.cos(rad(tilt))), vL, across(hf), across(vf), 0.1);
 }
 
+/* ---------- 30-2 실제 크기 사람 감지 공간: 청정 구역 B의 10배 ----------
+   B 안쪽 24 × 20 × 20을 10배 하면 2.4 × 2.0 × 2.0m, 카메라 높이도 천장 높이와 같은 2.0m예요 (결정 144). 에어샤워실은 벽에 가려 카메라에 안 보여서 오른쪽 벽과 문까지만 그려요.
+   카메라 거리와 각도는 pi/vision/rig-plan.py plan(6, 2.4, 2.0, cam_h=2.0) 값. 스탠드 · 벽 · 문 · 프레임 · 사람 키 · 책상 높이는 정하기 전이라 추정이에요. */
+const PERSON = '30-2 실제 크기 사람 감지 공간 · 청정 구역의 10배 (처음에는 숨김)';
+{
+  p = PERSON;
+  const k = 10, F = yDesk - 72, SW = WB * k, SD = D * k, SH = 200, x0 = WT + 101, x1 = x0 + SW, xc = (x0 + x1) / 2, zB = -39, zF = zB + SD, zc = (zB + zF) / 2;   // 모형 B의 (x, z + 10) ↔ 실제 (x0 + 10x, zB + 10(z + 10))
+  const camH = 200, dist = 225, tilt = 21.8, hf = 55.3, vf = 42.9, T = rad(tilt), yc = F + camH, zL = zF + dist;
+  const P = (n, type, x, y, z, sx, sy, sz, c, e) => add(p, n, type, x, y, z, sx, sy, sz, c, e);
+  zone(p, '사람 감지 공간 (청정 구역 10배)', x0, F, zB, x1, F + SH, zF, '#8cc3ee', 0.05, { dim: '사람 감지 공간 2.4×2.0×2.0m · 모형 청정 구역 24×20×20cm의 10배', badge: '사람 감지 공간 2.4 × 2.0 × 2.0m' });
+  P('책상 (모형 자리 · 높이 72 가정)', 'box', WT / 2, yDesk - 1.5, -8, 120, 3, 62, '#d9c27a');
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => P('책상 다리 ' + (i + 1), 'box', WT / 2 + a * 56, F + 34.5, -8 + b * 27, 4, 69, 4, '#d9c27a'));
+
+  /* 바닥 매트와 ArUco 마커 4장: 마커 그림은 DICT_4X4_50의 40 ~ 43번, 자리는 pi/vision/markers.py와 같음 (검은 칸 15, 매트 끝에서 2) */
+  const MK = { size: 15, inset: 2 }, at = MK.size / 2 + MK.inset;
+  const BITS = { 40: ['0001', '0111', '0001', '1000'], 41: ['0010', '1010', '0010', '1000'], 42: ['0011', '0010', '1000', '1100'], 43: ['0011', '1000', '1011', '0010'] };
+  const SPOT = [[40, '뒤 왼쪽', x0 + at, zB + at], [41, '뒤 오른쪽', x1 - at, zB + at], [42, '앞 오른쪽', x1 - at, zF - at], [43, '앞 왼쪽', x0 + at, zF - at]];
+  Object.assign(real(P('바닥 매트 (B 청정 구역 10배 인쇄)', 'box', xc, F + 0.15, zc, SW, 0.3, SD, '#dcebf7', { dim: '바닥 매트 2.4×2.0m · 격자 한 칸 10cm' }), 'floor_mat', [SW, 0.3, SD]).shape, { m: {
+    k, w: WB, d: D, mark: MK.size, door: [dZ + z0, dZ + z0 + WALK.w], flaps: FL.at.map(a => [a[0], a[1] + z0, FL.w, FL.d]), spots: [[armX, zPl + z0, 'S1'], [5.2, -3.5 + z0, 'S6'], [12, 1 + z0, 'S7']],
+    marks: SPOT.map(q => [R((q[2] - x0) / k), R((q[3] - zB) / k)]), pts: [5, 10, 15].flatMap(z => [5, 9.5, 14.5, 19].map(x => [x, z])) } });
+  SPOT.forEach(([id, n, x, z], i) => { real(P(`ArUco 마커 ID ${id} (${n})`, 'box', x, F + 0.35, z, MK.size, 0.06, MK.size, '#212529', i === 3 ? { dim: 'ArUco 15×15 · 매트 끝에서 2' } : {}), 'aruco', [MK.size, 0.06, MK.size]).shape.m = { b: BITS[id] }; });
+
+  /* 프레임: 안쪽 2.4 × 2.0 × 2.0을 비우고 바깥에 세움. 천장은 열어 둠 (위 살은 카메라 화면 위쪽 끝보다 높음) */
+  const e = 1.5, al = (n, x, z, ry) => real(P('프로파일 ' + n, 'box', x, F + SH / 2 + 0.5, z, 3, SH - 1, 3, '#ced4da', ry), 'profile', [3, SH - 1, 3]);
+  const wt = 0.5, ox0 = x0 - e - wt, ox1 = x1 + e + wt, oz = zB - e - wt;      // 벽판 두께만큼 바깥
+  [['왼쪽 뒤', ox0, oz], ['오른쪽 뒤', ox1, oz], ['왼쪽 앞', ox0, zF - e], ['오른쪽 앞', ox1, zF - e], ['뒤 가운데', xc, oz]].forEach(([n, x, z], i) => {
+    al('기둥 ' + n, x, z, i ? {} : { dim: '프로파일 3×3 · 높이 2.0m (추정)' }); P('프로파일 바닥판 ' + n, 'box', x + Math.sign(x - xc) * 3.1, F + 0.5, i === 2 || i === 3 ? z - 3 : z - 3.1, 9, 1, 9, '#adb5bd');
+  });
+  const beam = (n, x, z, L, along) => real(P('프로파일 위 살 ' + n, 'box', x, F + SH + 1.5, z, along === 'x' ? L : 3, 3, along === 'x' ? 3 : L, '#ced4da'), 'profile', [3, L, 3], Y, along === 'x' ? X : Z);
+  beam('뒤', xc, oz, ox1 - ox0 + 3, 'x'); beam('왼쪽', ox0, (oz + zF) / 2 + e / 2, zF - oz - e, 'z'); beam('오른쪽', ox1, (oz + zF) / 2 + e / 2, zF - oz - e, 'z');
+
+  /* 벽: 뒤 · 왼쪽 · 오른쪽(에어샤워실 쪽, 문 있음). 카메라가 보는 앞쪽은 벽 없이 비워 둠. 문 자리는 모형 안쪽 문 구멍(z −2 ~ 3)의 10배, 높이는 사람이 지나는 1.9m */
+  const WALL = '#f1f5f8', wall = (n, x, y, z, sx, sy, sz, ex) => P('칸막이 ' + n, 'box', x, y, z, sx, sy, sz, WALL, Object.assign({ op: 0.35 }, ex));
+  const dz0 = zB + (dZ + z0) * k, dz1 = dz0 + WALK.w * k, DH = 190, tall = [F + SH / 2, SH];   // 문 구멍 앞뒤 끝 · 높이
+  wall('뒷벽', xc, tall[0], zB - wt / 2, SW + 2 * wt, tall[1], wt, { dim: '뒷벽 2.4×2.0m' }); wall('왼쪽 벽', x0 - wt / 2, tall[0], zc, wt, tall[1], SD);
+  wall('오른쪽 벽 · 문 뒤', x1 + wt / 2, tall[0], (zB + dz0) / 2, wt, tall[1], dz0 - zB, { badge: '에어샤워실 쪽 벽과 문 (안은 카메라에 안 보임)' }); wall('오른쪽 벽 · 문 앞', x1 + wt / 2, tall[0], (dz1 + zF) / 2, wt, tall[1], zF - dz1); wall('오른쪽 벽 · 문 위', x1 + wt / 2, F + (DH + SH) / 2, (dz0 + dz1) / 2, wt, SH - DH, dz1 - dz0);
+  const DR = '안쪽 문 (에어샤워실 쪽)', xD = x1 + wt / 2;
+  real(P(DR, 'box', xD, F + 1 + (DH - 3.6) / 2, (dz0 + dz1) / 2, 3, DH - 3.6, dz1 - dz0 - 5.4, C.door, { dim: `문 구멍 ${dz1 - dz0}×${DH} (높이 추정)` }), 'clean_door', [dz1 - dz0 - 5.4, DH - 3.6, 3], Z, Y);
+  [['뒤', dz0 + 1.2], ['앞', dz1 - 1.2]].forEach(([n, z]) => P('큰 문 테두리 ' + n, 'box', xD, F + 0.3 + (DH - 0.3) / 2, z, 5, DH - 0.3, 2.4, C.door)); P('큰 문 테두리 위', 'box', xD, F + DH - 1.2, (dz0 + dz1) / 2, 5, 2.4, dz1 - dz0 - 4.8, C.door);
+
+  real(P('사람 (방진복 · 키 175 · 추정)', 'box', xc, F + 0.3 + 87.5, zc, 62, 175, 34, '#e9eff5', { badge: '사람 (방진복 · 키 175cm)', dim: '키 175 (추정)' }), 'gowned_person', [62, 175, 34]);
+
+  /* 카메라: 렌즈 가운데가 높이 2.0m, 매트 앞 끝에서 2.25m. 아래로 숙인 축(앞 f · 위 u)에서 볼헤드와 스탠드 자리를 차례로 구함 */
+  const fw = V(0, -Math.sin(T), -Math.cos(T)), up = V(0, Math.cos(T), -Math.sin(T)), lens = V(xc, yc, zL), on = (o, a, b) => o.clone().addScaledVector(up, a).addScaledVector(fw, b);
+  const cam = on(lens, -0.44, -1.4), base = on(cam, -2.6, -1.41), ball = on(base, -2.87, 0);
+  real(P('HQ 카메라 IMX477 + CS 6mm 렌즈 (아래로 21.8°)', 'box', ...cam.toArray(), 3.8, 5.2, 4.57, C.cam, { rx: -tilt, badge: '외부 HQ 카메라 IMX477 · 높이 2.0m', dim: '카메라 높이 2.0m · 매트 앞 끝까지 2.25m · 아래로 21.8°' }), 'hq_camera_6mm', [3.8, 5.2, 4.57], neg(X), Y);
+  real(P('스탠드 볼헤드 (추정)', 'box', ball.x, ball.y - 0.5, ball.z, 3.8, 6.6, 3.8, '#212529'), 'ball_head', [3.8, 6.6, 3.8], X, Y, [0, 0.5, 0]).shape.m = { t: tilt };
+  const top = ball.y - 3.8, sh = top - F, zS = ball.z;
+  real(P('스탠드 기둥과 다리 (추정)', 'box', xc, F + sh / 2, zS, 3.8, sh, 3.8, '#495057', { dim: '스탠드 다리 벌린 폭 약 0.9m (추정)' }), 'light_stand', [94, sh, 94]);
+
+  /* 카메라 옆 컴퓨터 (아직 없음 · 예정): 라즈베리파이 5 위에 NPU 보드. 카메라 단자가 위를 보게 세워서 리본이 30cm 안에 닿음 */
+  const yP5 = yc - 20.5, px = xc + 2.9, h5 = 3.15, zPl5 = zS + 0.82, zFace = zPl5 + 2.55, zP5 = zFace + h5 / 2, zPcb = zFace + 0.25 + 0.16;   // 보드 가운데 높이 · x · 판 앞면 · 보드 윗면
+  real(P('컴퓨터 받침판 (기둥에 무는 집게)', 'box', px - 1, yP5, zPl5, 12, 9, 5.1, '#343a40'), 'pole_plate', [12, 9, 5.1], X, Y);
+  real(P('라즈베리파이 5 + NPU 보드 (HAT+ 규격 · 예정)', 'box', px, yP5, zP5, 8.5, 5.66, h5, '#2f9e44', { badge: '라즈베리파이 5 + NPU 보드 (예정)', dim: '파이 5 8.5×5.6 · NPU 보드 6.5×5.65' }), 'pi5_npu', [8.5, h5, 5.66], neg(X), Z);
+
+  /* 카메라 리본 30cm (22핀 ↔ 15핀): 보드에서 뒤로 나와 옆으로 꺾고, 한 번 접어 카메라 뒤로 올라감 */
+  const flat = (n, c, size, right, pts, w, ex) => { const o = P(n, 'box', c[0], c[1], c[2], ...size, '#eef0f2', ex); real(o, 'flat_cable', [1, 1, w], right, right === X ? Z : Y); o.shape.b = size; o.shape.p = pts.map(R); return o; };
+  const xs = px - 0.65, yr = yP5 + 1.9, zr = zPcb + 1.6 + 0.16 + 1.5, tail = on(cam, -1.5, -2.14), r1 = on(cam, -2.05, -2.2), r2 = on(cam, -2.25, -3.9);          // 볼헤드 뒤로 돌아 내려감
+  flat('카메라 리본 (보드 쪽 · 22핀)', [xs - 1.5, yr, zr - 1], [3, 1.2, 2], X, [[xs, zPcb + 0.5], [xs, zr], [xc - 0.8, zr]].flatMap(q => [q[0] - (xs - 1.5), q[1] - (zr - 1)]), 1.15);
+  const cy = (yr + tail.y) / 2, cz2 = (zr + tail.z) / 2, rib = [[zr, yr - 0.57], [zr, yr + 6], [ball.z + 2.6, ball.y - 3], [r2.z, r2.y], [r1.z, r1.y], [tail.z, tail.y]];
+  flat('카메라 리본 (카메라 쪽 · 15핀)', [xc, cy, cz2], [1.6, tail.y - yr, 2], Z, rib.flatMap(q => [q[0] - cz2, q[1] - cy]), 1.6, { dim: '카메라 리본 30cm (파이 5용 22핀 ↔ 15핀)' });
+  const ribL = (zr - zPcb - 0.5) + (xs - xc) + rib.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - rib[i][0], q[1] - rib[i][1]), 0);
+  if (ribL > 29) throw new Error('카메라 리본 30cm로 모자라요: ' + ribL.toFixed(1));
+
+  /* 전원: 27W 어댑터를 기둥의 연장선 콘센트에 꽂음. 벽 콘센트 자리는 정하기 전 */
+  const yE = F + 70, zE = zS + 3.6, ux = px + 3.13, uy = yP5 + 2.94, uz = zPcb + 0.16;
+  real(P('연장선 콘센트 (기둥에 묶음 · 추정)', 'box', xc, yE, zE, 6, 10, 3.6, '#eceff1'), 'extension_socket', [6, 10, 3.6]); [-3.5, 3.5].forEach((d, i) => P('연장선 묶는 끈 ' + (i + 1), 'cyl', xc, yE + d, zS, 3.9, 0.8, 3.9, '#343a40'));
+  real(P('27W USB-C 어댑터 (파이 5용)', 'box', xc, yE + 1.2, zE + 1.8 + 1.45, 5.2, 5.2, 2.9, '#f1f3f5', { dim: '27W 어댑터 5.2×5.2' }), 'usb_c_27w', [5.2, 5.2, 2.9]);
+  P('USB-C 플러그', 'box', ux, uy + 1, uz, 1.1, 1.9, 0.62, '#f1f3f5');
+  const zA = zE + 1.8 + 1.45;
+  cord(p, 'USB-C 전원선', [[ux, uy + 1.9, uz], [ux, uy + 4, uz], [ux + 3, uy + 4, uz], [ux + 3, yP5 - 8, uz], [xc + 2, yP5 - 20, zA], [xc, yE + 20, zA], [xc, yE + 3.8, zA]], 0.38, '#f1f3f5', { c: '#f1f3f5', f: 2 });
+  cord(p, '연장선 (벽 콘센트까지 · 자리 정하기 전)', [[xc, yE - 6, zE], [xc, yE - 9, zE], [xc + 11, yE - 16, zE + 5], [xc + 20, F + 0.5, zE + 12], [xc + 16, F + 0.5, zE + 45], [xc + 16, F + 0.5, zE + 75]], 0.75, '#dee2e6', { c: '#dfe3e6', f: 6 });
+  P('바닥 표시 카메라 자리 (테이프)', 'box', xc, F + 0.05, zL, 50, 0.1, 2.5, '#f08c00', { badge: '카메라 자리 · 매트 앞 끝에서 2.25m' });
+  P('바닥 표시 거리 2.25m (테이프)', 'box', xc, F + 0.05, (zF + zL) / 2, 2.5, 0.1, dist - 2.5, '#f08c00', { dim: '거리 2.25m' });
+
+  /* 찍히는 범위: 바닥과 벽에서 자른 모양. 화면 네 모서리로 나가는 사각뿔을 면마다 잘라요 */
+  const th = Math.tan(rad(hf / 2)), tv = Math.tan(rad(vf / 2)), far = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => lens.clone().addScaledVector(fw.clone().addScaledVector(X, a * th).addScaledVector(up, b * tv), 900));
+  const cut = (faces, n, d, lid) => {                       // n·v ≤ d 쪽만 남김. lid = 자른 면을 닫음
+    const rim = [], out = faces.map(f => f.flatMap((a, i) => { const b = f[(i + 1) % f.length], u = n.dot(a) - d, v = n.dot(b) - d, r = u <= 1e-6 ? [a] : []; if (u * v < -1e-9) { const c = a.clone().lerp(b, u / (u - v)); rim.push(c); r.push(c); } return r; })).filter(f => f.length > 2);
+    if (lid && rim.length > 2) { const c = rim.reduce((s, q) => s.add(q), V(0, 0, 0)).divideScalar(rim.length), a = rim[0].clone().sub(c).normalize(), b = n.clone().cross(a); rim.sort((p, q) => Math.atan2(p.clone().sub(c).dot(b), p.clone().sub(c).dot(a)) - Math.atan2(q.clone().sub(c).dot(b), q.clone().sub(c).dot(a))); out.push(rim.filter((q, i) => q.distanceTo(rim[(i + 1) % rim.length]) > 1e-3)); }
+    return out;
+  };
+  const all = cut([...far.map((q, i) => [lens, q, far[(i + 1) % 4]]), far], neg(Y), -F - 0.5, true);
+  const front = cut(all, neg(Z), -zF, false), inside = [[Z, zF, false], [neg(Z), -zB, true], [X, x1, true], [neg(X), -x0, true]].reduce((q, [n, d, lid]) => cut(q, n, d, lid), all);
+  const o = P('촬영 범위 (55.3° × 42.9°)', 'box', xc, (F + yc) / 2, (zB + zL) / 2, 2, 2, 2, '#ffd43b', { op: 0.06 }), vs = [], fs2 = [...front, ...inside].map(f => f.map(q => { const t = [q.x - o.x, q.y - o.y, q.z - o.z].map(R), i = vs.findIndex(v => v.join() === t.join()); return i < 0 ? vs.push(t) - 1 : i; }));
+  real(o, 'view_volume', [2, 2, 2]).shape.m = { v: vs.flat(), f: fs2 };
+}
+
 /* ---------- 재료 ----------
    전자 부품은 위에서 real()로 실물 모양을 붙였고, 나머지는 여기서 이름을 보고 재료를 정해요 (위에서부터 처음 맞는 줄).
    o.color는 2D 도면 · 라벨 · 부품 목록의 색이라 그대로 두고, 3D에서만 재료 색으로 그려요. [이름, 모양, 색] */
 const LOOKS = [
-  [/^(벽 구멍|선 구멍|바닥 구멍|노즐 구멍|배기 그릴|투명 필름|확인 창 필름|처음 넣는 물|물 \(|서는 자리|촬영|채움 선|빨간 동그라미|서보 \d 혼|바닥 매트|ArUco|스탠드)/, null],
+  [/^(벽 구멍|선 구멍|바닥 구멍|노즐 구멍|배기 그릴|투명 필름|확인 창 필름|처음 넣는 물|물 \(|서는 자리|촬영|채움 선|빨간 동그라미|서보 \d 혼|바닥 매트|ArUco|스탠드|바닥 표시|큰 문 테두리|연장선 묶는|USB-C 플러그)/, null],
   [/^호스 세로|^포트 →/, 'hose'],
   [/^노란 바탕판/, 'foam', '#ffd43b'],
   [/꼬치|^그릴 살|^받침대$|^가림판 기둥/, 'skewer'],
@@ -719,7 +807,7 @@ const LOOKS = [
   [/^필름 처마/, 'film_bent'], [/^배수 니플/, 'rod_plain', '#e9ecef'],
   [/^(물받이 판|옆 턱|뒤 턱|막이판|앞판 \+|받침판 = |물받이 턱|안쪽 물받이|받침 쟁반|이슬 받이|물길)/, 'wetfoam'],
   [/^(레일|받침 기둥|기둥 \d|다리 \d|아래층 판|위층 판|미니 브레드보드 받침)/, 'plate'],
-  [/^책상/, 'timber'],
+  [/^책상/, 'timber'], [/^(칸막이|프로파일 바닥판)/, 'plate'],
   [/./, 'foam']
 ];
 objs.filter(o => !o.shape && o.type !== 'zone' && o.type !== 'cone').forEach(o => {
@@ -734,6 +822,6 @@ objs.filter(o => !o.shape && o.type !== 'zone' && o.type !== 'cone').forEach(o =
 
 const out = process.argv[2] || __dirname + '/design.json';
 /* 물체 하나에 한 줄: GitHub에서 무엇이 바뀌었는지 보이게 */
-const head = JSON.stringify({ v: Number(REV.ver.replace(/\D/g, '')), rev: REV, hidden: [EXH] });
+const head = JSON.stringify({ v: Number(REV.ver.replace(/\D/g, '')), rev: REV, hidden: [EXH, PERSON] });
 fs.writeFileSync(out, head.slice(0, -1) + ',"objects":[\n' + objs.map(o => JSON.stringify(o)).join(',\n') + '\n]}\n');
 console.log(`${out}: ${REV.ver} · 물체 ${objs.length}개 · 부품 ${new Set(objs.map(o => o.part)).size}개`);
