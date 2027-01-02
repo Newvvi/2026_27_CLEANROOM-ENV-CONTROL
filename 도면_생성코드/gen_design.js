@@ -720,7 +720,10 @@ const EXH = '30 전시 배치 · 실제 크기 사람 감지 공간 (청정 구�
   real(P(DR, 'box', xD, F + 1 + (DH - 3.6) / 2, (dz0 + dz1) / 2, 3, DH - 3.6, dz1 - dz0 - 5.4, C.door, { dim: `문 구멍 ${dz1 - dz0}×${DH} ` }), 'clean_door', [dz1 - dz0 - 5.4, DH - 3.6, 3], Z, Y);
   [['뒤', dz0 + 1.2], ['앞', dz1 - 1.2]].forEach(([n, z]) => P('큰 문 테두리 ' + n, 'box', xD, F + 0.3 + (DH - 0.3) / 2, z, 5, DH - 0.3, 2.4, C.door)); P('큰 문 테두리 위', 'box', xD, F + DH - 1.2, (dz0 + dz1) / 2, 5, 2.4, dz1 - dz0 - 4.8, C.door);
 
-  real(P('사람 (방진복 · 키 175 · 추정)', 'box', xc, F + 0.3 + 87.5, zc, 62, 175, 34, '#e9eff5', { badge: '사람 (방진복 · 키 175cm)', dim: '키 175 (추정)' }), 'gowned_person', [62, 175, 34]);
+  real(P('사람 (방진복 · 키 175 · 추정)', 'box', xc, F + 0.3 + 87.5, zc, 62, 175, 34, '#e9eff5', { badge: '노광 구역 복장 예시 (후드 · 마스크 · 보안경 · 방진복 · 장갑 · 부츠)', dim: '키 175 (추정)' }), 'gowned_person', [62, 175, 34]);
+
+  /* 노란 조명: 노광 구역은 감광액이 반응하지 않게 자외선과 파란빛을 뺀 조명을 써요 (결정 148, 제안 · 산 물건이 아님). 위 살 위에 얹어서 카메라 화면 위쪽 끝보다 높음 */
+  [['왼쪽', ox0], ['오른쪽', ox1]].forEach(([n, x], i) => real(P(`노란 조명 ${n} (예시 · 아직 없음)`, 'box', x, F + SH + 4.5, zc, 4, 3, 150, '#ffc400', i ? {} : { badge: '노란 조명 (예시 · 아직 없음)', dim: '노란 조명 길이 1.5m (추정)' }), 'yellow_bar', [4, 3, 150]));
 
   /* 카메라: 렌즈 가운데가 높이 2.0m, 매트 앞 끝에서 2.25m. 아래로 숙인 축(앞 f · 위 u)에서 볼헤드와 스탠드 자리를 차례로 구함 */
   const fw = V(0, -Math.sin(T), -Math.cos(T)), up = V(0, Math.cos(T), -Math.sin(T)), lens = V(xc, yc, zL), on = (o, a, b) => o.clone().addScaledVector(up, a).addScaledVector(fw, b);

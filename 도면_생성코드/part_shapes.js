@@ -5379,7 +5379,7 @@ var PartShapes = (function () {
     group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ffd43b', transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })));
     var e = new THREE.BufferGeometry(); e.setAttribute('position', new THREE.Float32BufferAttribute(L, 3)); group.add(new THREE.LineSegments(e, new THREE.LineBasicMaterial({ color: '#c98a00' })));
   };
-  /* 방진복을 입은 사람 (후드 · 마스크 · 보안경 · 장갑 · 덧신). 앞이 z+, 키 175 기준으로 그려 크기에 맞춤 */
+  /* 노광 구역 복장을 한 사람 (후드 · 마스크 · 보안경 · 전신 방진복 · 장갑 · 부츠, docs/노광구역_기준.md 3장). 앞이 z+, 키 175 기준으로 그려 크기에 맞춤 */
   MAKERS.gowned_person = function (item, group) {
     var g = new THREE.Group(), k = item.sy / 175, S = '#e9eff5', F = { roughness: 0.85 }, SEAM = '#aebccb', BOOT = '#dbe4ec'; g.scale.set(k, k, k); g.position.y = -item.sy / 2; group.add(g);
     var patch = function (r, c, o, ph, t0, t1) { var q = new THREE.SphereGeometry(1, 30, 18, Math.PI / 2 - ph, 2 * ph, t0, t1 - t0); q.scale(r[0], r[1], r[2]); q.computeVertexNormals(); put(g, new THREE.Mesh(q, makeStandardMat(c, Object.assign({ side: THREE.DoubleSide }, o))), 0, 163, 0.4); };
@@ -5406,6 +5406,11 @@ var PartShapes = (function () {
     var zip = [[86, 12.5], [97, 12.1], [106, 11.65], [118, 12.4], [130, 13.2], [134, 14.4], [137.5, 14.6], [142.5, 13.2], [147, 9.7]], i;
     for (i = 0; i < zip.length - 1; i++) { var a = zip[i], b = zip[i + 1], m = boxMesh(1.8, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.3, 0.5, SEAM, F); put(g, m, 0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(b[1] - a[1], b[0] - a[0])); }
     var belt = new THREE.CylinderGeometry(18.25, 18.25, 2, 40, 1, true); belt.scale(1, 1, 0.645); put(g, new THREE.Mesh(belt, makeStandardMat(SEAM, Object.assign({ side: THREE.DoubleSide }, F))), 0, 104, 0);
+  };
+  /* 노란 조명 (예시): 살 위에 얹는 긴 등. 길이가 z, 불빛은 아래쪽 */
+  MAKERS.yellow_bar = function (item, group) {
+    var w = item.sx, h = item.sy, d = item.sz; put(group, boxMesh(w, h * 0.55, d, '#dfe3e6', SATIN), 0, h * 0.22, 0);
+    put(group, new THREE.Mesh(new THREE.BoxGeometry(w * 0.86, h * 0.45, d - 1), makeStandardMat('#ffb300', { emissive: '#ff9500', emissiveIntensity: 0.3, roughness: 0.6 })), 0, -h * 0.27, 0);
   };
   /* USB-C 어댑터 (27W · 52 × 52mm, 두께는 추정)와 연장선 콘센트 */
   MAKERS.usb_c_27w = function (item, group) {
