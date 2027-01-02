@@ -1,5 +1,7 @@
 # 탐지 모델 v2 연구 계획 — RESEARCH_SPEC (확정, 2026-12-08)
 
+[첫 화면](../../../README.md) › [AI 모델 개발](../../README.md) › [RC카 보고서](../README.md) › [2. 모델 B 설계](README.md)
+
 > RC카 저장소의 [`RESEARCH_SPEC.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-08_detector-v2-research/RESEARCH_SPEC.md)를 그대로 옮긴 기록이에요. 글과 숫자는 고치지 않고 링크만 바꿨어요. 지금 하는 일은 [AI 모델 개발](../../README.md)에 있어요.
 
 **상태: 확정(Approved, 2026-12-08), 연구 완료(2026-12-13, 결과는 [FINAL_REPORT.md](../3_모델B_학습/모델B_최종보고서.md)).** §0의 사용자 결정에 따라 Phase 0을 진행합니다. §1~§11은 조사 기록이고, 결정과 충돌하는 부분은 §0이 우선합니다.

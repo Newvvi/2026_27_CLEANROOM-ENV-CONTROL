@@ -1,5 +1,7 @@
 # 🎛 아두이노 코드
 
+[첫 화면](../README.md)
+
 Arduino Mega 2560에 올리는 코드예요. 모형을 움직이는 본 코드와, 부품을 하나씩 확인하는 시험 스케치가 있어요.
 
 | 위치 | 내용 |
@@ -10,6 +12,7 @@ Arduino Mega 2560에 올리는 코드예요. 모형을 움직이는 본 코드�
 | [`integration/rgb-led/`](integration/rgb-led) | RGB LED #1의 극성과 색 |
 | [`air-clean/pm-g7/`](air-clean/pm-g7) | 먼지 센서 PM-G7의 PM2.5와 입자 개수 (실제 메가에서는 아직 시험하지 않음) |
 | [`air-clean/ppd42ns/`](air-clean/ppd42ns) | 먼지 센서 PPD42NS의 30초 평균 (Uno R3로 잰 값은 있고, 이 스케치는 실제 메가에서 아직 돌려 보지 않음) |
+| [`air-clean/sdp810/`](air-clean/sdp810) | 차압 센서 SDP810-125Pa의 차압과 온도 (Uno R3 단독 시험은 통과, 이 스케치는 실제 메가에서 아직 시험하지 않음) |
 | [`air-clean/fan-pwm/`](air-clean/fan-pwm) | P12 Pro의 속도와 회전수 (실제 메가에서는 아직 시험하지 않음) |
 | [`integration/pc-simulator/`](integration/pc-simulator) | 본 코드를 PC에서 돌리는 빌드 (메가 없이 시험) |
 
