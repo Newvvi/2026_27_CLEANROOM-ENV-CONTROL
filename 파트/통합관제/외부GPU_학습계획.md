@@ -9,7 +9,7 @@
 | 내용 | 상태 | 원본 |
 |---|---|---|
 | 카메라는 IMX477 + 6mm 렌즈, 높이 2.0m, 매트 앞 끝에서 2.25m | 제안 (높이는 박지원이 정함) | [카메라 사람 감지 2장](카메라_사람감지.md#2-전시할-때-자리), 결정 145 |
-| 직접 설계한 모델 B만 씀. YOLO는 비교, 증류의 교사, 라벨 초안에만 씀 | 그대로 | [AI 모델 개발 3장](../../ai-model/README.md#3-지금-방향) |
+| 직접 설계한 모델 B만 씀. YOLO는 비교, 증류의 교사, 라벨 초안에만 씀 | 그대로 | [실제 영상으로 채점 4장](../../ai-model/개발_과정/4_실제영상_채점.md#4-모델을-고칠-때) |
 | 먼저 채점하고, 재현율이나 정밀도가 0.95보다 낮을 때만 추가 학습 | 그대로 | [카메라 사람 감지 6장](카메라_사람감지.md#6-시험-방법) |
 | 코랩 단위를 더 사지 않음 | 그대로 | [추가 학습 도구 3장](../../ai-model/tools/exhibition/README.md#3-추가-학습-코랩-모자랄-때만) |
 | 얼굴이 나온 영상은 동의를 받은 뒤 구글 드라이브와 코랩에만 올림 | **새로 제안** | 이 문서 |
@@ -106,4 +106,4 @@
 - 코랩: [가격](https://colab.research.google.com/signup), [자주 묻는 질문](https://research.google.com/colaboratory/faq.html), [추가 약관](https://research.google.com/colaboratory/intl/ko/tos_v6.html)
 - 캐글: [노트북 사양](https://www.kaggle.com/docs/notebooks), [GPU 한도](https://www.kaggle.com/docs/efficient-gpu-usage.md), [약관](https://www.kaggle.com/terms)
 - P100: [PyTorch 포럼](https://discuss.pytorch.org/t/getting-an-error-while-running-my-code-on-p100-gpu-on-kaggle/224730)
-- 단위 기록: [3단계 보고서](../../ai-model/연구_기록/3단계_지식증류_보고서.md)
+- 단위 기록: [3단계 보고서](../../ai-model/RC카_보고서/3_모델B_학습/3단계_지식증류_보고서.md)

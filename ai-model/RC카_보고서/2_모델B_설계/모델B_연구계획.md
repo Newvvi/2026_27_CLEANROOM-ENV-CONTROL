@@ -1,8 +1,8 @@
 # 탐지 모델 v2 연구 계획 — RESEARCH_SPEC (확정, 2026-12-08)
 
-> RC카 저장소의 [`RESEARCH_SPEC.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-08_detector-v2-research/RESEARCH_SPEC.md)를 그대로 옮긴 기록이에요. 글과 숫자는 고치지 않고 링크만 바꿨어요. 지금 하는 일은 [AI 모델 개발](../README.md)에 있어요.
+> RC카 저장소의 [`RESEARCH_SPEC.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-08_detector-v2-research/RESEARCH_SPEC.md)를 그대로 옮긴 기록이에요. 글과 숫자는 고치지 않고 링크만 바꿨어요. 지금 하는 일은 [AI 모델 개발](../../README.md)에 있어요.
 
-**상태: 확정(Approved, 2026-12-08), 연구 완료(2026-12-13, 결과는 [FINAL_REPORT.md](모델B_최종보고서.md)).** §0의 사용자 결정에 따라 Phase 0을 진행합니다. §1~§11은 조사 기록이고, 결정과 충돌하는 부분은 §0이 우선합니다.
+**상태: 확정(Approved, 2026-12-08), 연구 완료(2026-12-13, 결과는 [FINAL_REPORT.md](../3_모델B_학습/모델B_최종보고서.md)).** §0의 사용자 결정에 따라 Phase 0을 진행합니다. §1~§11은 조사 기록이고, 결정과 충돌하는 부분은 §0이 우선합니다.
 
 - 범위: **Raspberry Pi 4B(ORT 1.29 C++ CPU EP) 한 가지 환경**에서 도는 실시간 `person` 단일 클래스 탐지 모델. 대상은 ① RC카 `rc_car_v2` ② 단독 Pi 4 보드를 쓰는 별도 탐지 프로젝트입니다. Pi 5 등 다른 하드웨어는 설계·튜닝 대상이 아닙니다.
 - 용어: **수업 모델**은 선생님(연구회 선배)이 수업 자료로 준 모델입니다([`TEACHER_BASELINE.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-06_pi4-model-zoo/TEACHER_BASELINE.md)). **증류 교사**는 지식 증류(KD)에 쓸 큰 모델입니다. 두 용어를 섞어 쓰지 않습니다.
@@ -28,7 +28,7 @@
 1. 이 문서 확정 ✔
 2. 0 CU Pi 4 속도 지도: 미학습 가중치로 자체 설계 후보(`rc_detector` 변형, dense 3×3 + ReLU 하이브리드)와 비교용 경량 모델을 export → `rc_bench` 실측 → 70 ms 이내 후보군 표 (결과: [`LATENCY_MAP.md`](파이4_속도지도.md))
 3. 평가 체계(원본 그룹 단위 bootstrap) + COCO person 필터링·병합 스크립트 ✔ (결과: [`BASELINES.md`](평가방식과_기준선.md), `tools/eval_v2.py`, `tools/prepare_coco_person.py`)
-4. 통합 학습·증류 코드(Mosaic/Scale/밝기/가림 증강, EMA, Warmup, 개선된 손실) + 원클릭 Colab 노트북 + 로컬 CPU 10장 1 epoch → ONNX → 평가 스모크 테스트 ✔ (결과: [`TRAINING_GUIDE.md`](코랩_학습방법.md), `train_colab.ipynb`, `tools/smoke_pipeline.py` 0 실패)
+4. 통합 학습·증류 코드(Mosaic/Scale/밝기/가림 증강, EMA, Warmup, 개선된 손실) + 원클릭 Colab 노트북 + 로컬 CPU 10장 1 epoch → ONNX → 평가 스모크 테스트 ✔ (결과: [`TRAINING_GUIDE.md`](../3_모델B_학습/코랩_학습방법.md), `train_colab.ipynb`, `tools/smoke_pipeline.py` 0 실패)
 
 ## 1. 한눈에
 
@@ -227,7 +227,7 @@ YOLO 연산량 환산 [추정]: 공식 GFLOPs(640×640)를 320×240 픽셀 수�
 
 ### Phase 1 — 진단 기준선 (≤ 12 CU, Q8 확정)
 
-> **확정(12-08)**: 아래 B1~B4 대신 [`TRAINING_GUIDE.md`](코랩_학습방법.md) §3의 8개 run(A~E, ref, yolo26n, yolo26n_relu)을 36 epoch로 스크리닝해 상위 2~3개를 고릅니다. 판정 논리(레시피 효과 = ref vs 이전 v1, 사전학습·용량 효과 = YOLO vs A~E)는 그대로입니다.
+> **확정(12-08)**: 아래 B1~B4 대신 [`TRAINING_GUIDE.md`](../3_모델B_학습/코랩_학습방법.md) §3의 8개 run(A~E, ref, yolo26n, yolo26n_relu)을 36 epoch로 스크리닝해 상위 2~3개를 고릅니다. 판정 논리(레시피 효과 = ref vs 이전 v1, 사전학습·용량 효과 = YOLO vs A~E)는 그대로입니다.
 
 | run | 내용 | 답하는 질문 |
 |---|---|---|

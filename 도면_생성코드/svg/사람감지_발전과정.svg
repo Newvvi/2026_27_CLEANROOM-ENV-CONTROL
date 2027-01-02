@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="648" viewBox="0 0 1200 648" font-family="'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic','WenQuanYi Zen Hei',sans-serif">
+<title>RC카의 사람 찾기가 노광 구역의 사람 감지가 되기까지</title>
+<rect width="1200" height="648" fill="#ffffff"/>
+<text x="30" y="48.8" text-anchor="start" font-size="30" font-weight="700" fill="#212529">RC카의 사람 찾기가 노광 구역의 사람 감지가 되기까지</text>
+<rect x="30" y="84" width="356" height="472" rx="12" fill="#e7f5ff" fill-opacity="1" stroke="#1864ab" stroke-width="2"/>
+<rect x="46" y="102" width="32" height="32" rx="16" fill="#1864ab" fill-opacity="1" stroke="#1864ab" stroke-width="1.3"/>
+<text x="62" y="124.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">1</text>
+<text x="90" y="125.9" text-anchor="start" font-size="22" font-weight="700" fill="#212529">RC카에서 시작</text>
+<text x="90" y="153.8" text-anchor="start" font-size="16" font-weight="700" fill="#1864ab">2026년 7~12월 · 끝</text>
+<polygon points="172,306 362,194 362,366 198,366" fill="#ffe066" fill-opacity="0.35" stroke="none" stroke-width="1" stroke-opacity="1"/>
+<path d="M50 366L366 366" fill="none" stroke="#5c636a" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="66" y="320" width="112" height="30" rx="7" fill="#1864ab" fill-opacity="1" stroke="#212529" stroke-width="1.5"/>
+<circle cx="92" cy="352" r="14" fill="#212529" stroke="none" stroke-width="1.2"/>
+<circle cx="92" cy="352" r="5" fill="#fff" stroke="none" stroke-width="1.2"/>
+<circle cx="152" cy="352" r="14" fill="#212529" stroke="none" stroke-width="1.2"/>
+<circle cx="152" cy="352" r="5" fill="#fff" stroke="none" stroke-width="1.2"/>
+<rect x="152" y="296" width="22" height="18" rx="3" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<path d="M160 314L160 320" fill="none" stroke="#212529" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="291.8" y="259.6" width="36.4" height="106.4" rx="12.6" fill="#868e96" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="310" cy="241.4" r="15.4" fill="#868e96" stroke="none" stroke-width="1.5"/>
+<rect x="282" y="219" width="56" height="153" rx="3" fill="none" fill-opacity="1" stroke="#1864ab" stroke-width="3"/>
+<path d="M192.8 384L297.2 384" fill="none" stroke="#1864ab" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="306,384 296,379.5 296,388.5" fill="#1864ab"/>
+<polygon points="184,384 194,388.5 194,379.5" fill="#1864ab"/>
+<text x="245" y="407.4" text-anchor="middle" font-size="15" font-weight="700" fill="#1864ab">거리</text>
+<text x="50" y="437.8" text-anchor="start" font-size="16" font-weight="700" fill="#1864ab">카메라</text>
+<text x="122" y="437.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">차에 단 카메라, 낮은 자리</text>
+<text x="50" y="468.8" text-anchor="start" font-size="16" font-weight="700" fill="#1864ab">찾는 것</text>
+<text x="122" y="468.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">사람</text>
+<text x="50" y="499.8" text-anchor="start" font-size="16" font-weight="700" fill="#1864ab">계산</text>
+<text x="122" y="499.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">사람까지의 거리</text>
+<text x="50" y="530.8" text-anchor="start" font-size="16" font-weight="700" fill="#1864ab">결과</text>
+<text x="122" y="530.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">차 화면의 상자와 거리</text>
+<rect x="422" y="84" width="356" height="472" rx="12" fill="#ebfbee" fill-opacity="1" stroke="#2b8a3e" stroke-width="2"/>
+<rect x="438" y="102" width="32" height="32" rx="16" fill="#2b8a3e" fill-opacity="1" stroke="#2b8a3e" stroke-width="1.3"/>
+<text x="454" y="124.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">2</text>
+<text x="482" y="125.9" text-anchor="start" font-size="22" font-weight="700" fill="#212529">클린룸으로 옮김</text>
+<text x="482" y="153.8" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">2026년 12월 · 합성 영상으로 확인</text>
+<path d="M740 366L740 200" fill="none" stroke="#5c636a" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M723 367L740 346L757 367" fill="none" stroke="#5c636a" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="716" y="186" width="36" height="22" rx="4" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<polygon points="716,198 470,218 470,366 692,366" fill="#ffe066" fill-opacity="0.35" stroke="none" stroke-width="1" stroke-opacity="1"/>
+<path d="M442 366L758 366" fill="none" stroke="#5c636a" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="462" y="366" width="214" height="11" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#2b8a3e" stroke-width="1.5"/>
+<rect x="497.4" y="268.7" width="33.3" height="97.3" rx="11.5" fill="#868e96" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="514" cy="252.1" r="14.1" fill="#868e96" stroke="none" stroke-width="1.5"/>
+<rect x="488.4" y="231" width="51.2" height="141" rx="3" fill="none" fill-opacity="1" stroke="#2b8a3e" stroke-width="3"/>
+<circle cx="514" cy="371.5" r="6.5" fill="#d02b2b" stroke="#fff" stroke-width="1.5"/>
+<rect x="595.4" y="268.7" width="33.3" height="97.3" rx="11.5" fill="#868e96" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="612" cy="252.1" r="14.1" fill="#868e96" stroke="none" stroke-width="1.5"/>
+<rect x="586.4" y="231" width="51.2" height="141" rx="3" fill="none" fill-opacity="1" stroke="#2b8a3e" stroke-width="3"/>
+<circle cx="612" cy="371.5" r="6.5" fill="#d02b2b" stroke="#fff" stroke-width="1.5"/>
+<text x="569" y="403.4" text-anchor="middle" font-size="15" font-weight="700" fill="#2b8a3e">매트 위 어디에 몇 명</text>
+<text x="442" y="437.8" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">카메라</text>
+<text x="514" y="437.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">높은 스탠드에 고정</text>
+<text x="442" y="468.8" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">찾는 것</text>
+<text x="514" y="468.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">사람 (같은 모델)</text>
+<text x="442" y="499.8" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">계산</text>
+<text x="514" y="499.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">바닥 위 위치와 인원</text>
+<text x="442" y="530.8" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">결과</text>
+<text x="514" y="530.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">관제 화면의 점과 인원</text>
+<path d="M390 130L406.3 130" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="418,130 404.7,124 404.7,136" fill="#212529"/>
+<rect x="814" y="84" width="356" height="472" rx="12" fill="#fff4e6" fill-opacity="1" stroke="#c25e00" stroke-width="2"/>
+<rect x="830" y="102" width="32" height="32" rx="16" fill="#c25e00" fill-opacity="1" stroke="#c25e00" stroke-width="1.3"/>
+<text x="846" y="124.5" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">3</text>
+<text x="874" y="125.9" text-anchor="start" font-size="22" font-weight="700" fill="#212529">노광 구역에 맞춤</text>
+<text x="874" y="153.8" text-anchor="start" font-size="16" font-weight="700" fill="#c25e00">2027년 1월 · 지금, 공간은 계획</text>
+<path d="M1132 366L1132 200" fill="none" stroke="#5c636a" stroke-width="5" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M1115 367L1132 346L1149 367" fill="none" stroke="#5c636a" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="1108" y="186" width="36" height="22" rx="4" fill="#212529" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<polygon points="1108,198 862,218 862,366 1084,366" fill="#ffe066" fill-opacity="0.35" stroke="none" stroke-width="1" stroke-opacity="1"/>
+<path d="M834 366L1150 366" fill="none" stroke="#5c636a" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="854" y="366" width="214" height="11" rx="0" fill="#74c0fc" fill-opacity="1" stroke="#c25e00" stroke-width="1.5"/>
+<path d="M854 366L854 194" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<rect x="876" y="190" width="150" height="9" rx="3" fill="#ffd43b" fill-opacity="1" stroke="#e8a200" stroke-width="1.5"/>
+<rect x="897.4" y="268.7" width="33.3" height="97.3" rx="11.5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.5"/>
+<circle cx="914" cy="252.1" r="16.9" fill="#fff" stroke="#212529" stroke-width="1.5"/>
+<rect x="904.1" y="245.7" width="19.7" height="7" rx="2" fill="#f1c9a5" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="903.4" y="253.5" width="21.1" height="11.3" rx="2" fill="#74c0fc" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="888.4" y="231" width="51.2" height="141" rx="3" fill="none" fill-opacity="1" stroke="#c25e00" stroke-width="3"/>
+<circle cx="914" cy="371.5" r="6.5" fill="#d02b2b" stroke="#fff" stroke-width="1.5"/>
+<rect x="995.4" y="268.7" width="33.3" height="97.3" rx="11.5" fill="#fff" fill-opacity="1" stroke="#212529" stroke-width="1.5"/>
+<circle cx="1012" cy="252.1" r="16.9" fill="#fff" stroke="#212529" stroke-width="1.5"/>
+<rect x="1002.1" y="245.7" width="19.7" height="7" rx="2" fill="#f1c9a5" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="1001.4" y="253.5" width="21.1" height="11.3" rx="2" fill="#74c0fc" fill-opacity="1" stroke="none" stroke-width="1.2"/>
+<rect x="986.4" y="231" width="51.2" height="141" rx="3" fill="none" fill-opacity="1" stroke="#c25e00" stroke-width="3"/>
+<circle cx="1012" cy="371.5" r="6.5" fill="#d02b2b" stroke="#fff" stroke-width="1.5"/>
+<text x="961" y="403.4" text-anchor="middle" font-size="15" font-weight="700" fill="#c25e00">매트 위 어디에 몇 명</text>
+<text x="834" y="437.8" text-anchor="start" font-size="16" font-weight="700" fill="#c25e00">카메라</text>
+<text x="906" y="437.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">높이 2.0m에서 내려다봄</text>
+<text x="834" y="468.8" text-anchor="start" font-size="16" font-weight="700" fill="#c25e00">찾는 것</text>
+<text x="906" y="468.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">사람. 후드와 마스크는 계획</text>
+<text x="834" y="499.8" text-anchor="start" font-size="16" font-weight="700" fill="#c25e00">계산</text>
+<text x="906" y="499.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">위치와 인원. 행동은 계획</text>
+<text x="834" y="530.8" text-anchor="start" font-size="16" font-weight="700" fill="#c25e00">결과</text>
+<text x="906" y="530.9" text-anchor="start" font-size="16.5" font-weight="400" fill="#212529">관제 화면과 경보</text>
+<path d="M782 130L798.3 130" fill="none" stroke="#212529" stroke-width="4" stroke-linejoin="round" stroke-linecap="butt"/>
+<polygon points="810,130 796.7,124 796.7,136" fill="#212529"/>
+<text x="600" y="594.8" text-anchor="middle" font-size="19" font-weight="700" fill="#212529">사람을 찾는 모델은 RC카에서 만든 것 그대로예요. 달라진 것은 카메라 자리와 찾은 다음의 계산이에요.</text>
+<text x="600" y="625.8" text-anchor="middle" font-size="16" font-weight="400" fill="#5c636a">다음은 실제 카메라로 찍은 영상에서 얼마나 찾는지 채점하는 것이에요. 사람과 장비의 모습은 약도예요.</text>
+</svg>
