@@ -2,8 +2,8 @@
 
 좌표계 (README "좌표")
 - 프레임 px: u 오른쪽 · v 아래 (처리 프레임 크기 기준)
-- 매트 m: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → 오른쪽(D 쪽) · y → 앞(카메라 쪽) · z → 바닥 아래
-- 모형 평면 cm = 매트 m × 100 ÷ k · B는 x 0~24 · D는 x 24~38 (3D 설계의 x와 같음 · y = z_3d + 10)
+- 매트 m: 원점 = 매트 뒤-왼쪽 귀퉁이 · x → 오른쪽(안쪽 문 쪽) · y → 앞(카메라 쪽) · z → 바닥 아래
+- 모형 평면 cm = 매트 m × 100 ÷ k · B 청정 구역은 x 0~24 (3D 설계의 x와 같음 · y = z_3d + 10)
 - 마커 그림의 위쪽은 매트 뒤(y = 0 쪽)를 향해요 → 꼭짓점 순서: 뒤-왼 · 뒤-오 · 앞-오 · 앞-왼
 
 실행 예 (pi/ 폴더에서)
@@ -74,7 +74,7 @@ class MatLayout:
         return None
 
 
-def corner_layout(k: float, plan_cm: tuple[float, float] = (38.0, 20.0), ids: Sequence[int] = (40, 41, 42, 43),
+def corner_layout(k: float, plan_cm: tuple[float, float] = (24.0, 20.0), ids: Sequence[int] = (40, 41, 42, 43),
                   size_m: float = 0.15, inset_m: float = 0.02, dictionary: str = "DICT_4X4_50",
                   extra: Sequence[dict[str, Any]] = ()) -> MatLayout:
     """네 귀퉁이 마커 배치 · 마커 바깥 변이 매트 가장자리에서 inset_m 안쪽."""
@@ -234,7 +234,7 @@ class CameraPose:
     tilt_deg: float         # 아래로 기울어진 각 (rig-plan.py의 "기울기"와 비교)
     yaw_deg: float          # 매트 뒤쪽을 정면으로 볼 때 0 · 오른쪽으로 돌면 +
     stand_back_m: float     # 카메라 바로 아래 바닥 → 매트 앞 끝 (rig-plan.py의 "스탠드 거리")
-    lateral_m: float        # 매트 가운데 줄에서 옆으로 벗어난 거리 (+ = D 쪽)
+    lateral_m: float        # 매트 가운데 줄에서 옆으로 벗어난 거리 (+ = 안쪽 문 쪽)
 
     def to_dict(self) -> dict[str, Any]:
         return {"rvec": [round(float(v), 6) for v in self.rvec], "tvec": [round(float(v), 6) for v in self.tvec],

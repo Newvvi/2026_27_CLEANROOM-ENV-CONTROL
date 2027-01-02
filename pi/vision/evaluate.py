@@ -1,13 +1,13 @@
 """V0 평가 — pipeline 기록(CSV) + 매트 기준점(gt_points_k*.csv) → 위치 오차 · 재현율 · 정밀도 · FPS · 지연 (파트/통합관제/카메라_사람감지.md 6장).
 
 준비 (pi/ 폴더에서)
-  1. python -m vision.markers --out <인쇄 폴더>                    → gt_points_k3.csv (P01~P12 · 매트 m)
+  1. python -m vision.markers --out <인쇄 폴더>                    → gt_points_k5.csv (P01~P12 · 매트 m)
   2. 사람 한 명이 기준점 십자 위에 차례로 서서 (점마다 5초쯤) 녹화 또는 실시간 실행
      python -m vision.pipeline --config vision/config.json --source clip.mp4 --dry-run \\
          --log-csv out/track.csv --stats-out out/stats.json
   3. 언제 어느 점에 섰는지 → segments.csv (빈 틀: --template)
-     python -m vision.evaluate --gt gt_points_k3.csv --template out/segments.csv
-  4. python -m vision.evaluate --log out/track.csv --gt gt_points_k3.csv --segments out/segments.csv \\
+     python -m vision.evaluate --gt gt_points_k5.csv --template out/segments.csv
+  4. python -m vision.evaluate --log out/track.csv --gt gt_points_k5.csv --segments out/segments.csv \\
          --stats out/stats.json --json-out out/eval.json
 
 segments.csv — point_id,t_start_s,t_end_s[,persons]

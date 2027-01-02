@@ -50,8 +50,8 @@ python -m vision.pipeline --config vision/config.json --save-floor vision/local/
 # 5. 평가: 기준점 P01~P12에 차례로 서서 녹화한 영상으로
 python -m vision.pipeline --config vision/config.json --source vision/local/v0.mp4 --dry-run --quiet \
     --log-csv vision/local/track.csv --stats-out vision/local/stats.json > /dev/null
-python -m vision.evaluate --gt ../../vision-print/gt_points_k3.csv --template vision/local/segments.csv   # 빈 표 → 선 시각 채우기
-python -m vision.evaluate --log vision/local/track.csv --gt ../../vision-print/gt_points_k3.csv \
+python -m vision.evaluate --gt ../../vision-print/gt_points_k5.csv --template vision/local/segments.csv   # 빈 표 → 선 시각 채우기
+python -m vision.evaluate --log vision/local/track.csv --gt ../../vision-print/gt_points_k5.csv \
     --segments vision/local/segments.csv --stats vision/local/stats.json --json-out vision/local/eval.json
 ```
 
@@ -60,7 +60,7 @@ python -m vision.evaluate --log vision/local/track.csv --gt ../../vision-print/g
 ```bash
 python -m vision.publish --demo --dry-run     # 가짜 사람 3명이 움직이는 메시지
 python -m vision.selftest                     # 합성 장면으로 전체 시험
-python vision/rig-plan.py --lens 6 --scale 3  # 스탠드 거리와 기울기
+python vision/rig-plan.py --lens 6 --scale 10 # 스탠드 거리와 기울기
 ```
 
 인쇄 파일은 팀 드라이브에 둬요. 녹화와 `--save-debug` 그림에는 사람이 나오니 저장소에 올리지 않아요.
@@ -73,12 +73,12 @@ python vision/rig-plan.py --lens 6 --scale 3  # 스탠드 거리와 기울기
 |---|---|---|
 | `camera.source` | `picamera2` | 웹캠 번호, 영상 파일, 사진 폴더도 돼요 |
 | `camera.rotate_180` | `false` | 카메라를 거꾸로 달았을 때 `true` |
-| `mat.k` | 3 | 매트 배율. 인쇄한 매트와 같아야 해요 (집 시험 3, 전시 5나 8) |
-| `mat.plan_cm` | 38 × 20 | 모형 바닥 크기 (청정 구역 24 + 에어샤워실 14) |
+| `mat.k` | 5 | 매트 배율. 인쇄한 매트와 같아야 해요 (집 시험 5, 전시 10) |
+| `mat.plan_cm` | 24 × 20 | 모형의 청정 구역 바닥 크기. 에어샤워실은 카메라에 안 보여서 뺐어요 (결정 145) |
 | `mat.marker_size_m` | 0.15 | 마커 한 변. **인쇄해서 잰 값**으로 |
 | `mat.floor_mode` | `auto` | `auto`는 마커로 바닥을 찾고 안 되면 저장한 값, `fixed`는 저장한 값만 |
-| `zones` | B 0~24, D 24~38 | 구역의 x 범위(cm)와 최대 인원 |
-| `doors_cm` | 바깥문 x 38, 안쪽 문 x 24 | 문 자리 (그림과 인쇄용) |
+| `zones` | B 0~24 | 구역의 x 범위(cm)와 최대 인원 |
+| `doors_cm` | 안쪽 문 x 24, 뒤에서 6~15 | 실제 크기 공간의 문 0.9m를 10으로 나눈 자리 (그림과 인쇄용) |
 | `detector.model` | `local/models/…onnx` | 모델 파일은 저장소에 없어요. 위 0번의 `get_model.py`로 받아요 |
 | `mqtt.host` | `localhost` | 관제 파이의 주소 |
 | `mqtt.username` | `cleanroom` | MQTT 서버에 만든 이름과 같아야 해요 ([파이 설치](../deploy/README.md)) |
@@ -92,7 +92,7 @@ python vision/rig-plan.py --lens 6 --scale 3  # 스탠드 거리와 기울기
 |---|---|---|
 | 화면 | 왼쪽 위에서 오른쪽, 아래로 | 픽셀 |
 | 매트 | 뒤쪽 왼 귀퉁이(마커 40, 청정 구역 쪽)에서 x는 오른쪽, y는 카메라 쪽 | m |
-| 모형 | 매트 좌표 × 100 ÷ `k`. 청정 구역 x 0~24, 에어샤워실 x 24~38, 깊이 0~20 | cm |
+| 모형 | 매트 좌표 × 100 ÷ `k`. 청정 구역 x 0~24, 깊이 0~20 | cm |
 
 카메라는 매트 앞에서 뒤쪽을 봐요. 발 위치는 사람 상자의 아래쪽 가운데로 잡아요. 매트를 살짝 벗어나면 구역이 `out`이 되고, 0.3m보다 멀면 버려요.
 
@@ -102,8 +102,8 @@ JSON 한 줄이고 `ts`는 비전 파이의 유닉스 시각(초)이에요.
 
 | 주제 | 언제 | 예 |
 |---|---|---|
-| `vision/persons` | 1초에 5번 (사람이 없으면 빈 목록) | `{"ts":1797379200.2,"persons":[{"id":3,"x_m":1.12,"y_m":0.64,"zone":"D","conf":0.81}]}` |
-| `vision/status` | 1초에 1번 | `{"ts":1797379201.0,"fps":5.1,"markers":4,"ok":true,"k":3.0}` (`k`는 매트 배율) |
+| `vision/persons` | 1초에 5번 (사람이 없으면 빈 목록) | `{"ts":1797379200.2,"persons":[{"id":3,"x_m":0.72,"y_m":0.64,"zone":"B","conf":0.81}]}` |
+| `vision/status` | 1초에 1번 | `{"ts":1797379201.0,"fps":5.1,"markers":4,"ok":true,"k":5.0}` (`k`는 매트 배율) |
 | `vision/events` | 일이 생겼을 때 | `{"ts":1797379201.0,"name":"zone_enter","id":3,"zone":"B"}` |
 | `vision/frame` | 누가 볼 때만, 1초에 5장까지 | `{"ts":1797379200.2,"n":12,"w":640,"h":480,"jpg":"…","boxes":[[0.41,0.22,0.08,0.39,0.81,1]]}` |
 | `vision/frame_req` | 관제 서버가 보냄. 누가 보는 동안 1초에 1번 | `{}` |
@@ -114,15 +114,15 @@ JSON 한 줄이고 `ts`는 비전 파이의 유닉스 시각(초)이에요.
 
 ## 합성 시험 결과
 
-2026-12-19, PC에서, 그림은 모두 합성이고 사람 찾기는 정답에 잡음을 섞은 가짜 감지기를 썼어요. **실제 카메라의 성능이 아니에요.**
+PC에서, 그림은 모두 합성이고 사람 찾기는 정답에 잡음을 섞은 가짜 감지기를 썼어요. **실제 카메라의 성능이 아니에요.**
 
-| 시험 | 결과 |
-|---|---|
-| 전체 시험 (`vision.selftest --fixed`) | 재현율 0.980, 정밀도 1.000, 위치 오차 중앙값 0.061m, p90 0.095m |
-| 렌즈 보정 (6mm, 28장) | 오차 RMS 0.078픽셀 |
-| 스탠드를 옮긴 뒤 다시 보정 안 함 (`fixed`) | 경고가 나오고 오차 중앙값 0.145m |
+| 시험 | 조건 | 결과 |
+|---|---|---|
+| 전체 시험 (`vision.selftest --fixed`) | 2027-01-02, 5배 매트, 높이 2.0m | 재현율 0.980, 정밀도 1.000, 위치 오차 중앙값 0.041m, p90 0.069m |
+| 렌즈 보정 (6mm, 28장) | 2026-12-19 | 오차 RMS 0.078픽셀 |
+| 스탠드를 옮긴 뒤 다시 보정 안 함 (`fixed`) | 2026-12-19, 예전 3배 매트 | 경고가 나오고 오차 중앙값 0.145m |
 
 실제로 할 때 먼저 볼 것이 두 가지예요.
 
-- **옆으로 밀림:** 내려다보면 매트 가장자리의 사람이 바깥으로 기울어 보여요. 합성에서는 가장자리가 8~9cm 밀렸어요.
+- **옆으로 밀림:** 내려다보면 매트 가장자리의 사람이 바깥으로 기울어 보여요. 예전 3배 매트의 합성에서는 가장자리가 8~9cm 밀렸어요.
 - **앞으로 밀림:** 상자 아래 끝이 발끝이면 발 가운데보다 12cm쯤 앞으로 나와요. `evaluate.py`의 "평균 치우침"을 보고 보정 방법을 정해요.

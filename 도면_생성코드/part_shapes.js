@@ -5354,14 +5354,14 @@ var PartShapes = (function () {
     for (i = 1; i < m.d; i++) line(0, i, m.w, i, i % 5 ? '#c9d6e2' : '#8b97a3', i % 5 ? 1.5 : 3);
     m.flaps.forEach(function (f, j) {
       g.fillStyle = 'rgba(24,95,165,0.10)'; g.fillRect(Q(f[0]), Q(f[1]), Q(f[2]), Q(f[3])); g.setLineDash([22, 12]); g.lineWidth = 5; g.strokeStyle = '#185FA5'; g.strokeRect(Q(f[0]), Q(f[1]), Q(f[2]), Q(f[3]));
-      word(g, '리턴 플랩 ' + (j + 1), Q(f[0] + f[2] / 2), Q(f[1] + f[3] * 0.64), 34, '#185FA5');
+      word(g, '리턴 플랩 ' + (j + 1), Q(f[0] + f[2] / 2), Q(f[1] + f[3] * 0.56), 34, '#185FA5'); word(g, f[2] * m.k + ' × ' + f[3] * m.k + 'cm', Q(f[0] + f[2] / 2), Q(f[1] + f[3] * 0.76), 38, '#185FA5');
     });
     g.setLineDash([]);
     m.spots.forEach(function (f) { g.lineWidth = 5; g.strokeStyle = '#5f3dc4'; g.beginPath(); g.arc(Q(f[0]), Q(f[1]), 20, 0, 6.3); g.stroke(); word(g, f[2], Q(f[0]), Q(f[1]) + 44, 28, '#5f3dc4'); });
     m.pts.forEach(function (f, j) { line(f[0] - 0.5, f[1], f[0] + 0.5, f[1], '#212529', 4); line(f[0], f[1] - 0.5, f[0], f[1] + 0.5, '#212529', 4); word(g, 'P' + ('0' + (j + 1)).slice(-2), Q(f[0]) + 36, Q(f[1]) + 24, 24, '#212529', 0, ''); });
     word(g, 'B 청정 구역', Q(5.8), Q(11.3), 104, '#185FA5'); word(g, '모형 ' + m.w + ' × ' + m.d + 'cm의 ' + m.k + '배 = ' + m.w * m.k / 100 + ' × ' + (m.d * m.k / 100).toFixed(1) + 'm', Q(5.9), Q(12.75), 36, '#185FA5');
     g.lineWidth = 26; g.strokeStyle = '#333'; g.strokeRect(13, 13, cv.width - 26, cv.height - 26); line(m.w - 0.2, m.door[0], m.w - 0.2, m.door[1], '#e8891c', 40);
-    word(g, '안쪽 문', Q(m.w) - 62, Q((m.door[0] + m.door[1]) / 2), 40, '#e8891c', -Math.PI / 2);
+    word(g, '문 폭 ' + Math.round((m.door[1] - m.door[0]) * m.k) + 'cm', Q(m.w) - 62, Q((m.door[0] + m.door[1]) / 2), 40, '#e8891c', -Math.PI / 2);
     g.fillStyle = '#fff'; m.marks.forEach(function (f) { var e = m.mark / 2 + 2.5; g.fillRect(f[0] * m.k * q - e * q, f[1] * m.k * q - e * q, 2 * e * q, 2 * e * q); });
     var t = new THREE.CanvasTexture(cv); t.anisotropy = 8;
     put(group, new THREE.Mesh(new THREE.PlaneGeometry(item.sx, item.sz), new THREE.MeshStandardMaterial({ map: t, roughness: 0.65 })), 0, y + 0.02, 0, -Math.PI / 2);

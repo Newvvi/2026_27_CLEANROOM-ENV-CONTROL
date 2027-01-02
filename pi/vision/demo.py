@@ -31,7 +31,7 @@ _GRAY = base64.b64decode(
 
 
 def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
-    """시연 순서: 밖 → 바깥문 → D (3초 대기 · 분사) → 안쪽 문 → B · 12초 뒤 둘째 · 셋째 사람.
+    """시연 순서: 안쪽 문으로 청정 구역(B)에 들어와 섬 · 12초 뒤 둘째 · 셋째 사람. 에어샤워실은 벽에 가려 카메라에 안 보여요.
 
     좌표는 모형 cm로 정하고 k배 → 매트 m. 26초마다 반복.
     """
@@ -41,24 +41,24 @@ def demo_measurements(t: float, k: float) -> list[tuple[float, float]]:
         u = min(max(u, 0.0), 1.0)
         return a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u
 
-    path = [((44.0, 10.0), 0.0), ((31.0, 10.0), 3.0), ((31.0, 10.0), 6.0), ((16.0, 10.0), 9.0), ((10.0, 6.0), 12.0),
-            ((10.0, 6.0), 26.0)]   # 모형 평면 (38 × 20 · 문 가운데 y 10)
+    door = (25.5, 10.5)            # 안쪽 문 바로 밖 (모형 평면 24 × 20 · 문 가운데 y 10.5)
+    path = [(door, 3.0), ((16.0, 10.0), 6.0), ((10.0, 6.0), 9.0), ((10.0, 6.0), 26.0)]
     pts: list[tuple[float, float]] = []
     for (a, ta), (b, tb) in zip(path[:-1], path[1:]):
         if ta <= t <= tb:
             pts.append(lerp(a, b, (t - ta) / max(tb - ta, 1e-9)))
             break
     if t >= 12.0:
-        pts.append(lerp((44.0, 14.0), (16.0, 15.0), (t - 12.0) / 6.0))
-    if t >= 15.0:
-        pts.append(lerp((44.0, 6.0), (20.0, 5.0), (t - 15.0) / 6.0))
+        pts.append(lerp(door, (16.0, 15.0), (t - 12.0) / 3.0))
+    if t >= 16.0:
+        pts.append(lerp(door, (20.0, 5.0), (t - 16.0) / 3.0))
     return [(x * k / 100.0, y * k / 100.0) for x, y in pts]
 
 
 def _screen(x_cm: float, y_cm: float) -> tuple[float, float, float]:
     """모형 평면 cm → 그림 px와 그 자리의 1m 크기 (앞쪽이 아래, 크게)."""
     d = 1.0 / (2.35 - 0.045 * y_cm)               # y 0 = 뒤 · 20 = 앞
-    return W / 2 + (x_cm - 19.0) * 22.0 * d, 95.0 + 420.0 * d, 235.0 * d
+    return W / 2 + (x_cm - 12.0) * 32.0 * d, 95.0 + 420.0 * d, 235.0 * d
 
 
 def picture(t: float) -> tuple[Any, list[Box]]:
@@ -71,7 +71,7 @@ def picture(t: float) -> tuple[Any, list[Box]]:
         x0, x1 = max(0.0, sx - bw / 2), min(float(W), sx + bw / 2)
         y0, y1 = max(0.0, sy - bh), min(float(H), sy)
         if x1 - x0 > 4 and y1 - y0 > 4:
-            boxes.append((x0 / W, y0 / H, (x1 - x0) / W, (y1 - y0) / H, 0.8, x <= 38.0 + 6.0 and sy <= H))
+            boxes.append((x0 / W, y0 / H, (x1 - x0) / W, (y1 - y0) / H, 0.8, x <= 24.0 + 3.0 and sy <= H))
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
@@ -79,8 +79,7 @@ def picture(t: float) -> tuple[Any, list[Box]]:
     img = Image.new("RGB", (W, H), (150, 152, 154))
     dr = ImageDraw.Draw(img)
     dr.rectangle((0, 262, W, H), fill=(122, 120, 116))
-    for x0, x1, fill in ((0.0, 24.0, (205, 214, 222)), (24.0, 38.0, (222, 216, 200))):
-        dr.polygon([_screen(x, y)[:2] for x, y in ((x0, 0), (x1, 0), (x1, 20), (x0, 20))], fill=fill, outline=(60, 60, 60))
+    dr.polygon([_screen(x, y)[:2] for x, y in ((0, 0), (24, 0), (24, 20), (0, 20))], fill=(205, 214, 222), outline=(60, 60, 60))
     for x, y in people:
         sx, sy, m = _screen(x, y)
         dr.ellipse((sx - .24 * m, sy - .05 * m, sx + .24 * m, sy + .05 * m), fill=(96, 95, 92))
@@ -115,7 +114,7 @@ def run(pub: "Publisher", stream: "FrameStream", cfg: "VisionConfig", stop: thre
         people = []
         for i, (x, y) in enumerate(demo_measurements(t, k), start=1):
             cx, cy = x * 100.0 / k, y * 100.0 / k
-            zone = "out" if cx > 38.0 or not 0.0 <= cy <= 20.0 else "D" if cx >= 24.0 else "B"
+            zone = "B" if 0.0 <= cx < 24.0 and 0.0 <= cy < 20.0 else "out"
             if cx * k / 100.0 <= cfg.mat.plan_cm[0] * k / 100.0 + cfg.mat.margin_m:
                 people.append(SimpleNamespace(id=i, x=x, y=y, zone=zone, conf=0.8))
         pub.persons(ts, people, now)

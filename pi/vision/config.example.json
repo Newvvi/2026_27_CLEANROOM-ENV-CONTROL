@@ -10,9 +10,9 @@
   "rotate_180": false
  },
  "mat": {
-  "k": 3.0,
-  "_k": "집 V0 작은 매트 = k 3 (1.14 × 0.60 m · markers.py 인쇄 안내) · 전시는 5 또는 8 (파트/통합관제/카메라_사람감지.md 2장) · 인쇄한 매트와 같아야 해요",
-  "plan_cm": [38.0, 20.0],
+  "k": 5.0,
+  "_k": "집 V0 작은 매트 = k 5 (1.2 × 1.0 m · markers.py 인쇄 안내) · 전시는 10 (2.4 × 2.0 m · 파트/통합관제/카메라_사람감지.md 2장) · 인쇄한 매트와 같아야 해요",
+  "plan_cm": [24.0, 20.0],
   "dictionary": "DICT_4X4_50",
   "marker_ids": [40, 41, 42, 43],
   "marker_size_m": 0.15,
@@ -27,13 +27,11 @@
   "_floor_file": "pipeline --save-floor vision/local/floor.json 으로 만든 고정 스탠드 대비 값 (auto에서 마커를 못 찾으면 이걸 씀 · 없어도 됨)"
  },
  "zones": [
-  {"name": "B", "rect_cm": [0.0, 0.0, 24.0, 20.0], "polygon_cm": null, "max_persons": 2},
-  {"name": "D", "rect_cm": [24.0, 0.0, 38.0, 20.0], "polygon_cm": null, "max_persons": null}
+  {"name": "B", "rect_cm": [0.0, 0.0, 24.0, 20.0], "polygon_cm": null, "max_persons": 2}
  ],
- "_zones": "모형 평면 cm · B 청정 구역 x 0~24 · D 에어샤워실 x 24~38 · max_persons 2는 시연용 설정",
+ "_zones": "모형 평면 cm · B 청정 구역 x 0~24 · 에어샤워실(D)은 벽에 가려 카메라에 안 보여서 넣지 않음 · max_persons 2는 시연용 설정",
  "doors_cm": {
-  "outer": [[38.0, 5.0], [38.0, 15.0]],
-  "inner": [[24.0, 5.0], [24.0, 15.0]]
+  "inner": [[24.0, 6.0], [24.0, 15.0]]
  },
  "detector": {
   "model": "local/models/rc_v2_B_320x240_fp32.onnx",
@@ -64,7 +62,7 @@
   "accel_std_mps2": 2.0,
   "zone_debounce": 2,
   "zone_margin_cm": 1.0,
-  "event_zones": ["B", "D"]
+  "event_zones": ["B"]
  },
  "mqtt": {
   "host": "localhost",

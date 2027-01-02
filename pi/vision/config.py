@@ -26,8 +26,8 @@ class CameraConfig:
 
 @dataclass
 class MatConfig:
-    k: float = 5.0                            # 매트 배율 (모형 평면 × k)
-    plan_cm: tuple[float, float] = (38.0, 20.0)  # 모형 평면 (B 24 + D 14) × 깊이 20 cm
+    k: float = 10.0                           # 매트 배율 (모형 평면 × k)
+    plan_cm: tuple[float, float] = (24.0, 20.0)  # 모형 평면 (B 청정 구역 24 × 깊이 20 cm · D는 벽에 가려 카메라에 안 보임)
     dictionary: str = "DICT_4X4_50"
     marker_ids: tuple[int, int, int, int] = (40, 41, 42, 43)  # 뒤-왼쪽 · 뒤-오른쪽 · 앞-오른쪽 · 앞-왼쪽
     marker_size_m: float = 0.15               # 마커 한 변 (인쇄 뒤 실측값으로)
@@ -80,7 +80,7 @@ class TrackerConfig:
     accel_std_mps2: float = 2.0               # 가속도 잡음 (m/s²) · 등속 모델
     zone_debounce: int = 2                    # 구역이 바뀐 것을 연속 이만큼 확인한 뒤 이벤트
     zone_margin_cm: float = 1.0               # 새 구역 경계에서 이만큼(모형 cm) 안쪽이어야 바뀜
-    event_zones: tuple[str, ...] = ("B", "D")
+    event_zones: tuple[str, ...] = ("B",)
 
 
 @dataclass
@@ -130,11 +130,9 @@ class VisionConfig:
     mat: MatConfig = field(default_factory=MatConfig)
     zones: list[ZoneConfig] = field(default_factory=lambda: [
         ZoneConfig(name="B", rect_cm=(0.0, 0.0, 24.0, 20.0), max_persons=2),
-        ZoneConfig(name="D", rect_cm=(24.0, 0.0, 38.0, 20.0), max_persons=None),
     ])
     doors_cm: dict[str, list[tuple[float, float]]] = field(default_factory=lambda: {
-        "outer": [(38.0, 5.0), (38.0, 15.0)],   # 문 z -5 ~ 5 → y = z + 10
-        "inner": [(24.0, 5.0), (24.0, 15.0)],
+        "inner": [(24.0, 6.0), (24.0, 15.0)],   # 실제 크기 공간의 문 0.9 m ÷ 10배 (가운데는 모형 안쪽 문과 같은 y 10.5)
     })
     detector: DetectorConfig = field(default_factory=DetectorConfig)
     filter: FilterConfig = field(default_factory=FilterConfig)
