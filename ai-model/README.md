@@ -88,6 +88,7 @@ python -s tools/smoke_exhibition.py               # 도구 전체 시험. 그린
 | 하려는 것 | 볼 곳 |
 |---|---|
 | 시험 영상 채점, 추가 학습 | [전시 영상 채점과 추가 학습](tools/exhibition/README.md) |
+| 어디서 학습하고 무엇을 찍을지 보기 (계획) | [외부 GPU 학습 계획](../파트/통합관제/외부GPU_학습계획.md), [사람 감지 데이터셋 계획](../파트/통합관제/사람감지_데이터셋_계획.md) |
 | 448 × 336 모델 만들기 | `python -s tools/export_model.py <best.pt> --input 448x336` |
 | 새 모델과 지금 모델 비교 | `python -s tools/compare_to_baseline.py <새 모델.onnx>` |
 | 어디서 틀리는지 보기 | `python -s tools/diagnose_errors.py --set coco` |
