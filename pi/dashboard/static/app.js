@@ -407,17 +407,17 @@ function renderFloor(vs) {
   const known = vs.id === "ok" || vs.id === "stale";
   const ps = known ? ((S.vision.persons || {}).persons || []) : [];
   const k = Number((S.vision.status || {}).k) || 0;
-  const cnt = { B: 0, D: 0, out: 0 };
+  const cnt = { B: 0, out: 0 };                   // D는 벽에 가려 카메라에 안 보임
   for (const p of ps) if (p.zone in cnt) cnt[p.zone]++;
   const box = (id) => {
     const z = FLOOR[id], x = z.x * 10, w = z.w * 10;
-    return `<rect class="fz" x="${x}" y="0" width="${w}" height="${FLOOR.d * 10}"/><text x="${x + 2}" y="-8">${z.name}</text><text class="cnt" x="${x + w - 8}" y="26">${known ? cnt[id] + "명" : "—"}</text>`;
+    return `<rect class="fz" x="${x}" y="0" width="${w}" height="${FLOOR.d * 10}"/><text x="${x + 2}" y="-8">${z.name}</text><text class="cnt" x="${x + w - 8}" y="26">${id === "D" ? "안 보임" : known ? cnt[id] + "명" : "—"}</text>`;
   };
   const dots = k > 0 ? ps.map((p) => {
-    const x = Math.min(Math.max(p.x_m * 1000 / k, -8), 446), y = Math.min(Math.max(p.y_m * 1000 / k, -8), 212);
+    const x = Math.min(Math.max(p.x_m * 1000 / k, -8), 248), y = Math.min(Math.max(p.y_m * 1000 / k, -8), 212);
     return `<circle class="pd${p.zone === "out" ? " out" : ""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12"/><text class="pi" x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}">${esc(p.id)}</text>`;
   }).join("") : "";
-  $("floor").innerHTML = `${box("B")}${box("D")}<path class="fd" d="M240 50V150M380 50V150"/>${dots}<text x="0" y="226">▼ 카메라 쪽</text>${cnt.out ? `<text x="380" y="226" text-anchor="end">매트 밖 ${cnt.out}명</text>` : ""}`;
+  $("floor").innerHTML = `${box("B")}${box("D")}<path class="fd" d="M240 80V130M380 80V130"/>${dots}<text x="0" y="226">▼ 카메라 쪽</text>${cnt.out ? `<text x="380" y="226" text-anchor="end">매트 밖 ${cnt.out}명</text>` : ""}`;
   $("floor").parentElement.classList.toggle("old", vs.id !== "ok");
 }
 function renderCam() {

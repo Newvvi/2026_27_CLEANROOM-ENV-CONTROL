@@ -8,7 +8,7 @@
     python -m vision.selftest --out local/selftest  # 결과 남기기 (local/은 저장소에 안 올라가요)
     python -m vision.selftest --fixed               # 마커를 지운 장면 (고정 스탠드 · 저장한 바닥 보정)
 
-만드는 것: ChArUco 보정 사진 28장(참 렌즈 = IMX477 + 6mm · 가정 왜곡) → calibrate → k=3 매트 위에서 사람 한 명이
+만드는 것: ChArUco 보정 사진 28장(참 렌즈 = IMX477 + 6mm · 가정 왜곡) → calibrate → k=5 매트 위에서 사람 한 명이
 P01~P12에 차례로 3초씩 서는 10 fps 장면 + 가짜 감지 상자(2% 놓침 · 엉뚱한 상자 섞음) → pipeline(--dry-run) → evaluate.
 필요: opencv-python-headless 4.8 이상 · numpy · Pillow (requirements-vision.txt) · 메모리 약 1 GB · 이 PC에서 약 35초.
 """
@@ -81,14 +81,14 @@ def make_calib_shots(out: Path, rays: np.ndarray, n: int = 28, seed: int = 1) ->
 
 
 def make_scene(out: Path, rays: np.ndarray, gt_csv: Path, *, hide_markers: bool, seed: int = 7,
-               height: float = 2.3, stand: float = 2.0, tilt_deg: float = 29.1, fps: float = 10.0,
+               height: float = 2.0, stand: float = 2.2, tilt_deg: float = 22.5, fps: float = 10.0,
                dwell: float = 3.0, walk: float = 1.0, noise_px: float = 2.0) -> None:
-    """k=3 매트 + 사람 한 명 → frames/ · boxes.json(가짜 감지) · segments.csv."""
+    """k=5 매트 + 사람 한 명 → frames/ · boxes.json(가짜 감지) · segments.csv."""
     rng = np.random.default_rng(seed)
     (out / "frames").mkdir(parents=True, exist_ok=True)
     cfg = default_config()
-    cfg.mat.k = 3.0
-    lay = corner_layout(3.0, cfg.mat.plan_cm, cfg.mat.marker_ids, cfg.mat.marker_size_m, cfg.mat.marker_inset_m)
+    cfg.mat.k = 5.0
+    lay = corner_layout(5.0, cfg.mat.plan_cm, cfg.mat.marker_ids, cfg.mat.marker_size_m, cfg.mat.marker_inset_m)
     mw, md = lay.size_m
     ppm = 2.0
     fonts = find_fonts()
@@ -101,7 +101,7 @@ def make_scene(out: Path, rays: np.ndarray, gt_csv: Path, *, hide_markers: bool,
             cv2.rectangle(tex, tuple(int(v) for v in c - h), tuple(int(v) for v in c + h), (255, 255, 255), -1)
     tex = cv2.GaussianBlur(tex, (0, 0), 0.8)
 
-    # 카메라 자세 (매트 좌표: x 오른쪽 · y 앞(카메라 쪽) · z 아래) · rig-plan 6mm k3 h2.3 → 2.0 m · 29.1°
+    # 카메라 자세 (매트 좌표: x 오른쪽 · y 앞(카메라 쪽) · z 아래) · rig-plan 6mm k5 h2.0 → 2.2 m · 22.5°
     tilt = math.radians(tilt_deg)
     fwd = np.array([0.0, -math.cos(tilt), math.sin(tilt)])
     xax = np.array([1.0, 0.0, 0.0])
@@ -234,8 +234,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[selftest] 폴더 {root}")
         quiet = io.StringIO()
         with contextlib.redirect_stdout(quiet):
-            markers.main(["--out", str(root / "print"), "--k", "3", "--what", "mat"])
-        gt = root / "print" / "gt_points_k3.csv"
+            markers.main(["--out", str(root / "print"), "--k", "5", "--what", "mat"])
+        gt = root / "print" / "gt_points_k5.csv"
         print("[selftest] 1/5 광선 계산 · 보정 사진 28장")
         rays = pixel_rays()
         make_calib_shots(root / "calib", rays)
@@ -248,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
 
         cfg = json.loads((Path(__file__).parent / "config.example.json").read_text(encoding="utf-8"))
         cfg["camera"].update({"size": [W, H], "sensor_size": [W, H], "fps": 10.0, "intrinsics": str(intr)})
-        cfg["mat"].update({"k": 3.0, "floor_mode": "auto", "floor_file": str(root / "floor.json")})
+        cfg["mat"].update({"k": 5.0, "floor_mode": "auto", "floor_file": str(root / "floor.json")})
         cfg["detector"].update({"model": "selftest-fake.onnx", "sha256": ""})
         cfg_path = root / "config.json"
         cfg_path.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")

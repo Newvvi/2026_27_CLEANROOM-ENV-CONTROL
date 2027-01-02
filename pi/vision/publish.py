@@ -2,7 +2,7 @@
 
 | 주제 | 언제 | 형식 |
 |---|---|---|
-| vision/persons | 약 5 Hz (사람이 없어도 빈 목록) | {"ts":…, "persons":[{"id":3,"x_m":1.12,"y_m":0.64,"zone":"D","conf":0.81}]} |
+| vision/persons | 약 5 Hz (사람이 없어도 빈 목록) | {"ts":…, "persons":[{"id":3,"x_m":1.12,"y_m":0.64,"zone":"B","conf":0.81}]} |
 | vision/events  | 일이 생겼을 때 | {"ts":…, "name":"zone_enter", "id":3, "zone":"B"} |
 | vision/status  | 1 Hz | {"ts":…, "fps":5.1, "markers":4, "ok":true, "k":3.0} |
 

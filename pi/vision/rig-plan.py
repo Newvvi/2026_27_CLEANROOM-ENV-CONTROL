@@ -17,8 +17,8 @@ from dataclasses import dataclass
 # IMX477 유효 영역 (mm) = 4056 × 3040 px × 1.55 µm
 SENSOR_W_MM: float = 6.287
 SENSOR_H_MM: float = 4.712
-# 모형 평면 (B 청정 구역 24 + D 에어샤워실 14) × 깊이 20 cm
-PLAN_W_M: float = 0.38
+# 모형 평면 (B 청정 구역 24) × 깊이 20 cm
+PLAN_W_M: float = 0.24
 PLAN_D_M: float = 0.20
 
 
@@ -41,7 +41,7 @@ def fov_deg(lens_mm: float) -> tuple[float, float]:
     return h, v
 
 
-def plan(lens_mm: float, mat_w: float, mat_d: float, cam_h: float = 2.3,
+def plan(lens_mm: float, mat_w: float, mat_d: float, cam_h: float = 2.0,
          tall: float = 1.85, margin: float = 3.0, person_h: float = 1.7) -> RigPlan | None:
     """조건을 만족하는 가장 가까운 스탠드 거리를 5 cm 간격으로 찾아요 · 없으면 None."""
     hfov, vfov = fov_deg(lens_mm)
@@ -76,8 +76,8 @@ def fmt_m(x: float) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description="HQ 카메라 전시 키트 계산 (핀홀 모델 · 계산값)")
     ap.add_argument("--lens", type=float, nargs="+", default=[6.0, 4.0], help="렌즈 초점 거리 mm (보유 6 · 선택 4)")
-    ap.add_argument("--scale", type=float, nargs="+", default=[5.0, 8.0], help="매트 배율 k (모형 평면 38×20 cm × k)")
-    ap.add_argument("--height", type=float, default=2.3, help="카메라 높이 m")
+    ap.add_argument("--scale", type=float, nargs="+", default=[10.0, 5.0], help="매트 배율 k (모형 평면 24×20 cm × k)")
+    ap.add_argument("--height", type=float, default=2.0, help="카메라 높이 m")
     ap.add_argument("--tall", type=float, default=1.85, help="전신이 화면에 들어와야 하는 키 m")
     ap.add_argument("--person", type=float, default=1.7, help="화면 속 크기를 잴 사람 키 m")
     args = ap.parse_args()

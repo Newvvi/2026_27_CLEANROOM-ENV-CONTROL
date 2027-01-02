@@ -4,7 +4,7 @@
 저장소에는 PDF · PNG를 올리지 않아요 (AGENTS.md 7장).
 
 실행 예 (pi/ 폴더에서)
-  python -m vision.markers --out ../../vision-print                 # 전부 (k = 3 · 5 · 8)
+  python -m vision.markers --out ../../vision-print                 # 전부 (k = 5 · 10)
   python -m vision.markers --out out --what boards                  # 보정판만
   python -m vision.markers --out out --what mat --k 5 --config vision/config.json
 
@@ -114,8 +114,7 @@ def floor_marker_page(layout: MatLayout, index: int, fonts: Fonts) -> Page:
     p = Page(210.0, 297.0)
     mx, my = 105.0 - size / 2, 70.0
     name = CORNER_NAMES[index] if fonts.korean else CORNER_NAMES_EN[index]
-    side = "B" if index in (0, 3) else "D"
-    p.text(105, 10, T(f"바닥 마커 ID {m.id} · {name} ({side} 쪽)", f"Floor marker ID {m.id} · {name} ({side} side)"),
+    p.text(105, 10, T(f"바닥 마커 ID {m.id} · {name}", f"Floor marker ID {m.id} · {name}"),
            7.0, anchor="mt", bold=True)
     p.text(105, 21, f"{layout.dictionary} · {size:g} mm · vision V0 mat corner", 3.4, anchor="mt")
     # 매트 뒤쪽 화살표 (마커 위쪽 = 매트 뒤 = 카메라 반대쪽)
@@ -247,7 +246,7 @@ def draw_mat(p: Page, layout: MatLayout, zones: Sequence[Zone], doors_cm: dict[s
 
     if detail:
         for gx in np.arange(500.0, W - 1e-6, 500.0):
-            if not quiet(gx, D - 10.0 * k, 12.0 * k):
+            if not quiet(gx, D - 10.0 * k, 32.0 * k):   # 마커 이름 글자까지 비킴
                 p.text(X(gx), Y(D) - sz(5.0, 1.5), f"x {gx / 1000:g} m", sz(5.0, 2.0), GRAY, "md")
         for gy in np.arange(500.0, D - 1e-6, 500.0):
             if not quiet(10.0 * k, gy, 12.0 * k):
@@ -303,10 +302,10 @@ def _rig_rows(layout: MatLayout) -> list[str]:
         spec.loader.exec_module(mod)
     W, D = layout.size_m
     rows = []
-    for h in (2.3, 2.0):
-        r = mod.plan(6.0, W, D, cam_h=h)
+    for lens in (6.0, 4.0):
+        r = mod.plan(lens, W, D, cam_h=2.0)
         if r is not None:
-            rows.append(f"6 mm · {h:g} m → {r.stand_back_m:.2f} m · {r.tilt_deg:.1f}° · {W:.1f} × {r.floor_d_m:.1f} m")
+            rows.append(f"{lens:g} mm · 2.0 m → {r.stand_back_m:.2f} m · {r.tilt_deg:.1f}° · {W:.1f} × {r.floor_d_m:.1f} m")
     return rows
 
 
@@ -326,8 +325,8 @@ def mat_overview_page(layout: MatLayout, zones: Sequence[Zone], doors_cm: dict[s
                      f"계산값 (실측 확인 필요) · {time.strftime('%Y-%m-%d')}",
                      f"model plan {layout.plan_cm[0]:g} x {layout.plan_cm[1]:g} cm x {k:g} · scale 1:{scale:g} · "
                      f"computed values · {time.strftime('%Y-%m-%d')}"), 3.4)
-    p.text(14, 30, T("카메라는 매트 앞쪽(아래)에 · 화면 왼쪽 B · 오른쪽 D · 마커 위쪽은 매트 뒤(위)를 향함",
-                     "camera stands at the front (bottom) · B left · D right · marker tops face the back (top)"), 3.0)
+    p.text(14, 30, T("카메라는 매트 앞쪽(아래)에 · 오른쪽이 안쪽 문 · 마커 위쪽은 매트 뒤(위)를 향함",
+                     "camera stands at the front (bottom) · inner door on the right · marker tops face the back (top)"), 3.0)
     draw_mat(p, layout, zones, doors_cm, ox, oy, s, T, detail=True)
     # 치수선
     def dim_h(x1: float, x2: float, y: float, label: str) -> None:
@@ -348,13 +347,13 @@ def mat_overview_page(layout: MatLayout, zones: Sequence[Zone], doors_cm: dict[s
         dim_h(ox + a * k * 10 * s, ox + b * k * 10 * s, oy + D * s + 9,
               f"{(b - a) * k / 100:.2f} m ({b - a:g} cm × {k:g})")
     dim_v(ox - 6, oy, oy + D * s, f"{D / 1000:.2f} m")
-    door = doors_cm.get("outer")
+    door = doors_cm.get("inner")
     if door and len(door) >= 2:
         y1, y2 = door[0][1] * k * 10, door[1][1] * k * 10
         dim_v(ox + W * s + 8, oy + y1 * s, oy + y2 * s,
               T(f"문 y {y1 / 1000:.2f}~{y2 / 1000:.2f} m", f"door y {y1 / 1000:.2f}-{y2 / 1000:.2f} m"), left=False)
-    p.text(ox, oy + D * s + 18, T("원점 (0, 0) = 뒤-왼쪽 귀퉁이 (ID 40 쪽) · x → D 쪽 · y → 앞(카메라 쪽)",
-                                  "origin (0, 0) = back-left corner (ID 40) · x → D · y → front (camera)"), 3.0)
+    p.text(ox, oy + D * s + 18, T("원점 (0, 0) = 뒤-왼쪽 귀퉁이 (ID 40 쪽) · x → 안쪽 문 쪽 · y → 앞(카메라 쪽)",
+                                  "origin (0, 0) = back-left corner (ID 40) · x → inner door · y → front (camera)"), 3.0)
     # 오른쪽 표
     tx = 300.0
     ty = 44.0
@@ -476,9 +475,9 @@ def write_guide(out: Path, cfg: VisionConfig, ks: Sequence[float]) -> Path:
 3. 바닥 매트 (k = {', '.join(f'{k:g}' for k in ks)})
    - mat_k*_full.pdf : 실제 크기 (대형 출력 · 현수막) · mat_k*_overview_a3.pdf : 치수 도면
    - gt_points_k*.csv : 위치 오차 시험 기준점 (P01~P12 십자 표시) → python -m vision.evaluate
-   - 집 시험(작은 매트)은 k = 3 (1.14 × 0.60 m) 도면대로 바닥에 테이프 + A4 마커 4장
+   - 집 시험(작은 매트)은 k = 5 (1.20 × 1.00 m) 도면대로 바닥에 테이프 + A4 마커 4장
 
-좌표: 원점 = 매트 뒤-왼쪽 귀퉁이 (B 쪽) · x → D 쪽 · y → 앞(카메라 쪽) · 모형 cm = 매트 m × 100 ÷ k
+좌표: 원점 = 매트 뒤-왼쪽 귀퉁이 · x → 안쪽 문 쪽 · y → 앞(카메라 쪽) · 모형 cm = 매트 m × 100 ÷ k
 모두 계산값이에요 · 인쇄 · 설치 뒤 실측으로 확인 (파트/통합관제/카메라_사람감지.md 6장 V0)
 """
     p = out / "PRINT_GUIDE.txt"
@@ -491,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
                                  description="인쇄 파일 만들기: ChArUco 보정판 · 바닥 마커 · 바닥 매트 (100% 인쇄)")
     ap.add_argument("--out", required=True, help="결과 폴더 (저장소 밖 · 드라이브에 올릴 곳)")
     ap.add_argument("--config", help="config.json (마커 ID · 크기 · 구역 · 문) · 없으면 기본값")
-    ap.add_argument("--k", type=float, nargs="+", default=[3.0, 5.0, 8.0], help="매트 배율 (기본 3 집 · 5 · 8)")
+    ap.add_argument("--k", type=float, nargs="+", default=[5.0, 10.0], help="매트 배율 (기본 5 집 · 10 전시)")
     ap.add_argument("--what", choices=("all", "boards", "floor", "mat"), default="all")
     ap.add_argument("--marker-mm", type=float, help="바닥 마커 한 변 mm (config보다 우선 · 기본 150)")
     ap.add_argument("--font", help="한글 글꼴 파일 (없으면 시스템에서 찾고, 그래도 없으면 영어 문구)")
