@@ -5172,6 +5172,257 @@ var PartShapes = (function () {
     put(group, cylMesh(r * 0.46, r * 0.46, h * 0.06, 24, '#f3f5f7', {}), 0, h * 0.46, 0);
   };
 
+  /* ---------- 실제 크기 사람 감지 공간 (30-2) ----------
+     카메라 · 렌즈 · 파이 5 · 쿨러 · NPU 보드의 크기는 제조사 도면과 판매 페이지 값이고, 안쪽 작은 조각의 자리는 사진을 보고 맞췄어요.
+     스탠드 · 볼헤드 · 벽 · 문 · 사람은 어떤 제품인지 정하지 않아 흔한 모양으로 그렸어요 (추정). */
+  var SATIN_BLACK = { metalness: 0.15, roughness: 0.5 };
+  function turned(r, h, n, bump, holeR) {                       // 둘레가 물결 모양인 고리 (손으로 돌리는 링). 축은 z
+    var s = new THREE.Shape(), i, N = n * 6;
+    for (i = 0; i <= N; i++) { var a = i / N * Math.PI * 2, q = r - bump * (0.5 + 0.5 * Math.cos(a * n)); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); }
+    if (holeR) { var k = new THREE.Path(); k.absarc(0, 0, holeR, 0, Math.PI * 2, true); s.holes.push(k); }
+    var g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 32 }); g.translate(0, 0, -h / 2); return g;
+  }
+  function rounded(w, h, r, holes, cuts) {                       // 모서리가 둥근 판 모양 (가운데가 0). cuts = 바깥 선을 직접 줄 때
+    var s = new THREE.Shape(), a = w / 2, b = h / 2;
+    if (cuts) cuts.forEach(function (p, i) { s[i ? 'lineTo' : 'moveTo'](p[0], p[1]); });
+    else { s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.absarc(a - r, -b + r, r, -Math.PI / 2, 0); s.lineTo(a, b - r); s.absarc(a - r, b - r, r, 0, Math.PI / 2); s.lineTo(-a + r, b); s.absarc(-a + r, b - r, r, Math.PI / 2, Math.PI); s.lineTo(-a, -b + r); s.absarc(-a + r, -b + r, r, Math.PI, Math.PI * 1.5); }
+    (holes || []).forEach(function (p) { var k = new THREE.Path(); k.absarc(p[0], p[1], p[2], 0, Math.PI * 2, true); s.holes.push(k); });
+    return s;
+  }
+  function slab(group, shape, t, color, opts, x, y, z, flat) {    // 판 모양을 두께 t로. flat이면 눕혀서 (y가 두께, 모양의 y는 −z)
+    var g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 12 }); g.translate(0, 0, -t / 2);
+    return put(group, new THREE.Mesh(g, makeStandardMat(color, opts)), x, y, z, flat ? -Math.PI / 2 : 0);
+  }
+  function limb(group, a, b, ra, rb, color, opts) {             // 두 점을 잇는 둥근 팔다리
+    var A = new THREE.Vector3().fromArray(a), B = new THREE.Vector3().fromArray(b), d = B.clone().sub(A), m = new THREE.Mesh(new THREE.CylinderGeometry(rb, ra, d.length(), 22, 1, true), makeStandardMat(color, opts));
+    m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); group.add(m);
+    [[A, ra], [B, rb]].forEach(function (p) { var s = new THREE.Mesh(new THREE.SphereGeometry(p[1], 22, 14), makeStandardMat(color, opts)); s.position.copy(p[0]); group.add(s); });
+  }
+  function lathe(group, pts, sz, color, opts, x, y, z) {          // [반지름, 높이] 목록을 돌린 몸통. sz = 앞뒤로 눌린 정도
+    var V = pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+    var g = new THREE.LatheGeometry(new THREE.SplineCurve(V).getPoints(pts.length * 4).map(function (p) { p.x = Math.max(0.01, p.x); return p; }), 36); g.scale(1, 1, sz);
+    return put(group, new THREE.Mesh(g, makeStandardMat(color, Object.assign({ side: THREE.DoubleSide }, opts))), x, y, z);
+  }
+
+  /* HQ 카메라 (IMX477) + CS 6mm 렌즈. 앞이 z+, 물체 가운데는 전체를 감싸는 상자의 가운데예요.
+     HQ 카메라 기계 도면 (mm): 기판 38 × 38 × 1.4, 구멍 Ø2.5가 모서리에서 4, 하우징 깊이 10.35, 초점 링 Ø36 × 1.2, 삼각대 블록 폭 13.97 · 깊이 12.04, 리본 단자 두께 2.75.
+     렌즈 Ø30 × 34 가운데 4는 마운트 안에 들어가요. 렌즈가 CS라 C-CS 어댑터(Ø30.75 × 5.8)는 그리지 않았어요. */
+  MAKERS.hq_camera_6mm = function (item, group) {
+    var g = new THREE.Group(), i; g.position.set(0, 0.44, -2.01); group.add(g);
+    slab(g, rounded(3.8, 3.8, 0.12, [[-1.5, -1.5, 0.125], [1.5, -1.5, 0.125], [-1.5, 1.5, 0.125], [1.5, 1.5, 0.125]]), 0.14, '#16803f', { roughness: 0.42 }, 0, 0, 0.07);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p) { [0.145, -0.005].forEach(function (z) { slab(g, rounded(0.54, 0.54, 0.269, [[0, 0, 0.125]]), 0.012, '#d9b65a', GOLD, p[0] * 1.5, p[1] * 1.5, z); }); });
+    /* 뒷면: 리본 단자 + 작은 부품 + 글자 */
+    put(g, boxMesh(2.1, 0.57, 0.2, '#e9e4d8', { roughness: 0.6 }), 0, -1.6, -0.1); put(g, boxMesh(2.2, 0.2, 0.26, '#17181b', {}), 0, -1.8, -0.13);
+    [[-0.9, 0.6, 0.5, 0.5], [0.7, 0.9, 0.42, 0.42], [0.2, 0.1, 0.3, 0.2], [-0.4, -0.5, 0.2, 0.3], [1.1, -0.1, 0.18, 0.3], [0.9, -0.8, 0.3, 0.18], [-1.1, -0.6, 0.18, 0.3]].forEach(function (p) { put(g, boxMesh(p[2], p[3], 0.07, '#17181b', {}), p[0], p[1], -0.035); });
+    var back = new THREE.Group(); print(back, 2.6, 0.5, 0, 0, 0, function (c, W, H) { word(c, 'Raspberry Pi', W / 2, H * 0.3, H * 0.34, '#fff'); word(c, 'High Quality Camera', W / 2, H * 0.72, H * 0.3, '#fff'); });
+    back.rotation.set(-Math.PI / 2, Math.PI, 0); back.position.set(0, 1.45, -0.012); g.add(back);
+    /* 검은 금속 하우징: 몸통 · 위 조임 블록(가운데 틈 0.8mm) · 아래 삼각대 블록 */
+    put(g, cylMesh(1.72, 1.72, 1.035, 48, '#1b1c1f', SATIN_BLACK), 0, 0, 0.657, Math.PI / 2);
+    [-1, 1].forEach(function (s) { put(g, boxMesh(0.468, 0.62, 0.502, '#1b1c1f', SATIN_BLACK), s * 0.274, 1.85, 0.924); });
+    put(g, cylMesh(0.14, 0.14, 1.12, 16, '#2c2e32', METAL), 0, 1.96, 0.924, 0, 0, Math.PI / 2);
+    slab(g, rounded(0, 0, 0, null, [[-1.2, -1.2], [-1.1, -2.0], [-0.7, -2.3], [-0.7, -3.04], [0.7, -3.04], [0.7, -2.3], [1.1, -2.0], [1.2, -1.2]]), 1.204, '#1b1c1f', SATIN_BLACK, 0, 0, 0.6);
+    put(g, cylMesh(0.32, 0.32, 0.05, 20, '#08090a', {}), 0, -3.03, 0.6);                       // 1/4인치 나사 구멍
+    put(g, boxMesh(0.16, 0.16, 0.05, '#c7ccd1', METAL), 0.95, -1.6, 1.2);
+    put(g, new THREE.Mesh(turned(1.8, 0.12, 40, 0.07, 1.25), makeStandardMat('#232529', SATIN_BLACK)), 0, 0, 1.235);
+    /* 렌즈: 물결 링 → 초점 링(NEAR · FAR) → 조리개 링(OPEN · CLOSE) → 앞 테 */
+    var z0 = 1.295;
+    put(g, new THREE.Mesh(turned(1.42, 0.55, 44, 0.05), makeStandardMat('#26282c', SATIN_BLACK)), 0, 0, z0 + 0.275);
+    [[1.5, 0.55, 1.25, '#15161a'], [1.45, 1.25, 1.31, '#08090a'], [1.5, 1.31, 1.95, '#17181c'], [1.45, 1.95, 2.01, '#08090a']].forEach(function (p) { put(g, cylMesh(p[0], p[0], p[2] - p[1], 48, p[3], SATIN_BLACK), 0, 0, z0 + (p[1] + p[2]) / 2, Math.PI / 2); });
+    lathe(g, [[1.5, 0], [1.5, 0.3], [1.5, 0.6], [1.5, 0.93], [1.45, 0.99]], 1, '#15161a', SATIN_BLACK, 0, 0, z0 + 2.01).rotation.x = Math.PI / 2;
+    for (i = 0; i < 20; i++) { var a = i / 20 * Math.PI * 2; if (i % 10 < 7) put(g, boxMesh(0.1, 0.06, 0.5, '#26282c', {}), Math.cos(a) * 1.5, Math.sin(a) * 1.5, z0 + 1.63, 0, 0, a + Math.PI / 2); }
+    [[0.25, 0.9], [-0.35, 1.63]].forEach(function (p) {          // 잠금 나사 2개
+      var q = new THREE.Group(); put(q, cylMesh(0.09, 0.09, 0.3, 12, '#c4c9ce', METAL), 0, 1.6, 0); put(q, new THREE.Mesh(turned(0.17, 0.5, 16, 0.025), makeStandardMat('#b4b9be', METAL)), 0, 1.98, 0, Math.PI / 2); q.rotation.z = p[0]; q.position.z = z0 + p[1]; g.add(q);
+    });
+    [['FAR ◁ ▷ NEAR', 0.9], ['CLOSE ◁ ▷ OPEN', 1.63]].forEach(function (p) { var q = new THREE.Group(); print(q, 1.5, 0.26, 0, 1.515, 0, function (c, W, H) { word(c, p[0], W / 2, H / 2, H * 0.72, '#f1f3f5'); }); q.rotation.z = -0.55; q.position.z = z0 + p[1]; g.add(q); });
+    slab(g, rounded(2.9, 2.9, 1.449, [[0, 0, 0.98]]), 0.03, '#1b1c20', { roughness: 0.45 }, 0, 0, z0 + 2.985);
+    var face = new THREE.Group(); print(face, 2.9, 2.9, 0, 0, 0, function (c, W) {
+      var t = 'CCTV LENS   6mm  1:1.2  1/2"   ', n = t.length; for (var j = 0; j < n; j++) { var b = j / n * Math.PI * 2 - Math.PI * 0.75; word(c, t[j], W / 2 + Math.cos(b) * W * 0.415, W / 2 + Math.sin(b) * W * 0.415, W * 0.085, '#eef1f4', b + Math.PI / 2); }
+    }); face.rotation.x = Math.PI / 2; face.position.z = z0 + 3.003; g.add(face);
+    var cone = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.72, 0.5, 40, 1, true), makeStandardMat('#101114', { side: THREE.DoubleSide, roughness: 0.7 })); put(g, cone, 0, 0, z0 + 2.74, Math.PI / 2);
+    var glass = new THREE.SphereGeometry(1.1, 32, 10, 0, Math.PI * 2, 0, 0.72); put(g, new THREE.Mesh(glass, makeStandardMat('#2b1d4f', { metalness: 0.2, roughness: 0.06 })), 0, 0, z0 + 1.66, Math.PI / 2);
+    [[0.3, 0.3, 0.2, '#7f6ad0'], [-0.22, -0.28, 0.11, '#3f7fa8']].forEach(function (p) { put(g, new THREE.Mesh(new THREE.CircleGeometry(p[2], 20), makeStandardMat(p[3], { transparent: true, opacity: 0.55, roughness: 0.1 })), p[0], p[1], z0 + 2.74); });
+  };
+
+  /* 라즈베리파이 5 + 액티브 쿨러 + NPU 보드 (HAT+ 규격). 부품 면이 y+, GPIO가 z−, HDMI와 카메라 단자가 z+, USB가 x+.
+     기판 85 × 56, 쿨러 63.5 × 42.5 × 13.7, NPU 보드 65 × 56.5와 받침 16은 공개 값. 파란 방열판의 높이 0.8은 추정. */
+  MAKERS.pi5_npu = function (item, group) {
+    var y0 = -item.sy / 2 + 0.25, y1 = y0 + 0.16, y2 = y1 + 1.6, y3 = y2 + 0.16, i, holes = [[-3.9, -2.45], [1.9, -2.45], [-3.9, 2.45], [1.9, 2.45]], SIL = { metalness: 0.84, roughness: 0.24 };
+    var hole = holes.map(function (p) { return [p[0], -p[1], 0.135]; }), bit = function (w, h, d, c, x, y, z, o) { return put(group, boxMesh(w, h, d, c, o || {}), x, y, z); };
+    slab(group, rounded(8.5, 5.6, 0.3, hole), 0.16, '#1f7a42', { roughness: 0.42 }, 0, (y0 + y1) / 2, 0, true);
+    print(group, 1.7, 0.9, 3.0, y1 + 0.012, 0.9, function (g, W, H) { word(g, 'Raspberry Pi 5', W / 2, H * 0.3, H * 0.26, '#fff'); });
+    holes.forEach(function (p) { put(group, cylMesh(0.25, 0.25, 0.25, 6, '#c8a24a', GOLD), p[0], y0 - 0.125, p[1]); });
+    bit(1.2, 0.14, 1.1, '#c9ced3', -2.5, y0 - 0.08, 0.1, SIL);                                                       // microSD 자리
+    /* 오른쪽 끝: USB 2.0 · USB 3.0 · 이더넷 (HDMI 쪽이 이더넷) */
+    [[-1.9, '#17181b'], [-0.11, '#1c6fd1']].forEach(function (u) { bit(1.75, 1.6, 1.32, '#cfd4d9', 3.6, y1 + 0.8, u[0], SIL); [0.42, 1.15].forEach(function (h) { bit(0.1, 0.5, 1.06, '#0c0e11', 4.45, y1 + h, u[0]); bit(0.12, 0.17, 0.9, u[1], 4.46, y1 + h + 0.08, u[0]); }); });
+    bit(2.12, 1.35, 1.6, '#cfd4d9', 3.42, y1 + 0.675, 1.78, SIL); bit(0.1, 0.9, 1.15, '#0c0e11', 4.46, y1 + 0.6, 1.78);
+    /* 아래 끝: USB-C · 마이크로 HDMI 2개 · 카메라/디스플레이 단자 2개 */
+    bit(0.9, 0.32, 0.75, '#cfd4d9', -3.13, y1 + 0.16, 2.55, SIL); bit(0.66, 0.16, 0.05, '#0c0e11', -3.13, y1 + 0.16, 2.94);
+    [-1.67, -0.33].forEach(function (x) { bit(0.72, 0.34, 0.78, '#cfd4d9', x, y1 + 0.17, 2.52, SIL); bit(0.56, 0.16, 0.05, '#0c0e11', x, y1 + 0.17, 2.92); });
+    [0.6, 1.15].forEach(function (x) { bit(0.26, 0.42, 1.5, '#efe9db', x, y1 + 0.21, 1.9); bit(0.1, 0.14, 1.55, '#17181b', x + 0.1, y1 + 0.48, 1.9); });
+    bit(0.3, 0.35, 0.45, '#cfd4d9', -4.1, y1 + 0.17, 1.55, SIL); bit(0.3, 0.28, 1.2, '#efe9db', -4.0, y1 + 0.14, -0.15);      // 전원 버튼 · PCIe 단자
+    /* 액티브 쿨러: 알루미늄 판과 핀, 검은 송풍 팬 */
+    bit(6.35, 0.3, 4.05, '#c3c8cd', -0.65, y1 + 0.33, 0.05, METAL); for (i = 0; i < 15; i++) bit(0.07, 0.95, 3.5, '#d3d7db', -3.7 + i * 0.22, y1 + 0.9, 0.05, METAL);
+    put(group, cylMesh(1.55, 1.55, 0.95, 32, '#1a1b1e', {}), 1.0, y1 + 0.9, 0.05); put(group, cylMesh(0.6, 0.6, 1.0, 24, '#2b2d31', {}), 1.0, y1 + 0.9, 0.05);
+    /* 받침 4개 · 높은 핀 헤더 · NPU 보드 */
+    holes.forEach(function (p) { put(group, cylMesh(0.27, 0.27, 1.6, 6, '#1b1c1f', {}), p[0], y1 + 0.8, p[1]); put(group, cylMesh(0.25, 0.25, 0.2, 18, '#111214', {}), p[0], y3 + 0.1, p[1]); bit(0.3, 0.03, 0.06, '#3a3d42', p[0], y3 + 0.21, p[1]); });
+    bit(5.08, 1.6, 0.5, '#141518', -1.0, y1 + 0.8, -2.45); bit(5.1, 0.85, 0.5, '#141518', -1.0, y3 + 0.42, -2.45);
+    for (i = 0; i < 40; i++) bit(0.1, 0.05, 0.1, '#4d5157', -3.413 + (i % 20) * 0.254, y3 + 0.84, i < 20 ? -2.577 : -2.323);
+    /* 윤곽: 왼쪽은 PCIe 선이, 아래쪽은 카메라 선이 지나가게 파여 있음 (모양의 y = −z) */
+    var G = '#0e7d5a', out = [[-4.25, 2.7], [-4.15, 2.82], [2.15, 2.82], [2.25, 2.72], [2.25, -2.72], [2.15, -2.83], [1.55, -2.83], [1.55, -1.25], [0.51, -1.25], [0.51, -2.83], [-4.15, -2.83], [-4.25, -2.73], [-4.25, -0.75], [-3.82, -0.75], [-3.82, 0.8], [-4.25, 0.8]];
+    slab(group, rounded(0, 0, 0, hole, out), 0.16, G, { roughness: 0.4 }, 0, (y2 + y3) / 2, 0, true);
+    strip(group, [[-3.5, y3 + 0.12], [-4.2, y3 + 0.14], [-4.62, y3 - 0.1], [-4.78, y3 - 0.7], [-4.72, y1 + 0.75], [-4.45, y1 + 0.4], [-4.0, y1 + 0.3]], 0.03, 0.95, '#17181b', { roughness: 0.5 });
+    group.children[group.children.length - 1].position.z = -0.12;
+    bit(0.5, 0.2, 1.25, '#efe4cf', -3.45, y3 + 0.1, -0.12); bit(0.22, 0.24, 1.3, '#7a5a34', -3.2, y3 + 0.12, -0.12);
+    bit(2.2, 0.16, 2.2, '#b8a795', -1.05, y3 + 0.08, 0.3, { metalness: 0.55, roughness: 0.4 });
+    bit(2, 0.2, 2, '#2a5fc0', -1.05, y3 + 0.26, 0.3, { metalness: 0.4, roughness: 0.4 }); for (i = 0; i < 7; i++) bit(0.14, 0.6, 2, '#2f6bd6', -1.98 + i * 0.31, y3 + 0.64, 0.3, { metalness: 0.4, roughness: 0.4 });
+    bit(0.45, 0.35, 0.5, '#f1f0ea', 1.85, y3 + 0.17, 1.3); bit(0.2, 0.06, 0.2, '#fff8dc', -1.2, y3 + 0.03, 2.5);
+    [[-2.9, -1.5, 0.45, 0.3, 0.2, '#1b1c1f'], [-2.3, -1.6, 0.3, 0.3, 0.14, '#1b1c1f'], [-1.6, -1.7, 0.35, 0.2, 0.12, '#9a7b4f'], [-0.9, -1.6, 0.3, 0.3, 0.1, '#1b1c1f'], [-0.3, -1.75, 0.2, 0.3, 0.12, '#b98a55'], [0.5, -1.6, 0.35, 0.35, 0.1, '#1b1c1f'], [1.0, -1.8, 0.2, 0.3, 0.12, '#b98a55'], [1.5, -1.5, 0.25, 0.25, 0.1, '#1b1c1f'],
+      [-3.3, 1.9, 0.35, 0.35, 0.12, '#1b1c1f'], [-2.7, 2.1, 0.3, 0.2, 0.12, '#b98a55'], [-2.2, 1.9, 0.2, 0.3, 0.12, '#b98a55'], [-0.5, 2.0, 0.3, 0.3, 0.1, '#1b1c1f'], [1.9, 2.0, 0.3, 0.3, 0.1, '#1b1c1f'], [-3.1, 1.1, 0.2, 0.3, 0.12, '#b98a55']].forEach(function (p) { bit(p[2], p[4], p[3], p[5], p[0], y3 + p[4] / 2, p[1]); });
+    for (i = 0; i < 12; i++) { bit(0.12, 0.07, 0.2, '#c8a06a', -0.2 + (i % 4) * 0.2, y3 + 0.035, 1.75 + Math.floor(i / 4) * 0.3); bit(0.14, 0.06, 0.08, '#dfe3e7', -3.3 + i * 0.42, y3 + 0.03, -1.15 + (i % 3) * 0.12); }
+    print(group, 1.5, 0.9, 1.3, y3 + 0.012, 0.1, function (g, W, H) { g.fillStyle = '#fff'; g.fillRect(W * 0.18, H * 0.08, W * 0.64, H * 0.34); word(g, 'NPU HAT+', W / 2, H * 0.25, H * 0.22, G); word(g, 'PCIe Gen3', W / 2, H * 0.66, H * 0.2, '#fff'); });
+  };
+
+  /* 조명 스탠드 (3단 · 다리 3개). y 가운데가 0, 위 끝이 볼헤드 자리 */
+  MAKERS.light_stand = function (item, group) {
+    var h = item.sy, R = item.sx / 2 - 2, y = function (v) { return v - h / 2; }, T = { metalness: 0.55, roughness: 0.38 }, K = '#1d1e21', i;
+    [[2.2, 7, h * 0.42], [1.8, h * 0.4, h * 0.72], [1.4, h * 0.7, h - 1.5]].forEach(function (p) { put(group, cylMesh(p[0] / 2, p[0] / 2, p[2] - p[1], 24, '#3b3f45', T), 0, y((p[1] + p[2]) / 2), 0); });
+    put(group, cylMesh(0.8, 0.8, 2.4, 20, '#c3c8cd', METAL), 0, y(h - 1.2), 0);
+    [[h * 0.41, 1.9], [h * 0.71, 1.6]].forEach(function (p) {       // 높이를 잠그는 고리와 손잡이 나사
+      put(group, cylMesh(p[1], p[1], 4.2, 20, K, {}), 0, y(p[0]), 0); put(group, cylMesh(0.45, 0.45, 2.2, 12, '#b9bec4', METAL), p[1] + 0.8, y(p[0]), 0, 0, 0, Math.PI / 2); put(group, boxMesh(1.1, 3, 1, K, {}), p[1] + 2.2, y(p[0]), 0);
+    });
+    put(group, cylMesh(2.3, 2.3, 4.5, 20, K, {}), 0, y(58), 0); put(group, cylMesh(2.0, 2.0, 3.5, 20, K, {}), 0, y(19), 0); put(group, cylMesh(1.3, 1.1, 1.2, 20, K, {}), 0, y(6.6), 0);
+    for (i = 0; i < 3; i++) {
+      var a = Math.PI / 2 + i * Math.PI * 2 / 3, c = Math.cos(a), s = Math.sin(a), bar = function (r0, h0, r1, h1, w, t, color) {
+        var A = new THREE.Vector3(c * r0, y(h0), s * r0), B = new THREE.Vector3(c * r1, y(h1), s * r1), d = B.clone().sub(A), m = boxMesh(w, d.length(), t, color, T), up = d.clone().normalize(), side = new THREE.Vector3(-s, 0, c);
+        m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, up, side.clone().cross(up))); m.position.copy(A).addScaledVector(d, 0.5); group.add(m);
+      };
+      bar(2.2, 57, R, 1.6, 2.2, 0.9, '#3b3f45'); bar(1.9, 19, R * 0.52, 57 - 55.4 * 0.5 + 0.6, 1.6, 0.5, '#565b62');
+      put(group, boxMesh(3, 2.6, 3.4, K, {}), c * 2.9, y(57), s * 2.9, 0, -a); put(group, cylMesh(0.35, 0.35, 3.4, 10, '#b9bec4', METAL), c * R * 0.52, y(29.6), s * R * 0.52, Math.PI / 2, 0, a);
+      put(group, new THREE.Mesh(new THREE.SphereGeometry(1.7, 18, 12), makeStandardMat('#121315', RUBBER)), c * R, y(1.7), s * R);
+    }
+  };
+  /* 볼헤드: 아래는 곧게, 위는 카메라와 같이 m.t도 숙임 (앞이 z−). 볼 가운데가 0 */
+  MAKERS.ball_head = function (item, group, planes, s) {
+    var q = new THREE.Group();
+    put(group, cylMesh(1.9, 1.9, 0.9, 32, '#1b1c1f', SATIN_BLACK), 0, -3.35, 0); put(group, cylMesh(1.55, 1.75, 2.6, 32, '#26282c', SATIN_BLACK), 0, -1.7, 0); put(group, cylMesh(1.62, 1.62, 0.18, 32, '#b02a2a', { metalness: 0.5, roughness: 0.35 }), 0, -0.55, 0);
+    put(group, new THREE.Mesh(new THREE.SphereGeometry(1.35, 28, 18), makeStandardMat('#c9ced3', METAL)), 0, 0, 0);
+    put(group, cylMesh(0.3, 0.3, 1.4, 12, '#b9bec4', METAL), 2.2, -1.6, 0, 0, 0, Math.PI / 2); put(group, new THREE.Mesh(turned(0.85, 1.1, 10, 0.16), makeStandardMat('#1b1c1f', {})), 3.2, -1.6, 0, 0, Math.PI / 2);
+    put(q, cylMesh(0.55, 0.7, 1.2, 20, '#c9ced3', METAL), 0, 1.7, 0); put(q, new THREE.Mesh(turned(1.7, 0.45, 36, 0.06), makeStandardMat('#1b1c1f', SATIN_BLACK)), 0, 2.5, 0, Math.PI / 2); put(q, cylMesh(1.55, 1.55, 0.16, 32, '#33363b', RUBBER), 0, 2.79, 0);
+    q.rotation.x = -s.m.t * Math.PI / 180; group.add(q);
+  };
+  /* 납작한 케이블. p = [앞뒤, 위아래, …] 꺾이는 점, 폭은 물체의 z */
+  MAKERS.flat_cable = function (item, group, planes, s) {
+    var P = [], out = [], i, j;
+    for (i = 0; i < s.p.length; i += 2) P.push(new THREE.Vector2(s.p[i], s.p[i + 1]));
+    out.push(P[0].toArray());
+    for (i = 1; i < P.length - 1; i++) {
+      var a = P[i - 1].clone().sub(P[i]), b = P[i + 1].clone().sub(P[i]); a.setLength(a.length() * 0.45).add(P[i]); b.setLength(b.length() * 0.45).add(P[i]);
+      for (j = 0; j <= 12; j++) { var k = j / 12; out.push([a.x * (1 - k) * (1 - k) + 2 * P[i].x * k * (1 - k) + b.x * k * k, a.y * (1 - k) * (1 - k) + 2 * P[i].y * k * (1 - k) + b.y * k * k]); }
+    }
+    out.push(P[P.length - 1].toArray());
+    strip(group, out, 0.05, item.sz, s.c || '#eef0f2', { roughness: 0.45 });
+  };
+  /* 홈이 있는 알루미늄 프로파일 (30 × 30). 길이가 y */
+  MAKERS.profile = function (item, group) {
+    var a = item.sx / 2, s = new THREE.Shape(), n = a * 0.27, d = a * 0.6, pts = [], i;
+    [[1, 0], [0, 1], [-1, 0], [0, -1]].forEach(function (u) { var v = [-u[1], u[0]]; [[a, -a], [a, -n], [d, -n], [d, n], [a, n]].forEach(function (p) { pts.push([u[0] * p[0] + v[0] * p[1], u[1] * p[0] + v[1] * p[1]]); }); });
+    pts.forEach(function (p, j) { s[j ? 'lineTo' : 'moveTo'](p[0], p[1]); });
+    var g = new THREE.ExtrudeGeometry(s, { depth: item.sy, bevelEnabled: false }); g.translate(0, 0, -item.sy / 2); g.rotateX(Math.PI / 2);
+    group.add(new THREE.Mesh(g, makeStandardMat('#cfd4d9', { metalness: 0.55, roughness: 0.38 })));
+    for (i = -1; i < 2; i += 2) put(group, boxMesh(item.sx * 0.98, 0.3, item.sz * 0.98, '#26282c', {}), 0, i * (item.sy / 2 - 0.13), 0);
+  };
+  /* 청정실 문짝: 흰 철판, 투명 창, 막대 손잡이. 폭 x, 높이 y, 두께 z (양면) */
+  MAKERS.clean_door = function (item, group) {
+    var w = item.sx, h = item.sy, t = item.sz, W = { roughness: 0.4 };
+    var s = rounded(w, h, 0.5), k = new THREE.Path(), a = w * 0.24, b0 = h * 0.12, b1 = h * 0.38; k.moveTo(-a, b0); k.lineTo(-a, b1); k.lineTo(a, b1); k.lineTo(a, b0); k.closePath(); s.holes.push(k);
+    slab(group, s, t, '#eef1f4', W, 0, 0, 0);
+    put(group, boxMesh(a * 2, b1 - b0, 0.6, '#bcd9ea', { transparent: true, opacity: 0.35, roughness: 0.05 }), 0, (b0 + b1) / 2, 0);
+    [-1, 1].forEach(function (f) {
+      var z = f * (t / 2 + 0.05); [[0, b0, 2 * a + 2, 1], [0, b1, 2 * a + 2, 1]].forEach(function (p) { put(group, boxMesh(p[2], p[3], 0.3, '#3a3e44', {}), p[0], p[1], z); }); [-a, a].forEach(function (x) { put(group, boxMesh(1, b1 - b0, 0.3, '#3a3e44', {}), x, (b0 + b1) / 2, z); });
+      put(group, boxMesh(w - 3, h * 0.11, 0.12, '#c3c8cd', METAL), 0, -h / 2 + h * 0.065, z);
+      put(group, cylMesh(1.1, 1.1, 32, 18, '#c9ced3', METAL), w / 2 - 8, -2, f * (t / 2 + 4)); [-13, 13].forEach(function (y) { put(group, cylMesh(0.8, 0.8, 4, 14, '#c9ced3', METAL), w / 2 - 8, y - 2, f * (t / 2 + 2), Math.PI / 2); });
+    });
+  };
+  /* 바닥 매트 인쇄: pi/vision/markers.py의 draw_mat()와 같은 색 · 격자 · 기준점 · 마커 흰 여백에, 모형 바닥의 리턴 플랩과 센서 자리를 더했어요.
+     m = { k 배율, w · d 모형 cm, flaps [x, z, w, d], spots [x, z, 글], door [z0, z1], marks [x, z], pts [x, z] } (모형 B의 왼쪽 뒤가 0, 0) */
+  MAKERS.floor_mat = function (item, group, planes, s) {
+    var m = s.m, y = item.sy / 2; put(group, boxMesh(item.sx, item.sy, item.sz, '#dcebf7', { roughness: 0.7 }), 0, 0, 0);
+    var cv = document.createElement('canvas'), q = 6.4, g; cv.width = Math.round(item.sx * q); cv.height = Math.round(item.sz * q); g = cv.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
+    var Q = function (v) { return v * m.k * q; }, line = function (x0, z0, x1, z1, c, w, dash) { g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash || []); g.beginPath(); g.moveTo(Q(x0), Q(z0)); g.lineTo(Q(x1), Q(z1)); g.stroke(); }, i;
+    g.fillStyle = '#dcebf7'; g.fillRect(0, 0, cv.width, cv.height);
+    for (i = 1; i < m.w; i++) line(i, 0, i, m.d, i % 5 ? '#c9d6e2' : '#8b97a3', i % 5 ? 1.5 : 3);
+    for (i = 1; i < m.d; i++) line(0, i, m.w, i, i % 5 ? '#c9d6e2' : '#8b97a3', i % 5 ? 1.5 : 3);
+    m.flaps.forEach(function (f, j) {
+      g.fillStyle = 'rgba(24,95,165,0.10)'; g.fillRect(Q(f[0]), Q(f[1]), Q(f[2]), Q(f[3])); g.setLineDash([22, 12]); g.lineWidth = 5; g.strokeStyle = '#185FA5'; g.strokeRect(Q(f[0]), Q(f[1]), Q(f[2]), Q(f[3]));
+      word(g, '리턴 플랩 ' + (j + 1), Q(f[0] + f[2] / 2), Q(f[1] + f[3] * 0.64), 34, '#185FA5');
+    });
+    g.setLineDash([]);
+    m.spots.forEach(function (f) { g.lineWidth = 5; g.strokeStyle = '#5f3dc4'; g.beginPath(); g.arc(Q(f[0]), Q(f[1]), 20, 0, 6.3); g.stroke(); word(g, f[2], Q(f[0]), Q(f[1]) + 44, 28, '#5f3dc4'); });
+    m.pts.forEach(function (f, j) { line(f[0] - 0.5, f[1], f[0] + 0.5, f[1], '#212529', 4); line(f[0], f[1] - 0.5, f[0], f[1] + 0.5, '#212529', 4); word(g, 'P' + ('0' + (j + 1)).slice(-2), Q(f[0]) + 36, Q(f[1]) + 24, 24, '#212529', 0, ''); });
+    word(g, 'B 청정 구역', Q(5.8), Q(11.3), 104, '#185FA5'); word(g, '모형 ' + m.w + ' × ' + m.d + 'cm의 ' + m.k + '배 = ' + m.w * m.k / 100 + ' × ' + (m.d * m.k / 100).toFixed(1) + 'm', Q(5.9), Q(12.75), 36, '#185FA5');
+    g.lineWidth = 26; g.strokeStyle = '#333'; g.strokeRect(13, 13, cv.width - 26, cv.height - 26); line(m.w - 0.2, m.door[0], m.w - 0.2, m.door[1], '#e8891c', 40);
+    word(g, '안쪽 문', Q(m.w) - 62, Q((m.door[0] + m.door[1]) / 2), 40, '#e8891c', -Math.PI / 2);
+    g.fillStyle = '#fff'; m.marks.forEach(function (f) { var e = m.mark / 2 + 2.5; g.fillRect(f[0] * m.k * q - e * q, f[1] * m.k * q - e * q, 2 * e * q, 2 * e * q); });
+    var t = new THREE.CanvasTexture(cv); t.anisotropy = 8;
+    put(group, new THREE.Mesh(new THREE.PlaneGeometry(item.sx, item.sz), new THREE.MeshStandardMaterial({ map: t, roughness: 0.65 })), 0, y + 0.02, 0, -Math.PI / 2);
+  };
+  /* ArUco 마커 한 장: m.b = 안쪽 4 × 4칸 (1 = 흰 칸, 위가 매트 뒤쪽). 둘레 한 칸은 검정 */
+  MAKERS.aruco = function (item, group, planes, s) {
+    var c = item.sx / 6, y = item.sy / 2, i, j; put(group, boxMesh(item.sx, item.sy, item.sz, '#0b0c0d', { roughness: 0.8 }), 0, 0, 0);
+    for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) if (s.m.b[i][j] === '1') put(group, boxMesh(c, 0.05, c, '#ffffff', { roughness: 0.8 }), (j - 1.5) * c, y, (i - 1.5) * c);
+  };
+  /* 찍히는 범위: 바닥 · 벽 · 앞 입구에서 자른 모양. m = { v 꼭짓점 [x, y, z, …], f 면마다 꼭짓점 번호 } (면은 볼록) */
+  MAKERS.view_volume = function (item, group, planes, s) {
+    var at = function (i) { return s.m.v.slice(i * 3, i * 3 + 3); }, pos = [], L = [], i;
+    s.m.f.forEach(function (f) { for (i = 1; i < f.length - 1; i++) pos.push.apply(pos, at(f[0]).concat(at(f[i]), at(f[i + 1]))); for (i = 0; i < f.length; i++) L.push.apply(L, at(f[i]).concat(at(f[(i + 1) % f.length]))); });
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ffd43b', transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false })));
+    var e = new THREE.BufferGeometry(); e.setAttribute('position', new THREE.Float32BufferAttribute(L, 3)); group.add(new THREE.LineSegments(e, new THREE.LineBasicMaterial({ color: '#c98a00' })));
+  };
+  /* 방진복을 입은 사람 (후드 · 마스크 · 보안경 · 장갑 · 덧신). 앞이 z+, 키 175 기준으로 그려 크기에 맞춤 */
+  MAKERS.gowned_person = function (item, group) {
+    var g = new THREE.Group(), k = item.sy / 175, S = '#e9eff5', F = { roughness: 0.85 }, SEAM = '#aebccb', BOOT = '#dbe4ec'; g.scale.set(k, k, k); g.position.y = -item.sy / 2; group.add(g);
+    var patch = function (r, c, o, ph, t0, t1) { var q = new THREE.SphereGeometry(1, 30, 18, Math.PI / 2 - ph, 2 * ph, t0, t1 - t0); q.scale(r[0], r[1], r[2]); q.computeVertexNormals(); put(g, new THREE.Mesh(q, makeStandardMat(c, Object.assign({ side: THREE.DoubleSide }, o))), 0, 163, 0.4); };
+    [-1, 1].forEach(function (s) {
+      var x = s * 10.2;
+      var sole = new THREE.SphereGeometry(1, 26, 16); sole.scale(5.3, 5.6, 14.6); put(g, new THREE.Mesh(sole, makeStandardMat(BOOT, F)), x + s * 0.8, 5.2, 4.2, 0, s * 0.12);
+      var pad = new THREE.Shape(); pad.absellipse(0, 0, 5.2, 14.4, 0, Math.PI * 2); slab(g, pad, 1.7, '#8fa0b2', { roughness: 0.9 }, x + s * 0.8, 0.9, 4.2, true).rotation.z = s * 0.12;
+      lathe(g, [[6.6, 4], [6.3, 9], [6.7, 18], [7.6, 28], [8.1, 36], [7.5, 38.5]], 1.05, BOOT, F, x, 0, 0);
+      [[11.5, 7.05], [33.5, 8.65]].forEach(function (p) { put(g, cylMesh(p[1], p[1], 1.5, 26, SEAM, F), x, p[0], 0); });
+      lathe(g, [[7.3, 36], [8.6, 42], [8.5, 52], [9.2, 64], [10, 74], [10.1, 82], [8.8, 90], [5, 96], [0.01, 98]], 1.05, S, F, x * 0.9, 0, 0);
+      var sh = [s * 18.2, 138.5, -0.6], el = [s * 25.4, 113, -2.2], wr = [s * 27.6, 91.5, 6.2];
+      limb(g, sh, el, 7.4, 5.9, S, F); limb(g, el, wr, 5.9, 4.6, S, F); limb(g, [wr[0], 93.5, 5.4], [wr[0] + s * 0.25, 87.6, 7.7], 4.4, 3.5, '#8fc1e3', { roughness: 0.55 });
+      var palm = new THREE.SphereGeometry(1, 20, 14); palm.scale(2.1, 5.3, 4.2); put(g, new THREE.Mesh(palm, makeStandardMat('#8fc1e3', { roughness: 0.55 })), s * 27.9, 82, 9.2, -0.3);
+      [-1.5, -0.5, 0.5, 1.5].forEach(function (f) { limb(g, [s * 27.9, 79, 10 + f * 1.9], [s * 27.5, 73.2 + Math.abs(f) * 0.6, 11.6 + f * 1.9], 1.05, 0.85, '#8fc1e3', { roughness: 0.55 }); }); limb(g, [s * 27, 83, 12.6], [s * 25.4, 78.6, 14.6], 1.1, 0.9, '#8fc1e3', { roughness: 0.55 });
+    });
+    lathe(g, [[0.01, 77], [9, 78], [17, 82], [19.4, 89], [18.7, 97], [17.9, 106], [18.9, 118], [20.2, 130], [19.6, 138], [15.5, 144.5], [9, 149]], 0.64, S, F, 0, 0, 0);
+    lathe(g, [[19.4, 134.5], [19.8, 137], [17.4, 142.5], [12.2, 147.5], [9.6, 151], [9.3, 155]], 0.72, '#f3f7fa', F, 0, 0, 0.2);                       // 어깨까지 덮는 후드 자락
+    lathe(g, [[9.2, 152], [10.1, 158], [10.3, 163], [9.7, 168.5], [7, 173], [0.01, 175]], 1.12, '#f3f7fa', F, 0, 0, 0.4);
+    patch([9.9, 12.2, 11.9], '#e3b596', { roughness: 0.65 }, 0.72, 1.18, 1.95); patch([10.6, 12.6, 12.9], '#cfe2f2', { roughness: 0.8 }, 0.8, 1.66, 2.28);
+    [1.8, 1.96, 2.1].forEach(function (t) { patch([10.72, 12.7, 13.02], '#a9c6de', { roughness: 0.8 }, 0.7, t, t + 0.025); });
+    patch([11.0, 12.4, 13.3], '#9fd0e8', { transparent: true, opacity: 0.45, roughness: 0.08 }, 0.78, 1.27, 1.62); [[1.24, 1.28], [1.61, 1.65]].forEach(function (t) { patch([11.1, 12.5, 13.4], '#3f5f7d', { roughness: 0.4 }, 0.8, t[0], t[1]); });
+    [[-4, 1.47], [4, 1.47]].forEach(function (e) { var b = new THREE.SphereGeometry(0.85, 14, 10); b.scale(1.5, 0.85, 0.5); put(g, new THREE.Mesh(b, makeStandardMat('#3a2c25', { roughness: 0.3 })), e[0] * 0.85, 164.3, 11.3); });
+    /* 지퍼 덮개와 허리 밴드 */
+    var zip = [[86, 12.5], [97, 12.1], [106, 11.65], [118, 12.4], [130, 13.2], [134, 14.4], [137.5, 14.6], [142.5, 13.2], [147, 9.7]], i;
+    for (i = 0; i < zip.length - 1; i++) { var a = zip[i], b = zip[i + 1], m = boxMesh(1.8, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.3, 0.5, SEAM, F); put(g, m, 0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.atan2(b[1] - a[1], b[0] - a[0])); }
+    var belt = new THREE.CylinderGeometry(18.25, 18.25, 2, 40, 1, true); belt.scale(1, 1, 0.645); put(g, new THREE.Mesh(belt, makeStandardMat(SEAM, Object.assign({ side: THREE.DoubleSide }, F))), 0, 104, 0);
+  };
+  /* USB-C 어댑터 (27W · 52 × 52mm, 두께는 추정)와 연장선 콘센트 */
+  MAKERS.usb_c_27w = function (item, group) {
+    var w = item.sx, h = item.sy, d = item.sz; slab(group, rounded(w, h, 0.7), d, '#f4f5f6', SATIN, 0, 0, 0);
+    var q = new THREE.Group(); print(q, 2.6, 1.2, 0, 0, 0, function (g, W, H) { word(g, '27W', W / 2, H * 0.34, H * 0.42, '#8a929b'); word(g, 'USB-C PD', W / 2, H * 0.76, H * 0.26, '#8a929b'); }); q.rotation.x = Math.PI / 2; q.position.z = d / 2 + 0.01; group.add(q);
+  };
+  MAKERS.extension_socket = function (item, group) {
+    var w = item.sx, h = item.sy, d = item.sz; slab(group, rounded(w, h, 1), d, '#eceff1', SATIN, 0, 0, 0);
+    put(group, cylMesh(1.95, 1.95, 0.1, 36, '#cfd4d9', {}), 0, h * 0.12, d / 2 + 0.02, Math.PI / 2); [-0.95, 0.95].forEach(function (x) { put(group, cylMesh(0.24, 0.24, 0.1, 14, '#15171a', {}), x, h * 0.12, d / 2 + 0.06, Math.PI / 2); });
+    put(group, cylMesh(0.6, 0.75, 1.2, 16, '#dfe3e6', {}), 0, -h / 2 - 0.5, 0);
+  };
+  /* 기둥에 무는 판: 아크릴 판 + 집게 + 볼트. 판이 z+, 기둥 가운데가 z = −m.z */
+  MAKERS.pole_plate = function (item, group, planes, s) {
+    var w = item.sx, h = item.sy, t = 0.4, z = item.sz / 2 - t / 2; slab(group, rounded(w, h, 0.6), t, '#2b2e33', { roughness: 0.35 }, 0, 0, z);
+    [-1, 1].forEach(function (k) { var y = k * h * 0.25; put(group, boxMesh(4.2, 1.6, 2.6, '#1b1c1f', SATIN_BLACK), 0, y, z - 1.5); put(group, boxMesh(4.2, 1.6, 0.9, '#1b1c1f', SATIN_BLACK), 0, y, z - 4.0); [-1.7, 1.7].forEach(function (x) { put(group, cylMesh(0.22, 0.22, 4.6, 12, '#c4c9ce', METAL), x, y, z - 2.6, Math.PI / 2); }); });
+  };
+
   /* 부품 하나가 작은 조각 수십 개라서, 그대로 그리면 휴대폰에서 느려요.
      무늬가 없고 불투명한 조각은 색을 점에 넣어 한 덩어리로, 선은 선끼리 한 덩어리로 합쳐요. */
   function merge(list, line) {
@@ -5198,7 +5449,7 @@ var PartShapes = (function () {
   function shiny(t) { if (ENV && t.isMeshStandardMaterial && (t.metalness >= 0.5 || t.roughness <= 0.35)) { t.envMap = ENV; t.envMapIntensity = t.metalness >= 0.5 ? 0.8 : 0.12; } return t; }
   var made = {};                                                          // 종류와 크기가 같은 부품은 모양을 함께 써요
   function pieces(kind, w, h, d, s) {
-    var key = [kind, w, h, d].concat(kind === 'cord' ? [s.p.join(','), s.w, s.c, s.t] : []).join(' ');
+    var key = [kind, w, h, d].concat(kind === 'cord' ? [s.p.join(','), s.w, s.c, s.t] : s && (s.p || s.m) ? [JSON.stringify([s.p, s.m, s.c])] : []).join(' ');
     if (made[key]) return made[key];
     var group = new THREE.Group(), solid = {}, lines = [], list = [];
     MAKERS[kind]({ kind: kind, sx: w, sy: h, sz: d }, group, [], s);
