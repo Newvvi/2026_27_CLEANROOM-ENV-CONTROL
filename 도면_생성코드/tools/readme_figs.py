@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""저장소 첫 화면과 파트 페이지의 그림 6장 → 도면_생성코드/svg/
+"""저장소 첫 화면, 파트 페이지, AI 모델 개발의 그림 7장 → 도면_생성코드/svg/
 
   README.md              공기가_도는_길.svg (공기가 도는 길 · 누가 어디를 맡나) · 온도_습도_기압_제어.svg (온도 · 습도 · 기압 지키기)
   파트/공기청정        공기청정_동작.svg
   파트/온습도       온습도_동작.svg
   파트/통합관제      센서에서_화면까지.svg · 에어샤워실_출입순서.svg
+  ai-model/README.md     사람감지_발전과정.svg (RC카의 사람 찾기가 노광 구역의 사람 감지가 되기까지)
 
 첫 화면의 두 장에는 부품 이름, 개수, 목표 숫자처럼 바뀔 수 있는 것을 넣지 않아요 (AGENTS.md 7장).
 구역 크기는 3D 설계에서 읽고, 안의 부품은 자리만 맞춘 약도예요.
@@ -327,7 +328,86 @@ def airlock(doc: dict) -> tuple[d.Sheet, float]:
     return sh, y + 32
 
 
-FIGS = (section, control, part_air_clean, part_temp_humid, system, airlock)
+def detection(doc: dict) -> tuple[d.Sheet, float]:
+    """RC카의 사람 찾기 → 클린룸 → 노광 구역: 모델은 그대로, 찾은 다음의 계산이 달라짐."""
+    sh = d.Sheet("사람감지_발전과정", W, "RC카의 사람 찾기가 노광 구역의 사람 감지가 되기까지", "", 30)
+    top, pw, ph, gap, art = 84.0, 356.0, 472.0, 36.0, 190.0
+    floor = top + 92 + art
+
+    def person(x: float, y: float, h: float, suit: bool = False) -> None:
+        """발이 (x, y)에 있는 사람 · suit = 방진복."""
+        c, line = ("#fff", d.INK) if suit else ("#868e96", "none")
+        r = h * 0.11
+        sh.rect(x - h * 0.13, y - h * 0.76, h * 0.26, h * 0.76, c, line, 1.5, h * 0.09)
+        sh.circle(x, y - h + r, r * (1.2 if suit else 1), c, line, 1.5)
+        if suit:
+            sh.rect(x - r * 0.7, y - h + r * 0.55, r * 1.4, r * 0.5, "#f1c9a5", "none", rx=2)
+            sh.rect(x - r * 0.75, y - h + r * 1.1, r * 1.5, r * 0.8, "#74c0fc", "none", rx=2)
+
+    def found(x: float, y: float, h: float, color: str, dash: str = "") -> None:
+        sh.rect(x - h * 0.2, y - h - 7, h * 0.4, h + 13, "none", color, 3, 3, dash)
+
+    def stand(x: float) -> tuple[float, float]:
+        sh.path([(x, floor), (x, floor - 166)], d.GRAY, 5)
+        sh.path([(x - 17, floor + 1), (x, floor - 20), (x + 17, floor + 1)], d.GRAY, 4)
+        sh.rect(x - 24, floor - 180, 36, 22, d.INK, "none", rx=4)
+        return x - 24, floor - 168
+
+    def view(x0: float, y0: float, xa: float, xb: float) -> None:
+        sh.poly([(x0, y0), (xa, floor - 148), (xa, floor), (xb, floor)], "#ffe066", "none", op=0.35)
+
+    cols = (("1", "RC카에서 시작", "2026년 7~12월 · 끝", "#1864ab", "#e7f5ff",
+             ("차에 단 카메라, 낮은 자리", "사람", "사람까지의 거리", "차 화면의 상자와 거리")),
+            ("2", "클린룸으로 옮김", "2026년 12월 · 합성 영상으로 확인", "#2b8a3e", "#ebfbee",
+             ("높은 스탠드에 고정", "사람 (같은 모델)", "바닥 위 위치와 인원", "관제 화면의 점과 인원")),
+            ("3", "노광 구역에 맞춤", "2027년 1월 · 지금, 공간은 계획", "#c25e00", "#fff4e6",
+             ("높이 2.0m에서 내려다봄", "사람. 후드와 마스크는 계획", "위치와 인원. 행동은 계획", "관제 화면과 경보")))
+    for i, (no, name, when, c, bg, rows) in enumerate(cols):
+        x = 30 + i * (pw + gap)
+        sh.rect(x, top, pw, ph, bg, c, 2, 12)
+        sh.num(x + 32, top + 34, no, 16, c, "#fff", c, 18)
+        sh.text(x + 60, top + 34, name, 22, d.INK, "start", 700)
+        sh.text(x + 60, top + 64, when, 16, c, "start", 700)
+        if i == 0:
+            sh.poly([(x + 142, floor - 60), (x + 332, floor - 172), (x + 332, floor), (x + 168, floor)], "#ffe066", "none", op=0.35)
+            sh.path([(x + 20, floor), (x + pw - 20, floor)], d.GRAY, 3)
+            sh.rect(x + 36, floor - 46, 112, 30, c, d.INK, 1.5, 7)
+            for wx in (62, 122):
+                sh.circle(x + wx, floor - 14, 14, d.INK)
+                sh.circle(x + wx, floor - 14, 5, "#fff")
+            sh.rect(x + 122, floor - 70, 22, 18, d.INK, "none", rx=3)
+            sh.path([(x + 130, floor - 52), (x + 130, floor - 46)], d.INK, 5)
+            person(x + 280, floor, 140)
+            found(x + 280, floor, 140, c)
+            sh.arrow([(x + 154, floor + 18), (x + 276, floor + 18)], c, 2.5, both=True)
+            sh.text(x + 215, floor + 36, "거리", 15, c, "middle", 700)
+        else:
+            sx, sy = stand(x + 318)
+            view(sx, sy, x + 48, x + 270)
+            sh.path([(x + 20, floor), (x + pw - 20, floor)], d.GRAY, 3)
+            sh.rect(x + 40, floor, 214, 11, "#74c0fc", c, 1.5)
+            if i == 2:
+                sh.path([(x + 40, floor), (x + 40, floor - 172)], d.INK, 4)
+                sh.rect(x + 62, floor - 176, 150, 9, "#ffd43b", "#e8a200", 1.5, 3)
+            for px in ((92, 190) if i == 1 else (100, 198)):
+                person(x + px, floor, 128, suit=i == 2)
+                found(x + px, floor, 128, c)
+                sh.circle(x + px, floor + 5.5, 6.5, d.RED, "#fff", 1.5)
+            sh.text(x + 147, floor + 32, "매트 위 어디에 몇 명", 15, c, "middle", 700)
+        y = floor + 66
+        for label, value in zip(("카메라", "찾는 것", "계산", "결과"), rows):
+            sh.text(x + 20, y, label, 16, c, "start", 700)
+            sh.text(x + 92, y, value, 16.5, d.INK)
+            y += 31
+        if i:
+            sh.arrow([(x - gap + 4, top + 46), (x - 4, top + 46)], d.INK, 4)
+    y = top + ph + 32
+    sh.text(W / 2, y, "사람을 찾는 모델은 RC카에서 만든 것 그대로예요. 달라진 것은 카메라 자리와 찾은 다음의 계산이에요.", 19, d.INK, "middle", 700)
+    sh.text(W / 2, y + 32, "다음은 실제 카메라로 찍은 영상에서 얼마나 찾는지 채점하는 것이에요. 사람과 장비의 모습은 약도예요.", 16, d.GRAY, "middle")
+    return sh, y + 60
+
+
+FIGS = (section, control, part_air_clean, part_temp_humid, system, airlock, detection)
 
 
 def main() -> None:

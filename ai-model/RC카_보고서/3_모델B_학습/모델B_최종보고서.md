@@ -1,6 +1,6 @@
 # rc_detector v2 최종 보고서
 
-> RC카 저장소의 [`FINAL_REPORT.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-08_detector-v2-research/FINAL_REPORT.md)를 그대로 옮긴 기록이에요. 글과 숫자는 고치지 않고 링크만 바꿨어요. 지금 하는 일은 [AI 모델 개발](../README.md)에 있어요.
+> RC카 저장소의 [`FINAL_REPORT.md`](https://github.com/Newvvi/2026_RC-CAR-PROJECT_UPGRADE/blob/2f57663c5e38f81e3089f5a018544befd8002333/rc-car-person-detection/07_post-project/2026-12-08_detector-v2-research/FINAL_REPORT.md)를 그대로 옮긴 기록이에요. 글과 숫자는 고치지 않고 링크만 바꿨어요. 지금 하는 일은 [AI 모델 개발](../../README.md)에 있어요.
 
 *초안 2026-12-10, Phase 2b 반영 2026-12-12, Phase 3·held-out·Pi 최종 벤치 반영 2026-12-13 · 모든 값은 공식 평가로 확정한 값입니다. 차 등록은 2026-12-13(`93d7033`)에 했습니다. 이후 집에서 차에 올려 화면으로 동작을 확인했습니다(수치 기록 없음). `active_model` 전환과 Pi 5 벤치는 프로젝트 종료(2026-12-24)까지 하지 않았고, 재지 않은 값은 "미측정"으로 적었습니다. 원본 수치는 `results/eval/*.jsonl`, 측정 방식은 BASELINES.md에 있습니다.*
 
